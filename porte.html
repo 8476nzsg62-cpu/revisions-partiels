@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions partiels · Connexion</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Révisions">
+<meta name="theme-color" content="#fbf6f8">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{--bg:#fbf6f8;--ink:#1d1d1f;--mute:#6e6e73;--line:rgba(0,0,0,.1);--grad:linear-gradient(135deg,#ff9f0a,#ff375f 55%,#bf5af2);--err:#d70015}
+@media (prefers-color-scheme:dark){:root{--bg:#17121b;--ink:#f3eef5;--mute:#a69eab;--line:rgba(255,255,255,.14);--err:#ff8a80}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+main{min-height:100%;display:grid;place-items:center;padding:24px 16px}
+.box{width:min(420px,100%);text-align:center}
+.logo{width:72px;height:72px;margin:0 auto 14px;border-radius:20px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:0 10px 30px rgba(255,55,95,.3)}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:-.02em}
+p{margin:8px 0}.mute{color:var(--mute)}.small{font-size:13px}
+label{display:block;text-align:left;font-weight:600;font-size:15px;margin:12px 0 0}
+input{display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;color:var(--ink);background:rgba(127,127,127,.08);border:1px solid var(--line);border-radius:14px;min-height:48px;padding:10px 14px}
+input:focus{outline:2px solid #ff375f;outline-offset:1px}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:rgba(127,127,127,.08);color:var(--ink);border-radius:999px;min-height:46px;padding:0 22px;cursor:pointer}
+button.pri{background:var(--grad);color:#fff;border:0}
+button:disabled{opacity:.6}
+.ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.par{display:flex;gap:10px;margin:16px 0 8px}.par button{flex:1;min-height:52px;border-radius:16px}.par button[aria-checked=true]{background:var(--grad);color:#fff;border:0}
+.code{font:700 40px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;margin:6px 0 10px}
+#msg{color:var(--err);min-height:1.5em;margin-top:14px}
+footer{position:fixed;left:0;right:0;bottom:10px;text-align:center;font-size:12px;color:var(--mute)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+ <div class="box">
+  <div class="logo" aria-hidden="true">ABF</div>
+  <h1>Révisions partiels</h1>
+  <form id="e1">
+   <p class="mute">Application réservée aux étudiants invités. Entre le code d'accès qu'on t'a donné, ou ton code personnel si tu as déjà un compte.</p>
+   <label for="code">Code</label>
+   <input id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex. : K7P ou JD1" required>
+   <div class="ctl"><button class="pri" type="submit" id="go">Continuer</button></div>
+  </form>
+  <form id="e2" hidden>
+   <p class="mute">Première connexion : présente-toi et choisis ton parcours.</p>
+   <label for="pre">Prénom</label><input id="pre" maxlength="40" autocomplete="given-name" required>
+   <label for="nom">Nom</label><input id="nom" maxlength="40" autocomplete="family-name" required>
+   <div class="par" role="radiogroup" aria-label="Parcours"><button type="button" data-p="BP" role="radio" aria-checked="false">Banque+</button><button type="button" data-p="BA" role="radio" aria-checked="false">Bancassurance</button></div>
+   <p class="mute small">Ton nom, ton parcours, ta progression, ton temps passé dans l'app et ta dernière connexion sont visibles par les gestionnaires de l'app, pas par les autres utilisateurs.</p>
+   <div class="ctl"><button class="pri" type="submit" id="ins">Créer mon accès</button><button type="button" id="back">Retour</button></div>
+  </form>
+  <div id="e3" hidden>
+   <p>Ton code personnel :</p><p class="code" id="pid"></p>
+   <p class="mute">Note-le : c'est lui qui te connecte sur un autre appareil. Le code d'accès qu'on t'a donné ne servira plus.</p>
+   <div class="ctl"><button class="pri" type="button" id="ok">Commencer</button></div>
+  </div>
+  <p id="msg" role="status"></p>
+ </div>
+</main>
+<footer>© 2026 Mathis Riviere et Thomas Tiberghien · Tous droits réservés</footer>
+<script>
+{
+const API='https://revisions-notifs.revisions-abf.workers.dev';
+const CLES=['rv-box','rv-done','rv-st','rv-user','rv-set','rv-fav','rv-vu','rv-cc'];
+const $=s=>document.querySelector(s);
+const msg=t=>{$('#msg').textContent=t||''};
+const etape=n=>{['#e1','#e2','#e3'].forEach((x,i)=>$(x).hidden=i!==n-1);msg('')};
+const maj=t=>t.charAt(0).toUpperCase()+t.slice(1)+(/[.!?]$/.test(t)?'':'.');
+const poste=(url,corps,txt)=>fetch(url,{method:'POST',headers:{'Content-Type':txt?'text/plain':'application/json'},body:txt?corps:JSON.stringify(corps),credentials:url.startsWith('/')?'same-origin':'omit'}).then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.erreur||String(r.status));return j}));
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}};
+const ouvrir=async p=>{await poste('/porte/session',{id:p.id});ls.set('rv-prof',JSON.stringify({id:p.id,prenom:p.prenom,nom:p.nom,parcours:p.parcours,public:p.public!==false,autres:false}));location.replace('/')};
+let code='',par='',prof=null;
+$('#e1').addEventListener('submit',async e=>{e.preventDefault();const c=$('#code').value.trim();if(c.length<3){msg('Le code fait au moins 3 caractères.');return}
+ $('#go').disabled=true;msg('');
+ try{const r=await poste(API+'/acces/entrer',{code:c});
+  if(r.etat==='nouveau'){code=c;etape(2);$('#pre').focus();return}
+  const p=r.profil;
+  if(r.progression){let ecrase=true;if(ls.get('rv-box'))ecrase=confirm('Remplacer la progression de cet appareil par celle de ton compte ?');
+   if(ecrase){const d=await fetch(API+'/acces/recuperer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:p.id})}).then(x=>x.json());CLES.forEach(k=>ls.set(k,d[k]))}}
+  await ouvrir(p)}
+ catch(err){msg(err.message==='code inconnu'?'Code inconnu : vérifie-le, ou demande un code aux gestionnaires de l\'app.':maj(err.message))}
+ finally{$('#go').disabled=false}});
+document.querySelector('.par').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;par=b.dataset.p;document.querySelectorAll('.par button').forEach(x=>x.setAttribute('aria-checked',x===b?'true':'false'))});
+$('#back').addEventListener('click',()=>etape(1));
+$('#e2').addEventListener('submit',async e=>{e.preventDefault();const pre=$('#pre').value.trim(),nom=$('#nom').value.trim();
+ if(!pre||!nom){msg('Prénom et nom sont obligatoires.');return}if(!par){msg('Choisis ton parcours.');return}
+ $('#ins').disabled=true;
+ try{const r=await poste(API+'/acces/inscription',{code,prenom:pre,nom,parcours:par});prof=r.profil;$('#pid').textContent=prof.id;etape(3)}
+ catch(err){msg(maj(err.message))}finally{$('#ins').disabled=false}});
+$('#ok').addEventListener('click',async()=>{if(!prof)return;$('#ok').disabled=true;
+ try{const d={};CLES.forEach(k=>d[k]=ls.get(k));await poste(API+'/acces/progression?id='+encodeURIComponent(prof.id),JSON.stringify(d),true)}catch(e){}
+ try{await ouvrir(prof)}catch(err){msg(maj(err.message));$('#ok').disabled=false}});
+}
+</script>
+</body>
+</html>

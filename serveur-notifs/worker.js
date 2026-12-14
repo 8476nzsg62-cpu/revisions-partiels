@@ -6,6 +6,8 @@
 
 const APP = 'https://8476nzsg62-cpu.github.io/revisions-partiels/';
 const ORIGINES = ['https://8476nzsg62-cpu.github.io'];
+// L'app hébergée sur Cloudflare Pages (revisions-….pages.dev) est aussi autorisée.
+const autorise = (o) => ORIGINES.includes(o) || /^https:\/\/([a-z0-9-]+\.)?revisions[a-z0-9-]*\.pages\.dev$/.test(o || '');
 const PREMIER_PARTIEL = '2027-01-11';
 const PUSH_HOTES = /(^|\.)(fcm\.googleapis\.com|push\.apple\.com|push\.services\.mozilla\.com|notify\.windows\.com)$/;
 
@@ -271,13 +273,13 @@ function valider(d) {
 export default {
   async fetch(req, env) {
     const origine = req.headers.get('Origin');
-    const ok = ORIGINES.includes(origine) ? origine : ORIGINES[0];
+    const ok = autorise(origine) ? origine : ORIGINES[0];
     if (req.method === 'OPTIONS') return json({}, 204, ok);
     const chemin = new URL(req.url).pathname;
     try {
       if (req.method === 'GET' && chemin === '/cle') return json({ cle: (await clesVapid(env)).publique }, 200, ok);
       if (req.method !== 'POST') return json({ erreur: 'introuvable' }, 404, ok);
-      if (origine && !ORIGINES.includes(origine)) return json({ erreur: 'origine refusée' }, 403, ok);
+      if (origine && !autorise(origine)) return json({ erreur: 'origine refusée' }, 403, ok);
       const texte = await req.text();
       if (texte.length > (chemin === '/ia' ? 250000 : chemin === '/sauvegarde' || chemin === '/acces/progression' ? 450000 : 4000)) return json({ erreur: 'trop long' }, 413, ok);
       const d = chemin === '/acces/progression' ? {} : JSON.parse(texte || '{}');

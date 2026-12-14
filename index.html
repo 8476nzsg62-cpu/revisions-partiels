@@ -1483,7 +1483,7 @@ details summary{font-weight:600}
  <p class="mute" id="sig-st" style="font-size:14px" role="status"></p>
 </dialog>
 
-<footer class="band"><div class="wrap">Contenu tiré de tes cours (Gestion des risques, Crédit immobilier + PTZ, Entrepreneuriat, Entreprise d'assurance cours 1 à 4, Culture générale, Système financier, Analyse financière + cas Nord Emballages, Assurance auto et MRH, Gestion des sinistres) ; les remarques ajoutées sont signalées en jaune. L'onglet « Mes cours » permet à chacun d'ajouter et de partager ses propres cours.</div></footer>
+<footer class="band"><div class="wrap">Contenu tiré de tes cours (Gestion des risques, Crédit immobilier + PTZ, Entrepreneuriat, Entreprise d'assurance cours 1 à 4, Culture générale, Système financier, Analyse financière + cas Nord Emballages, Assurance auto et MRH, Gestion des sinistres) ; les remarques ajoutées sont signalées en jaune. L'onglet « Mes cours » permet à chacun d'ajouter et de partager ses propres cours.<p style="margin:10px 0 0">© 2026 Mathis Riviere et Thomas Tiberghien. Tous droits réservés : application réservée aux étudiants invités, reproduction interdite sans autorisation.</p></div></footer>
 
 <script>
 {
@@ -2967,7 +2967,8 @@ $('#cp-sync').addEventListener('click',async()=>{$('#cp-sy').textContent='Synchr
 $('#cp-out').addEventListener('click',async()=>{if(!confirm('Te déconnecter de cet appareil ? Ta progression est d\'abord envoyée sur le serveur, puis effacée de cet appareil.'))return;
  $('#cp-sy').textContent='Envoi de ta progression…';const ok=await synchro(true);
  if(!ok&&!confirm('L\'envoi a échoué : ta progression récente sera perdue sur cet appareil. Te déconnecter quand même ?'))return;
- try{CLES.concat(['rv-prof','rv-tps','rv-t-sync','rv-t-sv','rv-t-etat']).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()});
+ try{CLES.concat(['rv-prof','rv-tps','rv-t-sync','rv-t-sv','rv-t-etat']).forEach(k=>localStorage.removeItem(k))}catch(e){}
+ try{await fetch('porte/sortie',{method:'POST'})}catch(e){}location.reload()});
 
 /* ---------- classement ---------- */
 const clOn=$('#cl-on'),clLi=$('#cl-li'),clSt=$('#cl-st');
