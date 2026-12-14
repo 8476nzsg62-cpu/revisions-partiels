@@ -44,5 +44,18 @@
     "matiere": "V",
     "integre_jusqu_a": "2026-12-14T12:30:00Z",
     "parcours": "Bancassurance"
+  },
+  "Risques Financiers.pdf": {
+    "matiere": "G",
+    "integre_jusqu_a": "2026-12-14T14:52:35Z"
+  },
+  "Entreprise d'assurance (dossier Banque +)": {
+    "matiere": "A",
+    "integre_jusqu_a": "2026-12-14T14:52:17Z",
+    "note": "cours 1 à 6, renouvellements_2026, examen final 2025-2026"
+  },
+  "Macro (PDF Introduction, Parties 1 à 4, eco_bancaire_cm)": {
+    "matiere": "Y",
+    "integre_jusqu_a": "2026-12-14T14:49:34Z"
   }
 }
