@@ -329,6 +329,24 @@ html.dk .flash .ff{background:rgba(40,30,46,.92)}html.dk .flash .fb{background:l
 @keyframes fcin{from{opacity:0;transform:translateX(28px) scale(.97)}to{opacity:1;transform:none}}
 .flash.show.nx .fin{animation:none}
 @media(prefers-reduced-motion:reduce){.flash .fin{transition:none}.flash.nx .fin{animation:none}}
+
+.flash{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none;will-change:transform}
+.flash.drag{cursor:grabbing}
+.fsw{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:3;padding:7px 16px;border-radius:999px;font-size:15px;font-weight:800;color:#fff;opacity:0;pointer-events:none;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.fsw.ok{background:#30d158}.fsw.ko{background:#ff453a}
+
+.ftog{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);cursor:pointer;user-select:none}
+.ftog input{width:18px;height:18px;accent-color:#ff375f}
+.ftype{display:flex;gap:8px;align-items:stretch;margin:12px 0 0}
+.ftype textarea{flex:1;min-height:52px!important;font:inherit;font-size:16px;line-height:1.4;padding:12px 14px;border-radius:16px;resize:vertical}
+.ftype .pri{flex:none;min-width:96px}
+.fyou{margin-top:14px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.fyh{font-size:14px;padding:6px 12px;border-radius:999px;align-self:flex-start}.fyh.ok{background:rgba(48,209,88,.18);color:#1a7f37}.fyh.mid{background:rgba(255,159,10,.2);color:#b25000}.fyh.ko{background:rgba(255,69,58,.15);color:#d70015}
+html.dk .fyh.ok{color:#4cd964}html.dk .fyh.mid{color:#ffb340}html.dk .fyh.ko{color:#ff6961}
+.fym{padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.1);line-height:1.4}.fym small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;color:var(--mute);background:none;-webkit-text-fill-color:currentColor}
+.fyou p{margin:0;font-size:13px;color:var(--mute)}
+.flash .a mark{background:rgba(48,209,88,.3);color:inherit;border-radius:4px;padding:0 2px}
+.flash.typing .fhint{display:none}
 </style>
 </head>
 <body>
@@ -1052,11 +1070,13 @@ html.dk .flash .ff{background:rgba(40,30,46,.92)}html.dk .flash .fb{background:l
   <select id="fch" aria-label="Chapitre"></select>
   <select id="fbx" aria-label="Boîte"><option value="0">Toutes les boîtes</option><option value="1">Boîte 1 seulement</option><option value="2">Boîte 2 seulement</option><option value="3">Boîte 3 seulement</option></select>
   <button id="fsh">Mélanger</button>
+  <label class="ftog"><input type="checkbox" id="ftm"> ✍️ Taper la réponse</label>
  </div>
  <div class="boxes" id="bx"></div>
- <div class="flash" id="card" tabindex="0" role="button" aria-label="Retourner la carte"><div class="fin"><div class="ff"><small id="fmeta"></small><div class="q" id="fq"></div><span class="fhint">Touche la carte pour voir la réponse</span></div><div class="fb" aria-live="polite"><small>Réponse</small><div class="fbq" id="fq2"></div><div class="a" id="fa"></div></div></div></div>
+ <div class="flash" id="card" tabindex="0" role="button" aria-label="Retourner la carte"><div class="fin"><div class="ff"><small id="fmeta"></small><div class="q" id="fq"></div><span class="fhint">Touche pour voir la réponse · glisse à droite si tu savais, à gauche sinon</span></div><div class="fb" aria-live="polite"><small>Réponse</small><div class="fbq" id="fq2"></div><div class="a" id="fa"></div><div class="fyou" id="fyou" hidden></div></div></div></div>
+ <div class="ftype" id="ftype" hidden><textarea id="ftin" rows="2" placeholder="Écris ta réponse de mémoire…" aria-label="Ta réponse"></textarea><button class="pri" id="ftgo" type="button">Vérifier</button></div>
  <div class="ctl"><button id="fko">À revoir</button><button class="pri" id="fok">Je savais</button><button id="fnx">Passer</button><span class="mute" id="fpos" style="font-size:14px"></span></div>
- <p class="mute" style="font-size:14px">Clavier : espace pour retourner, flèche droite = je savais, flèche gauche = à revoir.</p>
+ <p class="mute" style="font-size:14px">Sur téléphone : glisse la carte vers la droite si tu savais, vers la gauche pour la revoir. Au clavier : espace pour retourner, flèche droite = je savais, flèche gauche = à revoir.</p>
 </div></section>
 
 <section data-v="quiz" class="band"><div class="wrap qz">
@@ -1818,11 +1838,48 @@ const bxOf=i=>box[kOf(i)]||1;
 const mast=()=>{$('#mast').innerHTML=Object.keys(SUB).map(m=>{const ids=C.map((c,i)=>i).filter(i=>C[i][0]===m);const k=ids.filter(i=>bxOf(i)===3).length;return `<div class="mrow"><span class="chip" style="--c:var(--${m})">${SUB[m]}</span><i><b style="width:${ids.length?k/ids.length*100:0}%;background:var(--${m})"></b></i><span>${k}/${ids.length}</span></div>`}).join('')};
 const build=()=>{const m=$('#fm').value,ch=$('#fch').value,b=+$('#fbx').value;deck=C.map((c,i)=>i).filter(i=>(!m||C[i][0]===m)&&(!ch||C[i][1]===ch)&&(!b||bxOf(i)===b));pos=0;show()};
 const counts=()=>{const m=$('#fm').value;const n=[0,0,0];C.forEach((c,i)=>{if(!m||c[0]===m)n[bxOf(i)-1]++});$('#bx').innerHTML=['à revoir','en cours','maîtrisées'].map((l,i)=>`<div><b>${n[i]}</b>Boîte ${i+1} · ${l}</div>`).join('');mast()};
-const show=()=>{counts();const c=$('#card');c.classList.add('nt');c.classList.remove('show','nx');void c.offsetWidth;c.classList.remove('nt');c.classList.add('nx');if(!deck.length){$('#fmeta').textContent='';$('#fq').textContent='Aucune carte ici, bravo !';$('#fq2').textContent='';$('#fa').textContent='';$('#fpos').textContent='';return}
+const show=()=>{counts();if(window.tpReset)setTimeout(tpReset,0);const c=$('#card');c.classList.add('nt');c.classList.remove('show','nx');void c.offsetWidth;c.classList.remove('nt');c.classList.add('nx');if(!deck.length){$('#fmeta').textContent='';$('#fq').textContent='Aucune carte ici, bravo !';$('#fq2').textContent='';$('#fa').textContent='';$('#fpos').textContent='';return}
  if(pos>=deck.length)pos=0;const i=deck[pos];$('#fmeta').innerHTML=`${chip(C[i][0])} · ${esc(C[i][1])} · boîte ${bxOf(i)}`;$('#fq').textContent=C[i][2];$('#fq2').textContent=C[i][2];$('#fa').textContent=C[i][3];$('#fpos').textContent=`${pos+1} / ${deck.length}`};
 const grade=ok=>{if(!deck.length)return;const i=deck[pos];box[kOf(i)]=ok?Math.min(3,bxOf(i)+1):1;st('rv-box',box);pos++;show();act()};
 $('#card').addEventListener('click',()=>$('#card').classList.toggle('show'));
 $('#card').addEventListener('animationend',()=>$('#card').classList.remove('nx'));
+/* mode « taper la réponse » : on écrit avant de retourner, l'app repère les mots-clés retrouvés */
+{const tm=$('#ftm'),box2=$('#ftype'),tin=$('#ftin'),you=$('#fyou'),fa=$('#fa');let TP=!!st('rv-tp');tm.checked=TP;
+ const STOP=new Set('les des une un le la de du et en est sont pour par sur dans avec aux au ce cet cette ces qui que quoi dont ou où sa son ses leur leurs plus moins pas ne se si il ils elle elles on lui tout tous toute toutes entre sans sous selon comme mais donc car ni a à y l d s n c qu j m t'.split(' '));
+ const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+ const words=t=>(norm(t).match(/[a-z0-9]+(?:[,.][0-9]+)?/g)||[]).filter(w=>!STOP.has(w)&&(w.length>2||/\d/.test(w)));
+ const same=(a,b)=>a===b||(a.length>4&&b.length>4&&a.slice(0,5)===b.slice(0,5));
+ const sync=()=>{box2.hidden=!TP||!deck.length;$('#card').classList.toggle('typing',TP)};
+ const reset=()=>{tin.value='';you.hidden=true;you.innerHTML='';if(deck.length&&deck[pos]!=null)fa.textContent=C[deck[pos]][3];sync()};
+ const check=()=>{if(!deck.length)return;const ans=C[deck[pos]][3],mine=tin.value.trim();
+  if(!mine){$('#card').classList.add('show');return}
+  const mw=words(mine),kw=[...new Set(words(ans))];const found=kw.filter(k=>mw.some(m=>same(m,k)));
+  const sc=kw.length?Math.round(found.length/kw.length*100):0;
+  fa.innerHTML=ans.split(/([A-Za-zÀ-ÿ0-9]+(?:[,.][0-9]+)?)/).map((p,i)=>{if(i%2===0)return esc(p);const w=words(p)[0];return w&&found.some(k=>same(w,k))?'<mark>'+esc(p)+'</mark>':esc(p)}).join('');
+  const verdict=sc>=70?['ok','Très proche de la réponse : glisse à droite si tu es d\'accord.']:sc>=35?['mid','En partie juste : à toi de juger.']:['ko','Il manque l\'essentiel : glisse à gauche pour la revoir.'];
+  you.innerHTML=`<div class="fyh ${verdict[0]}"><b>${found.length} / ${kw.length} mots-clés</b> · ${sc} %</div><div class="fym"><small>Ta réponse</small>${esc(mine)}</div><p>${verdict[1]}</p>`;you.hidden=false;
+  $('#card').classList.add('show')};
+ tm.addEventListener('change',()=>{TP=tm.checked;st('rv-tp',TP);reset();if(TP)tin.focus({preventScroll:true})});
+ $('#ftgo').addEventListener('click',check);
+ tin.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();check()}});
+ window.tpReset=reset;
+ /* en mode tapé, toucher la carte sans avoir écrit montre quand même la réponse */
+ sync()}
+/* glisser pour noter : à droite = je savais, à gauche = à revoir */
+{const c=$('#card'),lab=document.createElement('div');lab.className='fsw';lab.setAttribute('aria-hidden','true');c.appendChild(lab);
+ let x0=0,y0=0,dx=0,down=false,moved=false,suppress=false,armed=false;const TH=90;
+ const place=x=>{c.style.transform=x?`translateX(${x}px) rotate(${x/20}deg)`:'';const p=Math.min(1,Math.abs(x)/TH);lab.textContent=x>0?'✓ Je savais':'↺ À revoir';lab.className='fsw '+(x>0?'ok':'ko');lab.style.opacity=p;
+  const on=Math.abs(x)>=TH;if(on!==armed){armed=on;if(on&&navigator.vibrate)try{navigator.vibrate(8)}catch(e){}}};
+ const reset=anim=>{c.style.transition=anim?'transform .25s cubic-bezier(.2,.8,.3,1.2)':'none';c.style.opacity='';place(0);lab.style.opacity=0;if(anim)setTimeout(()=>{c.style.transition=''},260);else requestAnimationFrame(()=>{c.style.transition=''})};
+ c.addEventListener('pointerdown',e=>{if(e.button)return;down=true;moved=false;dx=0;x0=e.clientX;y0=e.clientY});
+ c.addEventListener('pointermove',e=>{if(!down)return;const mx=e.clientX-x0,my=e.clientY-y0;
+  if(!moved){if(Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)*1.2){moved=true;c.classList.add('drag');try{c.setPointerCapture(e.pointerId)}catch(_){}}else if(Math.abs(my)>12){down=false;return}else return}
+  dx=mx;c.style.transition='none';place(dx)});
+ const end=()=>{if(!down)return;down=false;if(!moved)return;suppress=true;setTimeout(()=>{suppress=false},350);c.classList.remove('drag');
+  if(Math.abs(dx)>=TH&&deck.length){const d=Math.sign(dx);c.style.transition='transform .25s ease-in,opacity .25s ease-in';c.style.transform=`translateX(${d*(innerWidth+200)}px) rotate(${d*24}deg)`;c.style.opacity='0';
+   setTimeout(()=>{reset(false);grade(d>0)},240)}else reset(true)};
+ c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+ c.parentElement.addEventListener('click',e=>{if(suppress&&c.contains(e.target)){e.stopPropagation();e.preventDefault();suppress=false}},true)}
 $('#fok').addEventListener('click',()=>grade(true));
 $('#fko').addEventListener('click',()=>grade(false));
 $('#fnx').addEventListener('click',()=>{pos++;show()});
