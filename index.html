@@ -178,6 +178,7 @@ html.dk input[type=color]{background:#2a2130}
 html.dk .warn{background:rgba(255,204,0,.1);border-color:rgba(255,204,0,.28)}
 html.dk .okt{color:#5fd07d}html.dk .kot,html.dk .opts button.ko{color:#ff8a80}
 html.dk dialog#prm,html.dk dialog#sig{background:#1d1720}
+dialog#pp{border:0;padding:clamp(18px,4vw,28px);border-radius:26px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 24px 70px rgba(60,10,40,.28)}dialog#pp::backdrop{background:rgba(30,10,20,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}dialog#pp h3{margin-top:0}dialog#pp ol{padding-left:1.2em;margin:8px 0 12px}dialog#pp li{margin:4px 0}#pp .frm label{display:block;margin:8px 0}#pp select,#pp input[type=time]{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.8);color:var(--ink);margin-left:6px}
 dialog#sig{border:0;padding:clamp(18px,4vw,28px);border-radius:26px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 24px 70px rgba(60,10,40,.28)}
 dialog#sig::backdrop{background:rgba(30,10,20,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #sig .frm{margin:12px 0}
@@ -1972,6 +1973,7 @@ details summary{font-weight:600}
   <button type="button" class="lg-adm" id="lg-adm">Accès administrateur</button>
  </div>
 </div>
+<dialog id="pp" aria-labelledby="pp-t"><div id="pp-c"></div></dialog>
 <dialog id="sig" aria-labelledby="sig-t">
  <div class="prm-h"><h2 id="sig-t" style="font-size:26px">Signaler une erreur</h2><button type="button" id="sig-x">Fermer</button></div>
  <p class="mute" id="sig-m" style="font-size:15px"></p>
@@ -3519,17 +3521,18 @@ async function etatPush(){
 }
 let minuteur;
 function majPush(){if(!PUSH_API||!pushOK)return;clearTimeout(minuteur);minuteur=setTimeout(async()=>{const sub=await abo();if(!sub)return;try{await envoiAbo(sub);npst.textContent='Activées : '+rythme()+'.'}catch(e){npst.textContent="Réglage non enregistré : le serveur des notifications ne répond pas."}},600)}
-npOn.addEventListener('click',async()=>{
+async function activerPush(){
  let perm;try{perm=await Notification.requestPermission()}catch(e){perm='default'}
- if(perm!=='granted'){npst.textContent="Notifications refusées : rien n'a été activé.";return}
+ if(perm!=='granted'){npst.textContent="Notifications refusées : rien n'a été activé.";return 'refus'}
  npst.textContent='Activation…';
  try{
   const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
   const {cle}=await (await fetch(PUSH_API+'/cle')).json();
   const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(cle)});
-  await envoiAbo(sub);await etatPush();
- }catch(e){npst.textContent="L'activation a échoué : réessaie dans un moment, ou utilise le calendrier."}
-});
+  await envoiAbo(sub);try{localStorage.setItem('rv-lie',PROF?PROF.id:'')}catch(e){}await etatPush();return 'ok'
+ }catch(e){npst.textContent="L'activation a échoué : réessaie dans un moment, ou utilise le calendrier.";return 'echec'}
+}
+npOn.addEventListener('click',activerPush);
 npTest.addEventListener('click',async()=>{const sub=await abo();if(!sub)return etatPush();npst.textContent='Envoi du test…';try{await poste('/test',{endpoint:sub.endpoint});npst.textContent='Test envoyé : la notification arrive dans quelques secondes.'}catch(e){npst.textContent="Le test n'est pas passé : désactive puis réactive les notifications."}});
 npOff.addEventListener('click',async()=>{const sub=await abo();if(sub){try{await poste('/desabonnement',{endpoint:sub.endpoint})}catch(e){}try{await sub.unsubscribe()}catch(e){}}etatPush()});
 const banner=()=>{const b=$('#n-ban');b.hidden=true;if(!SET.inapp)return;
@@ -3654,6 +3657,7 @@ $('#lg-ins').addEventListener('click',async()=>{const pre=$('#lg-pre').value.tri
  catch(e){lgMsg(e.message.charAt(0).toUpperCase()+e.message.slice(1)+'.')}finally{$('#lg-ins').disabled=false}});
 $('#lg-ok').addEventListener('click',async()=>{if(!lgProf)return;const p=lgProf;
  st('rv-prof',{id:p.id,prenom:p.prenom,nom:p.nom,parcours:p.parcours,public:true,autres:false});
+ try{localStorage.setItem('rv-pp-new','1')}catch(e){}
  // la progression déjà sur cet appareil part sur le compte
  try{const d={};CLES.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){}});await postTxt('/acces/progression?id='+encodeURIComponent(p.id),JSON.stringify(d))}catch(e){}
  location.reload()});
@@ -3846,6 +3850,39 @@ admV.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b
   AD.res={};(r.details||[]).forEach(x=>AD.res[x.k]=x);b.disabled=false;await admTest();
   admSt.textContent=`Envoyé : ${r.envoyes} reçu${r.envoyes>1?'s':''} par le service de notification${r.echecs?', '+r.echecs+' échec'+(r.echecs>1?'s':''):''}. Le détail s'affiche à côté de chaque appareil.`}
  catch(err){b.disabled=false;admSt.textContent='Envoi impossible : '+err.message}});
+
+
+/* ---------- proposition des notifications (inscription, installation) ---------- */
+const pp=$('#pp'),ppC=$('#pp-c');let ppInst=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ppInst=e});
+const ppLater=j=>{try{localStorage.setItem('rv-pp',String(Date.now()+j*864e5))}catch(e){}};
+const ppForm=()=>`<div class="frm"><label>Rythme <select id="pp-f">${[['1','Tous les jours'],['2','Tous les 2 jours'],['3','Tous les 3 jours'],['7','Une fois par semaine']].map(o=>`<option value="${o[0]}"${String(SET.f)===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></label><label>Heure <input type="time" id="pp-h" value="${esc(SET.h||'19:00')}"></label></div><label class="chk"><input type="checkbox" id="pp-in"${SET.inapp?' checked':''}> <span>Me le rappeler aussi dans l'app quand je n'ai pas révisé</span></label>`;
+const ppApply=()=>{nf.value=$('#pp-f').value;nh.value=$('#pp-h').value||'19:00';nin.checked=$('#pp-in').checked;if(!nd.value)nd.value=SET.d||iso(new Date());if(!nu.value)nu.value=SET.u||LAST;save()};
+function ppShow(mode){const fin=`jusqu'au ${(SET.u||LAST).split('-').reverse().join('/')}`;
+ if(mode==='install')ppC.innerHTML=`<h3 id="pp-t">Installe l'app pour recevoir tes rappels</h3><p>Sur iPhone, les notifications ne marchent que dans l'app installée sur l'écran d'accueil.</p><ol><li>Dans Safari, touche le bouton <b>Partager</b> (le carré avec une flèche).</li><li>Choisis <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li><li>Ouvre l'app depuis la nouvelle icône : je te proposerai alors d'activer les rappels.</li></ol><p class="mute" style="font-size:14px">Il faut iOS 16.4 ou plus récent. Ta progression te suit grâce à ton code personnel.</p><div class="ctl"><button class="pri" type="button" data-pp="ok">J'ai compris</button><button type="button" data-pp="non">Ne plus me le proposer</button></div>`;
+ else if(mode==='reglages')ppC.innerHTML=`<h3 id="pp-t">L'app est installée</h3><p>Tes rappels de révision sont actifs. Tu peux les ajuster maintenant ; ils s'arrêtent ${fin}.</p>${ppForm()}<p class="kot" id="pp-st" role="status"></p><div class="ctl"><button class="pri" type="button" data-pp="save">Enregistrer</button><button type="button" data-pp="ferme">C'est bon comme ça</button></div>`;
+ else ppC.innerHTML=`<h3 id="pp-t">Recevoir des rappels de révision ?</h3><p>Un rappel sur ton téléphone avec ce qu'il te reste à revoir, ${fin}. Tu pourras tout changer dans les paramètres.</p>${ppForm()}${ppInst?'<p class="mute" style="font-size:14px">Tu peux aussi installer l\'app sur cet appareil pour l\'ouvrir comme une application.</p>':''}<p class="kot" id="pp-st" role="status"></p><div class="ctl"><button class="pri" type="button" data-pp="on">Activer les rappels</button>${ppInst?'<button type="button" data-pp="inst">Installer l\'app</button>':''}<button type="button" data-pp="tard">Plus tard</button><button type="button" data-pp="non">Ne plus me le proposer</button></div>`;
+ ppLater(3);try{localStorage.removeItem('rv-pp-new');if(app())localStorage.setItem('rv-pp-app','1')}catch(e){}
+ if(pp.showModal)pp.showModal();else pp.setAttribute('open','')}
+const ppClose=()=>{try{pp.close()}catch(e){pp.removeAttribute('open')}};
+ppC.addEventListener('click',async e=>{const b=e.target.closest('[data-pp]');if(!b)return;const a=b.dataset.pp;
+ if(a==='ok'){ppLater(7);ppClose();return}
+ if(a==='non'){try{localStorage.setItem('rv-pp','non')}catch(x){}ppClose();return}
+ if(a==='tard'){ppLater(3);ppClose();return}
+ if(a==='ferme'){ppClose();return}
+ if(a==='inst'&&ppInst){ppInst.prompt();try{await ppInst.userChoice}catch(x){}ppInst=null;b.remove();return}
+ if(a==='save'){ppApply();$('#pp-st').textContent='Enregistré.';setTimeout(ppClose,900);return}
+ if(a==='on'){const st0=$('#pp-st');ppApply();const p=activerPush();st0.textContent='Activation…';const r=await p;
+  if(r==='ok'){st0.textContent='C\'est activé : premier rappel à '+(SET.h||'19:00').replace(':',' h ')+'.';try{localStorage.setItem('rv-pp','non')}catch(x){}setTimeout(ppClose,1600)}
+  else if(r==='refus'){st0.textContent='Tu as refusé les notifications. Tu pourras les activer plus tard dans les paramètres (et les réglages du téléphone).';ppLater(14)}
+  else st0.textContent='L\'activation a échoué : réessaie dans un moment, ou depuis les paramètres.'}});
+async function ppCheck(){if(!PROF||!PUSH_API)return;let v='',nouv=false,prem=false;try{v=localStorage.getItem('rv-pp')||'';nouv=localStorage.getItem('rv-pp-new')==='1';prem=app()&&!localStorage.getItem('rv-pp-app')}catch(e){}
+ if(v==='non'&&!prem)return;const due=!v||(v!=='non'&&Date.now()>+v);if(!(nouv||prem||due))return;
+ if(ios&&!app()){if(v!=='non')ppShow('install');return}
+ if(!pushOK||Notification.permission==='denied')return;
+ const sub=await abo();if(sub){if(prem)ppShow('reglages');return}
+ if(v==='non')return;ppShow('push')}
+if(PROF)setTimeout(()=>{if(admEl.hidden&&!document.querySelector('dialog[open]'))ppCheck()},1500);
 
 /* ---------- relier l'appareil abonné au compte ---------- */
 (async()=>{if(!PROF||!PUSH_API||!pushOK)return;let l='';try{l=localStorage.getItem('rv-lie')||''}catch(e){}if(l===PROF.id)return;
