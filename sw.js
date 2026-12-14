@@ -10,6 +10,8 @@ self.addEventListener('activate', (e) => e.waitUntil(
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  // Les vidéos passent directement par le réseau (lecture par morceaux, pas de copie hors ligne).
+  if (new URL(req.url).pathname.includes('/videos/')) return;
   e.respondWith(fetch(req, { cache: 'no-cache' }).then((rep) => {
     if (rep.ok) { const copie = rep.clone(); caches.open(CACHE).then((c) => c.put(req, copie)); }
     return rep;

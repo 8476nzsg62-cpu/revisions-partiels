@@ -190,6 +190,17 @@ dialog#sig::backdrop{background:rgba(30,10,20,.28);-webkit-backdrop-filter:blur(
 #prm details summary{cursor:pointer;font-weight:600}
 #prm h4{font-size:16px;font-weight:650;margin:20px 0 4px}
 #n-ban{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}#n-ban[hidden]{display:none}
+
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,190px),1fr));gap:14px}
+.vc{border-radius:20px;overflow:hidden;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--sh);display:flex;flex-direction:column}
+.vc .vp{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;margin:0;border:0;border-radius:0;min-height:0;background:#111;cursor:pointer}
+.vc .vp img,.vc video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#111}
+.vc .pl{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--grad);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.vc .pl::after{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}
+.vc .vp:hover .pl{transform:scale(1.06)}
+.vc .vt{padding:10px 12px 14px;font-size:14px;line-height:1.35;font-weight:500}
+.vc .vt small{display:block;color:var(--mute);font-size:12px;font-weight:500;margin-bottom:3px}
+.vc.vu .vt small::after{content:" · vue ✓";color:#2f9e44;font-weight:600}
 </style>
 </head>
 <body>
@@ -213,7 +224,7 @@ dialog#sig::backdrop{background:rgba(30,10,20,.28);-webkit-backdrop-filter:blur(
 </header>
 
 <nav><div class="scroll">
- <button class="gear" id="prm-open" type="button" aria-label="Paramètres" title="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><a href="#planning">Planning</a><a href="#fiche">Fiches</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#exos">Exercices</a><a href="#cas">Cas et sujets</a><a href="#annales">Annales</a><a href="#methodes">Méthodes</a><a href="#ajout">Mes cours</a>
+ <button class="gear" id="prm-open" type="button" aria-label="Paramètres" title="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><a href="#planning">Planning</a><a href="#fiche">Fiches</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#exos">Exercices</a><a href="#cas">Cas et sujets</a><a href="#annales">Annales</a><a href="#videos">Vidéos</a><a href="#methodes">Méthodes</a><a href="#ajout">Mes cours</a>
 </div></nav>
 
 <main>
@@ -231,7 +242,7 @@ dialog#sig::backdrop{background:rgba(30,10,20,.28);-webkit-backdrop-filter:blur(
 <section data-v="fiche" class="band"><div class="wrap">
  <h2>Fiches de synthèse</h2>
  <div class="seg" data-seg="fiche"></div>
- <div class="ctl ftools"><button type="button" id="tts" hidden>Écouter la fiche</button><button type="button" id="sig-open">Signaler une erreur</button></div>
+ <div class="ctl ftools"><button type="button" id="tts" hidden>Écouter la fiche</button><button type="button" id="sig-open">Signaler une erreur</button><button type="button" id="vid-open" hidden>Vidéos de ce cours</button></div>
 
  <!-- ============ GESTION DES RISQUES ============ -->
  <div class="fiche" data-m="G" style="--c:var(--G)">
@@ -1017,6 +1028,14 @@ dialog#sig::backdrop{background:rgba(30,10,20,.28);-webkit-backdrop-filter:blur(
  <div class="cols" id="suj"></div>
 </div></section>
 
+<section data-v="videos" class="band"><div class="wrap">
+ <h2>Vidéos de cours</h2>
+ <p class="mute">Les séries de vidéos courtes du cours : <b>assurance auto et MRH</b> et <b>entrepreneuriat</b>. Regarde-les dans l'ordre. Une vidéo regardée jusqu'au bout est cochée et compte pour ton assiduité.</p>
+ <div class="seg" id="vidf"></div>
+ <p class="mute" id="vidn" style="font-size:14px"></p>
+ <div class="vgrid" id="vid"></div>
+</div></section>
+
 <section data-v="annales" class="band"><div class="wrap">
  <h2>Annales et sujets d'examen</h2>
  <p class="mute">De vrais sujets de diplômes proches du tien : licence pro assurance (CSGA) et BTS Assurance. Traite chaque question en temps limité, puis ouvre le corrigé. Les corrigés sont proposés par Claude, pas officiels : vérifie-les avec tes cours.</p>
@@ -1279,7 +1298,7 @@ const mkSeg=(name,onChange,init)=>{const el=document.querySelector(`[data-seg="$
  const draw=()=>{el.innerHTML=Object.keys(SUB).map(m=>`<button style="--c:var(--${m})" data-m="${m}" class="${m===segs[name]?'on':''}">${SUB[m]}</button>`).join('')};
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;segs[name]=b.dataset.m;draw();onChange(b.dataset.m)});draw();onChange(init)};
 {const w=document.querySelector('section[data-v=fiche] .wrap');U.courses.forEach(co=>{if(!SUB[co.m])return;const d=document.createElement('div');d.className='fiche';d.dataset.m=co.m;d.style.setProperty('--c',`var(--${co.m})`);d.innerHTML=ficheHTML(co);w.appendChild(d)})}
-mkSeg('fiche',m=>document.querySelectorAll('.fiche').forEach(f=>f.classList.toggle('on',f.dataset.m===m)),'G');
+mkSeg('fiche',m=>{document.querySelectorAll('.fiche').forEach(f=>f.classList.toggle('on',f.dataset.m===m));if(window.vidBtn)vidBtn(m)},'G');
 
 /* ---------- flashcards : [matière, chapitre, question, réponse] (ne pas réordonner : la progression est indexée) ---------- */
 const C=[
@@ -2206,7 +2225,25 @@ window.addEventListener('hashchange',chkImp);chkImp();
 }
 
 /* ---------- routing ---------- */
-const views=['planning','fiche','flashcards','quiz','exos','cas','annales','methodes','ajout'];
+/* ---------- vidéos de cours ---------- */
+const VID=[{"m": "M", "n": 1, "t": "Le programme du cours", "k": "assurance-01", "p": "videos/assurance/ep01"}, {"m": "M", "n": 2, "t": "Les critères de tarification", "k": "assurance-02", "p": "videos/assurance/ep02"}, {"m": "M", "n": 3, "t": "Le CRM : le bonus-malus", "k": "assurance-03", "p": "videos/assurance/ep03"}, {"m": "M", "n": 4, "t": "CRM : plafond, plancher et exceptions", "k": "assurance-04", "p": "videos/assurance/ep04"}, {"m": "M", "n": 5, "t": "Exercice CRM : l'énoncé", "k": "assurance-05", "p": "videos/assurance/ep05"}, {"m": "M", "n": 6, "t": "Exercice CRM : la correction", "k": "assurance-06", "p": "videos/assurance/ep06"}, {"m": "M", "n": 7, "t": "Surprimes et franchises", "k": "assurance-07", "p": "videos/assurance/ep07"}, {"m": "M", "n": 8, "t": "Loi Badinter : dommages et victimes", "k": "assurance-08", "p": "videos/assurance/ep08"}, {"m": "M", "n": 9, "t": "Loi Badinter : les fautes", "k": "assurance-09", "p": "videos/assurance/ep09"}, {"m": "M", "n": 10, "t": "Tiers ou tous risques ?", "k": "assurance-10", "p": "videos/assurance/ep10"}, {"m": "M", "n": 11, "t": "RC et garantie du conducteur", "k": "assurance-11", "p": "videos/assurance/ep11"}, {"m": "M", "n": 12, "t": "Les préjudices et la consolidation", "k": "assurance-12", "p": "videos/assurance/ep12"}, {"m": "M", "n": 13, "t": "Incendie, tempête et catastrophes", "k": "assurance-13", "p": "videos/assurance/ep13"}, {"m": "M", "n": 14, "t": "La garantie vol", "k": "assurance-14", "p": "videos/assurance/ep14"}, {"m": "M", "n": 15, "t": "La DTA et la convention IRSA", "k": "assurance-15", "p": "videos/assurance/ep15"}, {"m": "M", "n": 16, "t": "La responsabilité contractuelle", "k": "assurance-16", "p": "videos/assurance/ep16"}, {"m": "M", "n": 17, "t": "Le Code civil et la responsabilité", "k": "assurance-17", "p": "videos/assurance/ep17"}, {"m": "M", "n": 18, "t": "Les responsabilités assurées en MRH", "k": "assurance-18", "p": "videos/assurance/ep18"}, {"m": "M", "n": 19, "t": "Incendie et dégâts des eaux", "k": "assurance-19", "p": "videos/assurance/ep19"}, {"m": "M", "n": 20, "t": "Les règles et la convention IRSI", "k": "assurance-20", "p": "videos/assurance/ep20"}, {"m": "M", "n": 21, "t": "Vétusté et valeur d'achat", "k": "assurance-21", "p": "videos/assurance/ep21"}, {"m": "M", "n": 22, "t": "La valeur à neuf", "k": "assurance-22", "p": "videos/assurance/ep22"}, {"m": "M", "n": 23, "t": "QCM n°1 : assurance auto", "k": "assurance-23", "p": "videos/assurance/ep23"}, {"m": "M", "n": 24, "t": "QCM n°2 : assurance MRH", "k": "assurance-24", "p": "videos/assurance/ep24"}, {"m": "E", "n": 1, "t": "Le programme du cours", "k": "entrepreneuriat-01", "p": "videos/entrepreneuriat/ep01"}, {"m": "E", "n": 2, "t": "C'est quoi l'entrepreneuriat", "k": "entrepreneuriat-02", "p": "videos/entrepreneuriat/ep02"}, {"m": "E", "n": 3, "t": "Les 4 types d'entrepreneurs", "k": "entrepreneuriat-03", "p": "videos/entrepreneuriat/ep03"}, {"m": "E", "n": 4, "t": "Les qualités et l'idée de départ", "k": "entrepreneuriat-04", "p": "videos/entrepreneuriat/ep04"}, {"m": "E", "n": 5, "t": "L'analyse de marché", "k": "entrepreneuriat-05", "p": "videos/entrepreneuriat/ep05"}, {"m": "E", "n": 6, "t": "Les étapes clés et la matrice SWOT", "k": "entrepreneuriat-06", "p": "videos/entrepreneuriat/ep06"}, {"m": "E", "n": 7, "t": "Le rôle et la structure du business plan", "k": "entrepreneuriat-07", "p": "videos/entrepreneuriat/ep07"}, {"m": "E", "n": 8, "t": "Présenter l'entreprise et son marché", "k": "entrepreneuriat-08", "p": "videos/entrepreneuriat/ep08"}, {"m": "E", "n": 9, "t": "La stratégie commerciale", "k": "entrepreneuriat-09", "p": "videos/entrepreneuriat/ep09"}, {"m": "E", "n": 10, "t": "Plan opérationnel et prévisions financières", "k": "entrepreneuriat-10", "p": "videos/entrepreneuriat/ep10"}, {"m": "E", "n": 11, "t": "Le besoin de financement", "k": "entrepreneuriat-11", "p": "videos/entrepreneuriat/ep11"}, {"m": "E", "n": 12, "t": "Pourquoi le statut juridique compte", "k": "entrepreneuriat-12", "p": "videos/entrepreneuriat/ep12"}, {"m": "E", "n": 13, "t": "Le micro-entrepreneur", "k": "entrepreneuriat-13", "p": "videos/entrepreneuriat/ep13"}, {"m": "E", "n": 14, "t": "EURL, SARL, SAS et SASU", "k": "entrepreneuriat-14", "p": "videos/entrepreneuriat/ep14"}, {"m": "E", "n": 15, "t": "Le tableau comparatif des statuts", "k": "entrepreneuriat-15", "p": "videos/entrepreneuriat/ep15"}, {"m": "E", "n": 16, "t": "IR, IS et TVA", "k": "entrepreneuriat-16", "p": "videos/entrepreneuriat/ep16"}, {"m": "E", "n": 17, "t": "Les régimes de TVA", "k": "entrepreneuriat-17", "p": "videos/entrepreneuriat/ep17"}, {"m": "E", "n": 18, "t": "Besoins de financement et fonds propres", "k": "entrepreneuriat-18", "p": "videos/entrepreneuriat/ep18"}, {"m": "E", "n": 19, "t": "Emprunt bancaire et crowdfunding", "k": "entrepreneuriat-19", "p": "videos/entrepreneuriat/ep19"}, {"m": "E", "n": 20, "t": "Investisseurs et synthèse du financement", "k": "entrepreneuriat-20", "p": "videos/entrepreneuriat/ep20"}, {"m": "E", "n": 21, "t": "La gestion des ressources humaines", "k": "entrepreneuriat-21", "p": "videos/entrepreneuriat/ep21"}, {"m": "E", "n": 22, "t": "La stratégie de croissance", "k": "entrepreneuriat-22", "p": "videos/entrepreneuriat/ep22"}, {"m": "E", "n": 23, "t": "Pénétration de marché et diversification", "k": "entrepreneuriat-23", "p": "videos/entrepreneuriat/ep23"}, {"m": "E", "n": 24, "t": "Les outils digitaux", "k": "entrepreneuriat-24", "p": "videos/entrepreneuriat/ep24"}, {"m": "E", "n": 25, "t": "La fidélisation client", "k": "entrepreneuriat-25", "p": "videos/entrepreneuriat/ep25"}, {"m": "E", "n": 26, "t": "FitBox le contexte", "k": "entrepreneuriat-26", "p": "videos/entrepreneuriat/ep26"}, {"m": "E", "n": 27, "t": "FitBox lancement et offre", "k": "entrepreneuriat-27", "p": "videos/entrepreneuriat/ep27"}, {"m": "E", "n": 28, "t": "FitBox modèle économique et acquisition", "k": "entrepreneuriat-28", "p": "videos/entrepreneuriat/ep28"}, {"m": "E", "n": 29, "t": "QCM n°1", "k": "entrepreneuriat-29", "p": "videos/entrepreneuriat/ep29"}, {"m": "E", "n": 30, "t": "QCM n°2", "k": "entrepreneuriat-30", "p": "videos/entrepreneuriat/ep30"}];
+{const VU=st('rv-vu')||{};let vf='';
+ const SER=[['','Toutes'],['M','Assurance auto et MRH'],['E','Entrepreneuriat']];
+ const cnt=()=>{const L=VID.filter(v=>!vf||v.m===vf),n=L.filter(v=>VU[v.k]).length;$('#vidn').textContent=`${L.length} vidéos · ${n} vue${n>1?'s':''}`};
+ const draw=()=>{$('#vidf').innerHTML=SER.map(([m,l])=>`<button data-m="${m}" class="${m===vf?'on':''}" style="--c:var(--${m||'blue'})">${l}</button>`).join('');
+  $('#vid').innerHTML=VID.filter(v=>!vf||v.m===vf).map(v=>`<div class="vc ${VU[v.k]?'vu':''}" data-k="${v.k}"><button class="vp" type="button" aria-label="Lire : ${esc(v.t)}"><img src="${v.p}.jpg" alt="" loading="lazy"><span class="pl" aria-hidden="true"></span></button><div class="vt"><small>${chip(v.m)} · ép. ${v.n}</small>${esc(v.t)}</div></div>`).join('');cnt()};
+ $('#vidf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vf=b.dataset.m;draw()});
+ $('#vid').addEventListener('click',e=>{const b=e.target.closest('.vp');if(!b)return;const c=b.closest('.vc'),v=VID.find(x=>x.k===c.dataset.k);
+  document.querySelectorAll('#vid video').forEach(x=>x.pause());
+  const el=document.createElement('video');el.src=v.p+'.mp4';el.poster=v.p+'.jpg';el.controls=true;el.playsInline=true;el.setAttribute('playsinline','');el.preload='metadata';
+  el.addEventListener('timeupdate',()=>{if(!VU[v.k]&&el.duration&&el.currentTime/el.duration>.85){VU[v.k]=1;st('rv-vu',VU);c.classList.add('vu');cnt();act()}});
+  b.replaceWith(el);el.play().catch(()=>{})});
+ window.vidGo=m=>{vf=m;draw();location.hash='#videos';scrollTo(0,0)};
+ window.vidBtn=m=>{const b=$('#vid-open'),n=VID.filter(v=>v.m===m).length;b.hidden=!n;b.textContent=`Vidéos de ce cours (${n})`;b.dataset.m=m};
+ $('#vid-open').addEventListener('click',e=>vidGo(e.currentTarget.dataset.m));
+ draw();vidBtn(segs.fiche)}
+
+const views=['planning','fiche','flashcards','quiz','exos','cas','annales','videos','methodes','ajout'];
 const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'planning';document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v))};
 window.addEventListener('hashchange',route);route();
 /* ---------- paramètres : rappels de révision ---------- */
