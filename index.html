@@ -2112,7 +2112,7 @@ $('#n-ics').addEventListener('click',()=>{
 });
 
 /* notifications push : serveur Cloudflare (dossier serveur-notifs du dépôt) */
-const PUSH_API='';
+const PUSH_API='https://revisions-notifs.revisions-abf.workers.dev';
 const pushOK='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:';
 const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const app=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
