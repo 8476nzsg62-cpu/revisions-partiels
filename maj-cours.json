@@ -56,6 +56,16 @@
   },
   "Macro (PDF Introduction, Parties 1 à 4, eco_bancaire_cm)": {
     "matiere": "Y",
-    "integre_jusqu_a": "2026-12-14T14:49:34Z"
+    "integre_jusqu_a": "2026-12-14T15:21:16Z",
+    "note": "PDF + 19 photos de diapos"
+  },
+  "Immobilier (dossier cours commun)": {
+    "matiere": "C",
+    "integre_jusqu_a": "2026-12-14T15:12:28Z",
+    "note": "Crédit IMMOBILIER.pptx, prêt in fine, PTZ, prêt employeur, PEL (déjà couverts)"
+  },
+  "systeme financier (dossier, 3 PDF)": {
+    "matiere": "F",
+    "integre_jusqu_a": "2026-12-14T15:08:13Z"
   }
 }
