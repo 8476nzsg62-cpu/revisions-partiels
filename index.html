@@ -118,6 +118,19 @@ details summary{color:var(--blue);font-weight:500;cursor:pointer;min-height:44px
 .steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
 .steps span{background:var(--blue);color:#fff;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:500}
 .steps span.l{background:rgba(255,255,255,.7);color:var(--ink);border:1px solid var(--line)}
+[hidden]{display:none!important}
+input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px;width:100%}
+input[type=color]{width:56px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:4px}
+input[type=file]{font:inherit;font-size:15px;max-width:100%}
+.frm{display:grid;gap:14px;min-width:0}
+.frm label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.frm textarea{min-height:90px}
+#u-x{min-height:220px}
+.ucard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.ucard textarea{min-height:64px}
+.ulist{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.lbtn{font-weight:500;color:var(--blue);background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:8px 18px;cursor:pointer;display:inline-flex;align-items:center}
+.ustack{display:grid;gap:16px;max-width:820px}
 .exo .case{font-size:16px;margin:8px 0 14px}
 .exo .case b{font-weight:600}
 .exo label{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0}
@@ -148,7 +161,7 @@ footer{color:var(--mute);font-size:14px}
 </header>
 
 <nav><div class="scroll">
- <a href="#planning">Planning</a><a href="#fiche">Fiches</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#exos">Exercices</a><a href="#cas">Cas et sujets</a><a href="#methodes">Méthodes</a>
+ <a href="#planning">Planning</a><a href="#fiche">Fiches</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#exos">Exercices</a><a href="#cas">Cas et sujets</a><a href="#methodes">Méthodes</a><a href="#ajout">Mes cours</a>
 </div></nav>
 
 <main>
@@ -799,6 +812,35 @@ footer{color:var(--mute);font-size:14px}
  <div class="cols" id="suj"></div>
 </div></section>
 
+<section data-v="ajout" class="band"><div class="wrap ustack">
+ <h2>Ajouter mes cours</h2>
+ <p class="mute">Ajoute tes propres cours ou ceux d'un camarade : la page en tire une fiche, des flashcards et un quiz. Tout reste enregistré dans ton navigateur. Pour échanger tes cours avec ta promo, utilise le partage en bas.</p>
+ <p id="u-sm2"></p>
+ <div class="card warn" id="u-ip" hidden><h3>Importer ces cours ?</h3><ul id="u-ipl"></ul><p class="mute" style="font-size:14px">Ils s'ajoutent à ta page ; ta progression ne change pas.</p><div class="ctl"><button class="pri" id="u-ok">Importer</button><button id="u-no">Ignorer</button></div></div>
+ <div class="card" id="u-form"><h3>1. Le cours</h3>
+  <div class="frm">
+   <label>Matière <select id="u-m"></select></label>
+   <div id="u-new" class="frm" hidden><label>Nom de la nouvelle matière <input type="text" id="u-mn" maxlength="60" placeholder="Ex. Marketing bancaire"></label><label>Couleur <input type="color" id="u-mc" value="#34c759"></label></div>
+   <label>Titre du cours <input type="text" id="u-t" maxlength="80" placeholder="Ex. Chapitre 3 : les garanties"></label>
+   <label>Fichier Word, PowerPoint ou texte (.docx, .pptx, .txt, .md) <input type="file" id="u-f" accept=".docx,.pptx,.txt,.md"></label>
+   <label>ou colle le texte du cours <textarea id="u-x" placeholder="Colle ton cours ici…"></textarea></label>
+   <p class="mute" style="font-size:14px;margin:0">Pour de bonnes flashcards : des titres, et des lignes « Terme : définition » ou « Formule = calcul ». Une ligne qui finit par « : » suivie d'une liste donne une carte « cite les… ». Fichier Pages : Fichier › Exporter vers › Word. PDF : copie-colle le texte.</p>
+   <div class="ctl"><button class="pri" id="u-go">Créer la fiche et les flashcards</button><span id="u-msg"></span></div>
+  </div></div>
+ <div id="u-prev" class="ustack" hidden>
+  <div class="card"><h3>2. Vérifie les flashcards</h3><p class="mute" id="u-pn"></p><div id="u-cards"></div>
+   <h3 style="margin-top:18px">Ajouter une carte à la main</h3>
+   <div class="frm"><label>Question <input type="text" id="u-q"></label><label>Réponse <textarea id="u-a"></textarea></label><div class="ctl"><button id="u-add">Ajouter cette carte</button></div></div></div>
+  <div class="ctl"><button class="pri" id="u-save">Enregistrer le cours</button><button id="u-cancel">Annuler</button></div>
+ </div>
+ <h3>Mes cours ajoutés</h3>
+ <div id="u-list"></div>
+ <h3>Partager avec ta promo</h3>
+ <div class="card"><p>Envoie tes cours ajoutés à tes camarades : ils les importent ici et gardent leur propre progression.</p>
+  <div class="ctl"><button id="u-exp">Partager mes cours (fichier)</button><button id="u-link">Copier un lien de partage</button><label class="lbtn">Importer le fichier d'un camarade<input type="file" id="u-imp" accept=".json,application/json" hidden></label></div>
+  <p id="u-sm" class="mute" style="font-size:14px"></p></div>
+</div></section>
+
 <section data-v="methodes" class="band"><div class="wrap">
  <h2>Comment réviser pour la meilleure note</h2>
  <div class="meth" id="meth"></div>
@@ -807,7 +849,7 @@ footer{color:var(--mute);font-size:14px}
 </div></section>
 </main>
 
-<footer class="band"><div class="wrap">Contenu tiré de tes cours (Gestion des risques, Crédit immobilier + PTZ, Entrepreneuriat, Entreprise d'assurance cours 1 à 4, Culture générale, Système financier, Analyse financière + cas Nord Emballages, Assurance auto et MRH, Gestion des sinistres) ; les remarques ajoutées sont signalées en jaune.</div></footer>
+<footer class="band"><div class="wrap">Contenu tiré de tes cours (Gestion des risques, Crédit immobilier + PTZ, Entrepreneuriat, Entreprise d'assurance cours 1 à 4, Culture générale, Système financier, Analyse financière + cas Nord Emballages, Assurance auto et MRH, Gestion des sinistres) ; les remarques ajoutées sont signalées en jaune. L'onglet « Mes cours » permet à chacun d'ajouter et de partager ses propres cours.</div></footer>
 
 <script>
 {
@@ -816,6 +858,49 @@ const st=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)|
 const SUB={G:'Gestion des risques',C:'Crédit immobilier',E:'Entrepreneuriat',A:'Entreprise d\'assurance',L:'Culture générale',F:'Système financier',N:'Analyse financière',M:'Assurance auto et MRH',S:'Gestion des sinistres'};
 const LAB={...SUB,X:'À venir : marketing / macro / fondamentaux',K:'Marketing bancaire',Y:'Macroéconomie',Z:'Fondamentaux économiques et assurantiels'};
 const chip=m=>`<span class="chip" style="--c:var(--${m})">${LAB[m]}</span>`;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rid=()=>Math.random().toString(36).slice(2,10).padEnd(8,'0');
+const okColor=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#8e8e93';
+const BASE_SUB=Object.keys(SUB);
+const U=(()=>{const u=st('rv-user');return u&&u.v===1&&Array.isArray(u.courses)?u:{v:1,subs:{},courses:[]}})();
+const saveU=()=>st('rv-user',U);
+Object.entries(U.subs).forEach(([k,x])=>{SUB[k]=esc(x.n);LAB[k]=esc(x.n);document.documentElement.style.setProperty('--'+k,okColor(x.c))});
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const BUL=/^([-•*·▪●◦–—>✓➢➔→]|\d+[.)](?=\s))\s*/;
+const HNUM=/^(([IVXLC]+|[A-Z]|\d+(\.\d+)*)[.)\-–])\s+\S/;
+const isHead=l=>{
+ if(/^#{1,6}\s+/.test(l))return l.replace(/^#{1,6}\s+/,'');
+ if(l.length<=80&&!/[.;,]$/.test(l)&&(HNUM.test(l)||/^(partie|chapitre|séquence|section|titre|thème)\s+\S+/i.test(l)))return l;
+ const lt=l.replace(/[^A-Za-zÀ-ÿ]/g,'');
+ if(l.length<=70&&lt.length>=4&&l===l.toUpperCase()&&l!==l.toLowerCase())return l;
+ return null};
+const parse=(text,title)=>{
+ const lines=text.replace(/\r/g,'').split('\n');const secs=[];let cur={h:title,it:[]};secs.push(cur);
+ const cards=[];let ch=title;const seen=new Set();
+ const add=(q,a)=>{q=q.trim();a=a.trim();if(q.length<3||a.length<2||seen.has(q.toLowerCase())||cards.length>=250)return;seen.add(q.toLowerCase());cards.push([q.slice(0,300),a.slice(0,1500),ch.slice(0,60),rid()])};
+ for(let i=0;i<lines.length;i++){
+  const raw=lines[i].trim();if(!raw)continue;
+  const h=isHead(raw);
+  if(h){cur={h,it:[]};secs.push(cur);ch=h.replace(/^(([IVXLC]+|[A-Z]|\d+(\.\d+)*)[.)\-–]\s*)/,'').replace(/^(partie|chapitre|séquence|section|titre|thème)\s+\S+\s*[:.\-–]?\s*/i,'').trim()||h;continue}
+  const b=raw.match(BUL);const s=(b?raw.slice(b[0].length):raw).trim();if(!s)continue;
+  cur.it.push([!!b,s]);let m;
+  if(/:$/.test(s)&&s.length<=90){const list=[];let j=i+1;
+   while(j<lines.length&&list.length<10){const r=lines[j].trim();if(!r){j++;if(list.length)break;continue}const bb=r.match(BUL);if(!bb)break;list.push(r.slice(bb[0].length).trim());j++}
+   if(list.length>=2)add(s.slice(0,-1).trim()+' ?',list.join(' ; '));continue}
+  if((m=s.match(/^([^:=]{2,70}?)\s*(:|=)\s*(.{2,})$/))&&!/https?$/i.test(m[1])&&m[1].trim().split(/\s+/).length<=10){add(m[2]==='='?`${m[1].trim()} = ?`:`${m[1].trim()} ?`,m[3]);continue}
+  if((m=s.match(/^(.{2,60}?)\s+(est|sont|désigne|désignent|correspond à|correspondent à|consiste à|signifie|représente)\s+(.{8,})$/i))&&m[1].split(/\s+/).length<=6&&!/,/.test(m[1])){add(`Définis : ${m[1]}`,s);continue}
+  if((m=s.match(/^(.{2,60}?)\s+(permet de|permettent de|sert à|servent à)\s+(.{8,})$/i))&&m[1].split(/\s+/).length<=6)add(`À quoi sert : ${m[1]} ?`,s);
+ }
+ return{secs:secs.filter(x=>x.it.length),cards}};
+const fmtL=s=>{let e=esc(s);const m=e.match(/^([^:]{2,70}?)\s*:\s+/);if(m)e=`<b>${m[1]}</b> : `+e.slice(m[0].length);return e};
+const ficheHTML=co=>{const{secs}=parse(co.text||'',co.t);
+ let h=`<h3 style="margin-top:0">${esc(co.t)} <span class="chip" style="--c:var(--${co.m})">ajout perso</span></h3>`;
+ if(!secs.length)return h+`<div class="card"><ul>${co.cards.map(k=>`<li><b>${esc(k[0])}</b> ${esc(k[1])}</li>`).join('')}</ul></div>`;
+ return h+'<div class="cols">'+secs.map(s=>{let o=`<div class="card"><h3>${esc(s.h)}</h3>`,ul=false;
+  s.it.forEach(([li,t])=>{if(li&&!ul){o+='<ul>';ul=true}if(!li&&ul){o+='</ul>';ul=false}o+=li?`<li>${fmtL(t)}</li>`:`<p style="margin:6px 0">${fmtL(t)}</p>`});
+  return o+(ul?'</ul>':'')+'</div>'}).join('')+'</div>'};
+
+
 const fmtE=n=>Math.round(n).toLocaleString('fr-FR')+' €';
 const rnd=(a,b,s=1)=>Math.round((a+Math.random()*(b-a))/s)*s;
 
@@ -909,6 +994,7 @@ const segs={};
 const mkSeg=(name,onChange,init)=>{const el=document.querySelector(`[data-seg="${name}"]`);segs[name]=init;
  const draw=()=>{el.innerHTML=Object.keys(SUB).map(m=>`<button style="--c:var(--${m})" data-m="${m}" class="${m===segs[name]?'on':''}">${SUB[m]}</button>`).join('')};
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;segs[name]=b.dataset.m;draw();onChange(b.dataset.m)});draw();onChange(init)};
+{const w=document.querySelector('section[data-v=fiche] .wrap');U.courses.forEach(co=>{if(!SUB[co.m])return;const d=document.createElement('div');d.className='fiche';d.dataset.m=co.m;d.style.setProperty('--c',`var(--${co.m})`);d.innerHTML=ficheHTML(co);w.appendChild(d)})}
 mkSeg('fiche',m=>document.querySelectorAll('.fiche').forEach(f=>f.classList.toggle('on',f.dataset.m===m)),'G');
 
 /* ---------- flashcards : [matière, chapitre, question, réponse] (ne pas réordonner : la progression est indexée) ---------- */
@@ -1221,18 +1307,21 @@ const C=[
  ['C','Action Logement','Qui peut avoir le prêt Action Logement ?','Les salariés d\'entreprises privées non agricoles d\'au moins 10 salariés, sous plafonds de ressources.'],
  ['C','Action Logement','Montant et taux du prêt Action Logement ?','Jusqu\'à 30 000 €, taux d\'environ 1 % hors assurance, jusqu\'à 25 ans.']
 ];
+const BASE=C.length;
+U.courses.forEach(co=>{if(SUB[co.m])co.cards.forEach(k=>C.push([co.m,k[2]||co.t,k[0],k[1],k[3]]))});
+const kOf=i=>i<BASE?i:'u:'+C[i][4];
 const chs=m=>[...new Set(C.filter(c=>c[0]===m).map(c=>c[1]))];
 $('#fm').innerHTML='<option value="">Toutes les matières</option>'+Object.keys(SUB).map(m=>`<option value="${m}">${SUB[m]}</option>`).join('');
-const fillCh=()=>{const m=$('#fm').value;$('#fch').innerHTML='<option value="">Tous les chapitres</option>'+(m?chs(m).map(c=>`<option>${c}</option>`).join(''):'');$('#fch').disabled=!m};
+const fillCh=()=>{const m=$('#fm').value;$('#fch').innerHTML='<option value="">Tous les chapitres</option>'+(m?chs(m).map(c=>`<option>${esc(c)}</option>`).join(''):'');$('#fch').disabled=!m};
 const box=st('rv-box')||{};
 let deck=[],pos=0;
-const bxOf=i=>box[i]||1;
-const mast=()=>{$('#mast').innerHTML=Object.keys(SUB).map(m=>{const ids=C.map((c,i)=>i).filter(i=>C[i][0]===m);const k=ids.filter(i=>bxOf(i)===3).length;return `<div class="mrow"><span class="chip" style="--c:var(--${m})">${SUB[m]}</span><i><b style="width:${k/ids.length*100}%;background:var(--${m})"></b></i><span>${k}/${ids.length}</span></div>`}).join('')};
+const bxOf=i=>box[kOf(i)]||1;
+const mast=()=>{$('#mast').innerHTML=Object.keys(SUB).map(m=>{const ids=C.map((c,i)=>i).filter(i=>C[i][0]===m);const k=ids.filter(i=>bxOf(i)===3).length;return `<div class="mrow"><span class="chip" style="--c:var(--${m})">${SUB[m]}</span><i><b style="width:${ids.length?k/ids.length*100:0}%;background:var(--${m})"></b></i><span>${k}/${ids.length}</span></div>`}).join('')};
 const build=()=>{const m=$('#fm').value,ch=$('#fch').value,b=+$('#fbx').value;deck=C.map((c,i)=>i).filter(i=>(!m||C[i][0]===m)&&(!ch||C[i][1]===ch)&&(!b||bxOf(i)===b));pos=0;show()};
 const counts=()=>{const m=$('#fm').value;const n=[0,0,0];C.forEach((c,i)=>{if(!m||c[0]===m)n[bxOf(i)-1]++});$('#bx').innerHTML=['à revoir','en cours','maîtrisées'].map((l,i)=>`<div><b>${n[i]}</b>Boîte ${i+1} · ${l}</div>`).join('');mast()};
 const show=()=>{counts();const c=$('#card');c.classList.remove('show');if(!deck.length){$('#fmeta').textContent='';$('#fq').textContent='Aucune carte ici, bravo !';$('#fa').textContent='';$('#fpos').textContent='';return}
- if(pos>=deck.length)pos=0;const i=deck[pos];$('#fmeta').innerHTML=`${chip(C[i][0])} · ${C[i][1]} · boîte ${bxOf(i)}`;$('#fq').textContent=C[i][2];$('#fa').textContent=C[i][3];$('#fpos').textContent=`${pos+1} / ${deck.length}`};
-const grade=ok=>{if(!deck.length)return;const i=deck[pos];box[i]=ok?Math.min(3,bxOf(i)+1):1;st('rv-box',box);pos++;show()};
+ if(pos>=deck.length)pos=0;const i=deck[pos];$('#fmeta').innerHTML=`${chip(C[i][0])} · ${esc(C[i][1])} · boîte ${bxOf(i)}`;$('#fq').textContent=C[i][2];$('#fa').textContent=C[i][3];$('#fpos').textContent=`${pos+1} / ${deck.length}`};
+const grade=ok=>{if(!deck.length)return;const i=deck[pos];box[kOf(i)]=ok?Math.min(3,bxOf(i)+1):1;st('rv-box',box);pos++;show()};
 $('#card').addEventListener('click',()=>$('#card').classList.toggle('show'));
 $('#fok').addEventListener('click',()=>grade(true));
 $('#fko').addEventListener('click',()=>grade(false));
@@ -1372,9 +1461,12 @@ const Q={
  ['Non responsable dans un accident à deux :',['Malus × 1,25','Pas de malus','Malus × 1,125'],1,'']],
 };
 let score=0,ans=0,qm='G';
-const renderQ=()=>{const L=Q[qm];score=0;ans=0;$('#qs').textContent='Score : 0 / '+L.length;$('#qz').innerHTML=L.map((q,i)=>`<div class="qq" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div>${q[3]?`<div class="ex">${q[3]}</div>`:''}</div>`).join('')};
+const renderQ=()=>{const L=Q[qm]||[];score=0;ans=0;$('#qs').textContent='Score : 0 / '+L.length;$('#qz').innerHTML=L.map((q,i)=>`<div class="qq" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div>${q[3]?`<div class="ex">${q[3]}</div>`:''}</div>`).join('')||'<p class="mute">Pas encore de quiz pour cette matière : il faut au moins 3 flashcards.</p>'};
 $('#qz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('.qq');if(d.classList.contains('done'))return;const q=Q[qm][+d.dataset.i],j=+b.dataset.j;d.classList.add('done');ans++;if(j===q[2])score++;else b.classList.add('ko');d.querySelectorAll('button')[q[2]].classList.add('ok');$('#qs').textContent=`Score : ${score} / ${ans} répondues (sur ${Q[qm].length})`});
 $('#qr').addEventListener('click',renderQ);
+Object.keys(SUB).forEach(m=>{if(Q[m])return;const cs=C.filter(c=>c[0]===m);if(cs.length<3){Q[m]=[];return}
+ const cut=x=>x.length>160?x.slice(0,157)+'…':x;
+ Q[m]=shuf(cs.slice()).slice(0,15).map(c=>{const others=[...new Set(cs.filter(o=>o[3]!==c[3]).map(o=>o[3]))];const opts=shuf([c[3],...shuf(others).slice(0,2)]);return[esc(c[2]),opts.map(o=>esc(cut(o))),opts.indexOf(c[3]),'']})});
 mkSeg('quiz',m=>{qm=m;renderQ()},'G');
 
 /* ---------- exercices ---------- */
@@ -1507,7 +1599,7 @@ const S={
  ['Cas : client sinistré qui appelle après un accident à deux','Appliquer les 5 étapes : ouvrir le dossier et vérifier le contrat, demander le constat (recto signé) et les photos ; instruire (responsabilités, franchise, exclusions, expert) ; chiffrer et indemniser ; recours via IRSA / subrogation (L121-12) ; clôturer. Expliquer au client : non responsable = pas de malus ; responsable = × 1,25 + franchise ; partagé = × 1,125.'],
  ['Question type : fausse déclaration découverte au sinistre','Mauvaise foi prouvée par l\'assureur → L113-8 : nullité, primes conservées, même sans lien avec le sinistre, action dans les 2 ans (L114-1). Bonne foi → L113-9 : réduction proportionnelle de l\'indemnité (prime payée ÷ prime due).']]
 };
-mkSeg('cas',m=>{$('#suj').innerHTML=S[m].map(s=>`<div class="card" style="--c:var(--${m})"><h3>${s[0]}</h3><details><summary>Voir les pistes (après ton travail)</summary><p style="margin-top:8px">${s[1]}</p></details></div>`).join('')},'G');
+mkSeg('cas',m=>{$('#suj').innerHTML=(S[m]||[]).map(s=>`<div class="card" style="--c:var(--${m})"><h3>${s[0]}</h3><details><summary>Voir les pistes (après ton travail)</summary><p style="margin-top:8px">${s[1]}</p></details></div>`).join('')||'<p class="mute">Pas de cas pratique pour cette matière. Entraîne-toi avec ses flashcards et son quiz.</p>'},'G');
 
 /* ---------- méthodes ---------- */
 const M=[
@@ -1523,8 +1615,118 @@ const M=[
 ];
 $('#meth').innerHTML=M.map(m=>`<div class="card"><h3>${m[0]}</h3><p>${m[1]}</p></div>`).join('');
 
+/* ---------- mes cours : formulaire et partage ---------- */
+{
+/* lecture des fichiers .docx / .pptx (zip) */
+const unzip=async(buf,want)=>{const v=new DataView(buf),u8=new Uint8Array(buf);let e=-1;
+ for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--)if(v.getUint32(i,true)===0x06054b50){e=i;break}
+ if(e<0)throw new Error('zip');
+ const n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);const out={};const td=new TextDecoder();
+ for(let k=0;k<n;k++){if(v.getUint32(p,true)!==0x02014b50)break;
+  const meth=v.getUint16(p+10,true),csz=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true);
+  const name=td.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;if(!want(name))continue;
+  const ds=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true);const raw=u8.slice(ds,ds+csz);let d;
+  if(meth===0)d=raw;else if(meth===8)d=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());else continue;
+  out[name]=td.decode(d)}
+ return out};
+const WN='http://schemas.openxmlformats.org/wordprocessingml/2006/main',AN='http://schemas.openxmlformats.org/drawingml/2006/main';
+const docx=async buf=>{const f=await unzip(buf,p=>p==='word/document.xml');if(!f['word/document.xml'])throw new Error('docx');
+ const x=new DOMParser().parseFromString(f['word/document.xml'],'application/xml');
+ return[...x.getElementsByTagNameNS(WN,'p')].map(p=>{let t='';for(const el of p.getElementsByTagNameNS(WN,'*')){if(el.localName==='t')t+=el.textContent;else if(el.localName==='tab')t+=' ';else if(el.localName==='br')t+='\n'}
+  t=t.trim();if(!t)return'';const st_=p.getElementsByTagNameNS(WN,'pStyle')[0];const sv=st_?(st_.getAttributeNS(WN,'val')||st_.getAttribute('w:val')||''):'';
+  if(/heading|titre|title/i.test(sv))return'# '+t.replace(/\n/g,' ');if(p.getElementsByTagNameNS(WN,'numPr').length)return'- '+t;return t}).join('\n')};
+const pptx=async buf=>{const f=await unzip(buf,p=>/^ppt\/slides\/slide\d+\.xml$/.test(p));const ks=Object.keys(f).sort((a,b)=>parseInt(a.match(/\d+/)[0])-parseInt(b.match(/\d+/)[0]));
+ if(!ks.length)throw new Error('pptx');
+ return ks.map(k=>{const x=new DOMParser().parseFromString(f[k],'application/xml');const ps=[...x.getElementsByTagNameNS(AN,'p')].map(p=>[...p.getElementsByTagNameNS(AN,'t')].map(t=>t.textContent).join('').trim()).filter(Boolean);
+  return ps.length?['# '+ps[0],...ps.slice(1).map(t=>'- '+t)].join('\n'):''}).filter(Boolean).join('\n\n')};
+const readFile=async f=>{const n=f.name.toLowerCase();
+ if(/\.(txt|md|csv)$/.test(n))return f.text();
+ if(n.endsWith('.docx'))return docx(await f.arrayBuffer());
+ if(n.endsWith('.pptx'))return pptx(await f.arrayBuffer());
+ throw new Error('format')};
+
+/* formulaire */
+const sel=$('#u-m');
+const fillSel=()=>{sel.innerHTML=Object.keys(SUB).map(m=>`<option value="${m}">${SUB[m]}</option>`).join('')+'<option value="__new">+ Nouvelle matière…</option>'};
+fillSel();
+sel.addEventListener('change',()=>{$('#u-new').hidden=sel.value!=='__new'});
+let draft=null;
+const msg=(t,ok)=>{$('#u-msg').innerHTML=t?`<span class="${ok?'okt':'kot'}">${t}</span>`:''};
+$('#u-f').addEventListener('change',async()=>{const f=$('#u-f').files[0];if(!f)return;msg('Lecture du fichier…',true);
+ try{const t=await readFile(f);if(!t.trim())throw new Error('vide');$('#u-x').value=t;if(!$('#u-t').value)$('#u-t').value=f.name.replace(/\.[^.]+$/,'').slice(0,80);msg('Texte importé : vérifie-le puis crée la fiche.',true)}
+ catch(e){msg(e.message==='format'?'Format non pris en charge. Pages : Fichier › Exporter vers › Word. PDF : copie-colle le texte.':'Impossible de lire ce fichier. Essaie de copier-coller le texte.',false)}});
+const drawPrev=()=>{$('#u-prev').hidden=!draft;if(!draft)return;
+ $('#u-pn').textContent=`${draft.cards.length} flashcard${draft.cards.length>1?'s':''} trouvée${draft.cards.length>1?'s':''}. Corrige, supprime ou ajoute des cartes, puis enregistre.`;
+ $('#u-cards').innerHTML=draft.cards.map((k,i)=>`<div class="ucard" data-i="${i}"><div class="frm"><input type="text" class="uq" value="${esc(k[0])}" aria-label="Question"><textarea class="ua" aria-label="Réponse">${esc(k[1])}</textarea></div><button class="udel" aria-label="Supprimer la carte">Supprimer</button></div>`).join('')};
+const sync=()=>{if(!draft)return;document.querySelectorAll('#u-cards .ucard').forEach(d=>{const k=draft.cards[+d.dataset.i];k[0]=d.querySelector('.uq').value;k[1]=d.querySelector('.ua').value})};
+$('#u-cards').addEventListener('click',e=>{const b=e.target.closest('.udel');if(!b)return;sync();draft.cards.splice(+b.closest('.ucard').dataset.i,1);drawPrev()});
+$('#u-go').addEventListener('click',()=>{
+ let m=sel.value,ns=null;
+ if(m==='__new'){const n=$('#u-mn').value.trim();if(!n){msg('Donne un nom à la nouvelle matière.',false);return}
+  const ex=Object.keys(U.subs).find(k=>U.subs[k].n.toLowerCase()===n.toLowerCase());if(ex)m=ex;else{m='u'+rid();ns={n:n.slice(0,60),c:okColor($('#u-mc').value)}}}
+ const t=($('#u-t').value.trim()||'Mon cours').slice(0,80),text=$('#u-x').value.slice(0,200000);
+ const old=draft&&draft.id?U.courses.find(c=>c.id===draft.id):null;
+ const{cards}=parse(text,t);
+ if(old)cards.forEach(k=>{const o=old.cards.find(x=>x[0]===k[0]);if(o)k[3]=o[3]});
+ draft={id:draft&&draft.id||null,m,ns,t,text,cards};
+ msg(text.trim()?'':'Pas de texte : ajoute tes cartes à la main ci-dessous.',!!text.trim());drawPrev();$('#u-prev').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#u-add').addEventListener('click',()=>{const q=$('#u-q').value.trim(),a=$('#u-a').value.trim();if(!q||!a)return;
+ if(!draft){$('#u-go').click();if(!draft)return}
+ sync();draft.cards.push([q.slice(0,300),a.slice(0,1500),draft.t.slice(0,60),rid()]);$('#u-q').value='';$('#u-a').value='';drawPrev()});
+$('#u-cancel').addEventListener('click',()=>{draft=null;drawPrev();msg('')});
+$('#u-save').addEventListener('click',()=>{sync();const cards=draft.cards.filter(k=>k[0].trim()&&k[1].trim());
+ if(!cards.length&&!draft.text.trim()){msg('Rien à enregistrer.',false);return}
+ if(draft.ns)U.subs[draft.m]=draft.ns;
+ const co={id:draft.id||rid(),m:draft.m,t:draft.t,text:draft.text,cards};
+ const i=U.courses.findIndex(c=>c.id===co.id);if(i>=0)U.courses[i]=co;else U.courses.push(co);
+ saveU();sessionStorage.setItem('rv-flash',`« ${co.t} » enregistré : ${cards.length} flashcards. Retrouve-le dans Fiches, Flashcards et Quiz.`);location.hash='#ajout';location.reload()});
+
+/* liste */
+const drawList=()=>{$('#u-list').innerHTML=U.courses.length?U.courses.map(co=>`<div class="card ulist" style="--c:var(--${co.m})"><div><span class="chip" style="--c:var(--${co.m})">${SUB[co.m]||'?'}</span><h3 style="margin:4px 0 0">${esc(co.t)}</h3><span class="mute" style="font-size:14px">${co.cards.length} flashcards</span></div><div class="ctl"><button data-ed="${co.id}">Modifier</button><button data-rm="${co.id}">Supprimer</button></div></div>`).join(''):'<p class="mute">Aucun cours ajouté pour l\'instant.</p>'};
+drawList();
+const fl=sessionStorage.getItem('rv-flash');if(fl){sessionStorage.removeItem('rv-flash');$('#u-sm2').innerHTML=`<span class="okt">${esc(fl)}</span>`}
+$('#u-list').addEventListener('click',e=>{const ed=e.target.closest('[data-ed]'),rm=e.target.closest('[data-rm]');
+ if(ed){const co=U.courses.find(c=>c.id===ed.dataset.ed);sel.value=co.m;$('#u-new').hidden=true;$('#u-t').value=co.t;$('#u-x').value=co.text;draft={id:co.id,m:co.m,ns:null,t:co.t,text:co.text,cards:co.cards.map(k=>k.slice())};drawPrev();$('#u-form').scrollIntoView({behavior:'smooth'})}
+ if(rm){const co=U.courses.find(c=>c.id===rm.dataset.rm);if(!confirm(`Supprimer « ${co.t} » et ses ${co.cards.length} flashcards ?`))return;
+  U.courses=U.courses.filter(c=>c!==co);co.cards.forEach(k=>delete box['u:'+k[3]]);st('rv-box',box);
+  if(U.subs[co.m]&&!U.courses.some(c=>c.m===co.m))delete U.subs[co.m];saveU();location.reload()}});
+
+/* partage */
+const pack=()=>{const subs={};U.courses.forEach(c=>{if(U.subs[c.m])subs[c.m]=U.subs[c.m]});return{v:1,kind:'rv-share',subs,courses:U.courses}};
+const sm=t=>{$('#u-sm').innerHTML=t};
+$('#u-exp').addEventListener('click',async()=>{if(!U.courses.length){sm('Ajoute d\'abord un cours.');return}
+ const f=new File([JSON.stringify(pack())],'cours-revisions.json',{type:'application/json'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Mes cours de révision'});return}}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();sm('Fichier téléchargé : envoie-le à tes camarades, ils l\'importent avec le bouton ci-dessus.')});
+const b64u=u8=>{let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode(...u8.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const gz=async(str,dir)=>new Uint8Array(await new Response(new Blob([str]).stream().pipeThrough(dir?new CompressionStream('gzip'):new DecompressionStream('gzip'))).arrayBuffer());
+$('#u-link').addEventListener('click',async()=>{if(!U.courses.length){sm('Ajoute d\'abord un cours.');return}
+ const url=location.origin+location.pathname+location.search+'#import='+b64u(await gz(JSON.stringify(pack()),true));
+ if(url.length>60000){sm('Tes cours sont trop longs pour un lien : utilise plutôt le fichier.');return}
+ try{await navigator.clipboard.writeText(url);sm('Lien copié : colle-le dans un message à ta promo.')}catch(e){sm(`Copie ce lien : <input type="text" readonly value="${esc(url)}" onclick="this.select()">`)}});
+const S_ID=/^[a-z0-9]{3,24}$/,S_U=/^u[a-z0-9]{3,24}$/;
+const clean=o=>{if(!o||o.v!==1||!Array.isArray(o.courses))throw new Error('bad');const subs={};
+ Object.entries(o.subs||{}).forEach(([k,s])=>{if(S_U.test(k)&&s&&typeof s.n==='string')subs[k]={n:s.n.slice(0,60),c:okColor(s.c)}});
+ const str=(x,n)=>typeof x==='string'?x.slice(0,n):'';
+ const courses=o.courses.slice(0,200).filter(c=>c&&S_ID.test(c.id)&&(BASE_SUB.includes(c.m)||subs[c.m]||U.subs[c.m])).map(c=>({id:c.id,m:c.m,t:str(c.t,80)||'Cours',text:str(c.text,200000),cards:(Array.isArray(c.cards)?c.cards:[]).slice(0,400).filter(k=>Array.isArray(k)&&S_ID.test(k[3])).map(k=>[str(k[0],300),str(k[1],1500),str(k[2],60),k[3]]).filter(k=>k[0]&&k[1])}));
+ if(!courses.length)throw new Error('empty');return{subs,courses}};
+let pend=null;
+const offer=o=>{pend=o;const nm=c=>o.subs[c.m]?esc(o.subs[c.m].n):(SUB[c.m]||'?');
+ $('#u-ipl').innerHTML=o.courses.map(c=>`<li><b>${esc(c.t)}</b> · ${nm(c)} · ${c.cards.length} flashcards${U.courses.some(x=>x.id===c.id)?' (mise à jour)':''}</li>`).join('');
+ $('#u-ip').hidden=false;location.hash='#ajout';$('#u-ip').scrollIntoView({block:'center'})};
+$('#u-imp').addEventListener('change',async()=>{const f=$('#u-imp').files[0];if(!f)return;try{offer(clean(JSON.parse(await f.text())))}catch(e){sm('<span class="kot">Ce fichier n\'est pas un partage de cours valide.</span>')}$('#u-imp').value=''});
+$('#u-ok').addEventListener('click',()=>{if(!pend)return;Object.entries(pend.subs).forEach(([k,s])=>{if(!U.subs[k])U.subs[k]=s});
+ pend.courses.forEach(c=>{const i=U.courses.findIndex(x=>x.id===c.id);if(i>=0)U.courses[i]=c;else U.courses.push(c)});saveU();
+ sessionStorage.setItem('rv-flash',`${pend.courses.length} cours importé${pend.courses.length>1?'s':''}.`);location.hash='#ajout';location.reload()});
+$('#u-no').addEventListener('click',()=>{pend=null;$('#u-ip').hidden=true});
+const chkImp=()=>{if(!location.hash.startsWith('#import='))return;const h=location.hash.slice(8);history.replaceState(null,'',location.pathname+location.search+'#ajout');window.dispatchEvent(new HashChangeEvent('hashchange'));
+ gz(ub64(h),false).then(u8=>offer(clean(JSON.parse(new TextDecoder().decode(u8))))).catch(()=>sm('<span class="kot">Ce lien de partage est abîmé ou incomplet.</span>'))};
+window.addEventListener('hashchange',chkImp);chkImp();
+}
+
 /* ---------- routing ---------- */
-const views=['planning','fiche','flashcards','quiz','exos','cas','methodes'];
+const views=['planning','fiche','flashcards','quiz','exos','cas','methodes','ajout'];
 const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'planning';document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v))};
 window.addEventListener('hashchange',route);route();
 }
