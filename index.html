@@ -540,11 +540,15 @@ details summary{font-weight:600}
 .qtop button{min-height:36px;padding:5px 14px;font-size:14px}
 .qrep{padding:12px 16px;border-radius:var(--r);background:rgba(216,27,96,.06);font-size:14.5px;margin-bottom:14px}
 .qrep p{margin:0 0 6px}.qrep .ctl{margin:6px 0 0}
-body[data-sw=g] section[data-v].on{animation:swg .26s ease-out}
-body[data-sw=d] section[data-v].on{animation:swd .26s ease-out}
-@keyframes swg{from{transform:translateX(36px);opacity:.35}}
-@keyframes swd{from{transform:translateX(-36px);opacity:.35}}
-@media(prefers-reduced-motion:reduce){body[data-sw] section[data-v].on,.fhl{animation:none}}
+main{position:relative}
+.deep{margin-top:26px;padding-top:6px;border-top:2px solid var(--c)}
+.deep .dh{font-size:22px;margin:14px 0 2px}.deep .dsub{font-size:14.5px;margin:0 0 12px}
+.deep .card p{font-size:15.5px;line-height:1.6;margin:8px 0}
+.deep .card ul{margin:8px 0}
+main.swd{overflow-x:clip}
+main.swd section[data-v]{will-change:transform}
+section[data-v].swv{display:block!important;position:absolute;left:0;right:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.fhl{animation:none}}
 /* ===== fin accueil ===== */
 </style>
 </head>
@@ -662,7 +666,35 @@ body[data-sw=d] section[data-v].on{animation:swd .26s ease-out}
    <li><b>Ratios de Bâle III</b> : CET1 4,5 % + coussin de conservation 2,5 % = <b>7 %</b> ; Tier 1 <b>6 %</b> ; Tier 1 + Tier 2 <b>8 %</b></li>
    <li><b>COMOFI</b> : loi du 16/12/1999, forme achevée en 2005 ; banques : articles L511-1 à L519-17. <b>FBF</b> : 320 banques adhérentes, dont 115 étrangères. <b>AFECEI</b> créée en 1983</li></ul>
    <div class="warn">Le PDF classe le krach de 1987 en « Asie du Sud-Est » : le krach d'octobre 1987 part de Wall Street, la crise asiatique date de 1997. Il cite aussi l'article « L 312-12 » pour la rupture d'un découvert : c'est L313-12 du COMOFI. Scrivener II : l'offre est maintenue 30 jours et ne peut être acceptée qu'après 10 jours de réflexion.</div></div>
- </div></div>
+ </div>
+ <div class="deep" data-deep="G">
+  <h3 class="dh">Comprendre et appliquer</h3>
+  <p class="mute dsub">Le pourquoi derrière la fiche, des cas corrigés et la méthode pour le partiel.</p>
+<div class="cols">
+  <div class="card"><h3>Pourquoi une banque est fragile par nature</h3>
+   <p>Une banque prête sur 20 ans avec de l'argent que ses clients peuvent retirer demain. Tant que la confiance tient, seuls quelques déposants retirent chaque jour et la banque y fait face avec ses réserves. Si la confiance se perd, tout le monde retire en même temps : la banque ne peut pas récupérer ses prêts avant leur échéance, et une banque solvable peut tomber faute de liquidités.</p>
+   <p>C'est arrivé à Northern Rock en 2007 et à Silicon Valley Bank en mars 2023, où les clients ont demandé en une journée des retraits de l'ordre de 42 milliards de dollars. Le LCR répond à ce scénario (tenir 30 jours de sorties de crise avec des actifs liquides) ; le NSFR traite le déséquilibre de fond entre ressources courtes et emplois longs.</p></div>
+  <div class="card"><h3>Pourquoi on pondère les actifs</h3>
+   <p>Les fonds propres servent à absorber les pertes avant que les déposants n'en subissent. Plus un actif est risqué, plus il doit être couvert. D'où les RWA : chaque encours est multiplié par une pondération.</p>
+   <p>Exemple : 100 M€ de crédits à des PME pondérés à 100 % donnent 100 M€ de RWA, donc au moins 8 M€ de fonds propres. 100 M€ d'OAT pondérées à 0 % en méthode standard ne demandent rien. Une banque qui manque de fonds propres peut soit en lever (augmentation de capital, bénéfices mis en réserve), soit réduire ses RWA (moins de crédits risqués, plus de garanties).</p></div>
+  <div class="card"><h3>Systémique, opérationnel : deux nuances qui rapportent des points</h3>
+   <p><b>Systémique</b> : la faillite de Lehman Brothers le 15 septembre 2008 a fait perdre de l'argent à toutes ses contreparties et a surtout détruit la confiance. Les banques ont cessé de se prêter entre elles : c'est la contagion, pas la taille seule, qui rend un risque systémique.</p>
+   <p><b>Kerviel</b> : le cours le range dans le risque de marché, car les pertes viennent de positions de marché. Au sens de Bâle, la cause est une fraude interne et un défaut de contrôle : c'est un risque opérationnel. Le dire montre que tu as compris la différence entre la cause et l'effet.</p></div>
+  <div class="card"><h3>LCB-FT au guichet, dans l'ordre</h3>
+   <div class="flow"><span>Opération inhabituelle</span><em>→</em><span>Questions + justificatif</span><em>→</em><span>Doute persistant</span><em>→</em><span>Conformité → TRACFIN</span></div>
+   <p>Le conseiller ne juge pas seul : il qualifie l'opération, demande l'origine des fonds (certificat de cession d'un véhicule, attestation de notaire pour une succession…) et, si le doute demeure, alerte le service conformité, qui décide de la déclaration de soupçon. Le client ne doit jamais être informé qu'une déclaration est envisagée ou faite.</p></div>
+  <div class="card"><h3>Cas corrigés</h3>
+   <p><b>1. Virement sur le mauvais IBAN.</b> Un client a viré 2 000 € en saisissant lui-même un IBAN erroné. La banque a exécuté l'ordre sur l'identifiant fourni : elle n'est pas responsable. Elle doit tout de même tenter de récupérer les fonds (recall) ; la banque du bénéficiaire demande l'accord de celui-ci, sans garantie de résultat.</p>
+   <p><b>2. Ratio de solvabilité.</b> Fonds propres 10 M€, RWA 150 M€ : 10 ÷ 150 = 6,7 %, sous les 8 %. Pour revenir à 8 %, il faut 12 M€ de fonds propres (+2 M€) ou ramener les RWA à 125 M€.</p>
+   <p><b>3. Rupture d'un découvert.</b> La banque veut supprimer le découvert autorisé d'une PME : notification écrite et préavis de 60 jours (L313-12 COMOFI), sauf comportement gravement répréhensible du client ou situation irrémédiablement compromise. Sans préavis, elle risque d'être condamnée pour rupture abusive.</p></div>
+  <div class="card"><h3>Au partiel</h3>
+   <p><b>Sujet type</b> : « Comment une banque maîtrise-t-elle son risque de crédit ? »</p>
+   <ul><li><b>I. Avant le crédit</b> : politique d'engagement, étude de solvabilité, scoring ou dossier, délégations, garanties, cadre légal (Scrivener, Lagarde, HCSF 35 %)</li>
+   <li><b>II. Pendant et après</b> : surveillance (cotation, incidents), séparation instruction / réalisation, pré-contentieux puis contentieux, limites posées par le surendettement et les procédures collectives, fonds propres de Bâle en dernier rempart</li></ul>
+   <p><b>Pièges fréquents</b> : FICP (crédit) et FCC (chèques, cartes) ; ACPR (banques, assurances) et AMF (marchés) ; LCR (30 jours) et NSFR (long terme) ; Scrivener I (conso) et II (immobilier).</p></div>
+  </div>
+ </div>
+</div>
 
  <!-- ============ CREDIT IMMOBILIER ============ -->
  <div class="fiche" data-m="C" style="--c:var(--C)">
@@ -813,7 +845,36 @@ body[data-sw=d] section[data-v].on{animation:swd .26s ease-out}
    <li>Renoncer à la condition suspensive : si le prêt est refusé, l'acheteur laisse 10 % du prix au vendeur</li></ul></div>
  </div>
  <div class="warn">Les blocs « Cours » viennent du diaporama de Paul Lannoy (18 h), qui complète les parties III à V. Les blocs « exposé » viennent des présentations de tes camarades : vérifie les chiffres avec le prof si un point est au programme. Prêt relais : le diaporama écrit à la fois « quotité de la valeur nette » et « valeur × quotité − CRD » ; les deux ne donnent pas le même montant, le corrigé utilise la seconde.</div>
+ 
+ <div class="deep" data-deep="C">
+  <h3 class="dh">Comprendre et appliquer</h3>
+  <p class="mute dsub">Le pourquoi derrière la fiche, des cas corrigés et la méthode pour le partiel.</p>
+<div class="cols">
+  <div class="card"><h3>Pourquoi le taux d'endettement ne suffit pas</h3>
+   <p>35 % d'un revenu de 2 000 € laisse 1 300 € pour vivre ; 35 % de 8 000 € en laisse 5 200 €. Le taux d'endettement compare, le reste à vivre dit si le foyer peut réellement vivre. C'est pour cela que le HCSF laisse aux banques une marge de flexibilité (20 % de leur production) : un haut revenu peut dépasser 35 % sans danger, un revenu modeste peut être fragile à 33 %.</p>
+   <p>Le saut de charge complète l'analyse : un client qui paie 900 € de loyer et épargne 300 € par mois prouve qu'il sait déjà supporter 1 200 €.</p></div>
+  <div class="card"><h3>Pourquoi allonger la durée coûte cher</h3>
+   <p>Les intérêts se calculent chaque mois sur le capital restant dû. Plus on rembourse lentement, plus le capital reste élevé longtemps, plus on paie d'intérêts. Sur 200 000 € à 3,50 %, passer de 20 à 25 ans baisse la mensualité d'environ 157 € mais ajoute près de 22 500 € d'intérêts. Le conseiller doit le montrer au client, pas seulement la mensualité.</p></div>
+  <div class="card"><h3>Lire un dossier comme un analyste</h3>
+   <p><b>Cas</b> : couple, 4 200 € nets par mois, crédit auto de 250 €, deux enfants, loyer actuel 900 €. Projet : mensualité de 1 160 € assurance comprise.</p>
+   <ul><li>Taux d'endettement : (250 + 1 160) ÷ 4 200 = <b>33,6 %</b> ≤ 35 %</li>
+   <li>Reste à vivre : 4 200 − 1 410 = <b>2 790 €</b>, pour un attendu d'environ 1 900 à 2 000 € (700–800 € + 3 × 400 €)</li>
+   <li>Saut de charge : 1 160 − 900 = <b>+260 €</b> par mois, à rapprocher de leur capacité d'épargne actuelle</li></ul>
+   <p>Conclusion : dossier finançable. Points à sécuriser : stabilité des contrats de travail, apport pour les frais, assurance à 100 % sur chaque tête si les deux revenus sont indispensables.</p></div>
+  <div class="card"><h3>Deux calculs qui tombent souvent</h3>
+   <p><b>IRA</b> : un client rembourse 50 000 € sur un prêt à 3 %, capital restant dû 120 000 €. Six mois d'intérêts sur la somme remboursée : 50 000 × 3 % × 6/12 = 750 €. Plafond de 3 % du capital restant dû : 3 600 €. L'indemnité est au plus de <b>750 €</b>, le plus faible des deux.</p>
+   <p><b>Délai de réflexion</b> : offre reçue le 3 mars. Les 10 jours courent du 4 au 13 mars : acceptation possible le <b>14 mars</b> au plus tôt.</p>
+   <p><b>Usure</b> : TAEG de 5,10 % pour un taux d'usure de 5,00 % : l'offre ne peut pas être émise. On baisse un composant du TAEG, le plus souvent l'assurance (délégation), les frais de dossier ou la garantie.</p></div>
+  <div class="card"><h3>Au partiel</h3>
+   <p><b>Sujet type</b> : « Étudiez la faisabilité du projet de M. et Mme X et proposez un montage. »</p>
+   <ul><li>Situation (statut pro, régime matrimonial, apport) puis revenus retenus (fonciers à 70 %) et charges retenues</li>
+   <li>Taux d'endettement assurance comprise, reste à vivre, saut de charge, avec les calculs posés</li>
+   <li>Montage : prêt principal + prêts aidés (PTZ, Action Logement, PAS), garantie, assurance et quotités, durée</li>
+   <li>Avis argumenté : favorable, favorable sous conditions ou défavorable</li></ul>
+   <p><b>Pièges</b> : oublier l'assurance dans la mensualité ; retenir les loyers à 100 % ; compter la consommation courante dans les charges ; comparer l'usure au taux nominal au lieu du TAEG.</p></div>
+  </div>
  </div>
+</div>
 
  <!-- ============ ENTREPRENEURIAT ============ -->
  <div class="fiche" data-m="E" style="--c:var(--E)">
@@ -878,7 +939,36 @@ body[data-sw=d] section[data-v].on{animation:swd .26s ease-out}
    <li><b>Offre</b> : 9,99 € basique · 19,99 € intermédiaire · 29,99 € premium</li>
    <li><b>Modèle</b> : freemium. <b>KPI</b> : conversion, rétention, MRR, MAU</li>
    <li><b>Canaux</b> : Instagram, YouTube, TikTok ; pubs ciblées, codes promo, webinaires</li></ul></div>
- </div></div>
+ </div>
+ <div class="deep" data-deep="E">
+  <h3 class="dh">Comprendre et appliquer</h3>
+  <p class="mute dsub">Le pourquoi derrière la fiche, des cas corrigés et la méthode pour le partiel.</p>
+<div class="cols">
+  <div class="card"><h3>Ce que le banquier lit vraiment dans un business plan</h3>
+   <p>Il cherche une seule réponse : l'entreprise dégagera-t-elle assez de trésorerie pour rembourser ? Il vérifie que le chiffre d'affaires repose sur des hypothèses tenables (prix × volume rapporté à la taille du marché), que le porteur apporte une partie du financement, qu'il connaît son métier et que le plan de trésorerie tient les premiers mois, souvent les plus durs.</p>
+   <p>Un bénéfice ne veut pas dire de la trésorerie : les clients paient avec retard, le stock immobilise de l'argent, la TVA collectée doit être reversée et le capital de l'emprunt se rembourse sans être une charge. D'où l'importance du plan de trésorerie mois par mois.</p></div>
+  <div class="card"><h3>Le seuil de rentabilité, l'outil qui manque souvent</h3>
+   <p>C'est le chiffre d'affaires à partir duquel l'entreprise couvre toutes ses charges. Seuil = charges fixes ÷ taux de marge sur coûts variables.</p>
+   <p>Exemple chiffré : un abonnement FitBox à 19,99 € coûte environ 2 € par abonné (hébergement, paiement), soit 18 € de marge. Avec 6 000 € de charges fixes par mois, il faut environ 334 abonnés (6 000 ÷ 18) pour ne plus perdre d'argent. Hypothèses d'exemple, à remplacer par les chiffres du cas.</p></div>
+  <div class="card"><h3>Choisir un statut : trois questions</h3>
+   <ul><li><b>Seul ou à plusieurs ?</b> Seul : micro, EURL, SASU. À plusieurs : SARL ou SAS.</li>
+   <li><b>Quel niveau de charges ?</b> En micro, les cotisations portent sur le chiffre d'affaires sans déduire les charges : avec beaucoup de frais (matériel, sous-traitance), une société au réel devient plus intéressante.</li>
+   <li><b>Quelle ambition ?</b> Faire entrer des investisseurs est plus simple en SAS (actions, statuts souples).</li></ul>
+   <p><b>Cas</b> : graphiste freelance, 50 000 € de chiffre d'affaires de services. La micro est possible (plafond 83 600 €) et simple. Si elle achète pour 15 000 € de matériel et de logiciels par an, ces charges ne sont pas déductibles en micro : il faut comparer avec une EURL ou une SASU.</p></div>
+  <div class="card"><h3>Le financement, une pyramide</h3>
+   <div class="flow"><span>Apport + love money</span><em>→</em><span>Prêt d'honneur</span><em>→</em><span>Prêt bancaire</span><em>→</em><span>Investisseurs</span></div>
+   <p>Les fonds propres viennent d'abord : ils montrent que le porteur prend un risque et rassurent la banque. Un prêt d'honneur (personnel, sans intérêts, réseaux comme Initiative France ou Réseau Entreprendre) renforce l'apport et facilite le prêt bancaire, que Bpifrance peut garantir en partie. Business angels et capital-risque arrivent pour accélérer, en échange d'une part du capital, donc d'une perte de contrôle.</p></div>
+  <div class="card"><h3>Au partiel</h3>
+   <p><b>Sujet type</b> : « Vous accompagnez un porteur de projet. Présentez les étapes de la création et conseillez-le. »</p>
+   <ul><li>Idée et validation (étude de marché, SWOT, prototype)</li>
+   <li>Business plan : cible et segmentation, stratégie (différenciation, niche, coût), plan opérationnel, prévisions avec chiffres</li>
+   <li>Statut et fiscalité justifiés par sa situation (seul ou non, charges, ambition)</li>
+   <li>Financement : apport, prêt d'honneur, banque, crowdfunding, investisseurs</li>
+   <li>Lancement et croissance : KPI, outils (CRM + compta), fidélisation</li></ul>
+   <p><b>Pièges</b> : confondre bénéfice et trésorerie ; choisir la micro sans regarder les charges ; présenter un SWOT sans en tirer de décision.</p></div>
+  </div>
+ </div>
+</div>
 
  <!-- ============ ASSURANCE ============ -->
  <div class="fiche" data-m="A" style="--c:var(--A)">
@@ -1747,7 +1837,7 @@ body[data-sw=d] section[data-v].on{animation:swd .26s ease-out}
  <div class="boxes" id="bx"></div>
  <div class="flash" id="card" tabindex="0" role="button" aria-label="Retourner la carte"><div class="fin"><div class="ff"><small id="fmeta"></small><div class="q" id="fq"></div><span class="fhint">Touche pour voir la réponse · glisse à droite si tu savais, à gauche sinon</span></div><div class="fb" aria-live="polite"><small>Réponse</small><div class="fbq" id="fq2"></div><div class="a" id="fa"></div><div class="fyou" id="fyou" hidden></div></div></div></div>
  <div class="ftype" id="ftype" hidden><textarea id="ftin" rows="2" placeholder="Écris ta réponse de mémoire…" aria-label="Ta réponse"></textarea><button class="pri" id="ftgo" type="button">Vérifier</button></div>
- <div class="ctl"><button id="fko">À revoir</button><button class="pri" id="fok">Je savais</button><button id="fnx">Passer</button><button type="button" id="fsg" class="sgb">Signaler cette carte</button><span class="mute" id="fpos" style="font-size:14px"></span></div>
+ <div class="ctl"><button id="fko">À revoir</button><button class="pri" id="fok">Je savais</button><button id="fnx">Passer</button><button type="button" id="ffi" class="sgb">Voir dans la fiche</button><button type="button" id="fsg" class="sgb">Signaler cette carte</button><span class="mute" id="fpos" style="font-size:14px"></span></div>
  <p class="mute" style="font-size:14px">Sur téléphone : glisse la carte vers la droite si tu savais, vers la gauche pour la revoir. Au clavier : espace pour retourner, flèche droite = je savais, flèche gauche = à revoir.</p>
 </div></section>
 
@@ -2691,7 +2781,37 @@ const C=[
  ['V','IR','Qu\'est-ce que le revenu fiscal de référence ?','Le revenu net imposable plus certains revenus réintégrés ; il ouvre des droits (LEP, dispense de 12,8 %, exonérations).'],
  ['V','Placements','Rachat Durand : coût fiscal final ?','5 000 € de gains : 860 € de PS + 30 € d\'IR après l\'abattement de 4 600 € = 890 €.'],
  ['V','Placements','Fiscalité d\'un retrait de PEA après 5 ans ?','Gains exonérés d\'IR ; seuls les prélèvements sociaux (18,6 % en 2026).'],
- ['V','Placements','Report des moins-values sur valeurs mobilières ?','Sur les plus-values des 10 années suivantes, jamais sur le revenu global.']
+ ['V','Placements','Report des moins-values sur valeurs mobilières ?','Sur les plus-values des 10 années suivantes, jamais sur le revenu global.'],
+ ["G", "Cas et raisonnement", "Pourquoi une banque peut-elle faire faillite alors que ses emprunteurs remboursent ?", "Par la transformation : si les déposants retirent en masse, elle ne peut pas récupérer ses prêts longs à temps. Crise de liquidité, pas de solvabilité (SVB, 2023). Le LCR sert à tenir 30 jours."],
+ ["G", "Cas et raisonnement", "Fonds propres 9 M€, RWA 120 M€ : le ratio global est-il respecté ?", "9 ÷ 120 = 7,5 % < 8 %. Non : il faut 9,6 M€ de fonds propres ou ramener les RWA à 112,5 M€."],
+ ["G", "Cas et raisonnement", "Kerviel : risque de marché ou opérationnel ?", "Les pertes passent par le marché, mais la cause est une fraude interne et un défaut de contrôle : Bâle le classe en risque opérationnel."],
+ ["G", "Cas et raisonnement", "Un client veut déposer 30 000 € en espèces sans explication. Que fais-tu ?", "Demander l'origine des fonds et un justificatif. Si le doute persiste, alerter la conformité, qui décide d'une déclaration de soupçon à TRACFIN. Ne jamais prévenir le client."],
+ ["G", "Cas et raisonnement", "Un client a viré 2 000 € sur un IBAN qu'il a mal saisi. La banque est-elle responsable ?", "Non : l'ordre a été exécuté sur l'identifiant fourni. La banque tente un recall ; le bénéficiaire doit donner son accord, sans garantie."],
+ ["G", "Cas et raisonnement", "Pourquoi la faillite de Lehman (2008) a-t-elle touché tout le système ?", "Elle était contrepartie de milliers d'opérations : pertes chez les autres banques, puis perte de confiance et gel du marché interbancaire. C'est la contagion qui fait le risque systémique."],
+ ["G", "Cas et raisonnement", "Sur un prêt à taux fixe, qui porte le risque de taux ?", "La banque, qui se finance à taux variable ; le client ne subit qu'un manque à gagner si les taux baissent. En taux variable, le client porte le risque, d'où le taux capé."],
+ ["G", "Cas et raisonnement", "Pourquoi un fonds noté 6 sur 7 ne convient-il pas à tout le monde ?", "Forte volatilité et perte en capital possible : il faut un questionnaire MIF qui montre appétence et connaissance, un horizon long, et une épargne de précaution déjà constituée."],
+ ["G", "Cas et raisonnement", "Pourquoi séparer celui qui instruit le crédit de celui qui le réalise ?", "Contrôle à quatre yeux : personne ne peut à la fois décider et débloquer les fonds, ce qui limite fraude et erreurs."],
+ ["G", "Cas et raisonnement", "Pourquoi un préavis de 60 jours pour rompre un découvert ?", "Laisser à l'entreprise le temps de trouver un autre financement. Sans préavis (hors faute grave ou situation compromise), la banque risque une condamnation pour rupture abusive."],
+ ["C", "Cas et raisonnement", "Revenus nets 3 000 €, crédit auto 200 €, nouvelle mensualité 850 € assurance incluse. Taux d'endettement ?", "(200 + 850) ÷ 3 000 = 35 % : pile la limite du HCSF."],
+ ["C", "Cas et raisonnement", "Même dossier (3 000 € de revenus, 1 050 € de charges) : reste à vivre ?", "3 000 − 1 050 = 1 950 €. Pour un couple sans enfant (environ 1 100 à 1 200 € attendus), c'est confortable."],
+ ["C", "Cas et raisonnement", "Un client touche 1 000 € de loyers par mois. Combien en retenir, et pourquoi ?", "700 € (70 %) : on anticipe la vacance locative, les impayés et les charges."],
+ ["C", "Cas et raisonnement", "Pourquoi un client aisé peut-il être financé au-delà de 35 % ?", "Son reste à vivre reste très élevé ; le HCSF laisse aux banques 20 % de leur production hors norme pour ces dossiers."],
+ ["C", "Cas et raisonnement", "IRA : 40 000 € remboursés sur un prêt à 4 %, capital restant dû 150 000 €.", "6 mois d'intérêts : 40 000 × 4 % ÷ 2 = 800 €. 3 % du CRD : 4 500 €. IRA maximale : 800 €."],
+ ["C", "Cas et raisonnement", "TAEG calculé 5,20 % pour un taux d'usure de 5,00 % : que faire ?", "L'offre est impossible en l'état. Baisser un composant du TAEG : assurance en délégation, frais de dossier, garantie moins chère."],
+ ["C", "Cas et raisonnement", "Offre de prêt reçue le 3 mars : date d'acceptation au plus tôt ?", "Le 14 mars : 10 jours pleins du 4 au 13, acceptation le 11e jour."],
+ ["C", "Cas et raisonnement", "Prêt relais : bien estimé 300 000 €, CRD 60 000 €, quotité 70 %, taux 4 %.", "300 000 × 70 % − 60 000 = 150 000 € ; intérêts : 150 000 × 4 % ÷ 12 = 500 € par mois."],
+ ["C", "Cas et raisonnement", "Pourquoi la caution est-elle préférée à l'hypothèque ?", "Moins chère car une partie est restituée en fin de prêt, sans frais de notaire ni de mainlevée à la revente."],
+ ["C", "Cas et raisonnement", "Couple : pourquoi assurer 100 % sur chaque tête plutôt que 50/50 ?", "Au décès de l'un, le prêt est soldé en entier ; à 50/50, la moitié reste due. C'est plus cher, mais indispensable si les deux revenus sont nécessaires."],
+ ["C", "Cas et raisonnement", "Passer de 20 à 25 ans sur 200 000 € à 3,50 % : que gagne et que perd le client ?", "Environ 157 € de mensualité en moins, mais près de 22 500 € d'intérêts en plus."],
+ ["E", "Cas et raisonnement", "Pourquoi une entreprise bénéficiaire peut-elle manquer de trésorerie ?", "Clients qui paient en retard, stock à financer, TVA à reverser, capital d'emprunt remboursé sans être une charge : le bénéfice n'est pas encore de l'argent en banque."],
+ ["E", "Cas et raisonnement", "Formule du seuil de rentabilité ?", "Charges fixes ÷ taux de marge sur coûts variables : le chiffre d'affaires à partir duquel toutes les charges sont couvertes."],
+ ["E", "Cas et raisonnement", "Abonnement à 19,99 €, coût variable 2 €, charges fixes 6 000 €/mois : abonnés nécessaires ?", "Marge ≈ 18 € par abonné : 6 000 ÷ 18 ≈ 334 abonnés par mois."],
+ ["E", "Cas et raisonnement", "Freelance à 50 000 € de CA avec 15 000 € de charges par an : micro ou société ?", "En micro, les cotisations portent sur le CA sans déduire les charges : avec autant de frais, comparer avec une EURL ou une SASU au réel."],
+ ["E", "Cas et raisonnement", "Pourquoi la banque exige-t-elle un apport ?", "Le porteur partage le risque, prouve son engagement, et l'emprunt reste proportionné aux fonds propres."],
+ ["E", "Cas et raisonnement", "À quoi sert un prêt d'honneur ?", "Prêt personnel sans intérêts qui renforce l'apport du créateur et facilite l'obtention d'un prêt bancaire."],
+ ["E", "Cas et raisonnement", "Business angel ou capital-risque : la contrepartie pour le créateur ?", "Une part du capital, donc une perte partielle de contrôle, contre de l'argent, des conseils et un réseau."],
+ ["E", "Cas et raisonnement", "Pourquoi une start-up qui veut lever des fonds choisit-elle la SAS ?", "Les actions se cèdent facilement et les statuts sont souples : on peut organiser l'entrée d'investisseurs."],
+ ["E", "Cas et raisonnement", "Comment rendre un SWOT utile à l'écrit ?", "En tirer des décisions : s'appuyer sur les forces pour saisir les opportunités, corriger les faiblesses, se protéger des menaces."]
 ];
 const BASE=C.length;
 U.courses.forEach(co=>{if(SUB[co.m])co.cards.forEach(k=>C.push([co.m,k[2]||co.t,k[0],k[1],k[3]]))});
@@ -2914,7 +3034,13 @@ const QX={
 };
 QX.G=QX.G.concat([['CET1 + coussin de conservation (Bâle III) ?',['4,5 %','7 %','8 %'],1,'4,5 % + 2,5 %.'],['Pertes de la Société Générale dans l\'affaire Kerviel ?',['1,3 Md€','4,9 Md€','50 Md€'],1,''],['Création de l\'AFECEI ?',['1974','1983','1999'],1,'']]);QX.A=QX.A.concat([['Différence principale entre RC et assurance dommages ? (annale 2026)',['La RC couvre les dommages causés à autrui','L\'assurance dommages ne couvre que les accidents du travail','La RC est obligatoire pour toutes les entreprises'],0,''],['La règle proportionnelle, c\'est… (annale 2026)',['Une méthode de calcul des primes','Une clause qui ajuste l\'indemnité selon le montant ou la prime','Une technique de marketing'],1,''],['Une exclusion de garantie… (annale 2026)',['Définit les risques couverts','Précise les risques non couverts','Étend les garanties'],1,''],['Qu\'est-ce qui peut modifier les conditions particulières ? (annale 2026)',['Une demande de l\'assureur sans justification','Un changement de situation de l\'assuré','Rien'],1,''],['La franchise est… (annale 2026)',['La somme totale assurée','Ce qui reste à la charge de l\'assuré','La prime annuelle'],1,''],['Impayé : délai entre la mise en demeure et la suspension ?',['10 jours','30 jours','2 mois'],1,'Puis 10 jours avant la résiliation.'],['Délai minimal pour déclarer un vol ?',['24 heures','2 jours ouvrés','5 jours ouvrés'],1,''],['IRSI tranche 1 : plafond ?',['1 600 € HT','5 000 € HT','6 500 € HT'],0,''],['Primes impayées avant un redressement judiciaire : l\'assureur devient…',['Créancier privilégié','Créancier chirographaire','Propriétaire des biens'],1,''],['Préavis de résiliation annuelle ?',['1 mois','2 mois','3 mois'],1,'']]);QX.C=QX.C.concat([['Durée maximale d\'un prêt relais ?',['6 mois','24 mois','5 ans'],1,'12 mois renouvelable une fois.'],['Garantie impossible pour une VEFA ?',['Hypothèque','PPD','Caution'],1,''],['Coût net d\'une caution de 2 340 € dont 75 % restitués ?',['585 €','1 755 €','2 340 €'],0,''],['Délai de réflexion sur une offre de prêt immobilier ?',['7 jours','10 jours','14 jours'],1,''],['La loi Lemoine permet de changer d\'assurance emprunteur…',['Dans les 12 premiers mois','À chaque date anniversaire','À tout moment'],2,''],['Le PAS peut financer…',['50 % au plus','100 % de l\'opération','Uniquement du neuf'],1,'']]);QX.F=QX.F.concat([['Plafond du Livret A ?',['15 300 €','22 950 €','61 200 €'],1,''],['Achat à 20 € maximum, meilleure vente à 21 € :',['Échange à 20,50 €','Aucun échange','Échange à 21 €'],1,'']]);QX.Y=[['Dans MV = PT, V désigne…',['La valeur des actifs','La vitesse de circulation de la monnaie','Le volume des transactions'],1,''],['La trappe à liquidité est un concept de…',['Friedman','Keynes','Say'],1,''],['Taux nominal 3,58 %, inflation 1 % : taux réel ?',['2,58 %','3,58 %','4,58 %'],0,''],['Bretton Woods fixe l\'once d\'or à…',['20 $','35 $','42 $'],1,''],['Dans le modèle de Solow, le progrès technique est…',['Endogène','Exogène','Absent'],1,''],['Taux d\'emploi = …',['Actifs ÷ population totale','Actifs occupés ÷ population de 15 à 64 ans','Chômeurs ÷ actifs'],1,''],['Seuil de pauvreté retenu en France ?',['50 % de la moyenne','60 % du niveau de vie médian','SMIC net'],1,''],['Selon le public choice, l\'élu cherche d\'abord…',['L\'intérêt général','Sa réélection','L\'équilibre budgétaire'],1,''],['Maladie hollandaise : la monnaie nationale…',['Se déprécie','S\'apprécie','Reste stable'],1,''],['Les structures financières de Minsky : couverte, spéculative et…',['Keynésienne','Ponzi','Monétariste'],1,'']];
 QX.Y=QX.Y.concat([['Dévaluation de juin 1982 :',['3 %','5,75 %','8 %'],1,'Début du tournant de la rigueur.'],['Rapport sur l\'innovation européenne de 2024 :',['Rapport Draghi','Rapport Attali','Rapport Delors'],0,'']]);
+QX.G=(QX.G||[]).concat([["Fonds propres 10 M€, RWA 150 M€ : ratio global ?", ["6,7 %", "8 %", "15 %"], 0, "10 ÷ 150 = 6,7 %, sous les 8 % exigés."], ["Au sens de Bâle, l'affaire Kerviel relève du risque…", ["de change", "opérationnel (fraude interne)", "de liquidité"], 1, "La perte passe par le marché, la cause est une fraude interne et un défaut de contrôle."], ["Dépôt de 30 000 € en espèces sans explication : première étape ?", ["Refuser le dépôt", "Demander l'origine des fonds et un justificatif", "Inscrire le client au FICP"], 1, "On qualifie d'abord l'opération ; la conformité décide ensuite d'une déclaration à TRACFIN."], ["Le LCR protège surtout contre…", ["une ruée des déposants sur 30 jours", "le risque de change", "la fraude au virement"], 0, "Actifs liquides couvrant 30 jours de sorties de crise."]]);
+QX.C=(QX.C||[]).concat([["Revenus 4 200 €, charges 250 €, mensualité 1 160 € : taux d'endettement ?", ["27,6 %", "33,6 %", "35,8 %"], 1, "(250 + 1 160) ÷ 4 200 = 33,6 %."], ["IRA : 50 000 € remboursés à 3 %, CRD 120 000 €. Montant maximal ?", ["750 €", "1 500 €", "3 600 €"], 0, "Le plus faible de 6 mois d'intérêts (750 €) et 3 % du CRD (3 600 €)."], ["Offre reçue le 3 mars : acceptation au plus tôt ?", ["Le 13 mars", "Le 14 mars", "Le 3 avril"], 1, "10 jours pleins à partir du lendemain."]]);
+QX.E=(QX.E||[]).concat([["Charges fixes 6 000 €/mois, marge de 18 € par abonné : seuil ?", ["≈ 33 abonnés", "≈ 334 abonnés", "≈ 3 340 abonnés"], 1, "6 000 ÷ 18 ≈ 334."], ["Pourquoi un bénéfice ne garantit-il pas la trésorerie ?", ["Les délais de paiement et le stock immobilisent de l'argent", "Le bénéfice est toujours surestimé", "La banque bloque les fonds"], 0, "Bénéfice et encaissements ne tombent pas au même moment."], ["En micro-entreprise, les cotisations sont calculées sur…", ["le bénéfice", "le chiffre d'affaires encaissé", "la trésorerie"], 1, "Les charges ne sont pas déductibles."]]);
 Object.keys(QX).forEach(m=>{if(Q[m])Q[m]=Q[m].concat(QX[m])});
+{const mots=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/<[^>]+>/g,'').replace(/\(annale[^)]*\)/g,'').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2);
+ const proche=(x,y)=>{const A=new Set(mots(x)),B=new Set(mots(y));let n=0;A.forEach(w=>{if(B.has(w))n++});return n/Math.max(1,Math.min(A.size,B.size))};
+ Object.keys(Q).forEach(m=>{const g=[];Q[m].forEach(q=>{const rep=String(q[1][q[2]]);if(!g.some(o=>mots(o[0]).join(' ')===mots(q[0]).join(' ')||(String(o[1][o[2]])===rep&&proche(o[0],q[0])>=.5)))g.push(q)});Q[m]=g})}
 let score=0,ans=0,qm='G';
 let QL=[],qmode='m';
 const qk=(m,q)=>m+'|'+String(q[0]).slice(0,90);
@@ -2933,11 +3059,12 @@ const qGet=c=>{const x=qLoad()[c];if(!x||!Array.isArray(x.QL)||!x.QL.length||!Ar
 const qUpd=()=>{$('#qs').textContent=ans?`Score : ${score} / ${ans} répondues (sur ${QL.length})`:'Score : 0 / '+QL.length;$('#qpb').style.width=(QL.length?ans/QL.length*100:0)+'%'};
 const qPend=rep=>{const c=qCtx();const o=['d','w'].filter(k=>k!==c).map(k=>{const x=qGet(k);if(!x)return'';const n=Object.keys(x.a||{}).length;if(!n||n>=x.QL.length)return'';return `<button type="button" data-qres="${k}">Reprendre ${QN[k]} (${n} / ${x.QL.length})</button>`}).filter(Boolean);
  const el=$('#qrep');el.innerHTML=(rep&&ans<QL.length?`<p>Tu reprends là où tu t'étais arrêté : ${ans} / ${QL.length} réponses. « Recommencer » repart de zéro.</p>`:'')+(o.length?`<div class="ctl">${o.join('')}</div>`:'');el.hidden=!el.innerHTML};
-const qAnswer=(n,j,replay)=>{const d=$('#qz').querySelector(`[data-n="${n}"]`);if(!d||d.classList.contains('done'))return;const[m,i]=QL[n];const q=Q[m][i],bs=d.querySelectorAll('.opts button');if(!bs[j])return;const ok=j===q[2];d.classList.add('done');ans++;if(ok)score++;else bs[j].classList.add('ko');if(bs[q[2]])bs[q[2]].classList.add('ok');qA[n]=j;
+const qAnswer=(n,j,replay)=>{const d=$('#qz').querySelector(`[data-n="${n}"]`);if(!d||d.classList.contains('done'))return;const[m,i,pm]=QL[n];const q=Q[m][i],bs=d.querySelectorAll('.opts button');if(!bs[j])return;const bon=pm.indexOf(q[2]),ok=j===bon;d.classList.add('done');ans++;if(ok)score++;else bs[j].classList.add('ko');if(bs[bon])bs[bon].classList.add('ok');qA[n]=j;
  if(!replay){const k=qk(m,q),r=ST.q[k]||[0,0];r[1]++;if(ok)r[0]++;ST.q[k]=r;act();qSave();if(ans===QL.length)$('#qrep').hidden=true}
  qUpd();if(ans===QL.length&&qmode!=='m')qBilan()};
-const renderQ=fresh=>{const sv=fresh===true?null:qGet(qCtx());QL=sv?sv.QL:QGEN[qmode]();qA={};score=0;ans=0;$('#qt').textContent=QT[qmode];$('#qres').innerHTML='';
- $('#qz').innerHTML=QL.map(([m,i],n)=>{const q=Q[m][i];return `<div class="qq" data-n="${n}"><p>${qmode!=='m'?chip(m)+'<br>':''}${n+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div>${q[3]?`<div class="ex">${q[3]}</div>`:''}<button type="button" class="qsg" data-sg="1">Signaler cette question</button></div>`}).join('')||'<p class="mute">Pas encore de quiz pour cette matière : il faut au moins 3 flashcards.</p>';
+const perm=(m,i)=>shuf(Q[m][i][1].map((_,k)=>k));
+const renderQ=fresh=>{const sv=fresh===true?null:qGet(qCtx());QL=(sv?sv.QL:QGEN[qmode]()).map(([m,i,p])=>[m,i,Array.isArray(p)&&p.length===Q[m][i][1].length?p:perm(m,i)]);qA={};score=0;ans=0;$('#qt').textContent=QT[qmode];$('#qres').innerHTML='';
+ $('#qz').innerHTML=QL.map(([m,i],n)=>{const q=Q[m][i];return `<div class="qq" data-n="${n}"><p>${qmode!=='m'?chip(m)+'<br>':''}${n+1}. ${q[0]}</p><div class="opts">${QL[n][2].map((k,j)=>`<button data-j="${j}">${q[1][k]}</button>`).join('')}</div>${q[3]?`<div class="ex">${q[3]}</div>`:''}<button type="button" class="qsg" data-sg="1">Signaler cette question</button></div>`}).join('')||'<p class="mute">Pas encore de quiz pour cette matière : il faut au moins 3 flashcards.</p>';
  if(sv)Object.keys(sv.a||{}).forEach(n=>qAnswer(+n,+sv.a[n],true));
  if(fresh===true)qSave();qUpd();qPend(!!sv&&ans>0)};
 const qBilan=()=>{const t={};QL.forEach(([m],n)=>{const d=$('#qz').querySelector(`[data-n="${n}"]`);t[m]=t[m]||[0,0];t[m][1]++;if(!d.querySelector('.ko'))t[m][0]++});
@@ -2980,7 +3107,8 @@ const ROM={i:1,ii:2,iii:3,iv:4,v:5,vi:6};
 const ficheH=(m,tx)=>{const f=document.querySelector(`.fiche[data-m="${m}"]`);if(!f)return null;const hs=[...f.querySelectorAll('h3')];if(!hs.length)return null;const t=sansAcc(tx);
  const mm=t.match(/(?:parties?|cours|seances?|chapitres?)\s+([0-9]+|[ivx]+)\b/);if(mm){const n=ROM[mm[1]]||+mm[1];const h=hs.find(h=>{const x=sansAcc(h.textContent).trim();return x.startsWith(n+'.')||x.startsWith('cours '+n+' ')||x.startsWith('cours '+n+'·')||new RegExp('^(partie|cours|seance) '+n+'\\b').test(x)});if(h)return h}
  const mots=t.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>=4&&!/^(lecture|active|fiche|avec|tes|mots|refaire|seul|puis|relire|cours|partie|parties|feuille|blanche|tout|toute|toutes|exercices?|minutes?|exemple)$/.test(w));
- let best=null,bv=0;hs.forEach(h=>{const x=sansAcc(h.textContent);const v=mots.reduce((a,w)=>a+(x.includes(w)?1:0),0);if(v>bv){bv=v;best=h}});return best};
+ let best=null,bv=0;hs.forEach(h=>{const x=sansAcc(h.textContent),c=h.parentElement&&h.parentElement!==f?sansAcc(h.parentElement.textContent):'';const v=mots.reduce((a,w)=>a+(x.includes(w)?3:0)+(c.includes(w)?1:0),0);if(v>bv){bv=v;best=h}});return best};
+window.ficheH=ficheH;
 window.goT=(m,tx)=>{const t=sansAcc(tx);
  if(/flashcard|\bcartes?\b/.test(t)){const ch=chs(m).find(c=>t.includes(sansAcc(c)));goM('flashcards',m,{ch,b1:/boite 1/.test(t)});return}
  if(/quiz|qcm|diagnostic/.test(t)){goM('quiz',m);return}
@@ -3525,18 +3653,30 @@ const views=['planning','calendrier','progres','fiche','flashcards','quiz','exos
 const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'planning';document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on&&matchMedia('(max-width:760px)').matches)try{a.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}})};
 document.querySelector('nav').addEventListener('click',e=>{if(!e.target.closest('a'))return;const hh=document.querySelector('header').offsetHeight;setTimeout(()=>{if(scrollY>hh)scrollTo(0,hh)},0)});
 window.addEventListener('hashchange',route);route();
-/* ---------- gestes : glisser pour changer d'onglet (mobile) ---------- */
-{const ORD=[...document.querySelectorAll('nav a')].map(a=>a.getAttribute('href').slice(1)).filter(v=>views.includes(v));let sx=0,sy=0,t0=0,go=false;
+/* ---------- gestes : glisser l'onglet sous le doigt (mobile) ---------- */
+{const ORD=[...document.querySelectorAll('nav a')].map(a=>a.getAttribute('href').slice(1)).filter(v=>views.includes(v));
+ const MN=document.querySelector('main');const sec=v=>document.querySelector(`section[data-v="${v}"]`);
+ let sx=0,sy=0,t0=0,etat=0,dx=0,cur=null,vois=null,dir=0,T=0,vit=0,lx=0,lt=0;
  const ouvert=()=>[...document.querySelectorAll('dialog')].some(d=>d.open)||[...document.querySelectorAll('#login,#adm,#feed')].some(x=>!x.hidden);
  const defile=el=>{for(;el&&el!==document.body;el=el.parentElement){if(el.scrollWidth>el.clientWidth+2){const o=getComputedStyle(el).overflowX;if(o==='auto'||o==='scroll')return true}}return false};
- addEventListener('touchstart',e=>{go=false;if(e.touches.length!==1)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;t0=Date.now();
-  go=sx>28&&sx<innerWidth-16&&!ouvert()&&!e.target.closest('#card,.flash,nav,input,textarea,select,[contenteditable],.noswipe,video')&&!defile(e.target)},{passive:true});
- addEventListener('touchmove',e=>{if(go&&e.touches.length>1)go=false},{passive:true});
- addEventListener('touchend',e=>{if(!go)return;go=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8||Date.now()-t0>800)return;try{if(String(getSelection()).length)return}catch(err){}
-  const cur=location.hash.slice(1),i=ORD.indexOf(views.includes(cur)?cur:'planning'),j=i+(dx<0?1:-1);if(i<0||j<0||j>=ORD.length)return;
-  document.body.dataset.sw=dx<0?'g':'d';location.hash='#'+ORD[j];hautVue2();setTimeout(()=>{delete document.body.dataset.sw},320)},{passive:true});
- const hautVue2=()=>{const hh=document.querySelector('header').offsetHeight;if(scrollY>hh)scrollTo(0,hh)};}
+ const navB=()=>{const n=document.querySelector('nav');return n?n.getBoundingClientRect().bottom+6:0};
+ const idx=()=>{const c=location.hash.slice(1);return ORD.indexOf(views.includes(c)?c:'planning')};
+ const pose=x=>{const W=innerWidth;cur.style.transform=`translate3d(${x}px,0,0)`;if(vois)vois.style.transform=`translate3d(${x+(dir<0?W:-W)}px,0,0)`};
+ const prepVois=d=>{if(vois){vois.removeAttribute('style');vois.classList.remove('swv')}vois=null;dir=d;const j=idx()+(d<0?1:-1);if(j<0||j>=ORD.length)return;
+  vois=sec(ORD[j]);if(!vois)return;const mt=MN.getBoundingClientRect().top+scrollY;T=Math.max(cur.offsetTop,scrollY-mt+navB());vois.classList.add('swv');vois.style.top=T+'px'};
+ const nettoie=()=>{MN.classList.remove('swd');[cur,vois].forEach(x=>{if(x){x.removeAttribute('style');x.classList.remove('swv')}});cur=vois=null;etat=0};
+ addEventListener('touchstart',e=>{if(etat===3)return;etat=0;if(e.touches.length!==1)return;const t=e.touches[0];sx=lx=t.clientX;sy=t.clientY;t0=lt=Date.now();dx=0;vit=0;
+  if(sx>28&&sx<innerWidth-16&&!ouvert()&&!e.target.closest('#card,.flash,nav,input,textarea,select,[contenteditable],.noswipe,video')&&!defile(e.target))etat=1},{passive:true});
+ addEventListener('touchmove',e=>{if(!etat||etat===3)return;if(e.touches.length>1){if(etat===2)lache(true);etat=0;return}const t=e.touches[0],ddx=t.clientX-sx,ddy=t.clientY-sy;
+  if(etat===1){if(Math.abs(ddx)<10&&Math.abs(ddy)<10)return;if(Math.abs(ddx)<Math.abs(ddy)*1.2){etat=0;return}
+   cur=sec(ORD[idx()]);if(!cur){etat=0;return}etat=2;MN.classList.add('swd');sx=t.clientX;prepVois(ddx<0?-1:1)}
+  if(etat===2){e.preventDefault();dx=t.clientX-sx;const d=dx<0?-1:1;if(d!==dir)prepVois(d);const now=Date.now();if(now>lt){vit=(t.clientX-lx)/(now-lt);lx=t.clientX;lt=now}
+   pose(vois?dx:dx*.3)}},{passive:false});
+ const lache=annule=>{const W=innerWidth,ok=!annule&&vois&&(Math.abs(dx)>W*.28||(Math.abs(vit)>.45&&Math.sign(vit)===Math.sign(dx)));etat=3;
+  [cur,vois].forEach(x=>{if(x)x.style.transition='transform .24s cubic-bezier(.2,.7,.3,1)'});pose(ok?(dir<0?-W:W):0);
+  setTimeout(()=>{if(ok){const v=vois.dataset.v,ns=cur.offsetTop-T+scrollY;nettoie();location.hash='#'+v;const hh=document.querySelector('header').offsetHeight;scrollTo(0,Math.max(Math.min(ns,scrollY),Math.min(ns,hh)))}else nettoie()},250)};
+ addEventListener('touchend',()=>{if(etat===2)lache(false);else if(etat!==3)etat=0},{passive:true});
+ addEventListener('touchcancel',()=>{if(etat===2)lache(true)},{passive:true});}
 /* pastille de rang dans l'en-tête (le détail est dans l'onglet Progrès) */
 {const host=document.querySelector('header .top>div:first-child');if(host&&!document.querySelector('.hrank')){const a=document.createElement('a');a.className='hrank';a.href='#progres';a.setAttribute('aria-label','Voir ma progression');host.appendChild(a);
  const upd=()=>{const L=document.querySelector('#rank .rl'),t=document.querySelector('#rank .rk span');if(!L)return;const sc=(t&&t.textContent.split('·')[0]||'').trim();a.innerHTML=`<i>${esc(L.textContent)}</i>Rang ${esc(L.textContent)} <span>${esc(sc)}</span>`};
@@ -3664,6 +3804,7 @@ const sigLab=()=>{const v=$('#sig-ty').value,x=$('#sig-txt');x.closest('label').
 $('#sig-ty').addEventListener('change',sigLab);
 $('#sig-open').addEventListener('click',()=>{const f=document.querySelector('.fiche.on');sigOpen({ty:'contenu',m:f?f.dataset.m:'',ctx:f?'Fiche':''})});
 $('#sig-gen').addEventListener('click',()=>sigOpen({ty:'bug'}));
+$('#ffi').addEventListener('click',e=>{e.stopPropagation();const i=deck.length?deck[pos<deck.length?pos:0]:null;if(i==null)return;const m=C[i][0];goM('fiche',m,{h:ficheH(m,C[i][1]==='Cas et raisonnement'?C[i][2]:C[i][1]+' '+C[i][2])||document.querySelector(`.fiche[data-m="${m}"] .deep`)})});
 $('#fsg').addEventListener('click',e=>{e.stopPropagation();const i=deck.length?deck[pos<deck.length?pos:0]:null;const m=i!=null?C[i][0]:'';sigOpen({ty:'contenu',m:SUB[m]?m:'',ctx:i!=null?'Carte ('+C[i][1]+') : '+C[i][2]:''})});
 $('#sig-x').addEventListener('click',()=>sig.close?sig.close():sig.removeAttribute('open'));
 sig.addEventListener('click',e=>{if(e.target===sig&&sig.close)sig.close()});
