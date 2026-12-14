@@ -301,9 +301,8 @@ html.dk .pgl.low{color:#ff6961}html.dk .pgl.mid{color:#ffb340}html.dk .pgl.ok{co
 @media(max-width:760px){.pgtop{grid-template-columns:minmax(0,1fr)}.pgkpis{gap:8px}.pgk{flex-direction:column;text-align:center;gap:6px;padding:12px 8px}.pgk>div:last-child{align-items:center;font-size:14px}.pgk span{font-size:12px}.pgr{width:56px;height:56px}.pgr b{width:44px;height:44px;font-size:14px}}
 /* mobile : menu fixe en bas, en-tête compact */
 @media(max-width:760px){
- body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
- nav{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;padding:0;z-index:50}
- nav .scroll{max-width:none;border-radius:20px 20px 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:4px;border-bottom:0}
+ nav{position:sticky;top:calc(6px + env(safe-area-inset-top));z-index:50;margin:6px 0;padding:0 10px}
+ nav .scroll{max-width:none;border-radius:999px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px;gap:2px}
  nav .scroll::-webkit-scrollbar{display:none}
  nav a{padding:8px 13px;font-size:14px;min-height:42px}
  header.band{padding-bottom:4px}
@@ -2525,7 +2524,7 @@ const maybe=()=>{if(location.hash==='#progres')render()};window.addEventListener
 }
 const views=['planning','progres','fiche','flashcards','quiz','exos','cas','annales','videos','methodes','ajout'];
 const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'planning';document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on&&matchMedia('(max-width:760px)').matches)try{a.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}})};
-document.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a')&&matchMedia('(max-width:760px)').matches)setTimeout(()=>scrollTo(0,0),0)});
+document.querySelector('nav').addEventListener('click',e=>{if(!e.target.closest('a'))return;const hh=document.querySelector('header').offsetHeight;setTimeout(()=>{if(scrollY>hh)scrollTo(0,hh)},0)});
 window.addEventListener('hashchange',route);route();
 /* ---------- paramètres : rappels de révision ---------- */
 {
