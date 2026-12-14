@@ -201,6 +201,33 @@ dialog#sig::backdrop{background:rgba(30,10,20,.28);-webkit-backdrop-filter:blur(
 .vc .vt{padding:10px 12px 14px;font-size:14px;line-height:1.35;font-weight:500}
 .vc .vt small{display:block;color:var(--mute);font-size:12px;font-weight:500;margin-bottom:3px}
 .vc.vu .vt small::after{content:" · vue ✓";color:#2f9e44;font-weight:600}
+
+.vh{position:absolute;right:8px;top:6px;color:#ff375f;font-size:22px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+html.feedon,html.feedon body{overflow:hidden}
+#feed{position:fixed;inset:0;z-index:1000;background:#000;color:#fff}
+#feed[hidden]{display:none}
+.fsc{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fsc::-webkit-scrollbar{display:none}
+.fs{position:relative;height:100%;width:min(100%,calc(100dvh * 9 / 16));margin:0 auto;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.fs video{height:100%;width:100%;object-fit:cover;background:#000}
+.finfo{position:absolute;left:16px;right:86px;bottom:calc(26px + env(safe-area-inset-bottom));font-size:14px;line-height:1.35;text-shadow:0 1px 6px rgba(0,0,0,.7);pointer-events:none}
+.finfo .chip{color:#fff}.finfo b{display:block;margin-top:4px;font-size:17px}
+.fside{position:absolute;right:10px;bottom:calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:14px}
+#feed .flk{background:none;border:0;box-shadow:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:0;padding:4px;border-radius:12px}
+.flk span{font-size:38px;line-height:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.55));transition:transform .15s}
+.flk.on span{color:#ff375f;transform:scale(1.12)}
+.flk small{font-size:12px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.fnum{font-size:12px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.fbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25)}.fbar i{display:block;height:100%;width:0;background:var(--grad)}
+#feed .fx,#feed .fm{position:absolute;top:calc(14px + env(safe-area-inset-top));width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;border:0;font-size:18px;z-index:2;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#feed .fx{left:14px}#feed .fm{right:14px}
+.fpause{position:absolute;inset:0;display:grid;place-items:center;font-size:72px;color:rgba(255,255,255,.85);text-shadow:0 2px 12px rgba(0,0,0,.5);pointer-events:none}
+.fpause[hidden]{display:none}
+.fheart{position:absolute;left:50%;top:50%;color:#ff375f;font-size:120px;line-height:1;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(0);filter:drop-shadow(0 4px 16px rgba(0,0,0,.4))}
+.fheart::before{content:"♥"}
+.fheart.go{animation:fhp .8s ease-out}
+@keyframes fhp{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15);opacity:1}60%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(1.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fheart.go{animation:none}}
 </style>
 </head>
 <body>
@@ -1030,8 +1057,9 @@ dialog#sig::backdrop{background:rgba(30,10,20,.28);-webkit-backdrop-filter:blur(
 
 <section data-v="videos" class="band"><div class="wrap">
  <h2>Vidéos de cours</h2>
- <p class="mute">Les séries de vidéos courtes du cours : <b>assurance auto et MRH</b> et <b>entrepreneuriat</b>. Regarde-les dans l'ordre. Une vidéo regardée jusqu'au bout est cochée et compte pour ton assiduité.</p>
+ <p class="mute">Les séries de vidéos courtes du cours : <b>assurance auto et MRH</b> et <b>entrepreneuriat</b>. Fais-les défiler comme sur TikTok : glisse vers le haut pour la suivante, touche l'écran pour mettre en pause, touche deux fois ou appuie sur ♥ pour l'ajouter à tes favoris. Une vidéo regardée jusqu'au bout est cochée et compte pour ton assiduité.</p>
  <div class="seg" id="vidf"></div>
+ <div class="ctl" style="margin-bottom:12px"><button class="pri" id="vplay" type="button">▶ Lancer le défilement</button></div>
  <p class="mute" id="vidn" style="font-size:14px"></p>
  <div class="vgrid" id="vid"></div>
 </div></section>
@@ -2227,17 +2255,51 @@ window.addEventListener('hashchange',chkImp);chkImp();
 /* ---------- routing ---------- */
 /* ---------- vidéos de cours ---------- */
 const VID=[{"m": "M", "n": 1, "t": "Le programme du cours", "k": "assurance-01", "p": "videos/assurance/ep01"}, {"m": "M", "n": 2, "t": "Les critères de tarification", "k": "assurance-02", "p": "videos/assurance/ep02"}, {"m": "M", "n": 3, "t": "Le CRM : le bonus-malus", "k": "assurance-03", "p": "videos/assurance/ep03"}, {"m": "M", "n": 4, "t": "CRM : plafond, plancher et exceptions", "k": "assurance-04", "p": "videos/assurance/ep04"}, {"m": "M", "n": 5, "t": "Exercice CRM : l'énoncé", "k": "assurance-05", "p": "videos/assurance/ep05"}, {"m": "M", "n": 6, "t": "Exercice CRM : la correction", "k": "assurance-06", "p": "videos/assurance/ep06"}, {"m": "M", "n": 7, "t": "Surprimes et franchises", "k": "assurance-07", "p": "videos/assurance/ep07"}, {"m": "M", "n": 8, "t": "Loi Badinter : dommages et victimes", "k": "assurance-08", "p": "videos/assurance/ep08"}, {"m": "M", "n": 9, "t": "Loi Badinter : les fautes", "k": "assurance-09", "p": "videos/assurance/ep09"}, {"m": "M", "n": 10, "t": "Tiers ou tous risques ?", "k": "assurance-10", "p": "videos/assurance/ep10"}, {"m": "M", "n": 11, "t": "RC et garantie du conducteur", "k": "assurance-11", "p": "videos/assurance/ep11"}, {"m": "M", "n": 12, "t": "Les préjudices et la consolidation", "k": "assurance-12", "p": "videos/assurance/ep12"}, {"m": "M", "n": 13, "t": "Incendie, tempête et catastrophes", "k": "assurance-13", "p": "videos/assurance/ep13"}, {"m": "M", "n": 14, "t": "La garantie vol", "k": "assurance-14", "p": "videos/assurance/ep14"}, {"m": "M", "n": 15, "t": "La DTA et la convention IRSA", "k": "assurance-15", "p": "videos/assurance/ep15"}, {"m": "M", "n": 16, "t": "La responsabilité contractuelle", "k": "assurance-16", "p": "videos/assurance/ep16"}, {"m": "M", "n": 17, "t": "Le Code civil et la responsabilité", "k": "assurance-17", "p": "videos/assurance/ep17"}, {"m": "M", "n": 18, "t": "Les responsabilités assurées en MRH", "k": "assurance-18", "p": "videos/assurance/ep18"}, {"m": "M", "n": 19, "t": "Incendie et dégâts des eaux", "k": "assurance-19", "p": "videos/assurance/ep19"}, {"m": "M", "n": 20, "t": "Les règles et la convention IRSI", "k": "assurance-20", "p": "videos/assurance/ep20"}, {"m": "M", "n": 21, "t": "Vétusté et valeur d'achat", "k": "assurance-21", "p": "videos/assurance/ep21"}, {"m": "M", "n": 22, "t": "La valeur à neuf", "k": "assurance-22", "p": "videos/assurance/ep22"}, {"m": "M", "n": 23, "t": "QCM n°1 : assurance auto", "k": "assurance-23", "p": "videos/assurance/ep23"}, {"m": "M", "n": 24, "t": "QCM n°2 : assurance MRH", "k": "assurance-24", "p": "videos/assurance/ep24"}, {"m": "E", "n": 1, "t": "Le programme du cours", "k": "entrepreneuriat-01", "p": "videos/entrepreneuriat/ep01"}, {"m": "E", "n": 2, "t": "C'est quoi l'entrepreneuriat", "k": "entrepreneuriat-02", "p": "videos/entrepreneuriat/ep02"}, {"m": "E", "n": 3, "t": "Les 4 types d'entrepreneurs", "k": "entrepreneuriat-03", "p": "videos/entrepreneuriat/ep03"}, {"m": "E", "n": 4, "t": "Les qualités et l'idée de départ", "k": "entrepreneuriat-04", "p": "videos/entrepreneuriat/ep04"}, {"m": "E", "n": 5, "t": "L'analyse de marché", "k": "entrepreneuriat-05", "p": "videos/entrepreneuriat/ep05"}, {"m": "E", "n": 6, "t": "Les étapes clés et la matrice SWOT", "k": "entrepreneuriat-06", "p": "videos/entrepreneuriat/ep06"}, {"m": "E", "n": 7, "t": "Le rôle et la structure du business plan", "k": "entrepreneuriat-07", "p": "videos/entrepreneuriat/ep07"}, {"m": "E", "n": 8, "t": "Présenter l'entreprise et son marché", "k": "entrepreneuriat-08", "p": "videos/entrepreneuriat/ep08"}, {"m": "E", "n": 9, "t": "La stratégie commerciale", "k": "entrepreneuriat-09", "p": "videos/entrepreneuriat/ep09"}, {"m": "E", "n": 10, "t": "Plan opérationnel et prévisions financières", "k": "entrepreneuriat-10", "p": "videos/entrepreneuriat/ep10"}, {"m": "E", "n": 11, "t": "Le besoin de financement", "k": "entrepreneuriat-11", "p": "videos/entrepreneuriat/ep11"}, {"m": "E", "n": 12, "t": "Pourquoi le statut juridique compte", "k": "entrepreneuriat-12", "p": "videos/entrepreneuriat/ep12"}, {"m": "E", "n": 13, "t": "Le micro-entrepreneur", "k": "entrepreneuriat-13", "p": "videos/entrepreneuriat/ep13"}, {"m": "E", "n": 14, "t": "EURL, SARL, SAS et SASU", "k": "entrepreneuriat-14", "p": "videos/entrepreneuriat/ep14"}, {"m": "E", "n": 15, "t": "Le tableau comparatif des statuts", "k": "entrepreneuriat-15", "p": "videos/entrepreneuriat/ep15"}, {"m": "E", "n": 16, "t": "IR, IS et TVA", "k": "entrepreneuriat-16", "p": "videos/entrepreneuriat/ep16"}, {"m": "E", "n": 17, "t": "Les régimes de TVA", "k": "entrepreneuriat-17", "p": "videos/entrepreneuriat/ep17"}, {"m": "E", "n": 18, "t": "Besoins de financement et fonds propres", "k": "entrepreneuriat-18", "p": "videos/entrepreneuriat/ep18"}, {"m": "E", "n": 19, "t": "Emprunt bancaire et crowdfunding", "k": "entrepreneuriat-19", "p": "videos/entrepreneuriat/ep19"}, {"m": "E", "n": 20, "t": "Investisseurs et synthèse du financement", "k": "entrepreneuriat-20", "p": "videos/entrepreneuriat/ep20"}, {"m": "E", "n": 21, "t": "La gestion des ressources humaines", "k": "entrepreneuriat-21", "p": "videos/entrepreneuriat/ep21"}, {"m": "E", "n": 22, "t": "La stratégie de croissance", "k": "entrepreneuriat-22", "p": "videos/entrepreneuriat/ep22"}, {"m": "E", "n": 23, "t": "Pénétration de marché et diversification", "k": "entrepreneuriat-23", "p": "videos/entrepreneuriat/ep23"}, {"m": "E", "n": 24, "t": "Les outils digitaux", "k": "entrepreneuriat-24", "p": "videos/entrepreneuriat/ep24"}, {"m": "E", "n": 25, "t": "La fidélisation client", "k": "entrepreneuriat-25", "p": "videos/entrepreneuriat/ep25"}, {"m": "E", "n": 26, "t": "FitBox le contexte", "k": "entrepreneuriat-26", "p": "videos/entrepreneuriat/ep26"}, {"m": "E", "n": 27, "t": "FitBox lancement et offre", "k": "entrepreneuriat-27", "p": "videos/entrepreneuriat/ep27"}, {"m": "E", "n": 28, "t": "FitBox modèle économique et acquisition", "k": "entrepreneuriat-28", "p": "videos/entrepreneuriat/ep28"}, {"m": "E", "n": 29, "t": "QCM n°1", "k": "entrepreneuriat-29", "p": "videos/entrepreneuriat/ep29"}, {"m": "E", "n": 30, "t": "QCM n°2", "k": "entrepreneuriat-30", "p": "videos/entrepreneuriat/ep30"}];
-{const VU=st('rv-vu')||{};let vf='';
- const SER=[['','Toutes'],['M','Assurance auto et MRH'],['E','Entrepreneuriat']];
- const cnt=()=>{const L=VID.filter(v=>!vf||v.m===vf),n=L.filter(v=>VU[v.k]).length;$('#vidn').textContent=`${L.length} vidéos · ${n} vue${n>1?'s':''}`};
- const draw=()=>{$('#vidf').innerHTML=SER.map(([m,l])=>`<button data-m="${m}" class="${m===vf?'on':''}" style="--c:var(--${m||'blue'})">${l}</button>`).join('');
-  $('#vid').innerHTML=VID.filter(v=>!vf||v.m===vf).map(v=>`<div class="vc ${VU[v.k]?'vu':''}" data-k="${v.k}"><button class="vp" type="button" aria-label="Lire : ${esc(v.t)}"><img src="${v.p}.jpg" alt="" loading="lazy"><span class="pl" aria-hidden="true"></span></button><div class="vt"><small>${chip(v.m)} · ép. ${v.n}</small>${esc(v.t)}</div></div>`).join('');cnt()};
+{const VU=st('rv-vu')||{},FAV=st('rv-fav')||{};let vf='';
+ const SER=[['','Toutes'],['M','Assurance auto et MRH'],['E','Entrepreneuriat'],['fav','♥ Favoris']];
+ const list=()=>VID.filter(v=>vf==='fav'?FAV[v.k]:(!vf||v.m===vf));
+ const cnt=()=>{const L=list(),n=L.filter(v=>VU[v.k]).length,f=VID.filter(v=>FAV[v.k]).length;$('#vidn').textContent=`${L.length} vidéo${L.length>1?'s':''} · ${n} vue${n>1?'s':''} · ${f} favori${f>1?'s':''}`};
+ const draw=()=>{$('#vidf').innerHTML=SER.map(([m,l])=>`<button data-m="${m}" class="${m===vf?'on':''}" style="--c:${m==='fav'?'#ff375f':'var(--'+(m||'blue')+')'}">${l}</button>`).join('');
+  const L=list();$('#vplay').disabled=!L.length;
+  $('#vid').innerHTML=L.map((v,i)=>`<div class="vc ${VU[v.k]?'vu':''}" data-i="${i}"><button class="vp" type="button" aria-label="Lire : ${esc(v.t)}"><img src="${v.p}.jpg" alt="" loading="lazy"><span class="pl" aria-hidden="true"></span>${FAV[v.k]?'<span class="vh" aria-label="Favori">♥</span>':''}</button><div class="vt"><small>${chip(v.m)} · ép. ${v.n}</small>${esc(v.t)}</div></div>`).join('')||'<p class="mute">Pas encore de favori. Pendant une vidéo, appuie sur ♥ ou tape deux fois sur l\'écran.</p>';cnt()};
  $('#vidf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vf=b.dataset.m;draw()});
- $('#vid').addEventListener('click',e=>{const b=e.target.closest('.vp');if(!b)return;const c=b.closest('.vc'),v=VID.find(x=>x.k===c.dataset.k);
-  document.querySelectorAll('#vid video').forEach(x=>x.pause());
-  const el=document.createElement('video');el.src=v.p+'.mp4';el.poster=v.p+'.jpg';el.controls=true;el.playsInline=true;el.setAttribute('playsinline','');el.preload='metadata';
-  el.addEventListener('timeupdate',()=>{if(!VU[v.k]&&el.duration&&el.currentTime/el.duration>.85){VU[v.k]=1;st('rv-vu',VU);c.classList.add('vu');cnt();act()}});
-  b.replaceWith(el);el.play().catch(()=>{})});
+ $('#vid').addEventListener('click',e=>{const b=e.target.closest('.vp');if(b)openFeed(+b.closest('.vc').dataset.i)});
+ $('#vplay').addEventListener('click',()=>openFeed(0));
+ /* lecteur en défilement façon TikTok */
+ const FD=document.createElement('div');FD.id='feed';FD.hidden=true;FD.setAttribute('role','dialog');FD.setAttribute('aria-modal','true');FD.setAttribute('aria-label','Vidéos en défilement');
+ FD.innerHTML='<div class="fsc" id="fsc"></div><button class="fx" id="fx" type="button" aria-label="Fermer">✕</button><button class="fm" id="fmu" type="button" aria-label="Couper le son">🔊</button>';
+ document.body.appendChild(FD);
+ const fsc=FD.querySelector('#fsc');let FL=[],muted=false,io=null,last=0,lastI=-1,tt=0,cur=-1;
+ const slide=(v,i)=>`<div class="fs" data-i="${i}"><video playsinline webkit-playsinline loop preload="none" poster="${v.p}.jpg" data-src="${v.p}.mp4"></video><div class="fpause" hidden>▶</div><div class="fheart"></div><div class="finfo">${chip(v.m)} · ép. ${v.n}<b>${esc(v.t)}</b></div><div class="fside"><button class="flk ${FAV[v.k]?'on':''}" type="button" aria-pressed="${!!FAV[v.k]}" aria-label="Favori"><span>♥</span><small>${FAV[v.k]?'Favori':'J\'aime'}</small></button><span class="fnum">${i+1} / ${FL.length}</span></div><div class="fbar"><i></i></div></div>`;
+ const vids=()=>[...fsc.querySelectorAll('video')];
+ const updMute=()=>{$('#fmu').textContent=muted?'🔇':'🔊';$('#fmu').setAttribute('aria-label',muted?'Activer le son':'Couper le son');vids().forEach(v=>v.muted=muted)};
+ const play=v=>{v.muted=muted;const p=v.play();if(p)p.catch(()=>{muted=true;updMute();v.play().catch(()=>{})})};
+ const activate=i=>{cur=i;vids().forEach((v,j)=>{const d=Math.abs(j-i);if(d<=1&&!v.getAttribute('src')){v.src=v.dataset.src;v.preload='auto'}else if(d>2&&v.getAttribute('src')){v.pause();v.removeAttribute('src');v.load()}if(j!==i)v.pause()});
+  const s=fsc.children[i];s.querySelector('.fpause').hidden=true;play(s.querySelector('video'))};
+ const setFav=(i,force)=>{const v=FL[i],s=fsc.children[i];if(force&&FAV[v.k])return;if(FAV[v.k])delete FAV[v.k];else{FAV[v.k]=1;act()}st('rv-fav',FAV);
+  const b=s.querySelector('.flk'),on=!!FAV[v.k];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('small').textContent=on?'Favori':'J\'aime'};
+ const heart=i=>{const h=fsc.children[i].querySelector('.fheart');h.classList.remove('go');void h.offsetWidth;h.classList.add('go')};
+ const togglePause=i=>{const s=fsc.children[i],v=s.querySelector('video');if(v.paused){play(v);s.querySelector('.fpause').hidden=true}else{v.pause();s.querySelector('.fpause').hidden=false}};
+ window.openFeed=i=>{FL=list();if(!FL.length)return;fsc.innerHTML=FL.map(slide).join('');FD.hidden=false;document.documentElement.classList.add('feedon');
+  vids().forEach((v,j)=>v.addEventListener('timeupdate',()=>{if(!v.duration)return;fsc.children[j].querySelector('.fbar i').style.width=(v.currentTime/v.duration*100)+'%';const k=FL[j].k;if(!VU[k]&&v.currentTime/v.duration>.85){VU[k]=1;st('rv-vu',VU);act()}}));
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.6)activate(+e.target.dataset.i)}),{root:fsc,threshold:[.6]});
+  [...fsc.children].forEach(c=>io.observe(c));fsc.scrollTop=fsc.children[i].offsetTop;activate(i);updMute();
+  history.pushState({feed:1},'',location.hash);$('#fx').focus({preventScroll:true})};
+ const close=()=>{if(FD.hidden)return;if(io)io.disconnect();vids().forEach(v=>{v.pause();v.removeAttribute('src');v.load()});fsc.innerHTML='';FD.hidden=true;document.documentElement.classList.remove('feedon');draw()};
+ $('#fx').addEventListener('click',()=>{if(history.state&&history.state.feed)history.back();else close()});
+ window.addEventListener('popstate',close);
+ $('#fmu').addEventListener('click',()=>{muted=!muted;updMute();if(!muted&&cur>=0)play(fsc.children[cur].querySelector('video'))});
+ fsc.addEventListener('click',e=>{const s=e.target.closest('.fs');if(!s)return;const i=+s.dataset.i;
+  if(e.target.closest('.flk')){setFav(i);if(FAV[FL[i].k])heart(i);return}
+  const now=Date.now();if(now-last<300&&lastI===i){clearTimeout(tt);last=0;setFav(i,true);heart(i);return}
+  last=now;lastI=i;tt=setTimeout(()=>togglePause(i),280)});
+ document.addEventListener('keydown',e=>{if(FD.hidden)return;
+  if(e.key==='Escape'){e.preventDefault();$('#fx').click()}
+  else if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();fsc.scrollBy({top:fsc.clientHeight,behavior:'smooth'})}
+  else if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();fsc.scrollBy({top:-fsc.clientHeight,behavior:'smooth'})}
+  else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();if(cur>=0)togglePause(cur)}
+  else if(e.key==='l'||e.key==='L'){if(cur>=0){setFav(cur);if(FAV[FL[cur].k])heart(cur)}}
+  else if(e.key==='m'||e.key==='M')$('#fmu').click()});
  window.vidGo=m=>{vf=m;draw();location.hash='#videos';scrollTo(0,0)};
  window.vidBtn=m=>{const b=$('#vid-open'),n=VID.filter(v=>v.m===m).length;b.hidden=!n;b.textContent=`Vidéos de ce cours (${n})`;b.dataset.m=m};
  $('#vid-open').addEventListener('click',e=>vidGo(e.currentTarget.dataset.m));
