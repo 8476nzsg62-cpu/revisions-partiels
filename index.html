@@ -152,6 +152,16 @@ footer{color:var(--mute);font-size:14px}
 #adapt .day{padding:20px 22px}
 .day.exam label.prio>span::after{color:#fff;background:rgba(255,255,255,.25)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.gear{flex:none;width:44px;min-height:44px;padding:0;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;border-radius:999px}
+.gear:hover{background:#fff}.gear svg{width:22px;height:22px}
+dialog#prm{border:0;padding:clamp(18px,4vw,28px);border-radius:26px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 24px 70px rgba(60,10,40,.28)}
+dialog#prm::backdrop{background:rgba(30,10,20,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.prm-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.prm-h h2{margin:0;font-size:28px}
+#prm .card{border-radius:20px;padding:18px 18px 20px}#prm h3{margin-top:0}
+#prm .frm{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:14px 0}
+input[type=time],input[type=date]{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px;width:100%;box-sizing:border-box}
+#prm .chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px;cursor:pointer}#prm .chk input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:var(--blue)}
+#n-ban{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}#n-ban[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -175,11 +185,12 @@ footer{color:var(--mute);font-size:14px}
 </header>
 
 <nav><div class="scroll">
- <a href="#planning">Planning</a><a href="#fiche">Fiches</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#exos">Exercices</a><a href="#cas">Cas et sujets</a><a href="#annales">Annales</a><a href="#methodes">Méthodes</a><a href="#ajout">Mes cours</a>
+ <button class="gear" id="prm-open" type="button" aria-label="Paramètres" title="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><a href="#planning">Planning</a><a href="#fiche">Fiches</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#exos">Exercices</a><a href="#cas">Cas et sujets</a><a href="#annales">Annales</a><a href="#methodes">Méthodes</a><a href="#ajout">Mes cours</a>
 </div></nav>
 
 <main>
 <section data-v="planning" class="band"><div class="wrap">
+ <div class="warn" id="n-ban" hidden></div>
  <h2>Les partiels, du 11 au 15 janvier</h2>
  <div class="cal" id="cal"></div>
  <div id="adapt"></div>
@@ -996,6 +1007,24 @@ footer{color:var(--mute);font-size:14px}
  <div class="steps"><span>J0 apprendre</span><span class="l">J+1</span><span class="l">J+3</span><span class="l">J+7</span><span class="l">J+14</span><span class="l">J+21</span><span>Examen blanc</span></div>
 </div></section>
 </main>
+<dialog id="prm" aria-labelledby="prm-t">
+ <div class="prm-h"><h2 id="prm-t">Paramètres</h2><button type="button" id="prm-x">Fermer</button></div>
+ <div class="card">
+  <h3>Notifications de révision</h3>
+  <p class="mute" style="font-size:15px">Les rappels passent par l'app Calendrier de ton téléphone : ils arrivent à l'heure choisie, même app fermée, sans compte à créer.</p>
+  <div class="frm">
+   <label>Fréquence <select id="nf"><option value="1">Tous les jours</option><option value="2">Tous les 2 jours</option><option value="3">Tous les 3 jours</option><option value="7">Une fois par semaine</option><option value="c">Personnalisée</option></select></label>
+   <label id="nfc-l" hidden>Tous les … jours <input type="number" id="nfc" min="1" max="30" value="4"></label>
+   <label>Heure <input type="time" id="nh" value="19:00"></label>
+   <label>À partir du <input type="date" id="nd"></label>
+   <label>Jusqu'au <input type="date" id="nu"></label>
+  </div>
+  <div class="ctl"><button class="pri" type="button" id="n-ics">Ajouter les rappels à mon calendrier</button></div>
+  <p class="mute" id="n-msg" style="font-size:14px;margin-bottom:0" role="status"></p>
+  <label class="chk"><input type="checkbox" id="n-in"> <span>Me le rappeler aussi dans l'app quand je n'ai pas révisé depuis ce délai</span></label>
+ </div>
+ <p class="mute" style="font-size:13px;margin:14px 4px 0">Pour arrêter ou changer les rappels : dans Calendrier, supprime l'événement « Réviser les partiels » en choisissant « Supprimer tous les événements futurs », puis recrée-les ici.</p>
+</dialog>
 
 <footer class="band"><div class="wrap">Contenu tiré de tes cours (Gestion des risques, Crédit immobilier + PTZ, Entrepreneuriat, Entreprise d'assurance cours 1 à 4, Culture générale, Système financier, Analyse financière + cas Nord Emballages, Assurance auto et MRH, Gestion des sinistres) ; les remarques ajoutées sont signalées en jaune. L'onglet « Mes cours » permet à chacun d'ajouter et de partager ses propres cours.</div></footer>
 
@@ -2027,6 +2056,49 @@ window.addEventListener('hashchange',chkImp);chkImp();
 const views=['planning','fiche','flashcards','quiz','exos','cas','annales','methodes','ajout'];
 const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'planning';document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v))};
 window.addEventListener('hashchange',route);route();
+/* ---------- paramètres : rappels de révision ---------- */
+{
+const APP='https://8476nzsg62-cpu.github.io/revisions-partiels/';
+const p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const LAST='2027-01-15';
+const SET=Object.assign({f:'1',c:4,h:'19:00',u:LAST,inapp:true},st('rv-set')||{});
+const nf=$('#nf'),nfc=$('#nfc'),nh=$('#nh'),nd=$('#nd'),nu=$('#nu'),nin=$('#n-in'),msg=$('#n-msg'),dlg=$('#prm');
+const every=()=>nf.value==='c'?Math.min(30,Math.max(1,Math.round(+nfc.value||1))):+nf.value;
+const fill=()=>{nf.value=SET.f;nfc.value=SET.c;nh.value=SET.h;nd.value=iso(new Date());nu.value=SET.u;nin.checked=!!SET.inapp;$('#nfc-l').hidden=nf.value!=='c';msg.textContent=''};
+const save=()=>{SET.f=nf.value;SET.c=+nfc.value||4;SET.h=nh.value||'19:00';SET.u=nu.value||LAST;SET.inapp=nin.checked;st('rv-set',SET);$('#nfc-l').hidden=nf.value!=='c';banner()};
+[nf,nfc,nh,nu,nin].forEach(el=>el.addEventListener('change',save));
+$('#prm-open').addEventListener('click',()=>{fill();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+$('#prm-x').addEventListener('click',()=>{if(dlg.close)dlg.close();else dlg.removeAttribute('open')});
+dlg.addEventListener('click',e=>{if(e.target===dlg&&dlg.close)dlg.close()});
+const tx=t=>t.replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+const fold=l=>{const o=[];let r=l;while(r.length>60){o.push(r.slice(0,60));r=r.slice(60)}o.push(r);return o.join('\r\n ')};
+$('#n-ics').addEventListener('click',()=>{
+ save();const n=every(),h=(nh.value||'19:00').split(':'),d0=nd.value||iso(new Date()),d1=nu.value||LAST;
+ if(d1<d0){msg.textContent='La date de fin est avant la date de début.';return}
+ const z=new Date(),stamp=z.getUTCFullYear()+p2(z.getUTCMonth()+1)+p2(z.getUTCDate())+'T'+p2(z.getUTCHours())+p2(z.getUTCMinutes())+p2(z.getUTCSeconds())+'Z';
+ const name='Réviser les partiels';
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Revisions partiels ABF//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+  'UID:rv-'+Date.now()+'@revisions-partiels','DTSTAMP:'+stamp,'DTSTART:'+d0.replace(/-/g,'')+'T'+p2(+h[0])+p2(+h[1]||0)+'00','DURATION:PT30M',
+  'RRULE:FREQ=DAILY;INTERVAL='+n+';UNTIL='+d1.replace(/-/g,'')+'T235959','SUMMARY:'+tx(name),
+  'DESCRIPTION:'+tx('Ouvre l\'app de révision : '+APP),'URL:'+APP,
+  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx(name),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'];
+ const ics=L.map(fold).join('\r\n')+'\r\n';
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));a.download='rappels-revision.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);
+  msg.textContent=(n===1?'Un rappel chaque jour':'Un rappel tous les '+n+' jours')+' à '+(nh.value||'19:00').replace(':',' h ')+', jusqu\'au '+d1.split('-').reverse().join('/')+'. Sur iPhone, touche « Ajouter » (ou ouvre le fichier téléchargé, puis « Ajouter tout ») pour les enregistrer dans Calendrier. Si rien ne s\'ouvre depuis l\'icône de l\'écran d\'accueil, ouvre le site dans Safari et recommence.'}
+ catch(e){msg.textContent='Impossible de créer le fichier sur cet appareil.'}
+});
+const banner=()=>{const b=$('#n-ban');b.hidden=true;if(!SET.inapp)return;
+ const n=SET.f==='c'?Math.min(30,Math.max(1,+SET.c||1)):+SET.f;
+ const days=Object.keys(ST.d||{}).map(k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)}).sort((a,b)=>b-a);
+ if(!days.length)return;
+ const t=new Date();t.setHours(0,0,0,0);const gap=Math.round((t-days[0])/864e5);
+ if(gap<n)return;
+ b.innerHTML=`<span>Ta dernière révision date d'il y a <b>${gap} jour${gap>1?'s':''}</b>, et ton rythme est ${n===1?'d\'une séance par jour':'d\'une séance tous les '+n+' jours'}.</span><button class="pri" type="button" id="n-go">Je révise maintenant</button>`;
+ b.hidden=false;$('#n-go').addEventListener('click',()=>{b.hidden=true;location.hash='#adapt';const a=$('#adapt');if(a)a.scrollIntoView({behavior:'smooth'})});
+};
+banner();
+}
 }
 </script>
 </body>
