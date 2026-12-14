@@ -187,7 +187,8 @@ dialog#sig::backdrop{background:rgba(30,10,20,.28);-webkit-backdrop-filter:blur(
 .cl{list-style:none;padding:0;margin:10px 0 0}.cl li{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
 .cl li b{width:28px;text-align:right;color:var(--mute);font-weight:600}.cl li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cl li.moi{color:var(--blue);font-weight:600}
 .code{font:600 20px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}
-.sgl{border-bottom:1px solid var(--line);padding:10px 0;font-size:15px}.sgl p{margin:4px 0}
+.sgl{border-bottom:1px solid var(--line);padding:10px 0;font-size:15px}.sgl p{margin:4px 0}.sgl .ctx{font-size:13px;color:var(--mute,#777);border-left:3px solid var(--line);padding-left:8px}.sty{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--line);margin-right:6px}.sty.bug{background:#ffe3e3;color:#a61e1e}.sty.idee{background:#e3f2ff;color:#1c5fa8}.sty.contenu{background:#fff3c4;color:#7a5a00}
+.sgb{font-size:14px}.qq .qsg{background:none;border:0;padding:4px 0;font-size:13px;color:inherit;opacity:.6;text-decoration:underline;cursor:pointer;margin-top:6px}
 #prm details summary{cursor:pointer;font-weight:600}
 html.login,html.login body{overflow:hidden}
 #login{position:fixed;inset:0;z-index:3000;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
@@ -1725,7 +1726,7 @@ details summary{font-weight:600}
  <div class="boxes" id="bx"></div>
  <div class="flash" id="card" tabindex="0" role="button" aria-label="Retourner la carte"><div class="fin"><div class="ff"><small id="fmeta"></small><div class="q" id="fq"></div><span class="fhint">Touche pour voir la réponse · glisse à droite si tu savais, à gauche sinon</span></div><div class="fb" aria-live="polite"><small>Réponse</small><div class="fbq" id="fq2"></div><div class="a" id="fa"></div><div class="fyou" id="fyou" hidden></div></div></div></div>
  <div class="ftype" id="ftype" hidden><textarea id="ftin" rows="2" placeholder="Écris ta réponse de mémoire…" aria-label="Ta réponse"></textarea><button class="pri" id="ftgo" type="button">Vérifier</button></div>
- <div class="ctl"><button id="fko">À revoir</button><button class="pri" id="fok">Je savais</button><button id="fnx">Passer</button><span class="mute" id="fpos" style="font-size:14px"></span></div>
+ <div class="ctl"><button id="fko">À revoir</button><button class="pri" id="fok">Je savais</button><button id="fnx">Passer</button><button type="button" id="fsg" class="sgb">Signaler cette carte</button><span class="mute" id="fpos" style="font-size:14px"></span></div>
  <p class="mute" style="font-size:14px">Sur téléphone : glisse la carte vers la droite si tu savais, vers la gauche pour la revoir. Au clavier : espace pour retourner, flèche droite = je savais, flèche gauche = à revoir.</p>
 </div></section>
 
@@ -1908,6 +1909,11 @@ details summary{font-weight:600}
   <label class="chk"><input type="checkbox" id="n-in"> <span>Me le rappeler aussi dans l'app quand je n'ai pas révisé depuis ce délai</span></label>
  </div>
  <div class="card">
+  <h3>Un problème ?</h3>
+  <p class="mute" style="font-size:15px">Une erreur dans un cours, un bug, une idée : ton message arrive directement aux gestionnaires de l'app.</p>
+  <div class="ctl"><button type="button" id="sig-gen">Signaler un problème</button></div>
+ </div>
+ <div class="card">
   <h3>Apparence</h3>
   <div class="frm" style="margin:10px 0 0"><label>Thème <select id="th"><option value="auto">Automatique (comme le téléphone)</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
  </div>
@@ -1928,7 +1934,7 @@ details summary{font-weight:600}
  </div>
  <div class="card">
   <details id="ad"><summary>Administration</summary>
-   <p class="mute" style="font-size:15px">Pour les gestionnaires de l'app : lire les erreurs signalées dans les fiches.</p>
+   <p class="mute" style="font-size:15px">Pour les gestionnaires de l'app : lire les problèmes et erreurs signalés.</p>
    <div class="frm" style="margin:10px 0"><label>Code administrateur <input type="text" id="ad-code" autocomplete="off" spellcheck="false"></label></div>
    <div class="ctl"><button type="button" id="ad-go">Signalements</button><button type="button" id="ad-acc">Inscrits et codes</button><button type="button" id="ad-cl">Classement complet</button><button type="button" id="ad-csv">Exporter en Excel</button><button type="button" class="pri" id="ad-con">Console complète</button></div>
    <label class="chk" id="ad-nl" hidden><input type="checkbox" id="ad-notif"> <span>Recevoir chaque nouveau signalement en notification sur cet appareil</span></label>
@@ -1975,9 +1981,9 @@ details summary{font-weight:600}
 </div>
 <dialog id="pp" aria-labelledby="pp-t"><div id="pp-c"></div></dialog>
 <dialog id="sig" aria-labelledby="sig-t">
- <div class="prm-h"><h2 id="sig-t" style="font-size:26px">Signaler une erreur</h2><button type="button" id="sig-x">Fermer</button></div>
+ <div class="prm-h"><h2 id="sig-t" style="font-size:26px">Signaler un problème</h2><button type="button" id="sig-x">Fermer</button></div>
  <p class="mute" id="sig-m" style="font-size:15px"></p>
- <div class="frm"><label>Ce qui ne va pas <textarea id="sig-txt" maxlength="800" placeholder="Ex. : le seuil indiqué est 42 000 €, le cours dit 42 500 €"></textarea></label>
+ <div class="frm"><label>Type <select id="sig-ty"><option value="contenu">Erreur dans le contenu (fiche, carte, quiz)</option><option value="bug">Bug ou problème dans l'app</option><option value="idee">Suggestion</option></select></label><label>Ce qui ne va pas <textarea id="sig-txt" maxlength="800" placeholder="Ex. : le seuil indiqué est 42 000 €, le cours dit 42 500 €"></textarea></label>
   <label>Ton prénom (facultatif) <input type="text" id="sig-qui" maxlength="40" autocomplete="given-name"></label></div>
  <div class="ctl"><button class="pri" type="button" id="sig-send">Envoyer</button></div>
  <p class="mute" id="sig-st" style="font-size:14px" role="status"></p>
@@ -2898,12 +2904,12 @@ const QGEN={
 };
 const QT={m:'',d:'Test diagnostic : 2 questions par matière. À la fin, tu vois où tu en es et ton programme s\'adapte.',w:'Quiz ciblé : tes 3 matières prioritaires, en commençant par les questions ratées ou jamais vues.'};
 const renderQ=()=>{QL=QGEN[qmode]();score=0;ans=0;$('#qs').textContent='Score : 0 / '+QL.length;$('#qt').textContent=QT[qmode];$('#qres').innerHTML='';
- $('#qz').innerHTML=QL.map(([m,i],n)=>{const q=Q[m][i];return `<div class="qq" data-n="${n}"><p>${qmode!=='m'?chip(m)+'<br>':''}${n+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div>${q[3]?`<div class="ex">${q[3]}</div>`:''}</div>`}).join('')||'<p class="mute">Pas encore de quiz pour cette matière : il faut au moins 3 flashcards.</p>'};
+ $('#qz').innerHTML=QL.map(([m,i],n)=>{const q=Q[m][i];return `<div class="qq" data-n="${n}"><p>${qmode!=='m'?chip(m)+'<br>':''}${n+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div>${q[3]?`<div class="ex">${q[3]}</div>`:''}<button type="button" class="qsg" data-sg="1">Signaler cette question</button></div>`}).join('')||'<p class="mute">Pas encore de quiz pour cette matière : il faut au moins 3 flashcards.</p>'};
 const qBilan=()=>{const t={};QL.forEach(([m],n)=>{const d=$('#qz').querySelector(`[data-n="${n}"]`);t[m]=t[m]||[0,0];t[m][1]++;if(!d.querySelector('.ko'))t[m][0]++});
  const rows=Object.keys(t).sort((a,b)=>t[a][0]/t[a][1]-t[b][0]/t[b][1]).map(m=>`<div class="mrow"><span>${chip(m)}</span><i><b style="width:${t[m][0]/t[m][1]*100}%;background:var(--${m})"></b></i><span>${t[m][0]}/${t[m][1]}</span></div>`).join('');
  $('#qres').innerHTML=`<div class="card" style="margin:18px 0"><h3>Ton bilan : ${score} / ${QL.length}</h3>${rows}<p class="mute" style="font-size:14px;margin-top:10px">De la matière la plus fragile à la plus solide. Ton programme adapté et ton rang sont à jour.</p><div class="ctl"><button class="pri" data-go="planning">Voir mon programme adapté</button><button data-go="w">Quiz ciblé maintenant</button></div></div>`};
 $('#qres').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='w'){qmode='w';renderQ();scrollTo(0,0)}else location.hash='#'+b.dataset.go});
-$('#qz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('.qq');if(d.classList.contains('done'))return;const[m,i]=QL[+d.dataset.n];const q=Q[m][i],ok=+b.dataset.j===q[2];d.classList.add('done');ans++;if(ok)score++;else b.classList.add('ko');d.querySelectorAll('.opts button')[q[2]].classList.add('ok');
+$('#qz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('.qq');if(b.dataset.sg){const[m,i]=QL[+d.dataset.n];sigOpen({ty:'contenu',m,ctx:'Quiz : '+String(Q[m][i][0]).replace(/<[^>]+>/g,'')});return}if(d.classList.contains('done'))return;const[m,i]=QL[+d.dataset.n];const q=Q[m][i],ok=+b.dataset.j===q[2];d.classList.add('done');ans++;if(ok)score++;else b.classList.add('ko');d.querySelectorAll('.opts button')[q[2]].classList.add('ok');
  const k=qk(m,q),r=ST.q[k]||[0,0];r[1]++;if(ok)r[0]++;ST.q[k]=r;act();
  $('#qs').textContent=`Score : ${score} / ${ans} répondues (sur ${QL.length})`;if(ans===QL.length&&qmode!=='m')qBilan()});
 $('#qdiag').addEventListener('click',()=>{qmode='d';renderQ()});
@@ -3573,16 +3579,29 @@ if(synth&&window.SpeechSynthesisUtterance){
 
 /* ---------- signaler une erreur ---------- */
 const sig=$('#sig');
-$('#sig-open').addEventListener('click',()=>{const f=document.querySelector('.fiche.on');sig.dataset.m=f?f.dataset.m:'';$('#sig-m').innerHTML='Fiche : <b>'+(f?SUB[f.dataset.m]:'')+'</b>. Ton message arrive aux gestionnaires de l\'app, qui corrigent la fiche.';$('#sig-st').textContent='';$('#sig-txt').value='';try{$('#sig-qui').value=localStorage.getItem('rv-qui')||''}catch(e){}if(sig.showModal)sig.showModal();else sig.setAttribute('open','')});
+const txt=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const SIGM={contenu:'Ce qui ne va pas',bug:'Ce qui se passe (et ce que tu faisais juste avant)',idee:'Ton idée'};
+function sigOpen(o){o=o||{};sig.dataset.m=o.m||'';sig.dataset.ctx=(o.ctx||'').slice(0,300);$('#sig-ty').value=o.ty||'bug';
+ const lieu=o.m?(o.ctx?esc(o.ctx.slice(0,120))+(o.ctx.length>120?'…':'')+' · ':'')+'<b>'+SUB[o.m]+'</b>':'';
+ $('#sig-m').innerHTML=(lieu?lieu+'. ':'')+'Ton message arrive aux gestionnaires de l\'app.';$('#sig-st').textContent='';$('#sig-txt').value='';sigLab();
+ let q='';try{q=localStorage.getItem('rv-qui')||''}catch(e){}if(!q&&PROF)q=(PROF.prenom||'')+(PROF.nom?' '+PROF.nom.charAt(0)+'.':'');$('#sig-qui').value=q;
+ const pm=$('#prm');if(pm&&pm.open&&pm.close)pm.close();if(sig.showModal)sig.showModal();else sig.setAttribute('open','')}
+const SIGP={contenu:'Ex. : le seuil indiqué est 42 000 €, le cours dit 42 500 €',bug:'Ex. : quand je coche une tâche dans Aujourd\'hui, elle se décoche toute seule',idee:'Ex. : pouvoir réviser seulement les cartes ratées hier'};
+const sigLab=()=>{const v=$('#sig-ty').value,x=$('#sig-txt');x.closest('label').firstChild.textContent=SIGM[v]+' ';x.placeholder=SIGP[v]};
+$('#sig-ty').addEventListener('change',sigLab);
+$('#sig-open').addEventListener('click',()=>{const f=document.querySelector('.fiche.on');sigOpen({ty:'contenu',m:f?f.dataset.m:'',ctx:f?'Fiche':''})});
+$('#sig-gen').addEventListener('click',()=>sigOpen({ty:'bug'}));
+$('#fsg').addEventListener('click',e=>{e.stopPropagation();const i=deck.length?deck[pos<deck.length?pos:0]:null;const m=i!=null?C[i][0]:'';sigOpen({ty:'contenu',m:SUB[m]?m:'',ctx:i!=null?'Carte ('+C[i][1]+') : '+C[i][2]:''})});
 $('#sig-x').addEventListener('click',()=>sig.close?sig.close():sig.removeAttribute('open'));
 sig.addEventListener('click',e=>{if(e.target===sig&&sig.close)sig.close()});
 $('#sig-send').addEventListener('click',async()=>{
- const t=$('#sig-txt').value.trim(),q=$('#sig-qui').value.trim();
- if(t.length<5){$('#sig-st').textContent='Décris l\'erreur en quelques mots.';return}
+ const t=$('#sig-txt').value.trim(),q=$('#sig-qui').value.trim(),ty=$('#sig-ty').value;
+ if(t.length<5){$('#sig-st').textContent='Décris le problème en quelques mots.';return}
  if(!PUSH_API){$('#sig-st').textContent='Le serveur n\'est pas joignable pour le moment.';return}
  try{localStorage.setItem('rv-qui',q)}catch(e){}
  $('#sig-st').textContent='Envoi…';
- try{await poste('/signalement',{matiere:(SUB[sig.dataset.m]||'').replace(/<[^>]+>/g,''),texte:t,qui:q});$('#sig-st').textContent='Merci, c\'est envoyé.';$('#sig-txt').value=''}
+ const ap2=(location.hash||'#planning').slice(1),dv=(/iPhone|iPad/.test(navigator.userAgent)?'iPhone/iPad':/Android/.test(navigator.userAgent)?'Android':'Ordinateur')+(matchMedia('(display-mode: standalone)').matches||navigator.standalone?', app installée':', navigateur');
+ try{await poste('/signalement',{type:ty,matiere:txt(SUB[sig.dataset.m]||''),texte:t,qui:q,uid:PROF?PROF.id:undefined,contexte:[sig.dataset.ctx,'Onglet : '+ap2,dv].filter(Boolean).join(' · ')});$('#sig-st').textContent='Merci, c\'est envoyé.';$('#sig-txt').value=''}
  catch(e){$('#sig-st').textContent='L\'envoi a échoué : vérifie ta connexion et réessaie.'}});
 
 /* ---------- état pour des notifications ciblées ---------- */
@@ -3768,7 +3787,7 @@ function admCodes(){const cs=AD.data.codes,f=AD.fc;const L=cs.filter(x=>f==='tou
 async function admSig(){admSt.textContent='Chargement…';let L=[];try{L=(await ap('/admin/signalements')).liste}catch(e){admSt.textContent='Le serveur ne répond pas.';return}
  let n=false;try{n=localStorage.getItem('rv-admin-n')==='1'}catch(e){}
  admSt.textContent=L.length?L.length+' signalement'+(L.length>1?'s':'')+' à traiter':'Aucun signalement.';
- admV.innerHTML=`<label class="chk"><input type="checkbox" id="adm-sn"${n?' checked':''}> <span>Recevoir chaque nouveau signalement en notification sur cet appareil</span></label><div class="card" style="margin-top:10px">${L.map(x=>`<div class="sgl"><span class="mute" style="font-size:13px">${dfr(x.date)}${x.matiere?' · '+esc(x.matiere):''}${x.qui?' · '+esc(x.qui):''}</span><p>${esc(x.texte)}</p><button type="button" data-sig="${esc(x.id)}">Traité, supprimer</button></div>`).join('')||'<p class="mute">Rien à traiter.</p>'}</div>`}
+ admV.innerHTML=`<label class="chk"><input type="checkbox" id="adm-sn"${n?' checked':''}> <span>Recevoir chaque nouveau signalement en notification sur cet appareil</span></label><div class="card" style="margin-top:10px">${L.map(x=>`<div class="sgl"><span class="sty ${esc(x.type||'contenu')}">${{bug:'Bug',idee:'Suggestion'}[x.type]||'Contenu'}</span><span class="mute" style="font-size:13px">${dfr(x.date)}${x.matiere?' · '+esc(x.matiere):''}${x.qui?' · '+esc(x.qui):''}${x.uid?' ('+esc(x.uid)+')':''}</span><p>${esc(x.texte)}</p>${x.contexte?`<p class="ctx">${esc(x.contexte)}</p>`:''}<button type="button" data-sig="${esc(x.id)}">Traité, supprimer</button></div>`).join('')||'<p class="mute">Rien à traiter.</p>'}</div>`}
 
 function admCl(){const L=admUsers().filter(u=>!u.off).sort((a,b)=>(b.score||0)-(a.score||0)||(b.serie||0)-(a.serie||0));
  admSt.textContent='Classement complet, y compris les personnes masquées du classement public.';

@@ -437,14 +437,15 @@ export default {
       // Signalement d'une erreur dans une fiche : rangé pour les admins et notifié à leurs téléphones.
       if (chemin === '/signalement') {
         const texte = propre(d.texte, 800), matiere = propre(d.matiere, 40), qui = propre(d.qui, 40);
+        const type = ['contenu', 'bug', 'idee'].includes(d.type) ? d.type : 'contenu', contexte = propre(d.contexte, 400), uid = propre(d.uid, 12);
         if (texte.length < 5) return json({ erreur: 'message trop court' }, 400, ok);
         const liste = (await env.RV.get('cfg:signalements', 'json')) || [];
-        liste.unshift({ id: alea(8), date: new Date().toISOString(), matiere, texte, qui });
+        liste.unshift({ id: alea(8), date: new Date().toISOString(), type, matiere, texte, qui, uid, contexte });
         await env.RV.put('cfg:signalements', JSON.stringify(liste.slice(0, 200)));
         const admins = (await env.RV.get('cfg:admins', 'json')) || [];
         for (const e of admins) {
           const abo = await env.RV.get(await cleAbo(e), 'json');
-          if (abo) { try { await envoyer(env, abo, { title: 'Erreur signalée' + (matiere ? ' : ' + matiere : ''), body: texte.slice(0, 140), url: APP + '#planning' }); } catch { /* sans gravité */ } }
+          if (abo) { try { await envoyer(env, abo, { title: { bug: 'Bug signalé', idee: 'Suggestion' }[type] || ('Erreur signalée' + (matiere ? ' : ' + matiere : '')), body: texte.slice(0, 140), url: APP + '#planning' }); } catch { /* sans gravité */ } }
         }
         return json({ ok: true }, 200, ok);
       }
