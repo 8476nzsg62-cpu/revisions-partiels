@@ -188,6 +188,17 @@ dialog#sig::backdrop{background:rgba(30,10,20,.28);-webkit-backdrop-filter:blur(
 .code{font:600 20px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}
 .sgl{border-bottom:1px solid var(--line);padding:10px 0;font-size:15px}.sgl p{margin:4px 0}
 #prm details summary{cursor:pointer;font-weight:600}
+html.login,html.login body{overflow:hidden}
+#login{position:fixed;inset:0;z-index:3000;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
+#login[hidden]{display:none}
+.lg-box{width:min(420px,100%);text-align:center}.lg-box .frm{text-align:left;margin:14px 0}.lg-box .ctl{justify-content:center}
+.lg-logo{width:72px;height:72px;margin:0 auto 14px;border-radius:20px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:var(--sh)}
+.lg-box h2{margin:0 0 6px}.lg-box h2::after{margin-left:auto;margin-right:auto}.lg-id{font-size:40px;margin:4px 0 10px}
+.lg-par{display:flex;gap:10px;margin:6px 0 10px}.lg-par button{flex:1;min-height:52px;font-weight:600}.lg-par button[aria-checked=true]{background:var(--grad);color:#fff}
+#lg-msg{min-height:1.4em;margin:12px 0 0}.lg-adm{margin-top:18px;background:none;border:0;box-shadow:none;color:var(--mute);font-size:14px;text-decoration:underline}
+.adt{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}.adt th,.adt td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}.adt th{font-weight:600;color:var(--mute)}
+.adw{overflow-x:auto;margin:0 -4px}.adt td.off{opacity:.45}.adt button{min-height:30px;padding:2px 10px;font-size:12px}
+.lib{font:600 14px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;word-spacing:.5em}
 #prm h4{font-size:16px;font-weight:650;margin:20px 0 4px}
 #n-ban{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}#n-ban[hidden]{display:none}
 
@@ -1411,18 +1422,17 @@ details summary{font-weight:600}
   <div class="frm" style="margin:10px 0 0"><label>Thème <select id="th"><option value="auto">Automatique (comme le téléphone)</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
  </div>
  <div class="card">
-  <h3>Sauvegarde de ta progression</h3>
-  <p class="mute" style="font-size:15px">Ta progression est rangée sur cet appareil. Avec un code de sauvegarde, tu la retrouves sur un autre téléphone ou un ordinateur, ou après avoir effacé Safari. Garde ce code pour toi : il suffit pour récupérer ta progression.</p>
-  <p id="sv-st" style="font-size:15px" role="status"></p>
-  <div class="ctl"><button class="pri" type="button" id="sv-make">Créer mon code de sauvegarde</button><button type="button" id="sv-now" hidden>Sauvegarder maintenant</button></div>
-  <div class="frm" style="margin:16px 0 8px"><label>Récupérer une progression <input type="text" id="sv-code" placeholder="Code de 12 caractères" autocomplete="off" autocapitalize="characters" spellcheck="false"></label></div>
-  <div class="ctl"><button type="button" id="sv-load">Récupérer</button></div>
+  <h3>Mon compte</h3>
+  <p id="cp-st" style="font-size:15px"></p>
+  <div class="frm" style="margin:10px 0 0"><label>Parcours <select id="cp-par"><option value="BP">Banque+</option><option value="BA">Bancassurance</option></select></label></div>
+  <label class="chk"><input type="checkbox" id="cp-aut"> <span id="cp-aut-l">Afficher aussi les matières de l'autre parcours</span></label>
+  <p class="mute" id="cp-sy" style="font-size:14px" role="status"></p>
+  <div class="ctl"><button type="button" id="cp-sync">Synchroniser maintenant</button><button type="button" id="cp-out">Se déconnecter</button></div>
  </div>
  <div class="card">
   <h3>Classement de la promo</h3>
-  <p class="mute" style="font-size:15px">Facultatif. Seuls ton pseudo, ton rang, ton score sur 100 et ta série de jours sont partagés. Tu disparais du classement dès que tu décoches, ou après 14 jours sans ouvrir l'app.</p>
-  <label class="chk" style="margin-top:6px"><input type="checkbox" id="cl-on"> <span>Apparaître dans le classement</span></label>
-  <div class="frm" style="margin:12px 0 0"><label>Pseudo <input type="text" id="cl-ps" maxlength="24" placeholder="Ton pseudo" autocomplete="off"></label></div>
+  <p class="mute" style="font-size:15px">Un seul classement pour les deux parcours, avec ton prénom et l'initiale de ton nom. Tu peux ne pas y apparaître ; les gestionnaires de l'app voient toujours le classement complet.</p>
+  <label class="chk" style="margin-top:6px"><input type="checkbox" id="cl-on"> <span>Apparaître dans le classement public</span></label>
   <ol class="cl" id="cl-li"></ol>
   <p class="mute" id="cl-st" style="font-size:14px" role="status"></p>
  </div>
@@ -1430,7 +1440,7 @@ details summary{font-weight:600}
   <details id="ad"><summary>Administration</summary>
    <p class="mute" style="font-size:15px">Pour les gestionnaires de l'app : lire les erreurs signalées dans les fiches.</p>
    <div class="frm" style="margin:10px 0"><label>Code administrateur <input type="text" id="ad-code" autocomplete="off" spellcheck="false"></label></div>
-   <div class="ctl"><button type="button" id="ad-go">Voir les signalements</button></div>
+   <div class="ctl"><button type="button" id="ad-go">Signalements</button><button type="button" id="ad-acc">Inscrits et codes</button><button type="button" id="ad-cl">Classement complet</button><button type="button" id="ad-csv">Exporter en Excel</button></div>
    <label class="chk" id="ad-nl" hidden><input type="checkbox" id="ad-notif"> <span>Recevoir chaque nouveau signalement en notification sur cet appareil</span></label>
    <p class="mute" id="ad-st" style="font-size:14px" role="status"></p>
    <div id="ad-li"></div>
@@ -1439,6 +1449,31 @@ details summary{font-weight:600}
  <p class="mute" style="font-size:13px;margin:14px 4px 0">Sans réseau, l'app s'ouvre avec la dernière version consultée ; elle se met à jour dès que le réseau revient.</p>
  <p class="mute" style="font-size:13px;margin:14px 4px 0">Les notifications push suivent automatiquement les changements de rythme faits ici. Pour les rappels du calendrier : supprime l'événement « Réviser les partiels » dans Calendrier (« Supprimer tous les événements futurs »), puis recrée-les.</p>
 </dialog>
+<div id="login" hidden role="dialog" aria-modal="true" aria-labelledby="lg-t">
+ <div class="lg-box">
+  <div class="lg-logo" aria-hidden="true">ABF</div>
+  <h2 id="lg-t">Révisions partiels</h2>
+  <div id="lg-1">
+   <p class="mute">Entre le code d'accès qu'on t'a donné, ou ton code personnel si tu as déjà un compte.</p>
+   <div class="frm"><label>Code <input type="text" id="lg-code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex. : K7P ou JD1"></label></div>
+   <div class="ctl"><button class="pri" type="button" id="lg-go">Continuer</button></div>
+  </div>
+  <div id="lg-2" hidden>
+   <p class="mute">Première connexion : présente-toi et choisis ton parcours.</p>
+   <div class="frm"><label>Prénom <input type="text" id="lg-pre" maxlength="40" autocomplete="given-name"></label><label>Nom <input type="text" id="lg-nom" maxlength="40" autocomplete="family-name"></label></div>
+   <div class="lg-par" role="radiogroup" aria-label="Parcours"><button type="button" data-p="BP" role="radio" aria-checked="false">Banque+</button><button type="button" data-p="BA" role="radio" aria-checked="false">Bancassurance</button></div>
+   <p class="mute" style="font-size:13px">Ton nom, ton parcours, ta progression, ton temps passé dans l'app et ta dernière connexion sont visibles par les gestionnaires de l'app, pas par les autres utilisateurs.</p>
+   <div class="ctl"><button class="pri" type="button" id="lg-ins">Créer mon accès</button><button type="button" id="lg-back">Retour</button></div>
+  </div>
+  <div id="lg-3" hidden>
+   <p>Ton code personnel :</p><p class="code lg-id" id="lg-id"></p>
+   <p class="mute">Note-le : c'est lui qui te connecte sur un autre appareil. Le code d'accès qu'on t'a donné ne servira plus.</p>
+   <div class="ctl"><button class="pri" type="button" id="lg-ok">Commencer</button></div>
+  </div>
+  <p class="kot" id="lg-msg" role="status"></p>
+  <button type="button" class="lg-adm" id="lg-adm">Accès administrateur</button>
+ </div>
+</div>
 <dialog id="sig" aria-labelledby="sig-t">
  <div class="prm-h"><h2 id="sig-t" style="font-size:26px">Signaler une erreur</h2><button type="button" id="sig-x">Fermer</button></div>
  <p class="mute" id="sig-m" style="font-size:15px"></p>
@@ -1454,6 +1489,7 @@ details summary{font-weight:600}
 {
 const $=s=>document.querySelector(s);
 const st=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const PROF=(()=>{const p=st('rv-prof');return p&&p.id?p:null})();
 const ST=(()=>{const o=st('rv-st')||{};o.q=o.q||{};o.d=o.d||{};return o})();
 const dk=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 let rankUpd=null;
@@ -1567,6 +1603,18 @@ const exam=new Date(2027,0,11);
 const fmt=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'});
 const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const done=st('rv-done')||{};
+/* ---------- parcours (Banque+ / Bancassurance) ---------- */
+const PARCOURS={BP:'Banque+',BA:'Bancassurance'};
+const PROPRES={BP:['E','A','N','K'],BA:['B1','B2','B3','B4']};
+Object.assign(LAB,{B1:'Fondamentaux bancaires et assurance',B2:'Bancassurance (à confirmer)',B3:'Bancassurance (à confirmer)',B4:'Bancassurance (à confirmer)'});
+['B1','B2','B3','B4'].forEach((k,i)=>document.documentElement.style.setProperty('--'+k,['#0a84ff','#5e5ce6','#30b0c7','#64d2ff'][i]));
+EXAMS.push(['2027-01-11','14 h','B1','Fondamentaux bancaires et assurance'],['2027-01-12','13 h','B2','Épreuve Bancassurance (matière à confirmer)'],['2027-01-13','13 h','B3','Épreuve Bancassurance (matière à confirmer)'],['2027-01-15','8 h 30','B4','Épreuve Bancassurance (matière à confirmer)']);
+const MONP=PROF&&PARCOURS[PROF.parcours]?PROF.parcours:'BP',AUTREP=MONP==='BP'?'BA':'BP';
+const HORS=new Set(PROF&&PROF.autres?[]:PROPRES[AUTREP]);
+HORS.forEach(m=>delete SUB[m]);
+for(let i=EXAMS.length-1;i>=0;i--)if(PROPRES[AUTREP].includes(EXAMS[i][2]))EXAMS.splice(i,1);
+{const hm=h=>{const x=String(h).match(/(\d+)\s*h\s*(\d*)/);return x?+x[1]*60+(+x[2]||0):0};EXAMS.sort((a,b)=>a[0].localeCompare(b[0])||hm(a[1])-hm(b[1]))}
+plan.forEach(d=>{d[0]=d[0].filter(t=>!HORS.has(t[0]))});
 $('#days').innerHTML=plan.map((d,i)=>{
  const dt=new Date(2026,11,14+i);
  const key=dt.getFullYear()+'-'+(dt.getMonth()+1)+'-'+dt.getDate();
@@ -1985,8 +2033,8 @@ const box=st('rv-box')||{};
 let deck=[],pos=0;
 const bxOf=i=>box[kOf(i)]||1;
 const mast=()=>{$('#mast').innerHTML=Object.keys(SUB).map(m=>{const ids=C.map((c,i)=>i).filter(i=>C[i][0]===m);const k=ids.filter(i=>bxOf(i)===3).length;return `<div class="mrow"><span class="chip" style="--c:var(--${m})">${SUB[m]}</span><i><b style="width:${ids.length?k/ids.length*100:0}%;background:var(--${m})"></b></i><span>${k}/${ids.length}</span></div>`}).join('')};
-const build=()=>{const m=$('#fm').value,ch=$('#fch').value,b=+$('#fbx').value;deck=C.map((c,i)=>i).filter(i=>(!m||C[i][0]===m)&&(!ch||C[i][1]===ch)&&(!b||bxOf(i)===b));pos=0;show()};
-const counts=()=>{const m=$('#fm').value;const n=[0,0,0];C.forEach((c,i)=>{if(!m||c[0]===m)n[bxOf(i)-1]++});$('#bx').innerHTML=['à revoir','en cours','maîtrisées'].map((l,i)=>`<div><b>${n[i]}</b>Boîte ${i+1} · ${l}</div>`).join('');mast()};
+const build=()=>{const m=$('#fm').value,ch=$('#fch').value,b=+$('#fbx').value;deck=C.map((c,i)=>i).filter(i=>(m?C[i][0]===m:!!SUB[C[i][0]])&&(!ch||C[i][1]===ch)&&(!b||bxOf(i)===b));pos=0;show()};
+const counts=()=>{const m=$('#fm').value;const n=[0,0,0];C.forEach((c,i)=>{if(m?c[0]===m:!!SUB[c[0]])n[bxOf(i)-1]++});$('#bx').innerHTML=['à revoir','en cours','maîtrisées'].map((l,i)=>`<div><b>${n[i]}</b>Boîte ${i+1} · ${l}</div>`).join('');mast()};
 const show=()=>{counts();if(window.tpReset)setTimeout(tpReset,0);const c=$('#card');c.classList.add('nt');c.classList.remove('show','nx');void c.offsetWidth;c.classList.remove('nt');c.classList.add('nx');if(!deck.length){$('#fmeta').textContent='';$('#fq').textContent='Aucune carte ici, bravo !';$('#fq2').textContent='';$('#fa').textContent='';$('#fpos').textContent='';return}
  if(pos>=deck.length)pos=0;const i=deck[pos];$('#fmeta').innerHTML=`${chip(C[i][0])} · ${esc(C[i][1])} · boîte ${bxOf(i)}`;$('#fq').textContent=C[i][2];$('#fq2').textContent=C[i][2];$('#fa').textContent=C[i][3];$('#fpos').textContent=`${pos+1} / ${deck.length}`};
 const grade=ok=>{if(!deck.length)return;const i=deck[pos];box[kOf(i)]=ok?Math.min(3,bxOf(i)+1):1;st('rv-box',box);pos++;show();act()};
@@ -2222,7 +2270,7 @@ mkSeg('quiz',m=>{qm=m;qmode='m';renderQ()},'G');
 
 /* ---------- niveau, programme adapté et rang ---------- */
 const qStat=m=>{let ok=0,n=0;for(const k in ST.q)if(!m||k.startsWith(m+'|')){ok+=ST.q[k][0];n+=ST.q[k][1]}return[ok,n]};
-const idsOf=m=>C.map((c,i)=>i).filter(i=>!m||C[i][0]===m);
+const idsOf=m=>C.map((c,i)=>i).filter(i=>m?C[i][0]===m:!!SUB[C[i][0]]);
 const cardM=m=>{const ids=idsOf(m);return ids.length?ids.reduce((a,i)=>a+(bxOf(i)-1)/2,0)/ids.length:0};
 const know=m=>{const[ok,n]=qStat(m),c=cardM(m);if(!n)return c*.8;const w=Math.min(.6,n/20);return c*(1-w)+(ok+1)/(n+2)*w};
 const dTo=m=>{const e=EXAMS.find(x=>x[2]===m);if(!e)return 30;const v=Math.round((new Date(e[0]+'T00:00')-today)/864e5);return v};
@@ -2892,34 +2940,75 @@ const etatRev=()=>{const ms=Object.keys(SUB).filter(m=>dTo(m)>=0&&idsOf(m).lengt
 const tous=(k,h)=>{try{const v=+localStorage.getItem(k)||0;if(Date.now()-v<h*36e5)return false;localStorage.setItem(k,String(Date.now()));return true}catch(e){return false}};
 async function majEtat(force){if(!PUSH_API||!pushOK)return;if(!force&&!tous('rv-t-etat',3))return;const sub=await abo();if(!sub)return;try{await poste('/etat',{endpoint:sub.endpoint,etat:etatRev()})}catch(e){}}
 
-/* ---------- sauvegarde ---------- */
-const CLES=['rv-box','rv-done','rv-st','rv-user','rv-set'];
-const lireSv=()=>{try{return localStorage.getItem('rv-sv')||''}catch(e){return ''}};
-const nouveauCode=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';return Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>A[x%A.length]).join('')};
-const joli=c=>c.replace(/(.{4})(?=.)/g,'$1-');
-const svSt=$('#sv-st');
-const svAff=()=>{const c=lireSv();$('#sv-make').hidden=!!c;$('#sv-now').hidden=!c;let t='';try{t=localStorage.getItem('rv-t-sv')}catch(e){}
- svSt.innerHTML=c?'Ton code : <span class="code">'+joli(c)+'</span>'+(t?'<br><span class="mute" style="font-size:14px">Dernière sauvegarde : '+new Date(+t).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})+'. Elle se fait aussi automatiquement quand tu quittes l\'app.</span>':''):'Pas encore de code sur cet appareil.'};
-async function sauver(force){const c=lireSv();if(!c||!PUSH_API)return false;if(!force&&!tous('rv-t-sv-auto',0.5))return false;const d={};CLES.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){}});
- try{await poste('/sauvegarde',{code:c,donnees:d});try{localStorage.setItem('rv-t-sv',String(Date.now()))}catch(e){}return true}catch(e){return false}}
-$('#sv-make').addEventListener('click',async()=>{try{localStorage.setItem('rv-sv',nouveauCode())}catch(e){svSt.textContent='Impossible d\'enregistrer le code sur cet appareil.';return}svSt.textContent='Création…';const ok=await sauver(true);svAff();if(!ok)svSt.insertAdjacentHTML('beforeend','<br>La première sauvegarde a échoué : réessaie avec « Sauvegarder maintenant ».')});
-$('#sv-now').addEventListener('click',async()=>{svSt.textContent='Sauvegarde…';const ok=await sauver(true);svAff();if(!ok)svSt.insertAdjacentHTML('beforeend','<br>La sauvegarde a échoué : vérifie ta connexion.')});
-$('#sv-load').addEventListener('click',async()=>{const c=$('#sv-code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==12){svSt.textContent='Le code fait 12 caractères.';return}
- svSt.textContent='Recherche…';let r;try{r=await poste('/restauration',{code:c})}catch(e){svSt.textContent=/aucune/.test(e.message)?'Aucune sauvegarde pour ce code.':'Le serveur ne répond pas.';return}
- if(!confirm('Remplacer la progression de cet appareil par celle du '+new Date(r.maj).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})+' ?')){svAff();return}
- try{CLES.forEach(k=>{const v=r.donnees&&r.donnees[k];if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)});localStorage.setItem('rv-sv',c)}catch(e){svSt.textContent='Impossible d\'écrire sur cet appareil.';return}
- location.reload()});
+/* ---------- compte, synchronisation, temps passé ---------- */
+const CLES=['rv-box','rv-done','rv-st','rv-user','rv-set','rv-fav','rv-vu','rv-cc'];
+const svCompte=()=>st('rv-prof',PROF);
+const postTxt=(chemin,txt)=>fetch(PUSH_API+chemin,{method:'POST',headers:{'Content-Type':'text/plain'},body:txt}).then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.erreur||r.status);return j}));
+let actif=Date.now();['pointerdown','keydown','scroll','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{actif=Date.now()},{passive:true,capture:true}));
+setInterval(()=>{if(PROF&&document.visibilityState==='visible'&&Date.now()-actif<120000){try{localStorage.setItem('rv-tps',String((+localStorage.getItem('rv-tps')||0)+15))}catch(e){}}},15000);
+async function synchro(force){
+ if(!PROF||!PUSH_API)return false;if(!force&&!tous('rv-t-sync',0.25))return false;
+ let tps=0;try{tps=+localStorage.getItem('rv-tps')||0}catch(e){}
+ const r=rankCalc();
+ try{
+  const j=await poste('/acces/sync',{id:PROF.id,temps:tps,score:r.tot,rang:RK[Math.min(19,Math.floor(r.tot/5))],serie:r.sr,public:PROF.public!==false,parcours:PROF.parcours});
+  try{localStorage.setItem('rv-tps',String(Math.max(0,(+localStorage.getItem('rv-tps')||0)-tps)))}catch(e){}
+  const d={};CLES.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){}});
+  await postTxt('/acces/progression?id='+encodeURIComponent(PROF.id),JSON.stringify(d));
+  try{localStorage.setItem('rv-t-sv',String(Date.now()))}catch(e){}
+  return true}catch(e){if(/désactivé/.test(e.message)){try{localStorage.removeItem('rv-prof')}catch(x){}location.reload()}return false}}
+const cpAff=()=>{if(!PROF)return;let t='';try{t=localStorage.getItem('rv-t-sv')}catch(e){}
+ $('#cp-st').innerHTML=`Connecté : <b>${esc(PROF.prenom)} ${esc(PROF.nom)}</b> · code personnel <span class="code" style="font-size:17px">${esc(PROF.id)}</span>`;
+ $('#cp-par').value=PROF.parcours;$('#cp-aut').checked=!!PROF.autres;$('#cp-aut-l').textContent='Afficher aussi les matières '+(PROF.parcours==='BP'?'Bancassurance':'Banque+');
+ $('#cp-sy').textContent=t?'Progression enregistrée sur le serveur le '+new Date(+t).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})+'. Elle se synchronise toute seule.':'Progression pas encore envoyée.'};
+$('#cp-par').addEventListener('change',async e=>{PROF.parcours=e.target.value;svCompte();await synchro(true);location.reload()});
+$('#cp-aut').addEventListener('change',e=>{PROF.autres=e.target.checked;svCompte();location.reload()});
+$('#cp-sync').addEventListener('click',async()=>{$('#cp-sy').textContent='Synchronisation…';const ok=await synchro(true);cpAff();if(!ok)$('#cp-sy').textContent='Le serveur ne répond pas : réessaie plus tard.'});
+$('#cp-out').addEventListener('click',async()=>{if(!confirm('Te déconnecter de cet appareil ? Ta progression est d\'abord envoyée sur le serveur, puis effacée de cet appareil.'))return;
+ $('#cp-sy').textContent='Envoi de ta progression…';const ok=await synchro(true);
+ if(!ok&&!confirm('L\'envoi a échoué : ta progression récente sera perdue sur cet appareil. Te déconnecter quand même ?'))return;
+ try{CLES.concat(['rv-prof','rv-tps','rv-t-sync','rv-t-sv','rv-t-etat']).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()});
 
 /* ---------- classement ---------- */
-const CL=(()=>{try{return JSON.parse(localStorage.getItem('rv-cl')||'null')||{}}catch(e){return{}}})();
-const clOn=$('#cl-on'),clPs=$('#cl-ps'),clLi=$('#cl-li'),clSt=$('#cl-st');
-const svCl=()=>{try{localStorage.setItem('rv-cl',JSON.stringify(CL))}catch(e){}};
-const affCl=l=>{clLi.innerHTML=(l||[]).slice(0,30).map((x,i)=>`<li class="${x.moi?'moi':''}"><b>${i+1}</b><span>${esc(x.pseudo)}</span><span class="mute" style="flex:none">rang ${esc(x.rang)} · ${x.score} pts${x.serie>1?' · '+x.serie+' j':''}</span></li>`).join('');clSt.textContent=(l&&l.length)?'':'Personne dans le classement pour l\'instant.'};
-async function envCl(retirer){if(!PUSH_API)return;const r=rankCalc();const b={};if(CL.id&&(CL.on||retirer))Object.assign(b,{id:CL.id,pseudo:CL.ps,score:r.tot,rang:RK[Math.min(19,Math.floor(r.tot/5))],serie:r.sr,retirer:!!retirer});
- try{affCl((await poste('/classement',b)).liste)}catch(e){clSt.textContent=/pseudo/.test(e.message)?'Choisis un pseudo d\'au moins 2 caractères.':'Classement indisponible pour le moment.'}}
-const clFill=()=>{clOn.checked=!!CL.on;clPs.value=CL.ps||'';envCl(false)};
-clOn.addEventListener('change',()=>{if(!CL.id)CL.id=nouveauCode();const ps=clPs.value.trim();if(clOn.checked&&ps.length<2){clOn.checked=false;clSt.textContent='Choisis d\'abord un pseudo (2 caractères minimum).';clPs.focus();return}CL.on=clOn.checked;CL.ps=ps;svCl();envCl(!CL.on)});
-clPs.addEventListener('change',()=>{CL.ps=clPs.value.trim();svCl();if(CL.on)envCl(false)});
+const clOn=$('#cl-on'),clLi=$('#cl-li'),clSt=$('#cl-st');
+const PN={BP:'Banque+',BA:'Bancassurance'};
+const affCl=l=>{clLi.innerHTML=(l||[]).slice(0,50).map((x,i)=>`<li class="${x.moi?'moi':''}"><b>${i+1}</b><span>${esc(x.nom)}${x.cache?' (masqué)':''}</span><span class="mute" style="flex:none">${PN[x.parcours]||''} · rang ${esc(x.rang)} · ${x.score} pts${x.serie>1?' · '+x.serie+' j':''}</span></li>`).join('');clSt.textContent=(l&&l.length)?'':'Personne dans le classement pour l\'instant.'};
+async function chCl(){if(!PUSH_API)return;try{affCl((await poste('/classement2',{id:PROF?PROF.id:''})).liste)}catch(e){clSt.textContent='Classement indisponible pour le moment.'}}
+clOn.addEventListener('change',async()=>{if(!PROF)return;PROF.public=clOn.checked;svCompte();await synchro(true);chCl()});
+
+/* ---------- écran de connexion ---------- */
+const lg=$('#login');let lgCode='',lgPar='';
+const lgMsg=t=>{$('#lg-msg').textContent=t||''};
+const lgEtape=n=>{['#lg-1','#lg-2','#lg-3'].forEach((x,i)=>$(x).hidden=i!==n-1);lgMsg('')};
+if(!PROF){lg.hidden=false;document.documentElement.classList.add('login');setTimeout(()=>{try{$('#lg-code').focus()}catch(e){}},50)}
+$('#lg-code').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lg-go').click()});
+$('#lg-go').addEventListener('click',async()=>{const c=$('#lg-code').value.trim();if(c.length<3){lgMsg('Le code fait au moins 3 caractères.');return}
+ if(!PUSH_API){lgMsg('Serveur indisponible.');return}lgMsg('');$('#lg-go').disabled=true;
+ try{const r=await poste('/acces/entrer',{code:c});
+  if(r.etat==='nouveau'){lgCode=c;lgEtape(2);$('#lg-pre').focus();return}
+  // compte existant : on récupère sa progression
+  const p=r.profil;let ecrase=true;
+  if(r.progression){let local=false;try{local=!!localStorage.getItem('rv-box')}catch(e){}
+   if(local)ecrase=confirm('Remplacer la progression de cet appareil par celle de ton compte ?');
+   if(ecrase){const d=await fetch(PUSH_API+'/acces/recuperer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:p.id})}).then(x=>x.json());
+    try{CLES.forEach(k=>{const v=d[k];if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)})}catch(e){}}}
+  st('rv-prof',{id:p.id,prenom:p.prenom,nom:p.nom,parcours:p.parcours,public:p.public,autres:false});location.reload()}
+ catch(e){lgMsg(e.message==='code inconnu'?'Code inconnu : vérifie-le, ou demande un code aux gestionnaires de l\'app.':e.message.charAt(0).toUpperCase()+e.message.slice(1)+'.')}
+ finally{$('#lg-go').disabled=false}});
+document.querySelector('.lg-par').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;lgPar=b.dataset.p;document.querySelectorAll('.lg-par button').forEach(x=>x.setAttribute('aria-checked',x===b?'true':'false'))});
+$('#lg-back').addEventListener('click',()=>lgEtape(1));
+let lgProf=null;
+$('#lg-ins').addEventListener('click',async()=>{const pre=$('#lg-pre').value.trim(),nom=$('#lg-nom').value.trim();
+ if(!pre||!nom){lgMsg('Prénom et nom sont obligatoires.');return}if(!lgPar){lgMsg('Choisis ton parcours.');return}
+ $('#lg-ins').disabled=true;
+ try{const r=await poste('/acces/inscription',{code:lgCode,prenom:pre,nom,parcours:lgPar});lgProf=r.profil;$('#lg-id').textContent=lgProf.id;lgEtape(3)}
+ catch(e){lgMsg(e.message.charAt(0).toUpperCase()+e.message.slice(1)+'.')}finally{$('#lg-ins').disabled=false}});
+$('#lg-ok').addEventListener('click',async()=>{if(!lgProf)return;const p=lgProf;
+ st('rv-prof',{id:p.id,prenom:p.prenom,nom:p.nom,parcours:p.parcours,public:true,autres:false});
+ // la progression déjà sur cet appareil part sur le compte
+ try{const d={};CLES.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){}});await postTxt('/acces/progression?id='+encodeURIComponent(p.id),JSON.stringify(d))}catch(e){}
+ location.reload()});
+$('#lg-adm').addEventListener('click',()=>{fill();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');$('#ad').open=true;setTimeout(()=>$('#ad').scrollIntoView({block:'start'}),50)});
 
 /* ---------- administration ---------- */
 const adC=$('#ad-code'),adSt=$('#ad-st'),adLi=$('#ad-li');
@@ -2935,10 +3024,34 @@ adLi.addEventListener('click',async e=>{const b=e.target.closest('[data-sup]');i
 $('#ad-notif').addEventListener('change',async e=>{const sub=await abo();if(!sub){e.target.checked=false;adSt.textContent='Active d\'abord les notifications push dans la rubrique du haut.';return}
  try{await poste('/admin/abonner',{code:adC.value.trim(),endpoint:sub.endpoint,retirer:!e.target.checked});localStorage.setItem('rv-admin-n',e.target.checked?'1':'0');adSt.textContent=e.target.checked?'Tu recevras chaque signalement en notification.':'Notifications de signalement coupées.'}catch(err){adSt.textContent='Réglage non enregistré.'}});
 
+/* ---------- administration : inscrits et codes ---------- */
+const PNo={BP:'Banque+',BA:'Bancassurance'};
+const dfr=x=>x?new Date(x).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'';
+const hmn=s=>{s=Math.round((s||0)/60);return s<60?s+' min':Math.floor(s/60)+' h '+String(s%60).padStart(2,'0')};
+let ADM=null;
+async function adAcces(){const c=adC.value.trim();if(!c){adSt.textContent='Entre le code administrateur.';return null}adSt.textContent='Chargement…';
+ try{ADM=await poste('/admin/acces',{code:c});try{localStorage.setItem('rv-admin',c)}catch(e){}return ADM}catch(e){adSt.textContent=/incorrect/.test(e.message)?'Code administrateur incorrect.':'Le serveur ne répond pas.';return null}}
+const adUsers=()=>{const U2={};(ADM.users||[]).forEach(u=>U2[u.id]=u);return U2};
+async function adInscrits(){if(!await adAcces())return;const U2=adUsers(),cs=ADM.codes;const pris=cs.filter(x=>x.id),libres=cs.filter(x=>!x.id&&!x.off);
+ adSt.textContent=`${pris.length} inscrit${pris.length>1?'s':''} · ${libres.length} code${libres.length>1?'s':''} libre${libres.length>1?'s':''} sur ${cs.length}`;
+ adLi.innerHTML=`<h4>Inscrits</h4><div class="adw"><table class="adt"><thead><tr><th>Ligne</th><th>Code</th><th>Nom</th><th>Parcours</th><th>Dernière connexion</th><th>Temps</th><th>Rang</th><th></th></tr></thead><tbody>${pris.map(x=>{const u=U2[x.id]||{};return `<tr><td class="${x.off?'off':''}">${x.ligne}</td><td class="${x.off?'off':''}"><b>${esc(x.id)}</b><br><span class="mute">${esc(x.c)}</span></td><td class="${x.off?'off':''}">${esc((u.prenom||'')+' '+(u.nom||''))}${u.public===false?'<br><span class="mute">hors classement public</span>':''}</td><td>${PNo[u.parcours]||''}</td><td>${dfr(u.derniere)}<br><span class="mute">inscrit ${dfr(u.cree)}</span></td><td>${hmn(u.temps)}</td><td>${esc(u.rang||'')} · ${u.score||0}</td><td><button type="button" data-code="${esc(x.c)}" data-off="${x.off?0:1}">${x.off?'Réactiver':'Désactiver'}</button></td></tr>`}).join('')}</tbody></table></div>
+ <h4>Codes libres à donner</h4><p class="lib">${libres.map(x=>esc(x.c)).join(' ')||'Aucun.'}</p><div class="ctl"><button type="button" id="ad-plus">Ajouter 20 codes</button></div>`}
+async function adClassement(){if(!await adAcces())return;const L=(ADM.users||[]).filter(u=>!u.off).sort((a,b)=>(b.score||0)-(a.score||0)||(b.serie||0)-(a.serie||0));
+ adSt.textContent='Classement complet, y compris les personnes masquées du classement public.';
+ adLi.innerHTML=`<ol class="cl">${L.map((u,i)=>`<li><b>${i+1}</b><span>${esc(u.prenom+' '+u.nom)}${u.public===false?' (masqué)':''}</span><span class="mute" style="flex:none">${PNo[u.parcours]||''} · rang ${esc(u.rang||'G')} · ${u.score||0} pts${u.serie>1?' · '+u.serie+' j':''}</span></li>`).join('')||'<li>Personne pour l\'instant.</li>'}</ol>`}
+async function adExport(){if(!await adAcces())return;const U2=adUsers();const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const lignes=[['Ligne','Code d\'accès','Code personnel','Prénom','Nom','Parcours','Inscription','Dernière connexion','Temps (min)','Score','Rang','Série (jours)','Classement public','Statut']].concat(ADM.codes.map(x=>{const u=x.id?U2[x.id]||{}:{};return[x.ligne,x.c,x.id||'',u.prenom||'',u.nom||'',PNo[u.parcours]||'',dfr(u.cree),dfr(u.derniere),u.temps?Math.round(u.temps/60):'',x.id?u.score||0:'',u.rang||'',u.serie||'',x.id?(u.public===false?'non':'oui'):'',x.off?'désactivé':x.id?'utilisé':'libre']}));
+ const csv='﻿'+lignes.map(l=>l.map(q).join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='acces-revisions-partiels.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+ adSt.textContent='Fichier « acces-revisions-partiels.csv » créé : il s\'ouvre dans Excel.'}
+$('#ad-acc').addEventListener('click',adInscrits);$('#ad-cl').addEventListener('click',adClassement);$('#ad-csv').addEventListener('click',adExport);
+adLi.addEventListener('click',async e=>{const b=e.target.closest('[data-code]');if(b){try{await poste('/admin/code',{code:adC.value.trim(),c:b.dataset.code,off:b.dataset.off==='1'})}catch(err){}adInscrits();return}
+ if(e.target.closest('#ad-plus')){try{await poste('/admin/codes-ajouter',{code:adC.value.trim(),n:20})}catch(err){}adInscrits()}});
+
 /* ---------- ouverture des paramètres et envois automatiques ---------- */
-$('#prm-open').addEventListener('click',()=>{svAff();clFill();thSel.value=SET.th||'auto'});
-majEtat(false);sauver(false);if(CL.on&&tous('rv-t-cl',3))envCl(false);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){sauver(false);majEtat(false)}});
+$('#prm-open').addEventListener('click',()=>{cpAff();if(PROF){clOn.checked=PROF.public!==false;chCl()}thSel.value=SET.th||'auto'});
+if(PROF){majEtat(false);synchro(false);setInterval(()=>{if(document.visibilityState==='visible')synchro(false)},15*60000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&PROF){if(tous('rv-t-sync-h',0.04))synchro(true);majEtat(false)}});
 }
 }
 </script>
