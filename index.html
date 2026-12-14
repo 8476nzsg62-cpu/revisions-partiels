@@ -2938,8 +2938,9 @@ const renderAdapt=()=>{const ms=Object.keys(SUB).filter(m=>dTo(m)>=0&&idsOf(m).l
   return `<div class="pr"><div class="prh"><b>${r+1}</b>${chip(m)}<span class="mute" style="font-size:13px">niveau ${k} %</span></div><i class="pbar"><b style="width:${k}%;background:var(--${m})"></b></i>
   <p class="mute" style="font-size:13px;margin:6px 0 8px">${d?'Partiel dans '+d+' j':'Partiel aujourd\'hui'} · quiz ${n?ok+' / '+n:'pas encore fait'} · ${b1} carte${b1>1?'s':''} en boîte 1${ch?' · chapitre le plus faible : '+esc(ch):''}</p>
   <div class="ctl"><button data-go="f" data-m="${m}" data-ch="${ch?esc(ch):''}">Cartes à revoir</button><button data-go="q" data-m="${m}">Quiz</button></div></div>`}).join('');
- const day=dk(),t=top.slice(0,2).map(m=>{const ch=weakCh(m);return[`a-${day}-${m}-1`,m,`20 min de flashcards boîte 1${ch?' : '+esc(ch):''}`]}).concat(top.slice(0,1).map(m=>[`a-${day}-${m}-2`,m,'Quiz ciblé, puis relire les explications des erreurs']));
- const tasks=t.map(([id,m,x])=>`<label class="${done[id]?'done':''}"><input type="checkbox" id="${id}" ${done[id]?'checked':''}><span>${chip(m)}${x}</span></label>`).join('');
+ const day=dk();let TD=st('rv-today');if(!TD||TD.d!==day||!Array.isArray(TD.t)){TD={d:day,t:top.slice(0,2).map(m=>{const ch=weakCh(m);return[`a-${day}-${m}-1`,m,`20 min de flashcards boîte 1${ch?' : '+ch:''}`]}).concat(top.slice(0,1).map(m=>[`a-${day}-${m}-2`,m,'Quiz ciblé, puis relire les explications des erreurs']))};st('rv-today',TD)}
+const t=TD.t.filter(x=>Array.isArray(x)&&SUB[x[1]]&&/^a-[0-9-]+-[A-Z]-[12]$/.test(x[0]));
+ const tasks=t.map(([id,m,x])=>`<label class="${done[id]?'done':''}"><input type="checkbox" id="${id}" ${done[id]?'checked':''}><span>${chip(m)}${esc(String(x))}</span></label>`).join('');
  const tl=document.querySelector('#days .day.today');
  const mine=tl?[...tl.querySelectorAll('label')].map(l=>{const x=l.querySelector('input');return `<label class="${x.checked?'done':''}"><input type="checkbox" id="h-${x.id}" ${x.checked?'checked':''}><span>${l.querySelector('span').innerHTML}</span></label>`}).join(''):'';
  const nb=(mine.match(/<label/g)||[]).length+t.length,ok=(mine.match(/ checked>/g)||[]).length+t.filter(([id])=>done[id]).length;
