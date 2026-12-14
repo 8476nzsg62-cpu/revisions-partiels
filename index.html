@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fbf6f8;--ink:#1d1d1f;--mute:#6e6e73;--blue:#d81b60;--grad:linear-gradient(135deg,#ff9f0a,#ff375f 50%,#bf5af2);--gradd:linear-gradient(135deg,#f06414,#e5245b 50%,#9b3fd6);--dusk:#8e8e93;--line:rgba(0,0,0,.08);--glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.42);--edge:rgba(255,255,255,.85);--sh:0 1px 1px rgba(0,0,0,.03),0 8px 28px rgba(120,30,70,.08);
---G:#007aff;--C:#ff9500;--E:#af52de;--A:#00a3a3;--L:#ff2d55;--F:#5856d6;--N:#2f9e44;--M:#a2845e;--S:#d4a000;--X:#8e8e93;--K:#8e8e93;--Y:#8e8e93;--Z:#8e8e93}
+--G:#007aff;--C:#ff9500;--E:#af52de;--A:#00a3a3;--L:#ff2d55;--F:#5856d6;--N:#2f9e44;--M:#a2845e;--S:#d4a000;--X:#8e8e93;--K:#8e8e93;--Y:#e8590c;--Z:#8e8e93;--R:#c2255c;--P:#0ca678;--V:#7048e8}
 .cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:26px}
 .ex-r{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px;font-size:14px;margin-top:6px;align-items:baseline}
 .ex-r span:first-child{font-weight:600}
@@ -962,7 +962,25 @@ details summary{font-weight:600}
     <tr><td>Capitalisation boursière</td><td>Cours de l'action × nombre d'actions</td></tr>
     <tr><td>Plus ou moins-value</td><td>Prix de vente − prix d'achat</td></tr>
     <tr><td>Rendement du dividende</td><td>Dividende ÷ cours de l'action × 100</td></tr>
-    <tr><td>Performance d'un indice</td><td>(VA − VD) ÷ VD × 100</td></tr></tbody></table></div></div>
+    <tr><td>Performance d'un indice</td><td>(VA − VD) ÷ VD × 100</td></tr>
+    <tr><td>Part du capital détenue</td><td>Nombre d'actions détenues ÷ nombre total d'actions × 100</td></tr></tbody></table></div>
+   <ul><li><b>Call</b> : droit d'acheter un sous-jacent. <b>Put</b> : droit de le vendre</li>
+   <li><b>Warrant</b> : produit dérivé coté en bourse qui donne un droit d'achat (call) ou de vente (put)</li></ul></div>
+  <div class="card"><h3>Les crises financières</h3>
+   <ul><li><b>Définition</b> : forte perturbation du système financier, avec une perte brutale de confiance, des difficultés de financement et une chute de la valeur des actifs. Elle touche banques, marchés, ménages, entreprises, État ou immobilier, et peut rester dans un secteur ou gagner toute l'économie</li>
+   <li><b>Formes</b> : boursière (chute du prix des actifs), bancaire (une banque en crise de liquidité), immobilière (effondrement des prix), de la dette souveraine (l'État peine à se financer, ex. OAT)</li>
+   <li><b>Causes</b>, souvent accumulées pendant des années : perte de confiance, pénurie de matières premières, guerre, choc géopolitique, dette excessive, spéculation</li>
+   <li><b>Quantitative easing</b> (assouplissement quantitatif) : politique monétaire non conventionnelle où la banque centrale achète massivement des titres financiers</li>
+   <li>Le cours cite aussi les agences de notation (Fitch), la transparence des produits financiers et, comme piste à creuser, l'école de Chicago (Milton Friedman)</li></ul>
+   <div class="tw"><table><thead><tr><th>Date</th><th>Crise</th><th>À retenir</th></tr></thead><tbody>
+    <tr><td>1637</td><td>Tulipes</td><td>Première bulle spéculative citée</td></tr>
+    <tr><td>1929</td><td>Krach de Wall Street</td><td>Jeudi noir (24 octobre), mardi noir (29 octobre). Les cours montaient plus par spéculation que par valeur réelle. Débouche sur la Grande Dépression des années 1930</td></tr>
+    <tr><td>1997</td><td>Crise asiatique</td><td>Part de Thaïlande : croissance forte financée par l'investissement et l'endettement, confiance qui se dégrade, monnaie dévaluée, contagion aux pays voisins</td></tr>
+    <tr><td>2000</td><td>Bulle internet</td><td>Entreprises survalorisées sur des anticipations de croissance ; la bulle éclate : chute des cours, ralentissement, baisse de l'investissement</td></tr>
+    <tr><td>2008</td><td>Subprimes</td><td>Crise partie des crédits immobiliers américains à risque</td></tr>
+    <tr><td>Années 2010</td><td>Dette souveraine</td><td>La Grèce est particulièrement touchée</td></tr>
+    <tr><td>2020</td><td>Covid-19</td><td>Citée dans le cours</td></tr></tbody></table></div>
+   <p class="mute" style="font-size:13px">Partiel : questions de cours et étude de cas (par exemple expliquer une crise financière).</p></div>
  </div>
  <div class="warn">Ton cours présente le MSCI World comme « les 1 249 plus grosses entreprises de l'OCDE » : l'indice couvre les pays développés, pas l'OCDE, et son nombre de valeurs change à chaque révision. Vérifie le chiffre attendu avec le prof.</div></div>
 
@@ -1218,6 +1236,252 @@ details summary{font-weight:600}
    <p class="mute" style="font-size:13px">GDC : garantie du conducteur. IDA : indemnisation directe de l'assuré. DTA : dommages tous accidents.</p></div>
  </div>
  <div class="warn">Fiche mise à jour avec la version Google Docs du 14 décembre (10 h) : indexation, vétusté et véhicule accidenté ajoutés. La gestion conventionnelle (séquence 4) n'y est pas encore détaillée. Pour le VEI, le cours écrit « coût des réparations &lt; VRADE » : c'est <b>supérieur</b> à la VRADE, sinon le véhicule est réparable. Le tableau du cours indique encore ×1,25 pour une responsabilité partagée : c'est ×1,125 (annexe de l'article A121-1 du Code des assurances). Coefficient du module : contrôle continu 30 %, partiel 70 %.</div>
+ </div>
+
+
+ <!-- ============ MACROECONOMIE ============ -->
+ <div class="fiche" data-m="Y" style="--c:var(--Y)">
+ <h3 style="margin-top:0">Chiffres et repères</h3>
+ <div class="key" data-key="Y"></div>
+ <div class="cols">
+  <div class="card"><h3>Croissance, micro et macro</h3>
+   <ul><li><b>Croissance économique</b> : hausse du PIB, la richesse créée dans l'économie (GDP en anglais). Rapportée au nombre d'habitants, elle mesure la hausse du bien-être</li>
+   <li>Phénomène récent : la richesse par pays décolle au début du XIXe siècle (vers 1820), avec l'émergence du capitalisme</li>
+   <li><b>Microéconomie</b> : comportements et décisions des agents pris un par un. <b>Macroéconomie</b> : grandeurs globales (croissance, chômage, dette publique)</li>
+   <li>« La richesse vient de l'exploitation du cerveau, pas des matières premières » : un pays sans ressources fossiles attire par des avantages fiscaux ou culturels (Monaco), et un bon score PISA traduit un fort investissement dans l'éducation</li>
+   <li><b>Hub</b> : point d'où l'on rejoint tout le reste. Roissy-Charles-de-Gaulle pour Air France, Singapour pour le marché asiatique</li>
+   <li>Les Romains connaissaient la force de la vapeur sans savoir fabriquer les joints : une idée ne devient innovation que si le savoir-faire circule</li></ul></div>
+  <div class="card"><h3>Capitalisme et créanciers</h3>
+   <ul><li><b>Capitalisme</b> = 3 éléments : un système institutionnel fondé sur la démocratie et le respect des droits ; un système de marché (liberté d'entreprendre, propriété, prix libres) ; le progrès technique, protégé par les brevets</li>
+   <li>Créer de la richesse, c'est la financer, donc créer des <b>créances</b></li>
+   <li><b>Ruiner un créancier</b> : spoliation par la force (guerre, régime politique), inflation (dévaluation), défaut de remboursement ou taxation excessive</li>
+   <li><b>Maurice Allais</b> (prix Nobel 1988), théorème du rendement social (1947) : toute économie, collectiviste ou de propriété privée, doit s'organiser sur une base décentralisée et concurrentielle</li>
+   <li>Exemples du cours : Auchan et Leroy Merlin face à l'État russe ; Frédéric Bastiat, « une subvention a toujours un payeur » ; des start-up formées en Europe qui partent se financer, et créer leur valeur, aux États-Unis</li></ul></div>
+  <div class="card"><h3>Les formes de la monnaie</h3>
+   <ul><li><b>Troc</b> : équivalent simple. <b>Monnaie</b> : équivalent général</li></ul>
+   <div class="tw"><table><thead><tr><th>Forme</th><th>Ce que c'est</th></tr></thead><tbody>
+    <tr><td>Consommable</td><td>Sel (conservation des aliments)</td></tr>
+    <tr><td>Non consommable</td><td>Colliers, bracelets, plumes, pierres géantes de l'île de Yap : montrer sa richesse</td></tr>
+    <tr><td>Métallique</td><td>Valeur liée au poids de métal précieux. Lydie, électrum, Crésus et le Pactole ; pièces frappées puis martelées</td></tr>
+    <tr><td>Fiduciaire</td><td>Billets et pièces divisionnaires. Le billet était un certificat de dépôt ; sa valeur repose sur la confiance</td></tr>
+    <tr><td>Scripturale</td><td>Passe de compte en compte, pas de main en main. Carte, chèque et virement sont des <b>instruments</b> de transfert, pas de la monnaie</td></tr></tbody></table></div>
+   <ul><li>Jusqu'en 1914, les billets français sont <b>convertibles</b> à vue en or ou en argent. En 1914, <b>cours forcé</b> : l'État garde l'or pour payer l'armement acheté au Royaume-Uni et aux États-Unis</li>
+   <li><b>Cours légal</b> : monnaie qui a cours dans un État (l'euro en France)</li></ul></div>
+  <div class="card"><h3>Fonctions et confiance</h3>
+   <ul><li><b>3 fonctions</b> : mesurer (unité de compte : DTS, ECU), échanger, épargner</li>
+   <li><b>DTS</b> : droits de tirage spéciaux. <b>ECU</b> : European Currency Unit, unité de compte européenne avant l'euro. Date à retenir : 15 août 1971, fin de la convertibilité du dollar en or</li>
+   <li>Pièce « sonnante et trébuchante » : le bon son et le bon poids (le trébuchet pèse la pièce). Sicpa fabrique les encres de sécurité des billets</li>
+   <li><b>3 confiances</b> : méthodique (l'habitude des échanges), hiérarchique (la banque centrale garantit), éthique (indépendance de la banque centrale)</li>
+   <li>Sans confiance, la monnaie ne circule plus : Liban (gouverneur de la banque centrale mis en cause). Monnaie instrumentalisée par le pouvoir : Turquie (livre turque), États-Unis (pressions de Donald Trump sur Jerome Powell, tentative de révocation de Lisa Cook, gouverneure de la Fed)</li></ul></div>
+  <div class="card"><h3>Préambule et sources</h3>
+   <ul><li>Esther Duflo et Abhijit Banerjee (Nobel 2019) : règle des « 3 i », trois facteurs qui reviennent dans les problèmes économiques. Le cours ne les détaille pas ; on les cite d'ordinaire comme idéologie, ignorance, inertie [À VÉRIFIER]</li>
+   <li>Développement économique : le rôle des institutions, et de l'art qui bouscule les barrières mentales (Art Basel Paris et Miami)</li>
+   <li>Philippe Aghion, Nobel 2025 ; universités américaines centres de recherche (MIT) contre universités françaises surtout tournées vers l'enseignement</li>
+   <li>Sources conseillées : Ecorama (podcast), Telos, The Conversation, PIIE, Project Syndicate, Le Grand Continent</li></ul></div>
+ </div>
+ <div class="warn">Ton cours donne à la macroéconomie la définition de la microéconomie (« comportements individuels des agents ») : la macro raisonne sur les grandeurs globales. Le DTS est l'unité de compte du <b>FMI</b>, pas de l'ONU ni de la Banque mondiale. Le conseil des gouverneurs de la Fed compte <b>7</b> membres, pas 8. Partiel : vendredi 15 janvier à 13 h.</div>
+ </div>
+
+ <!-- ============ FONDAMENTAUX BANQUE ET ASSURANCE (Bancassurance) ============ -->
+ <div class="fiche" data-m="B1" style="--c:var(--B1)">
+ <h3 style="margin-top:0">Chiffres et repères</h3>
+ <div class="key" data-key="B1"></div>
+ <div class="cols">
+  <div class="card"><h3>Les types de banques</h3>
+   <ul><li><b>Banque de détail</b> (réseau d'agences) : Crédit Agricole ≈ 25 M de clients, Banque postale 18 M, BNP 7,7 M, Société générale</li>
+   <li><b>Banque d'investissement</b> : grandes entreprises, accompagnement des levées de fonds</li>
+   <li><b>Banque privée</b> : ticket d'entrée élevé en patrimoine</li>
+   <li><b>Banques en ligne et néobanques</b> : Boursorama ≈ 9 M de clients, Revolut (agrément bancaire en 2026 selon le cours), Trade Republic, N26</li></ul></div>
+  <div class="card"><h3>Bilan et résultat d'une banque</h3>
+   <div class="tw"><table><thead><tr><th>Actif : ce que la banque a</th><th>Passif : ce qu'elle doit</th></tr></thead><tbody>
+    <tr><td>Créances sur les clients (crédits accordés)</td><td>Dépôts des clients</td></tr>
+    <tr><td>Titres financiers, trésorerie</td><td>Capital social, comptes courants d'associés</td></tr>
+    <tr><td>Immobilisations (immobilier)</td><td>Réserves, report à nouveau, résultat net = fonds propres</td></tr></tbody></table></div>
+   <ul><li><b>Fonds propres</b> : ressources apportées par les actionnaires et bénéfices non distribués, base de la solidité de la banque</li>
+   <li><b>PNB</b> (produit net bancaire) = l'équivalent du chiffre d'affaires : <b>MNI</b> (marge nette d'intérêt, écart entre ce que rapportent les crédits et ce que coûtent les ressources) + commissions et frais + revenus financiers</li>
+   <li><b>Charges</b> : exploitation (informatique, personnel, locaux), coût du refinancement, provisions pour pertes, dotations aux amortissements. Au bout : le <b>résultat net</b></li>
+   <li>Réserves obligatoires : 1 % des dépôts déposés à la BCE</li></ul></div>
+  <div class="card"><h3>Les soldes intermédiaires de gestion</h3>
+   <div class="tw"><table><thead><tr><th>Solde</th><th>Formule</th><th>Ce qu'il dit</th></tr></thead><tbody>
+    <tr><td>VA</td><td>Marge commerciale + production − consommations venant de tiers</td><td>Richesse créée</td></tr>
+    <tr><td>EBE</td><td>VA + subventions d'exploitation − impôts et taxes − charges de personnel</td><td>Cash dégagé par l'exploitation</td></tr>
+    <tr><td>REX</td><td>EBE ± autres produits et charges de gestion + reprises − dotations</td><td>Rentabilité de l'activité courante</td></tr>
+    <tr><td>RCAI</td><td>REX + produits financiers − charges financières</td><td>Poids de la dette</td></tr></tbody></table></div></div>
+  <div class="card"><h3>Régulation et risques</h3>
+   <ul><li><b>Autorités</b> : Banque de France, AMF (marchés), ACPR (contrôle prudentiel et résolution), FGDR (dépôts garantis à <b>100 000 € par client et par banque</b>), BCE</li>
+   <li><b>Union bancaire</b> : MSU (surveillance unique), MRU (résolution unique), EDIS (garantie européenne des dépôts, encore en projet)</li>
+   <li><b>Bâle II, Bâle III</b> : exiger assez de fonds propres pour couvrir les risques, dont celui de liquidité</li>
+   <li><b>6 risques</b> : liquidité, systémique, image, contrepartie ou crédit (non-paiement), marché, opérationnel</li>
+   <li>Profil de risque de l'investisseur : <b>questionnaire MIF</b>. Action = part d'entreprise ; obligation = morceau de dette. Récession = recul de l'activité</li>
+   <li>Covid 2020 : prêt garanti par l'État (PGE) et chômage partiel</li></ul></div>
+  <div class="card"><h3>Les fondamentaux de l'assurance</h3>
+   <ul><li>Garantie <b>catastrophe naturelle</b> obligatoire dans les contrats dommages ; dans le Nord, le plus gros risque est la sécheresse</li>
+   <li>Responsabilité : RC, décennale (immobilier)</li>
+   <li><b>Prévoyance</b> : couverture personnelle (décès, PTIA, ITT, IPT), homme clé (protège l'entreprise contre la perte d'un dirigeant ou d'un poste stratégique), associé ; GAV ; assurance emprunteur ; santé (complémentaire, vérifier le conventionnement)</li>
+   <li><b>Dommages / personnes</b>. <b>Indemnitaire</b> : on rembourse le préjudice réel, sans enrichir l'assuré. <b>Forfaitaire</b> : montant fixé au contrat (assurances de personnes)</li>
+   <li><b>Réassurance</b> : l'assureur partage ses risques avec d'autres, sans que le client le sache. Proportionnelle ou non proportionnelle (le réassureur ne paie qu'au-delà d'un seuil ; le plafond s'appelle la portée)</li>
+   <li><b>Solvabilité II</b> : niveau minimal de fonds propres des assureurs. <b>DDA</b> : directive sur la distribution d'assurance</li>
+   <li>Supports en UC : SCPI, ETF, produits structurés, private equity, fonds obligataires</li></ul></div>
+  <div class="card"><h3>Assurance vie et PER</h3>
+   <div class="tw"><table><thead><tr><th></th><th>Assurance vie</th><th>PER</th></tr></thead><tbody>
+    <tr><td>Sortie</td><td>Libre ; fiscalité avantageuse après 8 ans</td><td>À la retraite, ou déblocage anticipé : achat de la résidence principale, décès du conjoint, invalidité 2e ou 3e catégorie (titulaire, conjoint, enfant), surendettement, fin de droits au chômage, liquidation judiciaire</td></tr>
+    <tr><td>Fiscalité des gains</td><td>Après 8 ans : abattement 4 600 € (seul) ou 9 200 € (couple), puis 7,5 % (12,8 % au-delà de 150 000 € de primes) + prélèvements sociaux</td><td>Versements déduits à l'entrée, donc capital imposé à l'IR à la sortie ; plus-values au PFU</td></tr>
+    <tr><td>Gestion</td><td colspan="2">Libre (le client décide), pilotée ou conseillée, sous mandat (la banque décide, ≈ 0,75 %). Arbitrages et versements : frais de 0 à 3,75 %. Versements réguliers pour lisser le prix d'achat. Rachat partiel, total ou programmé</td></tr></tbody></table></div>
+   <ul><li>Cas du cours, rachat de 15 000 € chacun : monsieur (contrat de 2002, 112 000 € dont 42 000 € de gains, soit 37,5 %) sort 5 625 € de gains couverts par l'abattement ; il ne paie que 17,2 % de PS, soit 967,50 €. Madame (contrat de 2019, 2 500 € de gains sur 17 500 €, soit 14,3 %) sort ≈ 2 143 € de gains taxés 11 % + 17,2 % ≈ 605 €</li></ul></div>
+  <div class="card"><h3>Transmettre son patrimoine</h3>
+   <div class="tw"><table><thead><tr><th>Lien</th><th>Abattement</th></tr></thead><tbody>
+    <tr><td>Conjoint marié ou partenaire de PACS</td><td>Exonéré de droits de succession</td></tr>
+    <tr><td>Parent / enfant</td><td>100 000 € (renouvelable tous les 15 ans)</td></tr>
+    <tr><td>Frère, sœur</td><td>15 932 €</td></tr>
+    <tr><td>Neveu, nièce</td><td>7 967 €</td></tr>
+    <tr><td>Héritier handicapé</td><td>159 325 € en plus</td></tr>
+    <tr><td>Concubin</td><td>1 594 €, puis 60 %</td></tr></tbody></table></div>
+   <ul><li>Don familial de sommes d'argent (« Sarkozy ») ; dons pour l'achat d'une résidence principale : 100 000 € par donateur, 300 000 € au plus par bénéficiaire</li>
+   <li><b>Démembrement</b> : l'usufruitier a l'usage et les fruits (habiter, louer, toucher les loyers) ; le nu-propriétaire a les murs. Valeur selon l'âge de l'usufruitier : 90 % d'usufruit avant 21 ans, puis − 10 points par tranche de 10 ans</li>
+   <li><b>Assurance vie au décès</b> : primes versées avant 70 ans, 152 500 € par bénéficiaire ; après 70 ans, 30 500 € pour tous les bénéficiaires, les gains étant exonérés. Même logique pour le PER selon l'âge au décès</li>
+   <li><b>Résidence principale</b> : décote de 20 % dans la succession</li>
+   <li>Cas Adrien (72 ans, 2 enfants) : les bonnes questions avant de calculer. Quand le bien a-t-il été démembré ? Y habite-t-il ? Quand a-t-il versé sur ses contrats ? Quelle part d'intérêts dans le PER ? Une donation de moins de 15 ans se réintègre</li></ul></div>
+ </div>
+ <div class="warn">Points à corriger dans le cours : le tableau range les <b>dépôts</b> à l'actif, ils sont au <b>passif</b> (dette envers les clients). Le partenaire de <b>PACS</b> est exonéré de droits de succession comme le conjoint marié (il faut un testament, il n'est pas héritier légal) : les 60 % concernent le concubin. L'IS à 15 % s'applique jusqu'à 42 500 € de <b>bénéfice</b>, pas de chiffre d'affaires. La BCE ne « décide » pas l'inflation : elle vise 2 % et fixe les taux directeurs. Le délai de rétractation n'est pas de 14 jours pour tous les contrats (30 jours en assurance vie). Le don « Sarkozy » de 130 000 €, le ticket de la banque privée (« 1 000 milliards ») et les taux cités (2,5 %, 5 %) sont à vérifier [À VÉRIFIER]. Prélèvements sociaux : les cas pratiques retiennent 17,2 %, le tableau 18,6 % ; vérifie le taux attendu pour chaque produit [À VÉRIFIER]. À l'examen : Bâle II et III, bilan d'une banque, assurance de dommages ou de personnes, indemnitaire ou forfaitaire, fiscalité de la transmission (« il décède, que paie-t-on, qu'aurait-il dû faire ? »).</div>
+ </div>
+
+ <!-- ============ RELATION CLIENT (Bancassurance) ============ -->
+ <div class="fiche" data-m="R" style="--c:var(--R)">
+ <h3 style="margin-top:0">Chiffres et repères</h3>
+ <div class="key" data-key="R"></div>
+ <div class="cols">
+  <div class="card"><h3>Profils de clients et de vendeurs</h3>
+   <div class="tw"><table><thead><tr><th>Client</th><th>Intérêt pour l'achat</th><th>Intérêt pour le vendeur</th></tr></thead><tbody>
+    <tr><td>Averti</td><td>++</td><td>++</td></tr>
+    <tr><td>À l'écoute</td><td>−−</td><td>++</td></tr>
+    <tr><td>Sur la défensive</td><td>++</td><td>−−</td></tr>
+    <tr><td>Indifférent</td><td>−−</td><td>−−</td></tr></tbody></table></div>
+   <div class="tw"><table><thead><tr><th>Vendeur</th><th>Intérêt pour ses ventes</th><th>Intérêt pour le client</th></tr></thead><tbody>
+    <tr><td>Idéal</td><td>++</td><td>++</td></tr>
+    <tr><td>Philanthrope</td><td>−−</td><td>++</td></tr>
+    <tr><td>Agressif (« requin »)</td><td>++</td><td>−−</td></tr>
+    <tr><td>Indifférent</td><td>−−</td><td>−−</td></tr></tbody></table></div></div>
+  <div class="card"><h3>L'entretien en 4 phases</h3>
+   <div class="flow"><span>Accueil</span><em>→</em><span>Découverte des besoins (CCF 1)</span><em>→</em><span>Proposition commerciale</span><em>→</em><span>Conclusion (CCF 2)</span></div>
+   <ul><li><b>Avant</b> : mail pour demander les documents, étudier le dossier. Un RDV <b>provoqué</b> rapporte plus qu'un RDV subi</li>
+   <li><b>Accueil</b> : bureau rangé, documents prêts, regard, nommer le client, se présenter avec sa fonction et le rassurer sur ses compétences, rappeler l'historique de la relation</li>
+   <li>Rappeler le motif du RDV avec une <b>accroche</b>, vérifier la conformité du dossier (CNI, adresse, moyen de contact préféré), annoncer le plan, vérifier la disponibilité et préciser la durée</li></ul></div>
+  <div class="card"><h3>La découverte</h3>
+   <ul><li>Questions <b>ouvertes</b>, <b>écoute active</b>, rebondir sur les réponses, encadrer la question (« J'ai besoin de connaître votre situation personnelle : parlez-moi de vous »)</li>
+   <li><b>PAN</b> : prêt à noter. <b>FOPA</b> : questions de Faits, d'Opinion, de Projection, d'Action (« Quelle est votre situation ? Qu'en pensez-vous ? »)</li>
+   <li>Faire émerger les motivations d'achat ; finir par « Y a-t-il un autre sujet à aborder ? »</li></ul>
+   <div class="tw"><table><thead><tr><th>Thème</th><th>À collecter</th><th>Produits liés</th></tr></thead><tbody>
+    <tr><td>Famille</td><td>Situation matrimoniale, contrat de mariage, banque du conjoint, enfants et leurs projets, loisirs</td><td>Compte joint, livret jeune, LDD, LEP, PEA, prévoyance, GAV, assurance scolaire, prêt étudiant</td></tr>
+    <tr><td>Profession</td><td>Métier, secteur, contrat, ancienneté, revenus, responsabilités, évolution, CSP (et convention collective)</td><td>Protection juridique, PER, assurance vie, compte pro, mutuelle, prévoyance. Un compte pro rapporte ≈ 7 fois plus qu'un compte perso</td></tr>
+    <tr><td>Patrimoine</td><td>Résidence principale, locatif, démembrement, VMP (valeurs mobilières de placement), comptes et crédits ailleurs, biens somptuaires (bateau, avion, objets de valeur)</td><td>MRH, SCPI, rapatriement de comptes, rachat de crédits</td></tr></tbody></table></div>
+   <ul><li>Calculs utiles : taux d'effort, capacité d'endettement, reste à vivre (RAV), capacité d'épargne. Projet immobilier : compromis signé ? durée ? date des fonds ? crédits en cours ?</li></ul></div>
+  <div class="card"><h3>Proposer et argumenter</h3>
+   <ul><li>Annoncer le plan : le sujet principal d'abord, les autres projets si le temps le permet</li>
+   <li>Tester le niveau de connaissance du client (« Connaissez-vous ce type de produit ? »)</li>
+   <li>Partir de sa motivation (« Vous m'avez dit que… ») puis la méthode <b>CAP</b> : <b>C</b>aractéristique du produit → <b>A</b>vantage pour le client (« cela vous permet de… ») → <b>P</b>reuve (comparatif, document officiel, témoignage)</li>
+   <li>Préparer 2 formulations d'argument adaptées au client</li></ul></div>
+  <div class="card"><h3>Traiter les objections</h3>
+   <ul><li><b>Questionner</b> : vérifier que la proposition est la bonne, trouver des arguments, comprendre les motivations</li>
+   <li><b>Accord de principe</b> : « Vous faites bien d'en parler » ; le client a toujours raison, même quand il a tort</li>
+   <li><b>Contre-argumenter</b> : objection fondée, on minimise et on oppose un avantage plus important ; objection infondée, on valorise le client et on réexplique</li></ul></div>
+  <div class="card"><h3>Conclure et annoncer le prix</h3>
+   <ul><li><b>Ne jamais annoncer le prix seul</b>, et le donner quand le client le demande</li>
+   <li><b>Addition</b> (obligatoire) : « en plus, vous bénéficiez de… ». <b>Soustraction</b> : « si vous signez avant telle date… ». <b>Multiplication</b> : multiplier les avantages dans le temps pour justifier un prix plus élevé. <b>Division</b> : ramener le prix à l'usage ou au mois</li>
+   <li>Relire les informations notées par thème, fixer le prochain RDV</li>
+   <li>Exam : jeu de rôle noté sur une grille de 19 critères (0 à 3), de « saluer et identifier le client » au traitement des objections. Préparer un profil client avec 3 ou 4 informations cachées</li></ul></div>
+ </div>
+ <div class="warn">LEP : le cours donne un plafond de revenu fiscal de référence de 22 000 € par an ; ce plafond est revalorisé chaque année, vérifie le montant en vigueur [À VÉRIFIER]. « Décider à la place du client » : à l'oral, présente-le comme une recommandation ferme, le client reste décideur (devoir de conseil).</div>
+ </div>
+
+ <!-- ============ APPROCHE PATRIMONIALE (Bancassurance) ============ -->
+ <div class="fiche" data-m="P" style="--c:var(--P)">
+ <h3 style="margin-top:0">Chiffres et repères</h3>
+ <div class="key" data-key="P"></div>
+ <div class="cols">
+  <div class="card"><h3>Le patrimoine</h3>
+   <ul><li><b>Patrimoine</b> = biens − dettes. Biens <b>mobiliers</b> (placements) et <b>immobiliers</b> (maisons, terrains, pierre-papier) ; dettes = encours de crédits</li>
+   <li><b>Revenu disponible</b> = revenus − impôts. <b>Reste à vivre</b> = revenus nets − charges fixes : ce qui reste chaque mois pour manger, se déplacer, l'énergie et les loisirs</li>
+   <li>Reste à vivre exigé par les banques : souvent 700 à 1 000 € pour un célibataire, 1 200 à 1 500 € pour un couple, + 300 à 500 € par enfant, même si le taux de 35 % est respecté</li>
+   <li><b>Taux d'endettement</b> = charges de crédit ÷ revenus × 100</li>
+   <li><b>Délégation</b> : montant jusqu'auquel l'agence valide un dossier sans passer par le siège</li></ul></div>
+  <div class="card"><h3>Indivision ou démembrement</h3>
+   <div class="tw"><table><thead><tr><th></th><th>Indivision</th><th>Démembrement</th></tr></thead><tbody>
+    <tr><td>Partage</td><td>Horizontal : chacun a un pourcentage du bien, avec les mêmes droits</td><td>Vertical : usufruit (habiter, louer, percevoir les loyers) et nue-propriété (les murs)</td></tr>
+    <tr><td>Avantage</td><td>Se met en place seule (héritage, achat à deux)</td><td>Stable : personne ne peut forcer la vente seul. Au décès de l'usufruitier, le nu-propriétaire récupère la pleine propriété sans droits supplémentaires</td></tr>
+    <tr><td>Inconvénient</td><td>Gestion lourde ; un indivisaire peut exiger la vente ou le partage à tout moment</td><td>Droits séparés entre deux personnes</td></tr></tbody></table></div></div>
+  <div class="card"><h3>La méthode d'examen</h3>
+   <ul><li><b>1. Diagnostic</b> : situation familiale, professionnelle, fiscale, enfants, tempérament du client (ex. « allergique à la bourse »), bilan patrimonial</li>
+   <li><b>2. Analyse</b> : a) objectifs ; b) contraintes, en positif et négatif ; c) masses patrimoniales (immobilier, bourse et fonds, assurance vie, liquidités) en % de l'actif total</li>
+   <li><b>3. Stratégie</b>, avec 2 ou 3 rebonds commerciaux</li>
+   <li>Attention à la part de l'endettement par rapport à ce que le client possède</li></ul>
+   <div class="tw"><table><thead><tr><th>Objectif</th><th>Pistes</th></tr></thead><tbody>
+    <tr><td>Constituer</td><td>Épargne (monétaire, fiscale, financière) ; locatif (SCI, réel, micro-foncier, programmes, démembrement, déficit foncier) ; revenus complémentaires</td></tr>
+    <tr><td>Développer</td><td>Diversifier, préparer la retraite, revenus passifs (rente, invalidité), protéger le conjoint, études des enfants, réduire la pression fiscale</td></tr>
+    <tr><td>Transmettre</td><td>Sécuriser la transmission, donner en gardant la main (réserve d'usufruit), donations, réduction fiscale</td></tr></tbody></table></div></div>
+  <div class="card"><h3>Cas Isabelle et Bertrand</h3>
+   <ul><li>Isabelle, 42 ans, déléguée médicale ; Bertrand, 44 ans, ingénieur qualité ; deux filles de 11 et 8 ans. Projet : un 2 pièces de 90 000 € près d'une faculté à Lille, loué 6 600 €/an, nouvelle mensualité de 550 €</li>
+   <li>Revenus : 4 666 + 350 + 385 = <b>5 401 €/mois</b>. Crédits : (16 000 + 3 400 + 6 600) ÷ 12 = <b>2 166 €</b>. Endettement : 2 166 ÷ 5 401 = <b>40,10 %</b>, au-dessus de 35 %</li>
+   <li>Solution 1 : solder avec l'épargne le prêt CEL (233 €) et le crédit travaux (≈ 283 €) : 1 650 € ÷ 5 401 = <b>30,5 %</b></li>
+   <li>Solution 2 : rachat partiel, 16 000 + 3 400 + 270 × 12 = 22 640 €/an, soit 1 886 €/mois : <b>34,9 %</b></li>
+   <li>Capacité d'épargne : 996 €/mois. Masses sur 555 374 € d'actif : immobilier 370 000 € (66,6 %), assurance vie 102 300 € (18,4 %), bourse et fonds 45 582 € (8,2 %), liquidités 37 492 € (6,75 %)</li></ul></div>
+  <div class="card"><h3>Dispositifs à connaître</h3>
+   <ul><li><b>Malraux</b> : restaurer un immeuble ancien en secteur protégé. Réduction d'impôt sur les travaux (hors foncier), plafonnés à 400 000 € sur 4 ans : <b>30 %</b> en site patrimonial remarquable avec plan de sauvegarde (jusqu'à 120 000 €), <b>22 %</b> en zone de protection du patrimoine (jusqu'à 88 000 €). Hors plafonnement global des niches de 10 000 €. Contrepartie : louer nu en résidence principale <b>9 ans</b>, sans plafond de loyer ni de ressources</li>
+   <li><b>Pierre-papier</b> : investir dans l'immobilier sans acheter de logement, via des parts de SCPI ou d'OPCI</li>
+   <li><b>Micro-foncier</b> : loyers jusqu'à 15 000 €/an, abattement de 30 %. <b>Réel</b> : travaux déductibles sur facture</li>
+   <li>PEL (pour acheter), CEL (pour des travaux). Livret A : plafonné et défiscalisé ; livret B : fiscalisé. FIP : fonds d'investissement de proximité</li></ul></div>
+ </div>
+ <div class="warn">Partiel de 1 h 30 en avril. Dans le cours, le calcul est écrit « 5 401 ÷ 2 166 » : c'est l'inverse, crédits ÷ revenus. Le plafond de dépôt du PEL est de 61 200 € (le cours écrit 91 000 € ; 92 000 € est le prêt maximal). Le Malraux à 30 % vise les sites patrimoniaux remarquables couverts par un plan de sauvegarde ; vérifie la formulation attendue [À VÉRIFIER].</div>
+ </div>
+
+ <!-- ============ FISCALITE DES REVENUS (Bancassurance) ============ -->
+ <div class="fiche" data-m="V" style="--c:var(--V)">
+ <h3 style="margin-top:0">Chiffres et repères</h3>
+ <div class="key" data-key="V"></div>
+ <div class="cols">
+  <div class="card"><h3>La méthode en 4 temps</h3>
+   <div class="flow"><span>Découvrir (avis d'impôt : parts, revenu imposable, TMI, RFR)</span><em>→</em><span>Comprendre (catégorie de chaque revenu)</span><em>→</em><span>Calculer (PFU ou barème, micro ou réel)</span><em>→</em><span>Conseiller (recommandation chiffrée)</span></div>
+   <ul><li><b>Règle d'or</b> : on choisit un placement pour l'objectif du client (horizon, liquidité, risque) ; la fiscalité vient ensuite l'optimiser</li>
+   <li>Programme : foyer fiscal et IR ; revenus et plus-values de l'épargne financière ; revenus locatifs ; examen intermédiaire (45 min) et plus-values immobilières ; IFI et bilan fiscal client</li></ul>
+   <div class="tw"><table><thead><tr><th>Revenu</th><th>Catégorie</th></tr></thead><tbody>
+    <tr><td>Studio loué nu</td><td>Revenus fonciers</td></tr>
+    <tr><td>Studio loué meublé</td><td>BIC</td></tr>
+    <tr><td>Honoraires d'un kiné</td><td>BNC</td></tr>
+    <tr><td>Dividendes</td><td>Revenus de capitaux mobiliers (RCM)</td></tr>
+    <tr><td>Pension de retraite</td><td>Pensions et retraites</td></tr>
+    <tr><td>Vente d'une résidence secondaire</td><td>Plus-value immobilière</td></tr>
+    <tr><td>Vente de vin par l'exploitant</td><td>BA (bénéfices agricoles)</td></tr></tbody></table></div></div>
+  <div class="card"><h3>Calculer l'impôt</h3>
+   <ul><li><b>Parts</b> : 1 par adulte, + 0,5 pour chacun des 2 premiers enfants, + 1 à partir du 3e</li>
+   <li>Revenu ÷ parts = quotient familial. Tranche à 11 % : IR = R × 0,11 − 1 276 × N (N = parts ; seuil 11 600 €). Tranche à 30 % : IR = R × 0,30 − 6 896,01 × N</li>
+   <li><b>Plafond du quotient familial</b> : 1 807 € par demi-part au-delà de 2 parts</li>
+   <li><b>Décote</b> : seul, 897 € − 45,25 % × IR brut (jusqu'à 1 982 € d'impôt) ; couple, 1 483 € − 45,25 % × IR brut (jusqu'à 3 277 €)</li>
+   <li><b>TMI</b> : taux de la tranche atteinte. <b>Taux moyen</b> : IR ÷ revenu imposable. Couple, 2 enfants, 72 000 € de salaires : 64 800 € après 10 %, IR 3 300 €, TMI 11 %, taux moyen 5,1 %. 5 000 € de hausse : + 495 € d'impôt</li></ul>
+   <div class="tw"><table><thead><tr><th>Mécanisme</th><th>Agit sur</th><th>Si pas d'impôt</th></tr></thead><tbody>
+    <tr><td>Déduction</td><td>Le revenu, avant calcul</td><td>Aucun gain</td></tr>
+    <tr><td>Réduction d'impôt</td><td>L'impôt calculé (dons, Pinel, Denormandie, scolarité)</td><td>Perdue</td></tr>
+    <tr><td>Crédit d'impôt</td><td>L'impôt calculé (emploi à domicile, garde d'enfant de moins de 6 ans, borne de recharge)</td><td>Remboursé</td></tr></tbody></table></div></div>
+  <div class="card"><h3>Frais réels ou 10 %</h3>
+   <ul><li>Déduction forfaitaire de <b>10 %</b> sur les salaires, plafonnée à 14 555 €</li>
+   <li>Frais réels : barème kilométrique, aller-retour compris. 5 CV entre 5 001 et 20 000 km : d × 0,357 + 1 395</li>
+   <li>Cas : 32 000 € de salaire, 28 km × 2 × 210 jours = 11 760 km → 11 760 × 0,357 + 1 395 = 5 593,32 € + 300 € de péages = <b>5 893,32 €</b>, contre 3 200 € au forfait. 2 693 € de plus déduits à 11 % : ≈ <b>296 €</b> d'impôt en moins (avant décote)</li></ul></div>
+  <div class="card"><h3>Placements financiers</h3>
+   <ul><li><b>PFU</b> : 12,8 % d'IR + prélèvements sociaux. <b>Barème</b> sur option : dividendes avec abattement de 40 %, soit un taux effectif de TMI × 60 % (6,6 % à TMI 11 %). L'option vaut pour tous les revenus de l'année : toujours faire le calcul global</li>
+   <li>Le PER est surtout intéressant à partir d'une TMI de 30 %</li>
+   <li><b>Rachat d'assurance vie</b> : gains = montant racheté × (valeur du contrat − primes versées) ÷ valeur du contrat. 20 000 × (80 000 − 60 000) ÷ 80 000 = 5 000 € ; × 24,7 % (7,5 % + 17,2 %) = 1 235 €</li>
+   <li>Cas Mme Leroy (veuve, 1 part) : pension 22 000 €, dividendes 4 000 €, intérêts 1 000 €, plus-value 3 000 €, moins-value reportée 1 000 €. PFU : 7 000 € × 12,8 % = 896 € + IR de la pension 765 € (après décote) = 1 661 €. Barème : 22 000 + 2 400 + 1 000 + 2 000 = 27 400 € → 1 738 € − décote 111 € = 1 627 €. Le barème l'emporte de peu</li></ul></div>
+  <div class="card"><h3>Revenus locatifs</h3>
+   <ul><li>Bail nu : 3 ans renouvelable. Bail meublé : 1 an renouvelable</li>
+   <li><b>Micro-foncier</b> : abattement de 30 % sur les loyers. <b>Réel</b> : intérêts, taxe foncière, assurance, travaux et 20 € de frais de gestion déduits</li>
+   <li>Cas M. Dubois, TMI 30 %, 12 000 € de loyers. Micro : 8 400 € imposables → 2 520 € d'IR + 1 444,80 € de PS = <b>3 964,80 €</b>. Réel : 12 000 − 3 000 − 1 200 − 300 − 6 000 − 20 = 1 480 € → 444 + 254,56 = <b>698,56 €</b></li>
+   <li><b>Meublé au réel</b> : l'amortissement ne peut pas créer de déficit ; la part non utilisée (3 500 € dans le cas) se reporte sur les années suivantes. Résultat déclaré : 0</li></ul></div>
+  <div class="card"><h3>Plus-value immobilière et IFI</h3>
+   <ul><li>Prix de cession = prix de vente − frais (agence). Prix d'acquisition majoré de 7,5 % de frais d'acquisition et de 15 % de travaux forfaitaires (bien détenu depuis plus de 5 ans)</li>
+   <li>Abattement pour durée de détention, de la 6e à la 21e année : <b>6 %/an</b> pour l'IR, <b>1,65 %/an</b> pour les PS. IR 19 %, PS 17,2 %</li>
+   <li>Cas Mme Garnier : achat 200 000 € (mars 2012), vente 320 000 € (octobre 2026), 10 000 € d'agence. Cession 310 000 €, acquisition 245 000 €, plus-value 65 000 €. 14 ans : abattements 54 % (IR) et 14,85 % (PS). IR 29 900 × 19 % = 5 681 € ; PS 55 347,50 × 17,2 % = 9 519,77 € ; total ≈ <b>15 200 €</b></li>
+   <li>Vendre après mars 2027 (15 ans) : 6 % et 1,65 % de plus, soit ≈ <b>925 €</b> d'économie</li>
+   <li><b>IFI</b> : barème progressif, abattement de 30 % sur la résidence principale</li></ul></div>
+ </div>
+ <div class="warn">Points à corriger dans le cours : un couple marié avec <b>3 enfants a 4 parts</b> (2 + 0,5 + 0,5 + 1), pas 3,5. Le seuil de décote de <b>3 277 €</b> est celui d'un <b>couple</b> ; seul, c'est 1 982 €. Pour des dividendes à TMI 11 %, le barème (6,6 %) <b>bat</b> le PFU (12,8 %), contrairement à ce qui est écrit, mais l'option s'applique à tous les revenus de capitaux : calcul global obligatoire. Frais réels : 11 760 × 0,357 + 1 395 = 5 593,32 € (et non 5 993,32 €). Prix de cession = prix de <b>vente</b> − frais. Prélèvements sociaux : les cas retiennent 17,2 %, d'autres passages 18,6 % (flat tax 31,4 %) ; vérifie le taux à appliquer selon le revenu [À VÉRIFIER].</div>
  </div>
 
 </div></section>
@@ -1494,7 +1758,7 @@ const ST=(()=>{const o=st('rv-st')||{};o.q=o.q||{};o.d=o.d||{};return o})();
 const dk=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 let rankUpd=null;
 const act=()=>{const k=dk();ST.d[k]=(ST.d[k]||0)+1;st('rv-st',ST);if(rankUpd)rankUpd()};
-const SUB={G:'Gestion des risques',C:'Crédit immobilier',E:'Entrepreneuriat',A:'Entreprise d\'assurance',L:'Culture générale',F:'Système financier',N:'Analyse financière',M:'Assurance auto et MRH',S:'Gestion des sinistres'};
+const SUB={G:'Gestion des risques',C:'Crédit immobilier',E:'Entrepreneuriat',A:'Entreprise d\'assurance',L:'Culture générale',F:'Système financier',N:'Analyse financière',M:'Assurance auto et MRH',S:'Gestion des sinistres',Y:'Macroéconomie',B1:'Fondamentaux banque et assurance',R:'Relation client',P:'Approche patrimoniale',V:'Fiscalité des revenus'};
 const LAB={...SUB,X:'À venir : marketing / macro / fondamentaux',K:'Marketing bancaire',Y:'Macroéconomie',Z:'Fondamentaux économiques et assurantiels'};
 const chip=m=>`<span class="chip" style="--c:var(--${m})">${LAB[m]}</span>`;
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1605,8 +1869,8 @@ const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.g
 const done=st('rv-done')||{};
 /* ---------- parcours (Banque+ / Bancassurance) ---------- */
 const PARCOURS={BP:'Banque+',BA:'Bancassurance'};
-const PROPRES={BP:['E','A','N','K'],BA:['B1','B2','B3','B4']};
-Object.assign(LAB,{B1:'Fondamentaux bancaires et assurance',B2:'Bancassurance (à confirmer)',B3:'Bancassurance (à confirmer)',B4:'Bancassurance (à confirmer)'});
+const PROPRES={BP:['E','A','N','K'],BA:['B1','B2','B3','B4','R','P','V']};
+Object.assign(LAB,{B1:'Fondamentaux banque et assurance',B2:'Bancassurance (à confirmer)',B3:'Bancassurance (à confirmer)',B4:'Bancassurance (à confirmer)'});
 ['B1','B2','B3','B4'].forEach((k,i)=>document.documentElement.style.setProperty('--'+k,['#0a84ff','#5e5ce6','#30b0c7','#64d2ff'][i]));
 EXAMS.push(['2027-01-11','14 h','B1','Fondamentaux bancaires et assurance'],['2027-01-12','13 h','B2','Épreuve Bancassurance (matière à confirmer)'],['2027-01-13','13 h','B3','Épreuve Bancassurance (matière à confirmer)'],['2027-01-15','8 h 30','B4','Épreuve Bancassurance (matière à confirmer)']);
 const MONP=PROF&&PARCOURS[PROF.parcours]?PROF.parcours:'BP',AUTREP=MONP==='BP'?'BA':'BP';
@@ -1639,10 +1903,15 @@ const KEY={
  E:[['203 100 €','plafond micro : vente'],['83 600 €','plafond micro : services'],['2 ans','dépassement → perte du régime'],['15/05/2022','protection du patrimoine de l\'EI'],['2 à 100','associés de SARL'],['15 % / 25 %','IS, seuil 42 500 €'],['6','étapes de la création'],['5','sections du business plan'],['3','documents financiers'],['3','stratégies commerciales'],['4','KPI FitBox'],['9,99 / 19,99 / 29,99 €','offres FitBox']],
  A:[['370,8 Md€','cotisations 2025'],['163 300','salariés du secteur'],['6,5 Md€','événements naturels 2023'],['3,7 %','France, 6e marché mondial'],['22 818','courtiers en France'],['1978','loi Spinetta (décennale)'],['10 ans','décennale après réception'],['21 ans','limite RC étudiant'],['5 ans','relevé d\'information auto'],['+ de 100','assurances obligatoires en France'],['10/02/2016','réforme du droit des contrats'],['31/12/1989','questionnaire fermé'],['L113-2','déclaration du risque'],['L113-8','nullité (mauvaise foi)'],['L113-9','proportionnelle (bonne foi)'],['2 ans','prescription L114-1'],['2015','loi Hamon : résiliation après 1 an'],['15,8 %','CET1 des banques 2022'],['65,9 %','coefficient d\'exploitation'],['165,5 Md€','PNB 2022'],['11 SI / 102 LSI','banques françaises au MSU'],['70 %','exigences liées au risque de crédit']],
  L:[['10 pts','compréhension du texte'],['5 pts','méthodologie'],['5 pts','orthographe, grammaire, vocabulaire'],['3','parties équilibrées'],['4–5 lignes','introduction'],['± 10 %','marge du résumé'],['// 50','repère tous les 50 mots']],
- F:[['2 %','inflation visée par la BCE'],['152 500 €','transmission assurance vie / bénéficiaire'],['8 ans','fiscalité assurance vie'],['1','PEA par personne'],['4','livrets réglementés'],['3','critères ESG'],['3','fonctions du système financier'],['cours × nb','capitalisation boursière'],['div. ÷ cours','rendement du dividende']],
+ F:[['2 %','inflation visée par la BCE'],['152 500 €','transmission assurance vie / bénéficiaire'],['8 ans','fiscalité assurance vie'],['1','PEA par personne'],['4','livrets réglementés'],['3','critères ESG'],['3','fonctions du système financier'],['cours × nb','capitalisation boursière'],['div. ÷ cours','rendement du dividende'],['1929','jeudi noir 24/10, mardi noir 29/10'],['1997','crise asiatique (Thaïlande)'],['2000','bulle internet'],['détenues ÷ total','part du capital détenue']],
  N:[['VA','CA − achats consommés − charges externes'],['EBE','VA − personnel − impôts et taxes'],['RE','EBE − dotations aux amortissements'],['CAF','résultat net + dotations'],['CP ÷ total bilan','autonomie financière'],['DF ÷ CP','endettement financier'],['AC ÷ PC','liquidité générale, viser > 1'],['(VA − VD) ÷ VD','taux d\'évolution'],['+20,8 %','CA de Nord Emballages'],['2,44','liquidité de Nord Emballages'],['RN ÷ CP','rentabilité financière (ROE)'],['EBE ÷ bilan','rentabilité économique (ROA)'],['DF ÷ EBE','capacité de remboursement, alerte 3–5 ans'],['< 100 %','gearing souhaité']],
  M:[['A121-1','critères de tarification'],['× 0,95','année sans sinistre'],['× 1,25','sinistre responsable'],['× 1,125','responsabilité partagée'],['3,50 / 0,50','CRM max / min'],['13 ans','pour atteindre 0,50'],['2 ans','sans sinistre : malus effacé'],['+100 %','surprime jeune conducteur année 1'],['1985','loi Badinter'],['16 / 70 ans / 80 %','victimes superprotégées'],['380 €','franchise cat-nat'],['2 jours ouvrés','déclarer un vol'],['30 jours','recherche du véhicule volé'],['1 600 € HT','IRSI tranche 1'],['5 000 €','IRSI tranche 2'],['25 % / 2 ans','valeur à neuf'],['+50 %','surprime conduite accompagnée an 1'],['+400 %','cumul max des surprimes'],['2 ans','durée d\'une surprime d\'infraction'],['5 jours','déclarer un sinistre classique'],['1 520 €','franchise cat-nat sécheresse']],
- S:[['100 M€','sanction max ACPR'],['26','branches (19 n\'existe pas)'],['1–18 / 20–26','non-vie / vie'],['36 000','sinistres par jour'],['65 / 27 / 7 %','auto / habitation / entreprises'],['≈ 120','assurances obligatoires'],['5','domaines d\'obligation'],['7','étapes de la relation'],['5','étapes de gestion d\'un sinistre'],['10 jours','résiliation L113-9'],['L121-12','subrogation'],['30 / 70 %','contrôle continu / partiel'],['2 mois / 21 j','répondre / payer (L121-18)'],['3','conditions de la déchéance (L113-2)'],['3 feuillets','constat dégât des eaux'],['30 j / 2 / 3 mois','cat-nat : déclarer / provision / indemniser'],['6','types de franchise'],['15 jours','offre VEI après le rapport']]
+ S:[['100 M€','sanction max ACPR'],['26','branches (19 n\'existe pas)'],['1–18 / 20–26','non-vie / vie'],['36 000','sinistres par jour'],['65 / 27 / 7 %','auto / habitation / entreprises'],['≈ 120','assurances obligatoires'],['5','domaines d\'obligation'],['7','étapes de la relation'],['5','étapes de gestion d\'un sinistre'],['10 jours','résiliation L113-9'],['L121-12','subrogation'],['30 / 70 %','contrôle continu / partiel'],['2 mois / 21 j','répondre / payer (L121-18)'],['3','conditions de la déchéance (L113-2)'],['3 feuillets','constat dégât des eaux'],['30 j / 2 / 3 mois','cat-nat : déclarer / provision / indemniser'],['6','types de franchise'],['15 jours','offre VEI après le rapport']],
+ Y:[['1820','décollage de la croissance'],['3','éléments du capitalisme'],['3','façons de ruiner un créancier'],['1988','Nobel de Maurice Allais'],['5','formes de monnaie'],['1914','cours forcé du franc'],['15/08/1971','fin de la convertibilité dollar-or'],['3','fonctions de la monnaie'],['3','formes de confiance'],['7','gouverneurs de la Fed']],
+ B1:[['100 000 €','dépôts garantis / client / banque'],['1 %','réserves obligatoires'],['3','piliers de l\'union bancaire'],['6','risques bancaires'],['15 % ≤ 42 500 €','IS taux réduit (bénéfice)'],['8 ans','fiscalité assurance vie'],['4 600 / 9 200 €','abattement seul / couple'],['152 500 €','AV, primes avant 70 ans'],['30 500 €','AV, primes après 70 ans'],['100 000 €','abattement parent / enfant'],['15 932 €','frère, sœur'],['7 967 €','neveu, nièce'],['20 %','décote résidence principale'],['60 %','droits entre concubins']],
+ R:[['4','phases de l\'entretien'],['4','profils de clients'],['4','profils de vendeurs'],['3','thèmes de la découverte'],['FOPA','faits, opinion, projection, action'],['CAP','caractéristique, avantage, preuve'],['× 7','compte pro / compte perso'],['4','techniques de prix'],['19','critères de la grille'],['0 → 3','notation par critère']],
+ P:[['1 h 30','partiel en avril'],['3','étapes : diagnostic, analyse, stratégie'],['3','familles d\'objectifs'],['35 %','endettement max'],['40,10 %','cas Isabelle avant'],['30,5 %','après solde des prêts'],['30 / 22 %','Malraux'],['400 000 €','travaux Malraux sur 4 ans'],['9 ans','location Malraux'],['15 000 € / 30 %','micro-foncier'],['61 200 €','plafond PEL']],
+ V:[['4','étapes de la méthode'],['10 %','déduction forfaitaire'],['14 555 €','plafond des 10 %'],['11 600 €','début de la tranche à 11 %'],['1 807 €','plafond par demi-part'],['1 982 / 3 277 €','seuils de décote seul / couple'],['12,8 %','PFU (IR)'],['40 %','abattement dividendes au barème'],['30 %','micro-foncier'],['6 % / 1,65 %','abattement PV immo IR / PS'],['19 %','IR plus-value immobilière'],['30 %','IFI, résidence principale']]
 };
 document.querySelectorAll('[data-key]').forEach(el=>el.innerHTML=KEY[el.dataset.key].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join(''));
 
@@ -2021,7 +2290,80 @@ const C=[
  ['F','Bourse','Les 4 risques du SRD ?','Perte en capital, pertes amplifiées (effet de levier), appel de couverture, liquidation forcée des positions.'],
  ['F','Bourse','Capitalisation boursière ?','Cours de l\'action × nombre d\'actions.'],
  ['F','Bourse','Rendement du dividende ?','Dividende ÷ cours de l\'action × 100.'],
- ['F','Bourse','Performance d\'un indice ?','(Valeur d\'arrivée − valeur de départ) ÷ valeur de départ × 100.']
+ ['F','Bourse','Performance d\'un indice ?','(Valeur d\'arrivée − valeur de départ) ÷ valeur de départ × 100.'],
+ ['F','Crises','Définis une crise financière.','Forte perturbation du système financier : perte brutale de confiance, difficultés de financement, chute de la valeur des actifs. Elle peut rester dans un secteur ou toucher toute l\'économie.'],
+ ['F','Crises','Les 4 formes de crise financière ?','Boursière (chute des actifs), bancaire (crise de liquidité), immobilière (effondrement des prix), dette souveraine.'],
+ ['F','Crises','Cite 6 causes possibles d\'une crise financière.','Perte de confiance, pénurie de matières premières, guerre, choc géopolitique, dette excessive, spéculation.'],
+ ['F','Crises','1929 : les deux dates du krach et la suite ?','Jeudi noir le 24 octobre, mardi noir le 29 octobre, à Wall Street ; puis la Grande Dépression des années 1930.'],
+ ['F','Crises','Crise asiatique de 1997 : le mécanisme ?','Partie de Thaïlande : croissance financée par l\'endettement, confiance qui se dégrade, monnaie dévaluée, contagion aux pays voisins.'],
+ ['F','Crises','Bulle internet de 2000 ?','Entreprises survalorisées sur des anticipations de croissance ; la bulle éclate : chute des cours, ralentissement, baisse de l\'investissement.'],
+ ['F','Crises','Qu\'est-ce que le quantitative easing ?','Assouplissement quantitatif : politique monétaire non conventionnelle où la banque centrale achète massivement des titres financiers.'],
+ ['F','Bourse','Call et put ?','Call : droit d\'acheter un sous-jacent. Put : droit de le vendre.'],
+ ['F','Bourse','Qu\'est-ce qu\'un warrant ?','Un produit dérivé coté en bourse qui donne un droit d\'achat (call) ou de vente (put).'],
+ ['F','Bourse','Part du capital détenue ?','Nombre d\'actions détenues ÷ nombre total d\'actions × 100.'],
+ ['Y','Croissance','Définis la croissance économique.','La hausse du PIB, la richesse créée dans l\'économie ; par habitant, elle mesure la hausse du bien-être.'],
+ ['Y','Croissance','Micro ou macroéconomie ?','Micro : comportements et décisions des agents pris un par un. Macro : grandeurs globales (croissance, chômage, dette publique).'],
+ ['Y','Croissance','Quand la croissance décolle-t-elle ?','Au début du XIXe siècle (vers 1820), avec l\'émergence du capitalisme.'],
+ ['Y','Capitalisme','Les 3 éléments du capitalisme ?','Institutions démocratiques et respect des droits ; marché (liberté d\'entreprendre, propriété, prix) ; progrès technique protégé par les brevets.'],
+ ['Y','Capitalisme','Comment ruiner un créancier ?','Par la force (guerre, régime politique), par l\'inflation (dévaluation), par le défaut de remboursement ou une taxation excessive.'],
+ ['Y','Capitalisme','Théorème du rendement social de Maurice Allais ?','Toute économie, collectiviste ou de propriété privée, doit s\'organiser sur une base décentralisée et concurrentielle (1947 ; Nobel 1988).'],
+ ['Y','Monnaie','Troc et monnaie ?','Le troc est un équivalent simple ; la monnaie un équivalent général.'],
+ ['Y','Monnaie','Les 5 formes de monnaie du cours ?','Consommable (sel), non consommable (colliers, pierres de Yap), métallique (Lydie), fiduciaire (billets, pièces divisionnaires), scripturale.'],
+ ['Y','Monnaie','La carte bancaire est-elle de la monnaie ?','Non : carte, chèque, virement sont des instruments de transfert de la monnaie scripturale.'],
+ ['Y','Monnaie','Que change 1914 pour le franc ?','Fin de la convertibilité des billets en or : cours forcé, l\'État garde l\'or pour payer l\'armement acheté à l\'étranger.'],
+ ['Y','Monnaie','Les 3 fonctions de la monnaie ?','Mesurer (unité de compte : DTS, ECU), échanger, épargner.'],
+ ['Y','Monnaie','Que sont le DTS et l\'ECU ?','DTS : droits de tirage spéciaux, unité de compte du FMI. ECU : European Currency Unit, unité de compte européenne avant l\'euro.'],
+ ['Y','Monnaie','Les 3 formes de confiance dans la monnaie ?','Méthodique (habitude), hiérarchique (garantie de la banque centrale), éthique (indépendance de la banque centrale).'],
+ ['Y','Monnaie','Exemples de monnaie instrumentalisée par le pouvoir ?','Turquie (livre turque) ; États-Unis (pressions sur Jerome Powell, tentative de révocation de Lisa Cook à la Fed).'],
+ ['B1','Banques','Les 4 grands types de banques ?','Détail (réseau d\'agences), investissement (grandes entreprises, levées de fonds), privée (gros patrimoines), en ligne et néobanques.'],
+ ['B1','Banques','Actif et passif d\'une banque ?','Actif : ce qu\'elle a (créances clients, titres, trésorerie, immobilisations). Passif : ce qu\'elle doit (dépôts, capital, réserves, résultat).'],
+ ['B1','Banques','Qu\'est-ce que le PNB ?','Le produit net bancaire, équivalent du chiffre d\'affaires : MNI + commissions et frais + revenus financiers.'],
+ ['B1','Banques','Qu\'est-ce que la MNI ?','La marge nette d\'intérêt : écart entre ce que rapportent les crédits et ce que coûtent les ressources.'],
+ ['B1','Banques','Formule de l\'EBE ?','VA + subventions d\'exploitation − impôts et taxes − charges de personnel.'],
+ ['B1','Régulation','Garantie du FGDR ?','100 000 € par client et par banque.'],
+ ['B1','Régulation','Les 3 piliers de l\'union bancaire ?','MSU (surveillance unique), MRU (résolution unique), EDIS (garantie européenne des dépôts, encore en projet).'],
+ ['B1','Régulation','Les 6 risques bancaires du cours ?','Liquidité, systémique, image, contrepartie (crédit), marché, opérationnel.'],
+ ['B1','Assurance','Indemnitaire ou forfaitaire ?','Indemnitaire : on rembourse le préjudice réel. Forfaitaire : montant fixé au contrat, typique des assurances de personnes.'],
+ ['B1','Assurance','Qu\'est-ce que la réassurance ?','L\'assureur partage ses risques avec d\'autres assureurs ; proportionnelle ou non proportionnelle (au-delà d\'un seuil, jusqu\'à la portée).'],
+ ['B1','Assurance','Les garanties de prévoyance personnelle ?','Décès, PTIA, ITT, IPT ; et pour l\'entreprise : homme clé, associé.'],
+ ['B1','Transmission','Abattement parent / enfant ?','100 000 €, renouvelable tous les 15 ans.'],
+ ['B1','Transmission','Droits de succession entre partenaires de PACS ?','Exonérés, comme entre époux (testament nécessaire). Les 60 % concernent les concubins.'],
+ ['B1','Transmission','Assurance vie au décès : avant et après 70 ans ?','Primes avant 70 ans : 152 500 € par bénéficiaire. Après 70 ans : 30 500 € pour tous, gains exonérés.'],
+ ['B1','Transmission','Décote de la résidence principale en succession ?','20 %.'],
+ ['B1','Épargne','Abattement sur les gains d\'assurance vie après 8 ans ?','4 600 € pour une personne seule, 9 200 € pour un couple.'],
+ ['R','Profils','Les 4 profils de clients ?','Averti (++ achat, ++ vendeur), à l\'écoute (−− achat, ++ vendeur), sur la défensive (++ achat, −− vendeur), indifférent (−−, −−).'],
+ ['R','Profils','Les 4 profils de vendeurs ?','Idéal, philanthrope (tourné client, pas ventes), agressif ou « requin » (ventes, pas client), indifférent.'],
+ ['R','Entretien','Les 4 phases de l\'entretien ?','Accueil, découverte des besoins (CCF 1), proposition commerciale, conclusion (CCF 2).'],
+ ['R','Entretien','RDV subi ou provoqué : lequel rapporte plus ?','Le RDV provoqué.'],
+ ['R','Entretien','Que faire à l\'accueil ?','Nommer le client, se présenter et rassurer, motif + accroche, conformité du dossier, annoncer le plan, vérifier la disponibilité et la durée.'],
+ ['R','Découverte','Que signifie FOPA ?','Questions de Faits, d\'Opinion, de Projection et d\'Action.'],
+ ['R','Découverte','Les 3 thèmes de la découverte ?','Situation familiale, professionnelle, patrimoniale.'],
+ ['R','Argumenter','La méthode CAP ?','Caractéristique du produit → Avantage pour le client → Preuve (comparatif, document, témoignage).'],
+ ['R','Argumenter','Les 3 temps du traitement d\'une objection ?','Questionner, accord de principe (« vous faites bien d\'en parler »), contre-argumenter.'],
+ ['R','Conclure','Les 4 techniques pour annoncer un prix ?','Addition (obligatoire), soustraction, multiplication, division. Jamais le prix seul.'],
+ ['P','Bases','Patrimoine = ?','Biens (mobiliers et immobiliers) − dettes.'],
+ ['P','Bases','Reste à vivre = ?','Revenus nets − charges fixes.'],
+ ['P','Bases','Indivision ou démembrement ?','Indivision : partage horizontal en pourcentages, instable. Démembrement : partage vertical usufruit / nue-propriété, stable.'],
+ ['P','Méthode','Les 3 étapes de l\'approche patrimoniale ?','Diagnostic, analyse (objectifs, contraintes, masses), stratégie avec 2 ou 3 rebonds commerciaux.'],
+ ['P','Méthode','Les 3 familles d\'objectifs ?','Constituer, développer, transmettre le patrimoine.'],
+ ['P','Cas','Cas Isabelle et Bertrand : taux d\'endettement de départ ?','2 166 ÷ 5 401 = 40,10 %, au-dessus de 35 %.'],
+ ['P','Cas','Comment le ramener sous 35 % ?','Solder le prêt CEL et le crédit travaux avec l\'épargne (30,5 %) ou un rachat partiel (34,9 %).'],
+ ['P','Dispositifs','Malraux : taux et contrepartie ?','30 % ou 22 % des travaux (plafond 400 000 € sur 4 ans), hors plafond des niches ; louer nu 9 ans en résidence principale.'],
+ ['P','Dispositifs','Micro-foncier ?','Loyers jusqu\'à 15 000 €/an, abattement de 30 %.'],
+ ['P','Dispositifs','Pierre-papier ?','Investir dans l\'immobilier via des parts de SCPI ou d\'OPCI, sans acheter de logement.'],
+ ['V','Méthode','Les 4 étapes de la méthode ?','Découvrir, comprendre, calculer, conseiller.'],
+ ['V','Méthode','Loyer d\'un studio meublé : catégorie ?','BIC (loué nu : revenus fonciers).'],
+ ['V','IR','Parts d\'un couple marié avec 3 enfants ?','4 parts : 2 + 0,5 + 0,5 + 1.'],
+ ['V','IR','Formule de la décote pour une personne seule ?','897 € − 45,25 % × IR brut (jusqu\'à 1 982 € d\'impôt).'],
+ ['V','IR','TMI ou taux moyen ?','TMI : taux de la tranche atteinte. Taux moyen : IR ÷ revenu imposable.'],
+ ['V','IR','Déduction, réduction, crédit d\'impôt ?','Déduction : réduit le revenu. Réduction : réduit l\'impôt, perdue si pas d\'impôt. Crédit : réduit l\'impôt, remboursé sinon.'],
+ ['V','IR','Barème kilométrique 5 CV entre 5 001 et 20 000 km ?','d × 0,357 + 1 395.'],
+ ['V','Placements','Gains dans un rachat d\'assurance vie ?','Montant racheté × (valeur du contrat − primes) ÷ valeur du contrat.'],
+ ['V','Placements','Dividendes au barème : taux effectif ?','TMI × 60 % (abattement de 40 %) : 6,6 % à TMI 11 %, contre 12,8 % au PFU.'],
+ ['V','Locatif','Micro-foncier ou réel pour M. Dubois ?','Réel : 698,56 € contre 3 964,80 € au micro, grâce à 10 500 € de charges.'],
+ ['V','Locatif','Meublé : l\'amortissement crée-t-il un déficit ?','Non ; l\'excédent se reporte sur les années suivantes.'],
+ ['V','Plus-values','Abattements pour durée de détention (PV immo) ?','De la 6e à la 21e année : 6 %/an pour l\'IR, 1,65 %/an pour les PS.'],
+ ['V','Plus-values','Forfaits qui majorent le prix d\'acquisition ?','7,5 % de frais d\'acquisition et 15 % de travaux (détention de plus de 5 ans).']
 ];
 const BASE=C.length;
 U.courses.forEach(co=>{if(SUB[co.m])co.cards.forEach(k=>C.push([co.m,k[2]||co.t,k[0],k[1],k[3]]))});
@@ -2225,6 +2567,11 @@ const Q={
  ['Délai pour payer après accord (L121-18) ?',['8 jours','21 jours','2 mois'],1,''],
  ['Responsable non assuré : qui indemnise les victimes ?',['Personne','Le FGAO','L\'assureur de la victime seul'],1,''],
  ['Déchéance pour déclaration tardive : combien de conditions ?',['1','2','3'],2,'Clause + préjudice + ni force majeure ni cas fortuit.']],
+ Y:[['La macroéconomie étudie…',['Les décisions d\'un consommateur','Les grandeurs globales (croissance, chômage, dette)','Le prix d\'un bien'],1,''],['La croissance économique se mesure par la hausse…',['De l\'inflation','Du PIB','Des taux directeurs'],1,''],['Lequel n\'est PAS un des 3 éléments du capitalisme ?',['Le progrès technique protégé','Le système de marché','La planification centrale'],2,''],['Maurice Allais a reçu le Nobel en…',['1974','1988','2019'],1,''],['Le chèque est…',['De la monnaie fiduciaire','Un instrument de transfert de monnaie scripturale','De la monnaie métallique'],1,''],['En 1914, le franc passe…',['Au cours forcé','À l\'euro','À l\'étalon-or'],0,'L\'État garde l\'or pour financer la guerre.'],['Le DTS est l\'unité de compte…',['De l\'ONU','Du FMI','De la BCE'],1,'Le cours parle de l\'ONU ou de la Banque mondiale : c\'est le FMI.'],['La confiance « éthique » dans la monnaie repose sur…',['L\'habitude des échanges','L\'indépendance de la banque centrale','Le poids du métal'],1,'']],
+ B1:[['Les dépôts des clients figurent…',['À l\'actif de la banque','Au passif de la banque','Au compte de résultat'],1,'C\'est une dette envers les clients.'],['Le PNB d\'une banque correspond à…',['Son résultat net','Son chiffre d\'affaires','Ses fonds propres'],1,''],['Garantie du FGDR par client et par banque ?',['70 000 €','100 000 €','152 500 €'],1,''],['Partenaire de PACS héritier par testament : droits de succession ?',['60 %','Exonéré','20 %'],1,'Les 60 % visent les concubins.'],['Assurance vie, primes versées après 70 ans : abattement ?',['30 500 € pour tous les bénéficiaires','152 500 € par bénéficiaire','100 000 €'],0,''],['Une assurance de personnes est le plus souvent…',['Indemnitaire','Forfaitaire','Proportionnelle'],1,''],['Réassurance non proportionnelle : le réassureur paie…',['Une part fixe de chaque sinistre','Ce qui dépasse un seuil, jusqu\'à la portée','Tout le sinistre'],1,''],['Décote de la résidence principale en succession ?',['10 %','20 %','30 %'],1,'30 % est l\'abattement IFI.']],
+ R:[['Client très intéressé par l\'achat mais méfiant envers le vendeur ?',['Averti','Sur la défensive','À l\'écoute'],1,''],['Le vendeur « requin » est…',['Tourné vers le client','Tourné vers ses ventes, pas vers le client','Indifférent'],1,''],['La découverte des besoins correspond à…',['CCF 1','CCF 2','La conclusion'],0,''],['FOPA : que signifie le P ?',['Prix','Projection','Preuve'],1,''],['Dans CAP, le A désigne…',['L\'argument','L\'avantage pour le client','L\'accord'],1,''],['Technique de prix obligatoire selon le cours ?',['Division','Addition','Soustraction'],1,''],['Face à une objection fondée…',['On contredit le client','On minimise et on oppose un avantage plus important','On baisse le prix'],1,'']],
+ P:[['Patrimoine = …',['Revenus − dépenses','Biens − dettes','Actif + dettes'],1,''],['Taux d\'endettement de 2 166 € de crédits pour 5 401 € de revenus ?',['30,5 %','34,9 %','40,1 %'],2,''],['Dans un démembrement, qui perçoit les loyers ?',['Le nu-propriétaire','L\'usufruitier','Les deux à parts égales'],1,''],['Un indivisaire peut-il exiger la vente ?',['Oui, à tout moment','Non, jamais','Seulement après 9 ans'],0,''],['Malraux : durée de location obligatoire ?',['6 ans','9 ans','12 ans'],1,''],['Micro-foncier : abattement ?',['30 %','50 %','71 %'],0,''],['Plafond de dépôt du PEL ?',['22 950 €','61 200 €','92 000 €'],1,'92 000 € est le prêt maximal.']],
+ V:[['Parts d\'un couple marié avec 3 enfants ?',['3,5','4','5'],1,'2 + 0,5 + 0,5 + 1.'],['Un crédit d\'impôt supérieur à l\'impôt dû est…',['Perdu','Remboursé','Reporté sur 5 ans'],1,''],['Plafond de la déduction de 10 % ?',['3 200 €','14 555 €','42 500 €'],1,''],['Abattement sur les dividendes au barème ?',['10 %','30 %','40 %'],2,''],['Studio loué meublé : catégorie ?',['Revenus fonciers','BIC','BNC'],1,''],['Abattement IR pour durée de détention (PV immo), de la 6e à la 21e année ?',['1,65 %/an','4 %/an','6 %/an'],2,''],['Gain d\'un rachat de 20 000 € sur un contrat de 80 000 € (60 000 € de primes) ?',['5 000 €','15 000 €','20 000 €'],0,'20 000 × 20 000 ÷ 80 000.'],['Seuil d\'IR brut sous lequel un célibataire a droit à la décote ?',['1 982 €','3 277 €','11 600 €'],0,'3 277 € pour un couple.']]
 };
 const QX={
  G:[['Ratio minimal de fonds propres sur actifs pondérés (Bâle) ?',['3 %','8 %','35 %'],1,''],['Préavis pour rompre un découvert à durée indéterminée ?',['30 jours','60 jours','6 mois'],1,''],['Durée maximale au FICP pendant un plan ?',['5 ans','7 ans','10 ans'],1,''],['Le ratio LCR doit atteindre au moins…',['8 %','50 %','100 %'],2,''],['Création du comité de Bâle ?',['1974','1988','2008'],0,'']],
@@ -2232,7 +2579,7 @@ const QX={
  E:[['Plafond micro-entreprise pour les services ?',['83 600 €','203 100 €','42 500 €'],0,'203 100 € pour la vente.'],['Le taux réduit d\'IS de 15 % s\'applique jusqu\'à…',['42 500 € de bénéfice','83 600 € de CA','100 000 € de bénéfice'],0,''],['Nombre d\'associés d\'une SARL ?',['1 à 50','2 à 100','7 minimum'],1,''],['Depuis quand le patrimoine personnel de l\'EI est-il protégé ?',['15/05/2019','01/01/2016','15/05/2022'],2,'']],
  A:[['Loi Spinetta (assurance décennale) :',['1978','1985','2015'],0,''],['Prescription des actions dérivant du contrat (L114-1) ?',['1 an','2 ans','5 ans'],1,''],['Loi Hamon : résiliation à tout moment après…',['6 mois','1 an','2 ans'],1,''],['Fausse déclaration intentionnelle du risque :',['Réduction proportionnelle','Nullité du contrat (L113-8)','Simple surprime'],1,''],['Combien d\'années couvre le relevé d\'information auto ?',['2 ans','5 ans','10 ans'],1,''],['Coassurance, un coassureur fait défaut :',['Les autres paient sa part','Chacun ne doit que sa part','L\'apériteur paie tout'],1,'Pas de solidarité entre coassureurs.']],
  L:[['Marge tolérée sur le nombre de mots d\'un résumé ?',['± 5 %','± 10 %','± 25 %'],1,''],['Points pour la compréhension du texte ?',['5','10','15'],1,''],['Longueur conseillée de l\'introduction ?',['1–2 lignes','4–5 lignes','Une page'],1,'']],
- F:[['Inflation visée par la BCE ?',['1 %','2 %','3 %'],1,''],['Abattement assurance vie par bénéficiaire (primes avant 70 ans) ?',['30 500 €','100 000 €','152 500 €'],2,''],['Combien de PEA par personne ?',['1','2','Autant qu\'on veut'],0,''],['La fiscalité de l\'assurance vie devient avantageuse après…',['4 ans','8 ans','12 ans'],1,''],['Les 3 critères ESG ?',['Économie, social, gestion','Environnement, social, gouvernance','Épargne, sécurité, garantie'],1,''],['« Mon conjoint » dans une clause bénéficiaire désigne…',['Le conjoint à la souscription','Le conjoint au jour du décès','Les enfants'],1,'Annale UE 61, 2015.'],['Le SRD est utilisable…',['Dans un PEA','Sur un compte-titres','Dans une assurance vie'],1,''],['Effet de levier : conséquence ?',['Seuls les gains sont amplifiés','Gains et pertes sont amplifiés','Le risque disparaît'],1,''],['Dividende de 2 € pour une action à 50 € : rendement ?',['2 %','4 %','25 %'],1,'2 ÷ 50 × 100 = 4 %.'],['Un indice passe de 7 200 à 7 560 points : performance ?',['+ 3,6 %','+ 5 %','+ 360 %'],1,'(7 560 − 7 200) ÷ 7 200 × 100 = 5 %.']],
+ F:[['Inflation visée par la BCE ?',['1 %','2 %','3 %'],1,''],['Abattement assurance vie par bénéficiaire (primes avant 70 ans) ?',['30 500 €','100 000 €','152 500 €'],2,''],['Combien de PEA par personne ?',['1','2','Autant qu\'on veut'],0,''],['La fiscalité de l\'assurance vie devient avantageuse après…',['4 ans','8 ans','12 ans'],1,''],['Les 3 critères ESG ?',['Économie, social, gestion','Environnement, social, gouvernance','Épargne, sécurité, garantie'],1,''],['« Mon conjoint » dans une clause bénéficiaire désigne…',['Le conjoint à la souscription','Le conjoint au jour du décès','Les enfants'],1,'Annale UE 61, 2015.'],['Le SRD est utilisable…',['Dans un PEA','Sur un compte-titres','Dans une assurance vie'],1,''],['Effet de levier : conséquence ?',['Seuls les gains sont amplifiés','Gains et pertes sont amplifiés','Le risque disparaît'],1,''],['Dividende de 2 € pour une action à 50 € : rendement ?',['2 %','4 %','25 %'],1,'2 ÷ 50 × 100 = 4 %.'],['Un indice passe de 7 200 à 7 560 points : performance ?',['+ 3,6 %','+ 5 %','+ 360 %'],1,'(7 560 − 7 200) ÷ 7 200 × 100 = 5 %.'],['Un put donne…',['Le droit d\'acheter un sous-jacent','Le droit de vendre un sous-jacent','Un dividende garanti'],1,''],['Le jeudi noir de 1929 tombe le…',['24 octobre','29 octobre','11 novembre'],0,'Le mardi noir est le 29 octobre.'],['La crise asiatique de 1997 part de…',['Japon','Thaïlande','Chine'],1,''],['Le quantitative easing consiste à…',['Relever les taux directeurs','Acheter massivement des titres financiers','Augmenter les réserves obligatoires'],1,''],['Détenir 500 actions sur 20 000 représente…',['0,25 %','2,5 %','25 %'],1,'500 ÷ 20 000 × 100.']],
  N:[['CAF (méthode simplifiée) = …',['RN + dotations aux amortissements','EBE − impôts','CA − charges'],0,''],['Liquidité générale à viser ?',['< 1','> 1','= 0'],1,''],['Marge brute à assurer : CA 2,5 M€, charges variables 1 M€, 24 mois ?',['1,5 M€','2,5 M€','3 M€'],2,'Annale Omni-Champ : 1,5 M€ par an × 2.']],
  M:[['IRSI, local privatif occupé : assureur gestionnaire ?',['L\'assureur du propriétaire','L\'assureur de l\'occupant','L\'assureur de l\'immeuble'],1,''],['IRSI : dommages de 2 746 € HT, quelle tranche ?',['Tranche 1','Tranche 2','Hors convention'],1,'Entre 1 600 et 5 000 € HT.'],['La perte d\'exploitation couvre-t-elle le manque de neige d\'un hôtel ?',['Oui','Non','Oui, après 30 jours'],1,'Il faut un dommage matériel garanti.'],['Le client d\'un hôtel est-il présumé responsable comme un locataire ?',['Oui (art. 1732)','Non','Seulement pour l\'incendie'],1,'']],
  S:[['IRSA : plafond du recours forfaitaire ?',['1 600 € HT','5 000 € HT','6 500 € HT'],2,''],['VEI : base de l\'indemnisation ?',['Le devis de réparation','La VRADE','Le prix d\'achat'],1,''],['IRSA : qui indemnise d\'abord la victime ?',['L\'assureur du responsable','Son propre assureur','Le FGAO'],1,'Indemnisation directe.'],['IRSI tranche 2 : expertise ?',['Facultative','Pour compte commun, obligatoire','Judiciaire'],1,''],['Valeur la plus courante pour indemniser une voiture ?',['Valeur vénale','VRADE','Valeur à neuf'],1,''],['Contrat indexé : montant à jour ?',['Montant × indice de souscription ÷ indice d\'échéance','Montant × indice d\'échéance ÷ indice de souscription','Montant + variation de l\'indice'],1,'']]
