@@ -130,19 +130,29 @@ Règles :
  "qcm":[["question",["choix 1","choix 2","choix 3"],0,"explication de la bonne réponse"]]}
 Contenu attendu :
 - fiche : 3 à 10 parties qui suivent le plan du cours, 3 à 10 points par partie, l'essentiel à retenir ;
-- cles : 4 à 12 chiffres, seuils, dates ou formules clés tirés du cours (aucun si le cours n'en a pas) ;
+- cles : 4 à 12 chiffres, seuils, dates ou formules clés tirés du cours, en privilégiant les règles et formules générales plutôt que les chiffres d'un exemple ;
 - cartes : 15 à 60 flashcards qui couvrent tout le cours, une notion par carte, réponses courtes ;
-- qcm : 8 à 20 questions à 3 choix, mauvaises réponses plausibles, index (0, 1 ou 2) de la bonne réponse, explication d'une phrase.`;
+- qcm : 8 à 20 questions à 3 choix, mauvaises réponses plausibles, index (0, 1 ou 2) de la bonne réponse, explication d'une phrase. La liste qcm ne doit jamais être vide.`;
 
 const txt = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
 function nettoyerIA(o) {
   const arr = (x) => (Array.isArray(x) ? x : []);
-  const fiche = arr(o.fiche).slice(0, 12).map((p) => ({ titre: txt(p && p.titre, 90), points: arr(p && p.points).slice(0, 14).map((x) => txt(x, 420)).filter(Boolean) })).filter((p) => p.titre && p.points.length);
-  const cles = arr(o.cles).slice(0, 14).filter((k) => Array.isArray(k) && k.length >= 2).map((k) => [txt(k[0], 40), txt(k[1], 90)]).filter((k) => k[0] && k[1]);
-  const cartes = arr(o.cartes).slice(0, 90).filter((k) => Array.isArray(k) && k.length >= 2).map((k) => [txt(k[0], 300), txt(k[1], 900), txt(k[2], 60)]).filter((k) => k[0].length > 2 && k[1].length > 1);
-  const qcm = arr(o.qcm).slice(0, 30).filter((q) => Array.isArray(q) && Array.isArray(q[1]) && q[1].length >= 2 && q[1].length <= 4)
-    .map((q) => [txt(q[0], 300), q[1].map((c) => txt(c, 200)), Math.round(+q[2]), txt(q[3], 420)])
-    .filter((q) => q[0] && q[1].every(Boolean) && q[2] >= 0 && q[2] < q[1].length);
+  const v = (x, ...noms) => { if (Array.isArray(x)) return undefined; for (const n of noms) if (x && x[n] != null) return x[n]; return undefined; };
+  const fiche = arr(o.fiche).slice(0, 12).map((p) => ({ titre: txt(v(p, 'titre', 'title') ?? '', 90), points: arr(v(p, 'points', 'items')).slice(0, 14).map((x) => txt(x, 420)).filter(Boolean) })).filter((p) => p.titre && p.points.length);
+  const cles = arr(o.cles).slice(0, 14).map((k) => Array.isArray(k) ? k : [v(k, 'valeur', 'value'), v(k, 'libelle', 'designe', 'label', 'description')]).map((k) => [txt(k[0], 40), txt(k[1], 90)]).filter((k) => k[0] && k[1]);
+  const cartes = arr(o.cartes).slice(0, 90).map((k) => Array.isArray(k) ? k : [v(k, 'question', 'q'), v(k, 'reponse', 'réponse', 'answer', 'r'), v(k, 'chapitre', 'chapter')]).map((k) => [txt(k[0], 300), txt(k[1], 900), txt(k[2], 60)]).filter((k) => k[0].length > 2 && k[1].length > 1);
+  const bonne = (b, choix) => {
+    if (typeof b === 'number') return Math.round(b);
+    const t = String(b == null ? '' : b).trim();
+    if (/^\d+$/.test(t)) return +t;
+    if (/^[A-Da-d]$/.test(t)) return t.toUpperCase().charCodeAt(0) - 65;
+    return choix.findIndex((c) => c.toLowerCase() === t.toLowerCase());
+  };
+  const qcm = arr(o.qcm).slice(0, 30).map((q) => {
+    const brut = Array.isArray(q) ? q : [v(q, 'question', 'q'), v(q, 'choix', 'options', 'reponses', 'réponses'), v(q, 'bonne', 'reponse', 'réponse', 'correct', 'index', 'answer'), v(q, 'explication', 'explanation')];
+    const choix = arr(brut[1]).map((c) => txt(c, 200));
+    return [txt(brut[0], 300), choix, bonne(brut[2], choix), txt(brut[3], 420)];
+  }).filter((q) => q[0] && q[1].length >= 2 && q[1].length <= 5 && q[1].every(Boolean) && q[2] >= 0 && q[2] < q[1].length);
   return { fiche, cles, cartes, qcm };
 }
 function extraireJSON(t) {
