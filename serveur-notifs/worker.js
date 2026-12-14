@@ -101,11 +101,30 @@ function heureLocale(date, tz) {
 }
 const ecart = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
 
-function message(jour) {
+function message(jour, etat) {
   const j = ecart(jour, PREMIER_PARTIEL);
   const avant = j > 1 ? `J-${j} avant le premier partiel. ` : j === 1 ? 'Premier partiel demain. ' : '';
-  return { title: 'Réviser les partiels', body: avant + "C'est l'heure de ta séance : ouvre ton programme du jour.", url: APP + '#planning' };
+  let suite = "C'est l'heure de ta séance : ouvre ton programme du jour.";
+  if (etat && (etat.b1 > 0 || etat.top)) {
+    const cartes = etat.b1 > 0 ? `${etat.b1} carte${etat.b1 > 1 ? 's' : ''} à revoir` : '';
+    const prio = etat.top ? `priorité : ${etat.top}` : '';
+    suite = [cartes, prio].filter(Boolean).join(', ') + '.';
+    suite = suite.charAt(0).toUpperCase() + suite.slice(1);
+  }
+  return { title: 'Réviser les partiels', body: avant + suite, url: APP + '#planning' };
 }
+
+const alea = (n) => {
+  const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  return Array.from(crypto.getRandomValues(new Uint8Array(n)), (x) => A[x % A.length]).join('');
+};
+async function codeAdmin(env) {
+  let c = await env.RV.get('cfg:admin');
+  if (!c) { c = alea(16); await env.RV.put('cfg:admin', c); }
+  return c;
+}
+const hache = async (t) => b64u(await crypto.subtle.digest('SHA-256', te.encode(t))).slice(0, 32);
+const propre = (t, n) => String(t || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
 
 // À envoyer maintenant ? Fenêtre d'une heure après l'heure choisie, au plus une fois par jour.
 export function aEnvoyer(abo, maintenant) {
@@ -184,6 +203,80 @@ export default {
         const r = await envoyer(env, abo, { title: 'Notifications activées', body: 'Tu recevras tes rappels de révision ici.', url: APP });
         return json({ ok: r.ok, statut: r.status }, r.ok ? 200 : 502, ok);
       }
+      if (chemin === '/etat') {
+        if (typeof d.endpoint !== 'string' || !d.etat) return json({ erreur: 'données manquantes' }, 400, ok);
+        const cle = await cleAbo(d.endpoint);
+        const abo = await env.RV.get(cle, 'json');
+        if (!abo) return json({ erreur: 'abonnement introuvable' }, 404, ok);
+        abo.etat = { b1: Math.max(0, Math.min(9999, Math.round(+d.etat.b1 || 0))), top: propre(d.etat.top, 40) };
+        await env.RV.put(cle, JSON.stringify(abo));
+        return json({ ok: true }, 200, ok);
+      }
+
+      // Sauvegarde de la progression : le code (12 caractères) est la seule clé d'accès.
+      if (chemin === '/sauvegarde') {
+        if (typeof d.code !== 'string' || !/^[A-Z0-9]{12}$/.test(d.code)) return json({ erreur: 'code invalide' }, 400, ok);
+        const donnees = JSON.stringify(d.donnees || {});
+        if (donnees.length > 400000) return json({ erreur: 'sauvegarde trop lourde' }, 413, ok);
+        await env.RV.put('sv:' + await hache(d.code), JSON.stringify({ donnees: d.donnees, maj: new Date().toISOString() }), { expirationTtl: 60 * 60 * 24 * 120 });
+        return json({ ok: true }, 200, ok);
+      }
+      if (chemin === '/restauration') {
+        if (typeof d.code !== 'string' || !/^[A-Z0-9]{12}$/.test(d.code)) return json({ erreur: 'code invalide' }, 400, ok);
+        const sv = await env.RV.get('sv:' + await hache(d.code), 'json');
+        if (!sv) return json({ erreur: 'aucune sauvegarde pour ce code' }, 404, ok);
+        return json(sv, 200, ok);
+      }
+
+      // Signalement d'une erreur dans une fiche : rangé pour les admins et notifié à leurs téléphones.
+      if (chemin === '/signalement') {
+        const texte = propre(d.texte, 800), matiere = propre(d.matiere, 40), qui = propre(d.qui, 40);
+        if (texte.length < 5) return json({ erreur: 'message trop court' }, 400, ok);
+        const liste = (await env.RV.get('cfg:signalements', 'json')) || [];
+        liste.unshift({ id: alea(8), date: new Date().toISOString(), matiere, texte, qui });
+        await env.RV.put('cfg:signalements', JSON.stringify(liste.slice(0, 200)));
+        const admins = (await env.RV.get('cfg:admins', 'json')) || [];
+        for (const e of admins) {
+          const abo = await env.RV.get(await cleAbo(e), 'json');
+          if (abo) { try { await envoyer(env, abo, { title: 'Erreur signalée' + (matiere ? ' : ' + matiere : ''), body: texte.slice(0, 140), url: APP + '#planning' }); } catch { /* sans gravité */ } }
+        }
+        return json({ ok: true }, 200, ok);
+      }
+      if (chemin.startsWith('/admin/')) {
+        if (typeof d.code !== 'string' || d.code !== await codeAdmin(env)) return json({ erreur: 'code administrateur incorrect' }, 403, ok);
+        if (chemin === '/admin/signalements') return json({ liste: (await env.RV.get('cfg:signalements', 'json')) || [] }, 200, ok);
+        if (chemin === '/admin/supprimer') {
+          const liste = ((await env.RV.get('cfg:signalements', 'json')) || []).filter((x) => x.id !== d.id);
+          await env.RV.put('cfg:signalements', JSON.stringify(liste));
+          return json({ ok: true }, 200, ok);
+        }
+        if (chemin === '/admin/abonner') {
+          if (typeof d.endpoint !== 'string') return json({ erreur: 'adresse manquante' }, 400, ok);
+          const admins = new Set((await env.RV.get('cfg:admins', 'json')) || []);
+          if (d.retirer) admins.delete(d.endpoint); else admins.add(d.endpoint);
+          await env.RV.put('cfg:admins', JSON.stringify([...admins].slice(0, 10)));
+          return json({ ok: true }, 200, ok);
+        }
+        return json({ erreur: 'introuvable' }, 404, ok);
+      }
+
+      // Classement de la promo : facultatif, avec un pseudo choisi par chacun.
+      if (chemin === '/classement') {
+        const liste = ((await env.RV.get('cfg:classement', 'json')) || []).filter((x) => Date.now() - Date.parse(x.maj) < 14 * 864e5);
+        if (d.id) {
+          if (!/^[A-Z0-9]{12}$/.test(d.id)) return json({ erreur: 'identifiant invalide' }, 400, ok);
+          const i = liste.findIndex((x) => x.id === d.id);
+          if (i >= 0) liste.splice(i, 1);
+          if (!d.retirer) {
+            const pseudo = propre(d.pseudo, 24);
+            if (pseudo.length < 2) return json({ erreur: 'pseudo trop court' }, 400, ok);
+            liste.push({ id: d.id, pseudo, score: Math.max(0, Math.min(100, Math.round(+d.score || 0))), rang: propre(d.rang, 1), serie: Math.max(0, Math.min(99, Math.round(+d.serie || 0))), maj: new Date().toISOString() });
+          }
+          liste.sort((a, b) => b.score - a.score || b.serie - a.serie);
+          await env.RV.put('cfg:classement', JSON.stringify(liste.slice(0, 300)));
+        }
+        return json({ liste: liste.map(({ id, ...x }) => ({ ...x, moi: id === d.id })) }, 200, ok);
+      }
       return json({ erreur: 'introuvable' }, 404, ok);
     } catch (e) {
       return json({ erreur: 'erreur serveur' }, 500, ok);
@@ -200,7 +293,7 @@ export default {
         if (!abo || !aEnvoyer(abo, maintenant)) continue;
         const jour = heureLocale(maintenant, abo.tz).jour;
         try {
-          const r = await envoyer(env, abo, message(jour));
+          const r = await envoyer(env, abo, message(jour, abo.etat));
           if (r.status === 404 || r.status === 410) await env.RV.delete(k.name);
           else if (r.ok) await env.RV.put(k.name, JSON.stringify({ ...abo, dernier: jour }));
         } catch { /* on réessaiera au prochain passage */ }

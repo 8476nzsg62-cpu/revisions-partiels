@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=(JSON.parse(localStorage.getItem('rv-set')||'{}').th)||'auto';if(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dk')}catch(e){}</script>
 <title>Révisions partiels janvier</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22c%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ff9f0a%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23ff375f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23bf5af2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23c%29%22/%3E%3Cpath%20d%3D%22M32%2013%2056%2023%2032%2033%208%2023Z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M17%2027V37C17%2041%2024%2044%2032%2044%2040%2044%2047%2041%2047%2037V27L32%2033Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.85%22/%3E%3Cpath%20d%3D%22M53%2024V36%22%20stroke%3D%22%23ffd60a%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2253%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23ffd60a%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2258%22%20font-family%3D%22Helvetica%2CArial%2Csans-serif%22%20font-size%3D%2211%22%20font-weight%3D%22800%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%221%22%3EABF%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
@@ -166,6 +167,27 @@ dialog#prm::backdrop{background:rgba(30,10,20,.28);-webkit-backdrop-filter:blur(
 #prm .frm{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:14px 0}
 input[type=time],input[type=date]{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px;width:100%;box-sizing:border-box}
 #prm .chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px;cursor:pointer}#prm .chk input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:var(--blue)}
+html.dk{color-scheme:dark;--bg:#17121b;--ink:#f3eef5;--mute:#a69eab;--blue:#ff6b9d;--line:rgba(255,255,255,.12);--glass:rgba(42,33,48,.66);--glass2:rgba(42,33,48,.45);--edge:rgba(255,255,255,.07);--sh:0 1px 1px rgba(0,0,0,.25),0 8px 28px rgba(0,0,0,.4)}
+html.dk body::before{opacity:.14}
+html.dk nav a.on,html.dk .seg button.on{background:rgba(255,255,255,.14)}
+html.dk button,html.dk .lbtn,html.dk .steps span.l{background:rgba(255,255,255,.07)}
+html.dk button:hover,html.dk .gear:hover{background:rgba(255,255,255,.14)}
+html.dk button.pri{background:var(--gradd)}html.dk .gear{background:transparent}
+html.dk select,html.dk input[type=number],html.dk input[type=text],html.dk input[type=time],html.dk input[type=date],html.dk textarea{background:rgba(255,255,255,.06)}
+html.dk input[type=color]{background:#2a2130}
+html.dk .warn{background:rgba(255,204,0,.1);border-color:rgba(255,204,0,.28)}
+html.dk .okt{color:#5fd07d}html.dk .kot,html.dk .opts button.ko{color:#ff8a80}
+html.dk dialog#prm,html.dk dialog#sig{background:#1d1720}
+dialog#sig{border:0;padding:clamp(18px,4vw,28px);border-radius:26px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 24px 70px rgba(60,10,40,.28)}
+dialog#sig::backdrop{background:rgba(30,10,20,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#sig .frm{margin:12px 0}
+.ftools{margin:-6px 0 18px}
+#prm .card+.card{margin-top:14px}
+.cl{list-style:none;padding:0;margin:10px 0 0}.cl li{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cl li b{width:28px;text-align:right;color:var(--mute);font-weight:600}.cl li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cl li.moi{color:var(--blue);font-weight:600}
+.code{font:600 20px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}
+.sgl{border-bottom:1px solid var(--line);padding:10px 0;font-size:15px}.sgl p{margin:4px 0}
+#prm details summary{cursor:pointer;font-weight:600}
 #prm h4{font-size:16px;font-weight:650;margin:20px 0 4px}
 #n-ban{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}#n-ban[hidden]{display:none}
 </style>
@@ -209,6 +231,7 @@ input[type=time],input[type=date]{font:inherit;font-size:16px;color:var(--ink);b
 <section data-v="fiche" class="band"><div class="wrap">
  <h2>Fiches de synthèse</h2>
  <div class="seg" data-seg="fiche"></div>
+ <div class="ctl ftools"><button type="button" id="tts" hidden>Écouter la fiche</button><button type="button" id="sig-open">Signaler une erreur</button></div>
 
  <!-- ============ GESTION DES RISQUES ============ -->
  <div class="fiche" data-m="G" style="--c:var(--G)">
@@ -962,6 +985,23 @@ input[type=time],input[type=date]{font:inherit;font-size:16px;color:var(--ink);b
    <label>Liquidité générale <input type="number" id="rs-c" step="0.01" inputmode="decimal"></label>
    <div class="ctl"><button class="pri" id="rs-ok">Corriger</button><button id="rs-new">Nouveau cas</button></div>
    <div class="res" id="rs-res"></div></div>
+  <div class="card exo" style="--c:var(--C)"><span class="chip" style="--c:var(--C)">Crédit immobilier</span><h3>Mensualité d'un prêt amortissable</h3>
+   <div class="case" id="am-case"></div>
+   <label>Mensualité hors assurance (€) <input type="number" id="am-a" step="0.01" inputmode="decimal"></label>
+   <label>Coût total des intérêts (€) <input type="number" id="am-b" step="1" inputmode="numeric"></label>
+   <div class="ctl"><button class="pri" id="am-ok">Corriger</button><button id="am-new">Nouveau cas</button></div>
+   <div class="res" id="am-res"></div></div>
+  <div class="card exo" style="--c:var(--C)"><span class="chip" style="--c:var(--C)">Crédit immobilier</span><h3>Remboursement anticipé : les IRA</h3>
+   <div class="case" id="ir-case"></div>
+   <label>IRA maximales (€) <input type="number" id="ir-a" step="0.01" inputmode="decimal"></label>
+   <div class="ctl"><button class="pri" id="ir-ok">Corriger</button><button id="ir-new">Nouveau cas</button></div>
+   <div class="res" id="ir-res"></div></div>
+  <div class="card exo" style="--c:var(--F)"><span class="chip" style="--c:var(--F)">Système financier</span><h3>Bourse : dividende et vente à découvert</h3>
+   <div class="case" id="bs-case"></div>
+   <label>Rendement du dividende (%) <input type="number" id="bs-a" step="0.01" inputmode="decimal"></label>
+   <label>Résultat de la vente à découvert (€, négatif si perte) <input type="number" id="bs-b" step="1" inputmode="numeric"></label>
+   <div class="ctl"><button class="pri" id="bs-ok">Corriger</button><button id="bs-new">Nouveau cas</button></div>
+   <div class="res" id="bs-res"></div></div>
   <div class="card exo" style="--c:var(--L);grid-column:1/-1"><span class="chip" style="--c:var(--L)">Culture générale</span><h3>Compteur de mots pour le résumé</h3>
    <p class="mute" style="font-size:14px">Colle ou écris ton résumé. Convention utilisée : la ponctuation ne compte pas, « aujourd'hui » = 1 mot, une élision (l', d', qu') compte pour 1 mot, un mot composé avec trait d'union = 1 mot. Vérifie la convention exacte de ton prof.</p>
    <label>Nombre de mots demandé <input type="number" id="wc-t" value="100" min="10" step="10" inputmode="numeric"></label>
@@ -1040,7 +1080,46 @@ input[type=time],input[type=date]{font:inherit;font-size:16px;color:var(--ink);b
   <p class="mute" id="n-msg" style="font-size:14px;margin-bottom:0" role="status"></p>
   <label class="chk"><input type="checkbox" id="n-in"> <span>Me le rappeler aussi dans l'app quand je n'ai pas révisé depuis ce délai</span></label>
  </div>
+ <div class="card">
+  <h3>Apparence</h3>
+  <div class="frm" style="margin:10px 0 0"><label>Thème <select id="th"><option value="auto">Automatique (comme le téléphone)</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
+ </div>
+ <div class="card">
+  <h3>Sauvegarde de ta progression</h3>
+  <p class="mute" style="font-size:15px">Ta progression est rangée sur cet appareil. Avec un code de sauvegarde, tu la retrouves sur un autre téléphone ou un ordinateur, ou après avoir effacé Safari. Garde ce code pour toi : il suffit pour récupérer ta progression.</p>
+  <p id="sv-st" style="font-size:15px" role="status"></p>
+  <div class="ctl"><button class="pri" type="button" id="sv-make">Créer mon code de sauvegarde</button><button type="button" id="sv-now" hidden>Sauvegarder maintenant</button></div>
+  <div class="frm" style="margin:16px 0 8px"><label>Récupérer une progression <input type="text" id="sv-code" placeholder="Code de 12 caractères" autocomplete="off" autocapitalize="characters" spellcheck="false"></label></div>
+  <div class="ctl"><button type="button" id="sv-load">Récupérer</button></div>
+ </div>
+ <div class="card">
+  <h3>Classement de la promo</h3>
+  <p class="mute" style="font-size:15px">Facultatif. Seuls ton pseudo, ton rang, ton score sur 100 et ta série de jours sont partagés. Tu disparais du classement dès que tu décoches, ou après 14 jours sans ouvrir l'app.</p>
+  <label class="chk" style="margin-top:6px"><input type="checkbox" id="cl-on"> <span>Apparaître dans le classement</span></label>
+  <div class="frm" style="margin:12px 0 0"><label>Pseudo <input type="text" id="cl-ps" maxlength="24" placeholder="Ton pseudo" autocomplete="off"></label></div>
+  <ol class="cl" id="cl-li"></ol>
+  <p class="mute" id="cl-st" style="font-size:14px" role="status"></p>
+ </div>
+ <div class="card">
+  <details id="ad"><summary>Administration</summary>
+   <p class="mute" style="font-size:15px">Pour les gestionnaires de l'app : lire les erreurs signalées dans les fiches.</p>
+   <div class="frm" style="margin:10px 0"><label>Code administrateur <input type="text" id="ad-code" autocomplete="off" spellcheck="false"></label></div>
+   <div class="ctl"><button type="button" id="ad-go">Voir les signalements</button></div>
+   <label class="chk" id="ad-nl" hidden><input type="checkbox" id="ad-notif"> <span>Recevoir chaque nouveau signalement en notification sur cet appareil</span></label>
+   <p class="mute" id="ad-st" style="font-size:14px" role="status"></p>
+   <div id="ad-li"></div>
+  </details>
+ </div>
+ <p class="mute" style="font-size:13px;margin:14px 4px 0">Sans réseau, l'app s'ouvre avec la dernière version consultée ; elle se met à jour dès que le réseau revient.</p>
  <p class="mute" style="font-size:13px;margin:14px 4px 0">Les notifications push suivent automatiquement les changements de rythme faits ici. Pour les rappels du calendrier : supprime l'événement « Réviser les partiels » dans Calendrier (« Supprimer tous les événements futurs »), puis recrée-les.</p>
+</dialog>
+<dialog id="sig" aria-labelledby="sig-t">
+ <div class="prm-h"><h2 id="sig-t" style="font-size:26px">Signaler une erreur</h2><button type="button" id="sig-x">Fermer</button></div>
+ <p class="mute" id="sig-m" style="font-size:15px"></p>
+ <div class="frm"><label>Ce qui ne va pas <textarea id="sig-txt" maxlength="800" placeholder="Ex. : le seuil indiqué est 42 000 €, le cours dit 42 500 €"></textarea></label>
+  <label>Ton prénom (facultatif) <input type="text" id="sig-qui" maxlength="40" autocomplete="given-name"></label></div>
+ <div class="ctl"><button class="pri" type="button" id="sig-send">Envoyer</button></div>
+ <p class="mute" id="sig-st" style="font-size:14px" role="status"></p>
 </dialog>
 
 <footer class="band"><div class="wrap">Contenu tiré de tes cours (Gestion des risques, Crédit immobilier + PTZ, Entrepreneuriat, Entreprise d'assurance cours 1 à 4, Culture générale, Système financier, Analyse financière + cas Nord Emballages, Assurance auto et MRH, Gestion des sinistres) ; les remarques ajoutées sont signalées en jaune. L'onglet « Mes cours » permet à chacun d'ajouter et de partager ses propres cours.</div></footer>
@@ -1823,6 +1902,28 @@ const teNew=()=>{const r1=rnd(1600,3200,50),r2=Math.random()<.6?rnd(1400,2800,50
  const rev=r1+r2+.7*f;te.rev=rev;te.te=(cr+m+ass)/rev*100;te.rav=rev-(cr+m+ass);te.need=750+400*(pers-1);te.saut=m+ass-loy;
  $('#te-case').innerHTML=`Foyer de <b>${pers} personne${pers>1?'s':''}</b>. Salaire net ${fmtE(r1)}${r2?` + co-emprunteur ${fmtE(r2)}`:''}${f?`, loyers perçus ${fmtE(f)}/mois`:''}. Crédit auto en cours : <b>${fmtE(cr)}</b>. Nouvelle mensualité : <b>${fmtE(m)}</b> + assurance <b>${fmtE(ass)}</b>. Loyer actuel : ${fmtE(loy)}.`;
  $('#te-a').value='';$('#te-b').value='';$('#te-res').classList.remove('on')};
+
+/* prêt amortissable, IRA, bourse */
+const fmtC=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+let am,ir,bs;
+const amNew=()=>{const C=rnd(80000,350000,5000),tx=rnd(250,420,5)/100,ans=[15,20,25][rnd(0,2,1)],n=ans*12,t=tx/100/12,M=C*t/(1-Math.pow(1+t,-n));am={C,tx,ans,n,t,M,I:M*n-C};
+ $('#am-case').innerHTML=`Prêt amortissable de <b>${fmtE(C)}</b> au taux nominal de <b>${String(tx).replace('.',',')} %</b> sur <b>${ans} ans</b>, échéances mensuelles constantes. Calcule la mensualité hors assurance et le coût total des intérêts.`;['#am-a','#am-b'].forEach(x=>$(x).value='');$('#am-res').classList.remove('on')};
+$('#am-new').addEventListener('click',amNew);
+$('#am-ok').addEventListener('click',()=>{const a=parseFloat($('#am-a').value),b=parseFloat($('#am-b').value);
+ res('#am-res',`t = ${String(am.tx).replace('.',',')} % ÷ 12 = ${(am.t*100).toFixed(4).replace('.',',')} % ; n = ${am.ans} × 12 = ${am.n}<br>M = C × t ÷ (1 − (1 + t)<sup>−n</sup>) = <b>${fmtC(am.M)}</b> ${isNaN(a)?'':verdict(Math.abs(a-am.M)<=1)}<br>Intérêts = M × n − C = ${fmtC(am.M)} × ${am.n} − ${fmtE(am.C)} = <b>${fmtE(am.I)}</b> ${isNaN(b)?'':verdict(Math.abs(b-am.I)<=Math.max(20,am.I*.005))}`)});
+amNew();
+const irNew=()=>{const crd=rnd(60000,250000,1000),R=rnd(5000,Math.min(crd,60000),1000),tx=rnd(150,420,5)/100,six=R*tx/100/2,trois=crd*.03;ir={crd,R,tx,six,trois,ira:Math.min(six,trois)};
+ $('#ir-case').innerHTML=`Crédit immobilier au taux de <b>${String(tx).replace('.',',')} %</b>. Capital restant dû avant l'opération : <b>${fmtE(crd)}</b>. L'emprunteur rembourse par anticipation <b>${fmtE(R)}</b>. Quel montant maximal d'IRA la banque peut-elle demander ?`;$('#ir-a').value='';$('#ir-res').classList.remove('on')};
+$('#ir-new').addEventListener('click',irNew);
+$('#ir-ok').addEventListener('click',()=>{const a=parseFloat($('#ir-a').value);
+ res('#ir-res',`6 mois d'intérêts sur le capital remboursé = ${fmtE(ir.R)} × ${String(ir.tx).replace('.',',')} % × 6 ÷ 12 = <b>${fmtC(ir.six)}</b><br>3 % du capital restant dû = ${fmtE(ir.crd)} × 3 % = <b>${fmtC(ir.trois)}</b><br>On retient le plus faible : IRA maximales = <b>${fmtC(ir.ira)}</b> ${isNaN(a)?'':verdict(Math.abs(a-ir.ira)<=1)}`)});
+irNew();
+const bsNew=()=>{const cours=rnd(2000,18000,10)/100,div=rnd(40,600,5)/100,pos=rnd(2000,20000,500);let v=0;while(!v)v=rnd(-15,15,1);bs={cours,div,pos,v,rd:div/cours*100,gain:-pos*v/100};
+ $('#bs-case').innerHTML=`Une action cote <b>${fmtC(cours)}</b> et verse un dividende de <b>${fmtC(div)}</b>. Par ailleurs, un investisseur vend à découvert au SRD <b>${fmtE(pos)}</b> de titres ; à la liquidation, le cours a ${v<0?'baissé':'monté'} de <b>${Math.abs(v)} %</b>.`;['#bs-a','#bs-b'].forEach(x=>$(x).value='');$('#bs-res').classList.remove('on')};
+$('#bs-new').addEventListener('click',bsNew);
+$('#bs-ok').addEventListener('click',()=>{const a=parseFloat($('#bs-a').value),b=parseFloat($('#bs-b').value);const rach=bs.pos*(1+bs.v/100);
+ res('#bs-res',`Rendement = dividende ÷ cours × 100 = ${fmtC(bs.div)} ÷ ${fmtC(bs.cours)} × 100 = <b>${bs.rd.toFixed(2).replace('.',',')} %</b> ${isNaN(a)?'':verdict(Math.abs(a-bs.rd)<=.05)}<br>Vente à découvert : il vend ${fmtE(bs.pos)} puis rachète ${fmtE(rach)} (${bs.v>0?'+':'−'}${Math.abs(bs.v)} %)<br>Résultat = ${fmtE(bs.pos)} − ${fmtE(rach)} = <b>${bs.gain>=0?'+':''}${fmtE(bs.gain)}</b> ${bs.gain>=0?'(plus-value : le cours a baissé)':'(perte : le cours a monté)'} ${isNaN(b)?'':verdict(Math.abs(b-bs.gain)<=1)}`)});
+bsNew();
 $('#te-new').addEventListener('click',teNew);
 $('#te-ok').addEventListener('click',()=>{const a=parseFloat($('#te-a').value),b=parseFloat($('#te-b').value);
  res('#te-res',`Revenus retenus = ${te.r1}${te.r2?' + '+te.r2:''}${te.f?` + 70 % × ${te.f}`:''} = <b>${fmtE(te.rev)}</b><br>Charges = ${te.cr} + ${te.m} + ${te.ass} = <b>${fmtE(te.cr+te.m+te.ass)}</b><br>TE = ${fmtE(te.cr+te.m+te.ass)} ÷ ${fmtE(te.rev)} × 100 = <b>${te.te.toFixed(1).replace(".",",")} %</b> ${isNaN(a)?'':verdict(Math.abs(a-te.te)<=.3)} → ${te.te<=35?'conforme HCSF':'au-dessus de 35 % : hors norme, sauf dérogation'}<br>RAV = <b>${fmtE(te.rav)}</b> ${isNaN(b)?'':verdict(Math.abs(b-te.rav)<=5)} (attendu ≈ ${fmtE(te.need)} pour ${te.pers} pers. → ${te.rav>=te.need?'suffisant':'insuffisant'})<br>Saut de charge = ${te.m+te.ass} − ${te.loy} = <b>${fmtE(te.saut)}</b>`)});
@@ -2159,6 +2260,98 @@ const banner=()=>{const b=$('#n-ban');b.hidden=true;if(!SET.inapp)return;
  b.hidden=false;$('#n-go').addEventListener('click',()=>{b.hidden=true;location.hash='#adapt';const a=$('#adapt');if(a)a.scrollIntoView({behavior:'smooth'})});
 };
 banner();
+
+/* ---------- thème ---------- */
+const thSel=$('#th');
+const appliqueTh=()=>{const t=SET.th||'auto';document.documentElement.classList.toggle('dk',t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))};
+thSel.value=SET.th||'auto';
+thSel.addEventListener('change',()=>{SET.th=thSel.value;st('rv-set',SET);appliqueTh()});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',appliqueTh)}catch(e){}
+
+/* ---------- écouter la fiche ---------- */
+const synth=window.speechSynthesis,ttsB=$('#tts');
+if(synth&&window.SpeechSynthesisUtterance){
+ ttsB.hidden=false;
+ const voix=()=>(synth.getVoices()||[]).find(v=>/^fr(-|_)FR/i.test(v.lang))||(synth.getVoices()||[]).find(v=>/^fr/i.test(v.lang));
+ const lisible=t=>t.replace(/×/g,' fois ').replace(/÷/g,' divisé par ').replace(/−/g,' moins ').replace(/→/g,', ').replace(/≈/g,'environ ').replace(/≤/g,' inférieur ou égal à ').replace(/≥/g,' supérieur ou égal à ').replace(/[ \t]+/g,' ');
+ const stop=()=>{synth.cancel();ttsB.textContent='Écouter la fiche'};
+ ttsB.addEventListener('click',()=>{
+  if(synth.speaking){stop();return}
+  const f=document.querySelector('.fiche.on');if(!f)return;
+  const morceaux=[];lisible(f.innerText).split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(l=>{while(l.length>220){let k=l.lastIndexOf(' ',220);if(k<80)k=220;morceaux.push(l.slice(0,k));l=l.slice(k)}morceaux.push(l)});
+  const v=voix();
+  morceaux.forEach((m,i)=>{const u=new SpeechSynthesisUtterance(m);u.lang='fr-FR';if(v)u.voice=v;u.rate=1;if(i===morceaux.length-1)u.onend=()=>{ttsB.textContent='Écouter la fiche'};synth.speak(u)});
+  ttsB.textContent='Arrêter la lecture'});
+ document.querySelector('[data-seg="fiche"]').addEventListener('click',stop);
+ window.addEventListener('hashchange',stop);
+}
+
+/* ---------- signaler une erreur ---------- */
+const sig=$('#sig');
+$('#sig-open').addEventListener('click',()=>{const f=document.querySelector('.fiche.on');sig.dataset.m=f?f.dataset.m:'';$('#sig-m').innerHTML='Fiche : <b>'+(f?SUB[f.dataset.m]:'')+'</b>. Ton message arrive aux gestionnaires de l\'app, qui corrigent la fiche.';$('#sig-st').textContent='';$('#sig-txt').value='';try{$('#sig-qui').value=localStorage.getItem('rv-qui')||''}catch(e){}if(sig.showModal)sig.showModal();else sig.setAttribute('open','')});
+$('#sig-x').addEventListener('click',()=>sig.close?sig.close():sig.removeAttribute('open'));
+sig.addEventListener('click',e=>{if(e.target===sig&&sig.close)sig.close()});
+$('#sig-send').addEventListener('click',async()=>{
+ const t=$('#sig-txt').value.trim(),q=$('#sig-qui').value.trim();
+ if(t.length<5){$('#sig-st').textContent='Décris l\'erreur en quelques mots.';return}
+ if(!PUSH_API){$('#sig-st').textContent='Le serveur n\'est pas joignable pour le moment.';return}
+ try{localStorage.setItem('rv-qui',q)}catch(e){}
+ $('#sig-st').textContent='Envoi…';
+ try{await poste('/signalement',{matiere:(SUB[sig.dataset.m]||'').replace(/<[^>]+>/g,''),texte:t,qui:q});$('#sig-st').textContent='Merci, c\'est envoyé.';$('#sig-txt').value=''}
+ catch(e){$('#sig-st').textContent='L\'envoi a échoué : vérifie ta connexion et réessaie.'}});
+
+/* ---------- état pour des notifications ciblées ---------- */
+const etatRev=()=>{const ms=Object.keys(SUB).filter(m=>dTo(m)>=0&&idsOf(m).length).sort((a,b)=>prio(b)-prio(a));const m=ms[0];if(!m)return{b1:0,top:''};return{b1:idsOf(m).filter(i=>bxOf(i)===1).length,top:String(SUB[m]).replace(/<[^>]+>/g,'').replace(/&#39;/g,"'").replace(/&amp;/g,'&')}};
+const tous=(k,h)=>{try{const v=+localStorage.getItem(k)||0;if(Date.now()-v<h*36e5)return false;localStorage.setItem(k,String(Date.now()));return true}catch(e){return false}};
+async function majEtat(force){if(!PUSH_API||!pushOK)return;if(!force&&!tous('rv-t-etat',3))return;const sub=await abo();if(!sub)return;try{await poste('/etat',{endpoint:sub.endpoint,etat:etatRev()})}catch(e){}}
+
+/* ---------- sauvegarde ---------- */
+const CLES=['rv-box','rv-done','rv-st','rv-user','rv-set'];
+const lireSv=()=>{try{return localStorage.getItem('rv-sv')||''}catch(e){return ''}};
+const nouveauCode=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';return Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>A[x%A.length]).join('')};
+const joli=c=>c.replace(/(.{4})(?=.)/g,'$1-');
+const svSt=$('#sv-st');
+const svAff=()=>{const c=lireSv();$('#sv-make').hidden=!!c;$('#sv-now').hidden=!c;let t='';try{t=localStorage.getItem('rv-t-sv')}catch(e){}
+ svSt.innerHTML=c?'Ton code : <span class="code">'+joli(c)+'</span>'+(t?'<br><span class="mute" style="font-size:14px">Dernière sauvegarde : '+new Date(+t).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})+'. Elle se fait aussi automatiquement quand tu quittes l\'app.</span>':''):'Pas encore de code sur cet appareil.'};
+async function sauver(force){const c=lireSv();if(!c||!PUSH_API)return false;if(!force&&!tous('rv-t-sv-auto',0.5))return false;const d={};CLES.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){}});
+ try{await poste('/sauvegarde',{code:c,donnees:d});try{localStorage.setItem('rv-t-sv',String(Date.now()))}catch(e){}return true}catch(e){return false}}
+$('#sv-make').addEventListener('click',async()=>{try{localStorage.setItem('rv-sv',nouveauCode())}catch(e){svSt.textContent='Impossible d\'enregistrer le code sur cet appareil.';return}svSt.textContent='Création…';const ok=await sauver(true);svAff();if(!ok)svSt.insertAdjacentHTML('beforeend','<br>La première sauvegarde a échoué : réessaie avec « Sauvegarder maintenant ».')});
+$('#sv-now').addEventListener('click',async()=>{svSt.textContent='Sauvegarde…';const ok=await sauver(true);svAff();if(!ok)svSt.insertAdjacentHTML('beforeend','<br>La sauvegarde a échoué : vérifie ta connexion.')});
+$('#sv-load').addEventListener('click',async()=>{const c=$('#sv-code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==12){svSt.textContent='Le code fait 12 caractères.';return}
+ svSt.textContent='Recherche…';let r;try{r=await poste('/restauration',{code:c})}catch(e){svSt.textContent=/aucune/.test(e.message)?'Aucune sauvegarde pour ce code.':'Le serveur ne répond pas.';return}
+ if(!confirm('Remplacer la progression de cet appareil par celle du '+new Date(r.maj).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})+' ?')){svAff();return}
+ try{CLES.forEach(k=>{const v=r.donnees&&r.donnees[k];if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)});localStorage.setItem('rv-sv',c)}catch(e){svSt.textContent='Impossible d\'écrire sur cet appareil.';return}
+ location.reload()});
+
+/* ---------- classement ---------- */
+const CL=(()=>{try{return JSON.parse(localStorage.getItem('rv-cl')||'null')||{}}catch(e){return{}}})();
+const clOn=$('#cl-on'),clPs=$('#cl-ps'),clLi=$('#cl-li'),clSt=$('#cl-st');
+const svCl=()=>{try{localStorage.setItem('rv-cl',JSON.stringify(CL))}catch(e){}};
+const affCl=l=>{clLi.innerHTML=(l||[]).slice(0,30).map((x,i)=>`<li class="${x.moi?'moi':''}"><b>${i+1}</b><span>${esc(x.pseudo)}</span><span class="mute" style="flex:none">rang ${esc(x.rang)} · ${x.score} pts${x.serie>1?' · '+x.serie+' j':''}</span></li>`).join('');clSt.textContent=(l&&l.length)?'':'Personne dans le classement pour l\'instant.'};
+async function envCl(retirer){if(!PUSH_API)return;const r=rankCalc();const b={};if(CL.id&&(CL.on||retirer))Object.assign(b,{id:CL.id,pseudo:CL.ps,score:r.tot,rang:RK[Math.min(19,Math.floor(r.tot/5))],serie:r.sr,retirer:!!retirer});
+ try{affCl((await poste('/classement',b)).liste)}catch(e){clSt.textContent=/pseudo/.test(e.message)?'Choisis un pseudo d\'au moins 2 caractères.':'Classement indisponible pour le moment.'}}
+const clFill=()=>{clOn.checked=!!CL.on;clPs.value=CL.ps||'';envCl(false)};
+clOn.addEventListener('change',()=>{if(!CL.id)CL.id=nouveauCode();const ps=clPs.value.trim();if(clOn.checked&&ps.length<2){clOn.checked=false;clSt.textContent='Choisis d\'abord un pseudo (2 caractères minimum).';clPs.focus();return}CL.on=clOn.checked;CL.ps=ps;svCl();envCl(!CL.on)});
+clPs.addEventListener('change',()=>{CL.ps=clPs.value.trim();svCl();if(CL.on)envCl(false)});
+
+/* ---------- administration ---------- */
+const adC=$('#ad-code'),adSt=$('#ad-st'),adLi=$('#ad-li');
+try{adC.value=localStorage.getItem('rv-admin')||''}catch(e){}
+async function adCharger(){const c=adC.value.trim();if(!c)return;adSt.textContent='Chargement…';
+ try{const r=await poste('/admin/signalements',{code:c});try{localStorage.setItem('rv-admin',c)}catch(e){}$('#ad-nl').hidden=false;
+  try{$('#ad-notif').checked=localStorage.getItem('rv-admin-n')==='1'}catch(e){}
+  adSt.textContent=r.liste.length?r.liste.length+' signalement'+(r.liste.length>1?'s':''):'Aucun signalement.';
+  adLi.innerHTML=r.liste.map(x=>`<div class="sgl"><span class="mute" style="font-size:13px">${new Date(x.date).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}${x.matiere?' · '+esc(x.matiere):''}${x.qui?' · '+esc(x.qui):''}</span><p>${esc(x.texte)}</p><button type="button" data-sup="${esc(x.id)}">Traité, supprimer</button></div>`).join('')}
+ catch(e){adSt.textContent=/incorrect/.test(e.message)?'Code administrateur incorrect.':'Le serveur ne répond pas.'}}
+$('#ad-go').addEventListener('click',adCharger);
+adLi.addEventListener('click',async e=>{const b=e.target.closest('[data-sup]');if(!b)return;try{await poste('/admin/supprimer',{code:adC.value.trim(),id:b.dataset.sup})}catch(err){}adCharger()});
+$('#ad-notif').addEventListener('change',async e=>{const sub=await abo();if(!sub){e.target.checked=false;adSt.textContent='Active d\'abord les notifications push dans la rubrique du haut.';return}
+ try{await poste('/admin/abonner',{code:adC.value.trim(),endpoint:sub.endpoint,retirer:!e.target.checked});localStorage.setItem('rv-admin-n',e.target.checked?'1':'0');adSt.textContent=e.target.checked?'Tu recevras chaque signalement en notification.':'Notifications de signalement coupées.'}catch(err){adSt.textContent='Réglage non enregistré.'}});
+
+/* ---------- ouverture des paramètres et envois automatiques ---------- */
+$('#prm-open').addEventListener('click',()=>{svAff();clFill();thSel.value=SET.th||'auto'});
+majEtat(false);sauver(false);if(CL.on&&tous('rv-t-cl',3))envCl(false);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){sauver(false);majEtat(false)}});
 }
 }
 </script>

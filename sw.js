@@ -1,7 +1,20 @@
-// Service worker de l'app « Révisions partiels » : uniquement pour les notifications.
-// Pas de cache ni d'interception des requêtes : l'app reste toujours à jour à chaque ouverture.
+// Service worker de l'app « Révisions partiels » : notifications et secours hors ligne.
+// Réseau d'abord : à chaque ouverture avec du réseau, l'app charge la dernière version publiée.
+// La copie en cache ne sert que si le réseau ne répond pas.
+const CACHE = 'rv-hors-ligne-v1';
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (e) => e.waitUntil(
+  caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+));
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  e.respondWith(fetch(req, { cache: 'no-cache' }).then((rep) => {
+    if (rep.ok) { const copie = rep.clone(); caches.open(CACHE).then((c) => c.put(req, copie)); }
+    return rep;
+  }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('./', { ignoreSearch: true }))));
+});
 
 self.addEventListener('push', (e) => {
   let d = {};
