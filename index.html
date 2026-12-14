@@ -597,6 +597,7 @@ footer{color:var(--mute);font-size:14px}
   <div class="card"><h3>Bourse : indices, SRD, effet de levier</h3>
    <ul><li><b>Indice boursier</b> : indicateur qui suit l'évolution d'un marché, d'une zone ou d'un secteur. <b>CAC 40</b> (Paris), <b>DAX 40</b> (Allemagne), <b>S&amp;P 500</b> (États-Unis), <b>MSCI World</b> (grandes entreprises des pays développés)</li>
    <li><b>SRD</b> (service de règlement différé) : sur Euronext Paris, acheter ou vendre à découvert des actions éligibles en reportant paiement et livraison au dernier jour de bourse du mois. Compte-titres seulement, <b>pas en PEA</b>. Sert à jouer une hausse ou une baisse, avec un risque fort car il permet l'effet de levier</li>
+   <li><b>Achat au SRD</b> : on anticipe une hausse et on espère en profiter avant le règlement. <b>Vente à découvert</b> : on vend un titre à un prix donné pour le racheter plus tard, moins cher. Position vendue de 5 000 €, baisse de 10 % : rachat à 4 500 €, soit 500 € de plus-value</li>
    <li><b>Effet de levier</b> : prendre une position plus grosse que le capital détenu ; gains et pertes sont amplifiés d'autant</li></ul></div>
  </div>
  <div class="warn">Ton cours présente le MSCI World comme « les 1 249 plus grosses entreprises de l'OCDE » : l'indice couvre les pays développés, pas l'OCDE, et son nombre de valeurs change à chaque révision. Vérifie le chiffre attendu avec le prof.</div></div>
@@ -1510,7 +1511,8 @@ const C=[
  ['C','Exposé amortissable','Plafond des IRA en crédit immobilier ?','Le plus faible de 6 mois d\'intérêts sur le capital remboursé et 3 % du capital restant dû.'],
  ['C','Exposé amortissable','Remboursement partiel : réduire la durée ou la mensualité ?','Réduire la durée économise le plus d\'intérêts (≈ 7 238 € contre ≈ 3 131 € dans l\'exemple de l\'exposé).'],
  ['C','Exposé amortissable','Qu\'est-ce qu\'un taux capé ?','Un taux variable dont la variation est plafonnée (±1, 2 ou 3 points) : cap 2 et départ à 3,1 % → entre 1,1 % et 5,1 %.'],
- ['C','Exposé amortissable','IRA d\'un crédit à la consommation ?','1 % du capital restant dû s\'il reste plus de 12 mois, 0,5 % sinon.']
+ ['C','Exposé amortissable','IRA d\'un crédit à la consommation ?','1 % du capital restant dû s\'il reste plus de 12 mois, 0,5 % sinon.'],
+ ['F','Bourse','Vente à découvert au SRD : 5 000 € de titres vendus, baisse de 10 % ?','Rachat à 4 500 € : 500 € de plus-value. L\'investisseur parie sur la baisse.']
 ];
 const BASE=C.length;
 U.courses.forEach(co=>{if(SUB[co.m])co.cards.forEach(k=>C.push([co.m,k[2]||co.t,k[0],k[1],k[3]]))});
