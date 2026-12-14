@@ -119,7 +119,7 @@ export function aEnvoyer(abo, maintenant) {
   return ecart(abo.debut, l.jour) % abo.tous === 0;
 }
 
-const json = (obj, status, origine) => new Response(JSON.stringify(obj), {
+const json = (obj, status, origine) => new Response(status === 204 ? null : JSON.stringify(obj), {
   status: status || 200,
   headers: {
     'Content-Type': 'application/json; charset=utf-8',
