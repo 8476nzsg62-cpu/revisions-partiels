@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions partiels janvier</title>
+<meta name="claude:search" content="Plan de révision quotidien jusqu'aux partiels du 11 au 15 janvier pour les matières de licence pro banque-assurance, avec cases à cocher. Fiches de synthèse, flashcards en système Leitner, quiz QCM, cas pratiques et exercices de calcul (taux d'endettement, PTZ, règle proportionnelle, bonus-malus, soldes intermédiaires de gestion, vétusté, compteur de mots pour le résumé). Agenda de révisions clair en verre dépoli façon Apple.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f4f8;--ink:#1d1d1f;--mute:#6e6e73;--blue:#007aff;--dusk:#8e8e93;--line:rgba(0,0,0,.08);--glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.42);--edge:rgba(255,255,255,.85);--sh:0 1px 1px rgba(0,0,0,.03),0 8px 28px rgba(30,40,80,.08);
+--G:#007aff;--C:#ff9500;--E:#af52de;--A:#00a3a3;--L:#ff2d55;--F:#5856d6;--N:#2f9e44;--M:#a2845e;--S:#d4a000;--X:#8e8e93;--K:#8e8e93;--Y:#8e8e93;--Z:#8e8e93}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:26px}
+.ex-r{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px;font-size:14px;margin-top:6px;align-items:baseline}
+.ex-r span:first-child{font-weight:600}
+.ex-r .chip{white-space:normal;color:var(--ink);font-weight:500}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40vmax 40vmax at 8% 4%,#cfe3ff 0,transparent 60%),radial-gradient(36vmax 36vmax at 95% 12%,#e6dcff 0,transparent 60%),radial-gradient(42vmax 42vmax at 80% 95%,#d4f3ec 0,transparent 60%),radial-gradient(30vmax 30vmax at 5% 85%,#ffe3ec 0,transparent 60%),#f5f6fa}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:700;margin-bottom:18px}
+h3{font-size:19px;font-weight:600;margin:22px 0 8px;letter-spacing:-.01em}
+p{margin:0 0 10px;max-width:70ch}
+.mute{color:var(--mute)}
+.ph,.day,.card,.key div,.flash,.qq,.boxes div,.warn,header .top,nav .scroll,.mast{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--edge);box-shadow:var(--sh)}
+header.band{padding-bottom:12px}
+header .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;border-radius:28px;padding:clamp(20px,3vw,36px)}
+@media(max-width:760px){header .top{grid-template-columns:minmax(0,1fr)}}
+.big{font-weight:700;font-size:clamp(60px,9vw,104px);line-height:.9;letter-spacing:-.04em;background:linear-gradient(135deg,#007aff,#5e5ce6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mrow{display:grid;grid-template-columns:11.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.mrow i{display:block;height:8px;border-radius:4px;background:rgba(0,0,0,.06);overflow:hidden}
+.mrow i b{display:block;height:100%;border-radius:4px}
+.mrow span:last-child{text-align:right;color:var(--mute)}
+.bar{height:6px;background:rgba(0,0,0,.06);border-radius:3px;overflow:hidden;margin-top:16px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:3px;width:0;transition:width .3s}
+nav{position:sticky;top:10px;z-index:5;padding:0 max(5vw,16px);margin:6px 0}
+nav .scroll{display:flex;gap:2px;max-width:max-content;margin:0 auto;padding:4px;border-radius:999px}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 15px;min-height:44px;display:flex;align-items:center;border-radius:999px;font-weight:500;font-size:15px}
+nav a.on{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.scroll{overflow-x:auto;scrollbar-width:none}
+section[data-v]{display:none}section[data-v].on{display:block}
+button{font:inherit;font-weight:500;color:var(--blue);background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:8px 18px;cursor:pointer;transition:background .15s}
+button:hover{background:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.flash:focus-visible{outline:3px solid rgba(0,122,255,.4);outline-offset:2px}
+button.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+button.pri:hover{background:#0068d9}
+select,input[type=number],textarea{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px}
+input[type=number]{width:9em}
+textarea{width:100%;min-height:200px;line-height:1.5}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:18px;background:rgba(0,0,0,.05);margin-bottom:22px;width:max-content;max-width:100%}
+.seg button{border:0;background:transparent;color:var(--ink);padding:8px 14px;border-radius:14px}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1);font-weight:600}
+.seg button::before,.chip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
+.chip{font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:24px}
+.ph{border-radius:20px;padding:16px 18px}
+.ph b{display:block;font-size:16px;font-weight:600}
+.ph span{color:var(--mute);font-size:14px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.day{border-radius:20px;padding:16px 18px}
+.day.today{border:2px solid var(--blue)}
+.day.off{background:var(--glass2);box-shadow:none}
+.day.exam{background:linear-gradient(135deg,#007aff,#5e5ce6);color:#fff;border-color:transparent}
+.day.exam .tag,.day.exam .slot,.day.exam .chip{color:rgba(255,255,255,.9)}
+.dh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}
+.dh b{font-size:16px;font-weight:600}
+.tag{font-size:13px;color:var(--mute);font-weight:500;background:rgba(0,0,0,.05);padding:2px 8px;border-radius:999px}
+.day.exam .tag{background:rgba(255,255,255,.2)}
+.day label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer;font-size:15px}
+.day input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--blue)}
+.day label span .chip{display:block;margin-bottom:1px}
+.day label.done span{color:var(--mute);text-decoration:line-through}
+.slot{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.card{border-radius:22px;padding:20px 22px}
+.card ul{margin:6px 0 0;padding-left:20px}
+.card li{margin:5px 0}
+.card li::marker{color:var(--c,var(--blue))}
+.card h3{margin-top:0;color:var(--ink)}
+.fiche{display:none}.fiche.on{display:block}
+.key{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px;margin-bottom:24px}
+.key div{border-radius:18px;padding:14px 16px}
+.key b{font-weight:700;font-size:24px;letter-spacing:-.02em;color:var(--c,var(--blue));display:block;line-height:1.15}
+.key span{font-size:14px;color:var(--mute)}
+.warn{border-radius:16px;padding:12px 16px;margin:16px 0;font-size:15px;background:rgba(255,204,0,.14);border-color:rgba(255,204,0,.35)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.flow span{background:rgba(0,122,255,.1);color:#0055b3;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500}
+.flow em{color:var(--dusk);font-style:normal}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+.fc{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:780px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.flash{border-radius:28px;min-height:280px;padding:32px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+.flash .q{font-size:clamp(22px,3vw,30px);font-weight:600;line-height:1.2;letter-spacing:-.02em}
+.flash .a{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:17px;display:none;color:#333}
+.flash.show .a{display:block}
+.flash small{font-size:13px;font-weight:600;margin-bottom:10px;color:var(--mute)}
+.boxes{display:flex;gap:10px;flex-wrap:wrap}
+.boxes div{flex:1 1 100px;border-radius:18px;padding:12px 14px;font-size:14px;color:var(--mute)}
+.boxes b{display:block;font-size:26px;color:var(--ink);font-weight:700}
+.qz{max-width:780px}
+.qq{border-radius:22px;padding:20px 22px;margin-bottom:12px}
+.qq p{font-weight:600}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;color:var(--ink);border-radius:14px}
+.opts button.ok{background:rgba(52,199,89,.16);border-color:#34c759;color:#1b7a36}
+.opts button.ko{background:rgba(255,59,48,.12);border-color:#ff3b30;color:#b3261e}
+.ex{font-size:14px;color:var(--mute);margin-top:10px;display:none}
+.qq.done .ex{display:block}
+details summary{color:var(--blue);font-weight:500;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.steps span{background:var(--blue);color:#fff;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:500}
+.steps span.l{background:rgba(255,255,255,.7);color:var(--ink);border:1px solid var(--line)}
+.exo .case{font-size:16px;margin:8px 0 14px}
+.exo .case b{font-weight:600}
+.exo label{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0}
+.res{margin-top:12px;font-size:15px;display:none;border-top:1px solid var(--line);padding-top:12px}
+.res.on{display:block}
+.okt{color:#1b7a36;font-weight:600}.kot{color:#b3261e;font-weight:600}
+footer{color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <p class="mute" style="margin-bottom:8px">Licence pro ABF · partiels du 11 au 15 janvier 2027</p>
+   <h1>Révisions partiels janvier</h1>
+   <div class="big" id="cd" style="margin-top:18px">J-28</div>
+   <p class="mute" id="cdt" style="margin-top:6px">avant le partiel</p>
+   <p class="mute" style="font-size:14px;margin-top:10px">9 matières sur 12 chargées. Marketing bancaire, macroéconomie et fondamentaux économiques et assurantiels arrivent : des créneaux leur sont réservés.</p>
+  </div>
+  <div class="mast" style="border-radius:22px;padding:18px 20px">
+   <b style="font-size:16px">Cartes maîtrisées par matière</b>
+   <div id="mast"></div>
+   <div class="bar"><i id="pb"></i></div>
+   <p class="mute" style="font-size:14px;margin:6px 0 0" id="pt">0 tâche faite</p>
+  </div>
+ </div>
+</header>
+
+<nav><div class="scroll">
+ <a href="#planning">Planning</a><a href="#fiche">Fiches</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#exos">Exercices</a><a href="#cas">Cas et sujets</a><a href="#methodes">Méthodes</a>
+</div></nav>
+
+<main>
+<section data-v="planning" class="band"><div class="wrap">
+ <h2>Les partiels, du 11 au 15 janvier</h2>
+ <div class="cal" id="cal"></div>
+ <h2>Un jour, une liste</h2>
+ <div class="phases" id="phases"></div>
+ <div class="days" id="days"></div>
+ <p class="mute" style="margin-top:18px;font-size:14px">Les cases cochées restent dans ce navigateur. Compte environ 3 h par jour de travail, en séances Pomodoro. Pendant la semaine des partiels, chaque soir sert à revoir les matières du lendemain.</p>
+</div></section>
+
+<section data-v="fiche" class="band"><div class="wrap">
+ <h2>Fiches de synthèse</h2>
+ <div class="seg" data-seg="fiche"></div>
+
+ <!-- ============ GESTION DES RISQUES ============ -->
+ <div class="fiche" data-m="G" style="--c:var(--G)">
+ <h3 style="margin-top:0">Chiffres et dates à savoir par cœur</h3>
+ <div class="key" data-key="G"></div>
+ <div class="cols">
+  <div class="card"><h3>1. Cartographie des risques financiers</h3>
+   <ul><li><b>6 risques</b> : systémique, marché (taux), opérationnel, change, crédit, climatique</li>
+   <li><b>Grands krachs</b> : crise des tulipes 1637, Jeudi noir 1929, subprimes 2008</li>
+   <li><b>Risques d'une banque</b> : transformation (ressources courtes → emplois longs), contrepartie, marché / change / dettes publiques, opérationnels</li></ul></div>
+  <div class="card"><h3>2. Risques des opérations courantes</h3>
+   <ul><li><b>Paiements / vie du compte</b> : erreur (destinataire, montant, date ; banque ou client via BAD), origine des fonds (LCB-FT, fiscal, rejets), fraude et vol des moyens de paiement, change</li>
+   <li><b>Crédits</b> : taux (variable ; fixe = manque à gagner si baisse), conditions (durée, garanties), surendettement / défaut → FICP, perte des moyens de paiement → FCC</li>
+   <li><b>Placements</b> : perte en capital, liquidité / durée, fiscal (assurance vie après 70 ans), délit d'initié / conflits d'intérêts</li>
+   <li><b>Volatilité</b> = amplitude de variation du cours sur une période. <b>Sensibilité</b> = réaction d'un titre à un indice. Elles fondent l'échelle de risque <b>1 à 7 du DIC</b></li>
+   <li><b>Montages</b> : immobilier défiscalisé, transmission de patrimoine (donations), reprise / transmission d'entreprise</li></ul></div>
+  <div class="card"><h3>3. Maîtriser ces risques</h3>
+   <ul><li><b>Paiements</b> : sensibilisation, authentification forte, <b>EBICS</b> pour les pros, procédure <b>LCB-FT</b> (justificatif des opérations inhabituelles), recall de virement, temporisation d'un nouvel IBAN, opposition, assurances, couverture de change</li>
+   <li><b>Crédit</b> : étude de faisabilité et de solvabilité + lois de protection, taux d'endettement <b>35 %</b> fixé par le <b>HCSF</b> ou reste à vivre suffisant</li>
+   <li><b>Rupture d'un découvert</b> : préavis <b>60 jours</b>, par écrit (LRAR), art. <b>L313-12 CMF</b></li>
+   <li><b>Devoir de conseil</b> : questionnaire <b>MIF</b> (risque + connaissances), triptyque <b>Risque-Durée-Rendement</b>, marges de sécurité, transparence, conformité (DIC, notice), pédagogie</li></ul></div>
+  <div class="card"><h3>Les 4 lois du crédit</h3>
+   <ul><li><b>Scrivener I</b> (crédit conso) : réflexion 15 j + rétractation 7 j, infos minimales (montant, durée, taux, échéancier, TEG, coût total), création du FICP</li>
+   <li><b>Scrivener II</b> (immobilier) : information et protection de l'emprunteur, au-delà de 75 000 €</li>
+   <li><b>Lagarde</b> : création du TAEG, information renforcée, assurance décès / PTIA</li>
+   <li><b>Neiertz</b> : commission de surendettement (complétée par Lagarde et Hamon)</li></ul>
+   <div class="warn">À vérifier avec ton prof : depuis la loi Lagarde (2010), la rétractation du crédit conso est de <b>14 jours</b> et le seuil de 75 000 € concerne le crédit conso.</div></div>
+  <div class="card"><h3>4. Risques des institutions financières</h3>
+   <ul><li>La défaillance d'un établissement peut déclencher un <b>risque systémique</b></li>
+   <li><b>Transformation / liquidité</b> : prêter long avec des dépôts courts → garder assez de liquidités</li>
+   <li><b>Marché</b> : trading pour compte propre (Kerviel, Société Générale), obligations (OAT), change</li>
+   <li><b>Contrepartie</b> : client insolvable (jusqu'à la liquidation) ou engagement à terme non honoré (devises, options)</li></ul></div>
+  <div class="card"><h3>Surendettement (Banque de France)</h3>
+   <div class="flow"><span>Dépôt du dossier</span><em>→</em><span>Inscription FICP</span><em>→</em><span>Recevable ou rejet</span></div>
+   <ul><li><b>Règlement possible</b> : avec bien immobilier → conciliation (plan conventionnel, sinon mesures imposées) ; sans bien → mesures imposées. FICP pendant le plan, <b>7 ans max</b></li>
+   <li><b>Règlement impossible</b> : rétablissement personnel = effacement des dettes (avec patrimoine : le juge efface après vente). FICP <b>5 ans</b></li>
+   <li><b>Rejet</b> : dossier incomplet ou irrecevable → radiation du FICP</li></ul></div>
+  <div class="card"><h3>Entreprises en difficulté</h3>
+   <div class="flow"><span>Pas de cessation des paiements</span><em>→</em><span>ECP</span><em>→</em><span>ECP + 45 j</span></div>
+   <ul><li><b>Amiables et confidentielles</b> : mandat ad hoc, conciliation (jusqu'à 45 j après la cessation des paiements)</li>
+   <li><b>Collectives et publiques</b> : sauvegarde (avant cessation), sauvegarde accélérée, <b>redressement</b> et <b>liquidation judiciaire</b> (après cessation)</li></ul></div>
+  <div class="card"><h3>5. Contrôle : cadre et organismes</h3>
+   <ul><li><b>COMOFI</b> régit toute l'activité financière. Assurances : Code des assurances, de la mutualité, de la sécurité sociale</li>
+   <li><b>ORIAS</b> : registre des intermédiaires (IOBSP, CIF, ALPSI, CIP, IFP), tutelle DG Trésor</li>
+   <li><b>ACPR</b>, 4 missions : stabilité + agréments, protection de la clientèle, LCB-FT, prévention et résolution des crises</li>
+   <li><b>TRACFIN</b>, 3 missions : criminalité financière, fraude aux finances publiques, intérêts fondamentaux de la nation</li>
+   <li><b>AMF</b>, 3 missions : protection de l'épargne, information des investisseurs, bon fonctionnement des marchés</li>
+   <li><b>CCSF</b> : relations établissements / clients. <b>AFECEI</b> : intérêts collectifs. <b>FBF</b> : voix de la profession</li></ul></div>
+  <div class="card"><h3>Bâle et ratios prudentiels</h3>
+   <ul><li><b>Comité de Bâle</b> depuis 1974, 28 juridictions. Bâle I, II, III</li>
+   <li><b>Solvabilité</b> : fonds propres ÷ RWA ≥ <b>8 %</b></li>
+   <li><b>RWA</b> = exposition × pondération ; IRB : EAD × LGD × PD × M</li>
+   <li>EAD exposition · LGD perte en cas de défaut · PD probabilité de défaut · M maturité</li>
+   <li><b>LCR</b> : 100 % d'actifs liquides court terme. <b>NSFR</b> : financement stable long terme</li></ul></div>
+  <div class="card"><h3>BCE et Banque de France</h3>
+   <ul><li>Monnaie, masse monétaire, stabilité des prix, <b>taux directeurs</b>, rachats d'actifs en crise</li>
+   <li>Fichiers <b>FCC, FICP, FIBEN</b>, cotation des agents économiques</li>
+   <li>Depuis 1999 : <b>SEBC</b> = BCE + banques centrales nationales</li>
+   <li><b>Stress tests</b> via l'ACPR ; <b>refinancement</b> des banques</li></ul></div>
+ </div></div>
+
+ <!-- ============ CREDIT IMMOBILIER ============ -->
+ <div class="fiche" data-m="C" style="--c:var(--C)">
+ <h3 style="margin-top:0">Chiffres à savoir par cœur</h3>
+ <div class="key" data-key="C"></div>
+ <div class="cols">
+  <div class="card"><h3>Le métier et le marché</h3>
+   <ul><li>Le crédit immobilier est souvent le seul moyen d'accéder à la propriété : un accompagnement sur le projet d'une vie</li>
+   <li>Le marché soutient le bâtiment, l'emploi, le patrimoine des ménages ; il dépend des taux, de l'inflation, de la croissance</li>
+   <li><b>Crise du logement</b> : taux de 0,90 % (2021) à 3,50 % (2026)</li>
+   <li><b>Rôle du conseiller</b> : KYC (revenus, charges, impôts, TE, RAV), analyse financière / patrimoniale / matrimoniale, explication des solutions, accompagnement jusqu'au déblocage des fonds</li>
+   <li><b>Missions</b> : découverte client et projet, analyse, proposition, garanties (frais de levée d'hypothèque), assurance emprunteur (viser 100 % par emprunteur en RP), montage et suivi</li>
+   <li><b>Qualités</b> : rigueur, pédagogie, écoute, maîtrise, conseil</li>
+   <li>Demander <b>toutes les pièces avant les simulations</b></li></ul></div>
+  <div class="card"><h3>SCI, démembrement, SCPI</h3>
+   <ul><li><b>SCI</b> : au moins 2 personnes possèdent et gèrent ensemble des biens. Avantages : cession de parts facile, succession (actif − passif), option <b>IS</b> (15 % puis 25 %) avec amortissement comptable</li>
+   <li>Exemple : bien à 200 000 € financé à crédit → actif − passif = 0, l'abattement de 100 000 € (tous les 15 ans) reste disponible</li>
+   <li><b>Démembrement</b> : pleine propriété = nue-propriété + usufruit (plus l'usufruitier est jeune, plus l'usufruit vaut cher). Déconseillé en résidence principale (sauf enfant unique)</li>
+   <li><b>SCPI</b> (pierre-papier) : parts d'un parc géré par une société, rendement 3 à 6 %. Droits d'entrée 10–12 % + frais de gestion 10–12 %</li>
+   <li>Avant d'acheter : <b>prix de part</b> (révisé si variation ±10 %, préférer celles qui revalorisent), <b>diversification</b> (UE, secteurs), <b>valeur de reconstitution</b> (valeur de réalisation + frais pour reconstituer le patrimoine)</li>
+   <li>Fiscalité : prélèvements sociaux <b>17,2 %</b> ; flat tax <b>31,4 %</b></li></ul>
+   <div class="warn">Ton cours de crédit immo écrit IS à 15 % jusqu'à <b>42 000 €</b> ; celui d'entrepreneuriat dit <b>42 500 €</b> (le seuil en vigueur). Retiens 42 500 €.</div></div>
+  <div class="card"><h3>Les types de crédit et les acteurs</h3>
+   <ul><li><b>Amortissable</b> : le plus courant, chaque mensualité = intérêts + capital</li>
+   <li><b>In fine</b> : on paie les intérêts pendant le prêt, le capital à la fin. Souvent adossé à une assurance vie nantie (50 à 70 % du montant) dont les intérêts réduisent le coût</li>
+   <li><b>Relais</b> : acheter le nouveau bien avant d'avoir vendu l'ancien</li>
+   <li><b>Réglementés</b> : PTZ, PAS, prêt Action Logement, prêt conventionné (+ prêt épargne logement)</li>
+   <li><b>6 acteurs</b> : emprunteur, banquier, courtier, notaire, agent immobilier / promoteur, assureur et organisme de caution</li></ul></div>
+  <div class="card"><h3>Analyser un dossier en 5 blocs</h3>
+   <div class="flow"><span>Situation perso</span><em>→</em><span>Revenus</span><em>→</em><span>Charges</span><em>→</em><span>Taux d'endettement</span><em>→</em><span>Reste à vivre</span></div>
+   <ul><li><b>Situation</b> : régime matrimonial, foyer, profession (CDI, CDD, intérim, TNS, chef d'entreprise, retraité), <b>apport</b> pour les frais : notaire <b>3 % neuf / 8 % ancien</b>, garantie, dossier</li>
+   <li><b>Revenus retenus</b> : salaires / pensions nets, revenus fonciers à <b>70 %</b>, pension alimentaire pérenne, dividendes</li>
+   <li><b>Co-emprunteurs</b> : solidarité totale, chacun doit tout rembourser si l'autre fait défaut</li>
+   <li><b>Charges retenues</b> : crédits conso et immo en cours, pensions versées, loyer payé. <b>Non retenues</b> : la consommation courante</li></ul></div>
+  <div class="card"><h3>Les 3 formules</h3>
+   <ul><li><b>Taux d'endettement</b> = (charges de crédit + nouvelle mensualité assurance incluse) ÷ revenus nets × 100</li>
+   <li><b>Norme HCSF</b> : TE ≤ <b>35 %</b> assurance comprise, durée ≤ <b>25 ans</b>, avec une marge de flexibilité pour les banques</li>
+   <li><b>Reste à vivre</b> = revenus nets − (charges de crédit + nouvelle mensualité). Attendu : <b>700–800 €</b> pour une personne + <b>400 €</b> par personne en plus</li>
+   <li><b>Saut de charge</b> = future mensualité − charge de logement actuelle : capacité à absorber la nouvelle charge</li></ul></div>
+  <div class="card"><h3>Pièces, TAEG et usure</h3>
+   <ul><li><b>Pièces</b> : 3 relevés de comptes, justificatif de domicile, contrat de travail, 3 fiches de paie, 3 bilans + statuts + Kbis (indépendants), CNI, contrat de mariage / PACS, compromis ou devis, justificatifs d'apport, avis d'imposition, justificatifs fonciers (2044, 2072)</li>
+   <li><b>TAEG</b> : indicateur légal pour comparer les offres = taux nominal + courtage + assurance + garantie + frais de dossier</li>
+   <li><b>Taux d'usure</b> : plafond légal comparé au <b>TAEG</b> (pas au nominal). Une offre au-dessus est <b>nulle</b></li></ul></div>
+  <div class="card" style="grid-column:1/-1"><h3>Le prêt à taux zéro (PTZ, règles 2026, prolongé jusqu'au 31/12/2027)</h3>
+   <div class="cols">
+   <ul><li>Prêt sans intérêts ni frais de dossier, aidé par l'État, via des banques conventionnées</li>
+   <li><b>Primo-accédant</b> : pas propriétaire de sa RP depuis <b>2 ans</b> (exceptions : carte mobilité inclusion, AAH/AEEH, sinistre, séparation, mutation à plus de 70 km), sous plafond de ressources (RFR N-2)</li>
+   <li>Toujours <b>complément</b> d'un prêt principal ; jamais pour du locatif</li>
+   <li><b>Logements</b> : neuf collectif et maison neuve partout (depuis le 1er avril 2025), ancien avec travaux ≥ <b>25 %</b> en zones <b>B2 et C</b>, HLM vendu à l'occupant, BRS</li>
+   <li><b>Zones</b> : A bis, A (mêmes plafonds), B1, B2, C</li>
+   <li>Cumulable : Action Logement, PAS, PEL, éco-PTZ, aides locales</li></ul>
+   <ul><li><b>Revenu retenu</b> = max(RFR N-2 ; coût de l'opération ÷ 9)</li>
+   <li><b>Quotient</b> = revenu retenu ÷ coefficient familial (1 · 1,5 · 1,8 · 2,1 · 2,4 · 2,7 · 3 · 3,3)</li>
+   <li><b>Tranches zone A</b> : T1 ≤ 25 000 · T2 ≤ 31 000 · T3 ≤ 37 000 · T4 au-delà. Seuil T1 : B1 21 500, B2 18 000, C 15 000</li>
+   <li><b>PTZ</b> = quotité × min(coût ; plafond d'opération)</li>
+   <li>PTZ maximal : <b>180 000 €</b> (50 % × 360 000, zone A, T1, 5 pers.)</li></ul>
+   </div>
+   <div class="cols" style="margin-top:8px">
+    <div class="tw"><table><thead><tr><th>Tranche</th><th>Collectif neuf / ancien</th><th>Maison neuve</th><th>Différé</th><th>Rembours.</th><th>Total</th></tr></thead><tbody>
+     <tr><td>T1</td><td>50 %</td><td>30 %</td><td>10 ans</td><td>15 ans</td><td>25 ans</td></tr>
+     <tr><td>T2</td><td>40 %</td><td>20 %</td><td>8 ans</td><td>12 ans</td><td>20 ans</td></tr>
+     <tr><td>T3</td><td>40 %</td><td>20 %</td><td>2 ans</td><td>13 ans</td><td>15 ans</td></tr>
+     <tr><td>T4</td><td>20 %</td><td>10 %</td><td>aucun</td><td>10 ans</td><td>10 ans</td></tr></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>Pers.</th><th>Ressources max A</th><th>B1</th><th>B2</th><th>C</th><th>Coût max A</th></tr></thead><tbody>
+     <tr><td>1</td><td>49 000</td><td>34 500</td><td>31 500</td><td>28 500</td><td>150 000</td></tr>
+     <tr><td>2</td><td>73 500</td><td>51 750</td><td>47 250</td><td>42 750</td><td>225 000</td></tr>
+     <tr><td>3</td><td>88 200</td><td>62 100</td><td>56 700</td><td>51 300</td><td>270 000</td></tr>
+     <tr><td>4</td><td>102 900</td><td>72 450</td><td>66 150</td><td>59 850</td><td>315 000</td></tr>
+     <tr><td>5</td><td>117 600</td><td>82 800</td><td>75 600</td><td>68 400</td><td>360 000</td></tr></tbody></table></div>
+   </div></div>
+  <div class="card"><h3>Le prêt in fine (exposé)</h3>
+   <ul><li>On paie <b>uniquement les intérêts</b> pendant toute la durée, puis on rembourse <b>tout le capital en une fois</b> à l'échéance</li>
+   <li>Pour une clientèle patrimoniale qui a déjà de l'épargne : particulier, professionnel, société (SCI, holding)</li>
+   <li><b>Garantie</b> : nantissement d'un placement (assurance vie) + hypothèque. Le placement nanti continue de rapporter et <b>reconstitue le capital</b></li>
+   <li><b>3 leviers</b> : l'épargne continue de travailler ; impôt foncier réduit (intérêts constants déductibles au <b>régime réel</b>) ; IFI allégée (dette déductible, de façon dégressive depuis 2018 ; IFI au-delà de 1,3 M€)</li>
+   <li><b>Revenu foncier imposable</b> = loyers − charges − intérêts. Le déficit dû aux intérêts ne s'impute que sur les revenus fonciers, pas sur le salaire</li>
+   <li><b>Cas 1</b> (locatif) : 200 000 € sur 15 ans à 3,50 % → 583 €/mois d'intérêts, 7 000 €/an déductibles ; économie ≈ 7 000 × (41 % + 17,2 %) ≈ <b>4 070 €/an</b>. Assurance vie : 60 000 € + ≈ 470 €/mois à 3 % → 200 000 € à 15 ans</li>
+   <li><b>Cas 2</b> (sans loyers, 20 ans) : 583 € d'intérêts + ≈ 610 € d'épargne = ≈ 1 190 €/mois, contre ≈ 1 160 € en amortissable ; intérêts <b>140 000 €</b> (200 000 × 3,5 % × 20) contre ≈ 78 000 €, plus un risque de marché</li>
+   <li><b>Pertinent</b> : locatif au réel, TMI ≥ 30 %, épargne à nantir. <b>À éviter</b> : pas de loyers, TMI faible, épargne insuffisante. Ouverture : achat en <b>nue-propriété</b> (≈ 60 % du prix, usufruit à un bailleur social 15–20 ans)</li></ul>
+   <div class="tw"><table><thead><tr><th></th><th>Amortissable</th><th>In fine</th></tr></thead><tbody>
+    <tr><td>Échéance</td><td>Capital + intérêts</td><td>Intérêts seuls</td></tr>
+    <tr><td>Capital restant dû</td><td>Diminue</td><td>Constant</td></tr>
+    <tr><td>Intérêts</td><td>Dégressifs</td><td>Constants, plus élevés au total</td></tr>
+    <tr><td>Garantie</td><td>Hypothèque ou caution</td><td>Nantissement + hypothèque</td></tr></tbody></table></div></div>
+  <div class="card"><h3>Épargne logement : PEL, CEL et prêt (exposé)</h3>
+   <ul><li><b>Prêt épargne logement</b> : achat, construction ou travaux de la <b>résidence principale</b> ; PEL ouvert depuis <b>4 ans</b> au moins. Taux connu à l'avance (fixé selon la date d'ouverture), durée 2 à 15 ans, garantie et assurance emprunteur possibles</li>
+   <li><b>PEL</b> : 225 € à l'ouverture, <b>540 €/an</b> minimum, plafond <b>61 200 €</b>, 2 % brut (plans ouverts en 2026), prêt max <b>92 000 €</b>, PFU sur les intérêts</li>
+   <li><b>CEL</b> : 300 € à l'ouverture, versements de 75 € mini, plafond <b>15 300 €</b>, 1,25 % brut, droits après <b>18 mois</b>, prêt max <b>23 000 €</b> ; PEL + CEL ≤ 92 000 €</li>
+   <li><b>Droits à prêt</b> : acquis grâce aux <b>intérêts</b>, ils fixent le montant du prêt. Ce n'est pas de l'argent : 20 000 € sur un PEL ≠ 20 000 € de prêt</li>
+   <li>Transfert des droits à un membre de la famille titulaire d'un PEL de plus de 3 ans. Après clôture, 1 an pour utiliser les droits</li>
+   <li><b>Prime d'État</b> : 40 % des intérêts dans la limite de 1 525 € (PEL 2002–2011) ; <b>aucune prime pour les PEL ouverts depuis 2018</b></li>
+   <li>En pratique, le taux du prêt PEL est rarement intéressant : beaucoup de clients cassent le PEL pour en faire un <b>apport</b></li>
+   <li><b>Cas Paul</b> : RP 200 000 €, apport 40 000 € → 30 000 € de prêt PEL à 4 % + 130 000 € classique à 4,80 %</li></ul></div>
+  <div class="card"><h3>Le prêt employeur Action Logement (exposé)</h3>
+   <ul><li>Ancien « 1 % logement » : complète le prêt bancaire pour acheter sa <b>résidence principale</b></li>
+   <li>Pour les salariés d'entreprises du <b>privé non agricole d'au moins 10 salariés</b>, sous plafonds de ressources et conditions sur le projet</li>
+   <li>Objectifs : accès à la propriété, financement de la RP, mobilité professionnelle</li>
+   <li>Jusqu'à <b>30 000 €</b>, taux d'environ <b>1 %</b> hors assurance, jusqu'à 25 ans, mensualités fixes, remboursement anticipé possible. Cumulable avec le PTZ</li></ul></div>
+ </div>
+ <div class="warn">Ton cours a encore les parties III à V vides (différents crédits, garanties et assurances, délais). Les blocs « exposé » viennent des présentations de tes camarades : vérifie les chiffres avec le prof si un point est au programme.</div>
+ </div>
+
+ <!-- ============ ENTREPRENEURIAT ============ -->
+ <div class="fiche" data-m="E" style="--c:var(--E)">
+ <h3 style="margin-top:0">Chiffres et listes à savoir</h3>
+ <div class="key" data-key="E"></div>
+ <div class="cols">
+  <div class="card"><h3>1. Entreprendre et diagnostiquer</h3>
+   <ul><li><b>Entrepreneuriat</b> : créer ou reprendre une activité ; repérer une opportunité, mobiliser des ressources, accepter un risque pour créer de la valeur</li>
+   <li><b>3 enjeux</b> : innovation, création d'emplois, dynamisme économique (ex : Deliveroo)</li>
+   <li><b>4 types</b> : startupeurs, créateurs locaux, franchisés (redevance), repreneurs</li>
+   <li><b>Qualités</b> : résilience, créativité, résolution de problèmes, <b>adaptation</b> (la plus essentielle : savoir pivoter)</li>
+   <li><b>Sources d'idées</b> : inspiration perso/pro, observation du marché, problème du quotidien</li>
+   <li><b>Analyse de marché</b> : collecte de données, tendances, concurrents. Valider l'idée par un <b>prototype</b> testé</li></ul>
+   <div class="flow"><span>Idée</span><em>→</em><span>Étude de marché</span><em>→</em><span>Business plan</span><em>→</em><span>Financement</span><em>→</em><span>Statut</span><em>→</em><span>Lancement</span></div>
+   <p style="font-size:14px" class="mute">L'étape la plus critique : le financement.</p></div>
+  <div class="card"><h3>SWOT</h3>
+   <div class="tw"><table><thead><tr><th></th><th>Positif</th><th>Négatif</th></tr></thead><tbody>
+    <tr><th>Interne</th><td><b>Forces</b> : large gamme bio, site robuste, marketing digital efficace</td><td><b>Faiblesses</b> : dépendance fournisseurs, livraison chère, concurrence</td></tr>
+    <tr><th>Externe</th><td><b>Opportunités</b> : tendance vie saine, international, partenariats</td><td><b>Menaces</b> : réglementation, instabilité économique, innovation rapide</td></tr></tbody></table></div>
+   <p style="font-size:14px">Exemple du cours : vente de produits bio en ligne. S'appuyer sur ses forces pour saisir les opportunités, corriger ses faiblesses, se protéger des menaces.</p></div>
+  <div class="card"><h3>2. Le business plan</h3>
+   <ul><li>Outil de <b>pilotage et de communication</b> pour convaincre des financeurs</li>
+   <li><b>5 sections</b> : description de l'entreprise, analyse de marché, stratégie commerciale, plan opérationnel, <b>prévisions financières</b> (la plus importante)</li>
+   <li><b>Segmentation</b> : découper le marché en groupes homogènes, choisir sa cible</li>
+   <li><b>3 stratégies</b> : différenciation, niche, coût</li>
+   <li><b>Plan opérationnel</b> : matériel, fournisseurs, RH, stocks, logistique</li>
+   <li><b>3 documents</b> : compte de résultat prévisionnel, bilan prévisionnel, plan de trésorerie</li>
+   <li><b>CA</b> = prix moyen × quantités (150 × 60 € = 9 000 €/mois = 108 000 €/an)</li>
+   <li><b>Besoin de financement</b> : investissements, stock, premiers salaires, trésorerie → apports, emprunts, levée de fonds</li></ul></div>
+  <div class="card"><h3>3. Statuts juridiques</h3>
+   <div class="tw"><table><thead><tr><th>Statut</th><th>Associés</th><th>Responsabilité</th><th>Impôt</th><th>Idéal pour</th></tr></thead><tbody>
+    <tr><td><b>Micro</b></td><td>1</td><td>Patrimoine perso protégé par défaut depuis le 15/05/2022 (limites)</td><td>Cotisations sur le CA encaissé</td><td>Activité secondaire, freelance</td></tr>
+    <tr><td><b>EURL</b></td><td>1</td><td>Limitée aux apports</td><td>IR ou IS</td><td>Seul, structure encadrée</td></tr>
+    <tr><td><b>SARL</b></td><td>2 à 100</td><td>Limitée aux apports</td><td>IR ou IS</td><td>Artisan qui embauche, café entre associés</td></tr>
+    <tr><td><b>SASU</b></td><td>1</td><td>Limitée aux apports</td><td>IS en principe</td><td>Démarrer seul, croître vite</td></tr>
+    <tr><td><b>SAS</b></td><td>2 et +</td><td>Limitée aux apports</td><td>IS en principe</td><td>Lever des fonds (actions)</td></tr></tbody></table></div>
+   <p class="mute" style="font-size:13px">Tableau reconstruit d'après le texte du cours ; l'IS « en principe » pour SAS/SASU est un complément.</p>
+   <ul><li><b>Micro</b> : simple, compta allégée, franchise de TVA ; plafonds <b>203 100 €</b> (vente) / <b>83 600 €</b> (services), perdu après 2 ans de dépassement ; pas d'associé, charges non déductibles</li>
+   <li>La protection du patrimoine saute en cas de fraude, manquement grave ou renonciation demandée par la banque</li></ul></div>
+  <div class="card"><h3>Fiscalité</h3>
+   <ul><li><b>IR</b> : bénéfice imposé au nom de l'entrepreneur, barème progressif</li>
+   <li><b>IS</b> : la société paie <b>15 % jusqu'à 42 500 €</b> (PME), puis <b>25 %</b></li>
+   <li><b>TVA</b> : collectée sur les ventes, reversée après déduction de la TVA sur achats</li>
+   <li><b>3 régimes</b> : franchise (micro), réel simplifié, réel normal. Au-delà du seuil de franchise → facturer la TVA</li></ul></div>
+  <div class="card"><h3>4. Financement et RH</h3>
+   <ul><li><b>Besoins</b> : fonds de démarrage, capital de croissance</li>
+   <li><b>Fonds propres</b> : apport + <b>love money</b> (famille, amis) ; rassure la banque ; risque : économies et confiance familiale</li>
+   <li><b>Emprunt</b> : business plan solide + apport + garanties</li>
+   <li><b>Crowdfunding</b> : dons, prêts ou participations via plateforme ; teste le marché et crée une communauté</li>
+   <li><b>Business angels</b> (particuliers : argent + conseils + réseau) ; <b>capital-risque</b> (fonds, contre une part du capital) → perte de contrôle</li>
+   <li><b>RH</b> : recrutement (profil, culture d'entreprise, motivation), formation, fidélisation (ambiance compense des salaires bas)</li></ul></div>
+  <div class="card"><h3>5. Croissance et outils digitaux</h3>
+   <ul><li><b>3 axes</b> : expansion du marché, parts de marché, diversification</li>
+   <li><b>Organique</b> (développement interne) vs <b>externe</b> (acquisition, fusion : clients ou compétences vite)</li>
+   <li><b>Pénétration</b> : prix bas au lancement, promotions, essais gratuits</li>
+   <li><b>Diversification</b> : nouvelle offre dans un secteur connexe (gamme bio, soins cheveux)</li>
+   <li><b>Outils</b> : CRM (relation client), ERP (stocks, achats, ventes, compta), compta, communication. Duo indispensable : <b>CRM + compta</b></li>
+   <li><b>Mesure</b> : Google Analytics, rapports CRM, KPI. <b>Fidélisation</b> : points, newsletter, offres personnalisées</li></ul></div>
+  <div class="card"><h3>6. Cas FitBox (1 h)</h3>
+   <ul><li>Coaching sportif + nutrition sur appli, par Lucas (29 ans). Cibles : jeunes actifs, sédentaires, vie plus saine</li>
+   <li><b>Lancement</b> : 1 mois gratuit + influenceurs Instagram ; différenciation : live, nutrition 100 % perso, chatbot 24 h/24</li>
+   <li><b>Offre</b> : 9,99 € basique · 19,99 € intermédiaire · 29,99 € premium</li>
+   <li><b>Modèle</b> : freemium. <b>KPI</b> : conversion, rétention, MRR, MAU</li>
+   <li><b>Canaux</b> : Instagram, YouTube, TikTok ; pubs ciblées, codes promo, webinaires</li></ul></div>
+ </div></div>
+
+ <!-- ============ ASSURANCE ============ -->
+ <div class="fiche" data-m="A" style="--c:var(--A)">
+ <h3 style="margin-top:0">Chiffres, dates et articles à savoir</h3>
+ <div class="key" data-key="A"></div>
+ <div class="cols">
+  <div class="card"><h3>Cours 1 · Le mécanisme</h3>
+   <ul><li><b>Assurance</b> : transfert d'un risque à un assureur contre une prime ; indemnisation en cas de sinistre</li>
+   <li>Repose sur la <b>mutualisation</b> : les cotisations de tous paient les sinistres de quelques-uns</li>
+   <li><b>Dommages (IARD)</b> = principe <b>indemnitaire</b> (pas plus que le préjudice). <b>Personnes</b> = principe <b>forfaitaire</b> (capital fixé)</li>
+   <li><b>Répartition</b> : cotisations de l'année = sinistres de l'année, « à fonds perdus » (biens, RC, santé)</li>
+   <li><b>Capitalisation</b> : cotisations placées, intérêts capitalisés (vie, capitalisation, retraite collective)</li></ul></div>
+  <div class="card"><h3>Habitation et auto</h3>
+   <ul><li><b>MRH obligatoire</b> (RC) pour locataires (meublé compris) et copropriétaires. Pas pour : saisonnier, foyers, logement de fonction, conventionné État, sous-location</li>
+   <li><b>3 volets</b> : dommages aux biens, RC de l'assuré, RC vie privée. Non garantis : espèces, titres, biens pros, véhicules</li>
+   <li><b>Auto</b> : RC minimum pour tout véhicule terrestre à moteur. Tiers / tiers enrichi (vol, incendie, bris de glace, cat-nat) / tous risques (même responsable, vandalisme)</li>
+   <li>Tarif : couverture, véhicule, zone, conducteur ; <b>relevé d'information</b> = 5 ans → bonus-malus</li></ul></div>
+  <div class="card"><h3>Responsabilité civile</h3>
+   <ul><li>Obligation de réparer les dommages causés involontairement à autrui</li>
+   <li><b>RC pro obligatoire</b> : agents immobiliers, experts-comptables, médical, BTP, transport, voyages, agents d'assurance</li>
+   <li>Scolaire / RC étudiant jusqu'à <b>21 ans</b> ; RC auto = assurance au tiers</li>
+   <li><b>Exclusions</b> : dommages intentionnels, à soi ou ses proches, l'objet même de la prestation</li>
+   <li><b>Décennale</b> : solidité ou impropriété à la destination, <b>10 ans</b> après réception, obligatoire depuis <b>1978 (loi Spinetta)</b> ; gros et second œuvre</li></ul></div>
+  <div class="card"><h3>Entreprises</h3>
+   <ul><li><b>Multirisque pro</b> : biens + RC + perte d'exploitation. <b>Industrielle</b> : + outil de production, retrait de produits, communication de crise</li>
+   <li><b>Bris de machines</b>, <b>tous risques informatiques</b>, <b>cyber</b> (4 entreprises de moins de 50 salariés sur 10 déjà attaquées)</li>
+   <li><b>Marchandises (facultés)</b> : le transporteur n'indemnise qu'au poids ou au colis</li>
+   <li><b>RCMS</b> : patrimoine perso du dirigeant (faute de gestion, statuts, loi) ; <b>protection juridique</b> ; <b>affinitaires</b> (vendues avec un bien)</li></ul></div>
+  <div class="card"><h3>Personnes</h3>
+   <ul><li><b>Santé</b> : sécurité sociale + complémentaires (mutuelles, prévoyance)</li>
+   <li><b>Prévoyance</b> : décès, incapacité, invalidité, dépendance, rente éducation, GAV, obsèques. Salariés : contrat d'entreprise obligatoire ; TNS : à souscrire</li>
+   <li>Produits : vie, décès, épargne retraite, homme clé, emprunteur</li></ul></div>
+  <div class="card"><h3>Cours 2 · Le secteur en chiffres</h3>
+   <ul><li><b>2025</b> : cotisations <b>370,8 Md€</b> (+5,5 %), prestations 250 Md€ (vie 192,1 · santé-prévoyance 98,8 · dommages 79,9 Md€)</li>
+   <li><b>163 300 salariés</b>, 38 000 sinistres gérés par jour ; cat-nat <b>6,5 Md€ (2023)</b>, 5,2 Md€ (2025)</li>
+   <li>803 Md€ investis dans les entreprises françaises dont 152 Md€ verts</li>
+   <li><b>Monde</b> : USA 40,3 %, Chine, Japon, Royaume-Uni, Allemagne, <b>France 6e (3,7 %)</b></li>
+   <li>Europe : R-U, France, Allemagne, Italie = 65 % des primes. Mutuelles : + de la moitié des entreprises, 25 % des primes</li>
+   <li>France : seul grand marché où les <b>courtiers (22 818) dépassent les agents (11 696)</b></li></ul></div>
+  <div class="card"><h3>Distribution et organismes</h3>
+   <ul><li><b>Vente directe</b>, <b>agents</b> (défendent l'assureur), <b>courtiers</b> (défendent le client), autres (concessionnaires, voyages…). La bancassurance n'est pas un canal régi par les codes</li>
+   <li>Bancassurance : 85 % du marché vie au Portugal, 20 % en Allemagne et R-U</li>
+   <li><b>Europe</b> : Insurance Europe (1953, renommée 2012), AMICE (mutuelles, 14 %), GFIA (2012, 87 % du marché mondial), BIPAR (intermédiaires, Paris 1937), WFII (1999)</li>
+   <li><b>France</b> : ACPR, <b>FFA</b>, GEMA (fusion FFA 2018), FNMF, AGIRA… Prévention : Bureau Veritas, INRS</li></ul></div>
+  <div class="card"><h3>Limites de l'assurance</h3>
+   <ul><li><b>Coassurance</b> = partage horizontal (un marché) ; <b>réassurance</b> = partage vertical (mondial). Lloyd's : petites parts très diversifiées</li>
+   <li><b>3 conditions d'assurabilité</b> : mesurable, aléatoire, pas géographiquement ciblé (anti-sélection)</li>
+   <li><b>Non assurable</b> : pas d'aléa (risque d'entreprise), risques politiques exclus, non quantifiable (image), pas de statistiques (terrorisme post-11/09), pénurie de capacité</li>
+   <li><b>Cycle de production inversé</b> : prime encaissée avant de connaître le coût du sinistre</li>
+   <li><b>TPA</b> (pas de TVA), versée à l'État du risque, non harmonisée → 4 pays en LPS = 4 TPA</li>
+   <li><b>Obligatoires</b> : plus de 100 en France ; AT-MP dès 1 salarié dans toute l'UE ; Pharmapool en Allemagne (thalidomide) ; pollution : Seveso, ASSURPOL</li></ul></div>
+  <div class="card"><h3>Cours 3 · Établissements de crédit</h3>
+   <ul><li>Reçoivent des dépôts et octroient des crédits pour leur compte. <b>Agrément de la BCE sur proposition de l'ACPR</b> ; services d'investissement → avis de l'AMF (EC PSI)</li>
+   <li><b>Critères</b> : forme juridique, capital minimum, programme d'activité, actionnaires, siège et administration dans le même pays, <b>2 dirigeants effectifs</b> au moins (honorabilité, compétence), actif ≥ passif + capital minimum</li>
+   <li><b>4 types</b> : banques commerciales et coopératives, établissements spécialisés, institutions financières (missions publiques), caisses de crédit municipal (prêt sur gage)</li>
+   <li><b>ACPR</b> adossée à la Banque de France, épaulée par TRACFIN et l'AMF</li>
+   <li><b>MSU</b> : établissements importants (SI) supervisés par la BCE, moins importants (LSI) par l'ACPR ; réexamen annuel. France : 11 SI, 102 LSI</li>
+   <li><b>Systémiques</b> : désignés par l'ACPR, coussin de capital supplémentaire</li></ul></div>
+  <div class="card"><h3>Banques : indicateurs</h3>
+   <ul><li><b>PNB</b> = produits − charges d'exploitation bancaire (marge nette d'intérêt + commissions) : <b>165,5 Md€</b> en 2022</li>
+   <li><b>Coefficient d'exploitation</b> = frais de fonctionnement ÷ PNB : <b>65,9 %</b></li>
+   <li><b>ROA</b> = résultat net ÷ actifs (0,38 %) ; <b>ROE</b> = résultat net ÷ capitaux propres</li>
+   <li><b>Solvabilité</b> = fonds propres (CET1, AT1, T2) ÷ RWA ; <b>CET1 = 15,8 %</b> fin 2022</li>
+   <li><b>Risque de crédit</b> ≈ <b>70 %</b> des exigences de fonds propres : non-remboursement et contrepartie</li>
+   <li><b>Rôle sociétal</b> : intermédiation, stabilité, transactions, inclusion financière</li></ul></div>
+  <div class="card"><h3>Cours 4 · Le contrat</h3>
+   <ul><li><b>Principes</b> : consentement libre et éclairé, objet licite, bonne foi, force obligatoire, capacité, objet déterminé, contrepartie, réciprocité, respect des tiers</li>
+   <li><b>Réforme du 10 février 2016</b> : art. 1103 (force obligatoire), 1104 (bonne foi), 1112-1 (information déterminante)</li>
+   <li><b>8 caractères</b> du contrat d'assurance : consensuel, synallagmatique, aléatoire, onéreux, successif, d'adhésion, nommé, de bonne foi</li>
+   <li><b>Devoir de conseil</b> (Cass. 10/11/1964 « guide sûr ») = personnalisé ; <b>obligation d'information</b> = objective (L112-2 : fiche prix et garanties ; IPID depuis le 1/10/2018, directive DDA)</li>
+   <li><b>L112-4</b> : mentions de la police (parties, chose assurée, risques, durée, montant, prime)</li></ul></div>
+  <div class="card"><h3>Déclaration du risque et sanctions</h3>
+   <ul><li><b>L113-2</b> : répondre exactement au <b>questionnaire</b> (fermé depuis la loi du 31/12/1989) et déclarer en cours de contrat les aggravations ou risques nouveaux</li>
+   <li><b>L113-4</b> : diminution du risque → baisse de prime</li>
+   <li><b>L113-8</b> (mauvaise foi) : <b>nullité</b> du contrat, si la fausse déclaration change l'opinion du risque ; preuve à la charge de l'assureur (bonne foi présumée, art. 2274)</li>
+   <li><b>L113-9</b> (bonne foi) : avant sinistre → maintien avec surprime ou résiliation ; après sinistre → <b>réduction proportionnelle</b> : indemnité × prime payée ÷ prime due</li>
+   <li><b>Prescription biennale</b> L114-1 ; escroquerie : 5 ans et 375 000 €</li></ul></div>
+  <div class="card"><h3>Clauses et vie du contrat</h3>
+   <ul><li><b>Franchise</b> : reste à charge de l'assuré, facultative mais écrite</li>
+   <li><b>Délai de carence</b> : période sans garantie après la prise d'effet</li>
+   <li><b>Plafond / LCI</b> : limite contractuelle d'indemnité négociée</li>
+   <li><b>Expert d'assuré</b> : défend l'assuré face à l'assureur</li>
+   <li><b>Exclusions</b> : légales (faute intentionnelle ou dolosive, L113-1) ; conventionnelles, valables si <b>formelles et limitées</b></li>
+   <li><b>Loi Châtel</b> (2008) : avis d'échéance ; <b>loi Hamon</b> (2015) : résiliation libre après 1 an</li></ul>
+   <div class="warn">Une diapo du cours 4 attribue la règle proportionnelle à L113-8 : c'est <b>L113-9</b>.</div></div>
+ </div></div>
+
+ <!-- ============ CULTURE GENERALE ============ -->
+ <div class="fiche" data-m="L" style="--c:var(--L)">
+ <h3 style="margin-top:0">Barème et règles</h3>
+ <div class="key" data-key="L"></div>
+ <div class="cols">
+  <div class="card" style="grid-column:1/-1"><h3>Les 4 exercices à ne pas confondre</h3>
+   <div class="tw"><table><thead><tr><th>Exercice</th><th>Support</th><th>Avis perso</th><th>Construction</th></tr></thead><tbody>
+    <tr><td><b>Argumentaire</b></td><td>Aucun document</td><td>Oui, idées perso</td><td>Intro / développement / conclusion</td></tr>
+    <tr><td><b>Synthèse de documents</b></td><td>Corpus</td><td>Non, reformuler les auteurs</td><td>Intro / développement apparent / pas de conclusion</td></tr>
+    <tr><td><b>Résumé</b></td><td>1 texte</td><td>Non, pas de paraphrase</td><td>Pas de plan, nombre de mots imposé</td></tr>
+    <tr><td><b>Synthèse argumentée</b></td><td>Corpus</td><td>Oui : auteurs + exemples + idées perso</td><td>Intro / développement / conclusion</td></tr></tbody></table></div></div>
+  <div class="card"><h3>La méthode de la synthèse</h3>
+   <div class="flow"><span>Paratexte</span><em>→</em><span>Problématique</span><em>→</em><span>Idées</span><em>→</em><span>Plan</span><em>→</em><span>Rédaction</span></div>
+   <ul><li><b>Lecture</b> : titres, puis textes ; relever problèmes, conséquences, solutions, limites ; trouver les points forts</li>
+   <li><b>Problématique</b> : retirer les mots-clés, élargir le sujet, définir les mots, reformuler en question</li>
+   <li><b>Plan</b> : 3 parties équilibrées (pose du problème / causes / conséquences et limites ; ou points de vue sociologique / économique / écologique ; ou thèse / antithèse)</li>
+   <li>Titres accrocheurs ; <b>tous les documents cités</b> (indiquer les docs à chaque idée) ; reformuler, jamais paraphraser</li></ul></div>
+  <div class="card"><h3>La rédaction</h3>
+   <ul><li><b>Intro</b> (4–5 lignes) : accroche rapide + problématique + annonce des grandes parties</li>
+   <li><b>Développement</b> : paragraphes construits « AEI » (vu sur le corpus 1 ; souvent affirmation, explication, illustration) + transition entre chaque partie</li>
+   <li><b>Conclusion</b> (argumentaire, synthèse argumentée) : bilan qui répond à la problématique + ouverture</li></ul></div>
+  <div class="card"><h3>Le résumé</h3>
+   <ul><li>Montrer qu'on comprend : expliciter le point de vue de l'auteur, <b>sans avis perso</b>, en respectant la structure du texte</li>
+   <li>1re lecture rapide ; 2e lecture au surligneur (idées majeures en début et fin de paragraphe), entourer les <b>connecteurs logiques</b></li>
+   <li>Noter l'idée principale de chaque paragraphe, reformuler, supprimer le secondaire</li>
+   <li>Pas d'exemples, de citations, de guillemets, de numéros de ligne</li>
+   <li>Marquer <b>//</b> tous les 50 mots, indiquer le total à la fin ; marge <b>±10 %</b> ; la ponctuation ne compte pas, « aujourd'hui » = 1 mot</li></ul></div>
+  <div class="card"><h3>Corpus étudié : éthique et solidarité</h3>
+   <p><b>Problématique</b> : en quoi l'éthique et la solidarité permettent-elles à l'économie d'être bénéfique aux populations et aux environnements dans le besoin, notamment dans les pays émergents ?</p>
+   <ul><li><b>I. La solidarité et l'éthique comme moyen de développement</b> : fondements de l'éthique d'entreprise (textes 1, 2) ; l'économie solidaire, alternative aux circuits classiques (épargne solidaire, microcrédit : textes 4, 5)</li>
+   <li><b>II. Le paradoxe de vision entre pays émergents et développés</b> : rapport de force (texte 3) ; la déconstruction de l'éthique comme certitude (texte 8)</li>
+   <li><b>III. Vers des actions durables</b> : le défi écologique (texte 6) ; l'engagement des entreprises (Crédit Agricole, Club Med : texte 7)</li></ul></div>
+ </div></div>
+ <!-- ============ SYSTEME FINANCIER ============ -->
+ <div class="fiche" data-m="F" style="--c:var(--F)">
+ <h3 style="margin-top:0">Chiffres et listes à savoir</h3>
+ <div class="key" data-key="F"></div>
+ <div class="cols">
+  <div class="card"><h3>À quoi sert le système financier</h3>
+   <ul><li>Ensemble des institutions, marchés, instruments et mécanismes qui font circuler l'argent entre les agents économiques</li>
+   <li>Rôle principal : faire rencontrer les agents à <b>capacité de financement</b> (fonds non utilisés) et ceux à <b>besoin de financement</b> ; transformer l'épargne en financement de l'économie</li>
+   <li><b>Fonctions</b> : relier épargne et besoins, sécuriser paiements et liquidité (virement instantané, réseau SWIFT, cartes CB, Visa, Mastercard), mutualiser et gérer les risques, faciliter les échanges</li>
+   <li>Rémunération de l'épargne : intérêts, dividendes, coupons</li>
+   <li><b>Crise de liquidité</b> : ne pas pouvoir faire face à une échéance faute de fonds</li></ul></div>
+  <div class="card"><h3>Les acteurs</h3>
+   <ul><li><b>Ménages</b> : épargnants ou emprunteurs. <b>Entreprises</b> : surtout en besoin. <b>État</b> : projets publics</li>
+   <li><b>Banques</b> : intermédiaires (crédit, paiement, épargne) et <b>créatrices de monnaie</b> : en accordant un crédit, elles inscrivent une créance à l'actif et un dépôt au passif = monnaie scripturale. « Les crédits font les dépôts », dans la limite des règles, du refinancement et du coût des ressources ; le remboursement détruit la monnaie</li>
+   <li><b>Assureurs</b> : protègent les personnes et sont des <b>investisseurs institutionnels</b> (fonds euros : OAT, garanti ; unités de compte : valeur qui suit les marchés)</li>
+   <li><b>Sociétés de gestion</b> : gèrent portefeuilles et fonds pour leurs clients</li>
+   <li><b>Banque centrale</b> : institution publique et indépendante qui conduit la politique monétaire</li></ul></div>
+  <div class="card"><h3>Le bilan et le résultat d'une banque</h3>
+   <div class="tw"><table><thead><tr><th>Actif (emplois)</th><th>Passif (ressources)</th></tr></thead><tbody>
+    <tr><td>Crédits immobiliers et conso aux ménages</td><td>Dépôts à vue et comptes d'épargne</td></tr>
+    <tr><td>Prêts d'équipement et de trésorerie aux entreprises</td><td>Livrets réglementés (A, LDDS, LEP)</td></tr>
+    <tr><td>Titres souverains, réserves à la banque centrale</td><td>Capitaux propres, dettes obligataires émises</td></tr></tbody></table></div>
+   <ul><li><b>Produits</b> : marge nette d'intérêt (MNI), commissions et frais, opérations financières</li>
+   <li><b>Charges</b> : opérationnelles (informatique, personnel, locaux), provisions pour pertes, refinancement</li></ul></div>
+  <div class="card"><h3>La BCE et les taux directeurs</h3>
+   <ul><li><b>Eurosystème</b> = BCE + banques centrales nationales de la zone euro</li>
+   <li>Objectif : <b>stabilité des prix</b>, inflation autour de <b>2 %</b></li>
+   <li>Outil : les <b>taux directeurs</b>, coût auquel les banques se refinancent</li></ul>
+   <div class="flow"><span>Taux directeur ↑</span><em>→</em><span>Refinancement plus cher</span><em>→</em><span>Crédits plus chers</span><em>→</em><span>Investissement ↓</span><em>→</em><span>Moins de monnaie</span><em>→</em><span>Inflation ↓</span></div></div>
+  <div class="card"><h3>Les marchés et le financement</h3>
+   <ul><li>Lieux physiques ou électroniques où s'échangent les instruments financiers : <b>actions, obligations (coupon), dérivés</b></li>
+   <li><b>Marché primaire</b> : émission de titres neufs. <b>Secondaire</b> : échange de titres existants</li>
+   <li><b>Financement indirect</b> (crédit bancaire) : surtout les petites entreprises. <b>Direct</b> (obligations, augmentation de capital) : grandes entreprises qui diversifient</li>
+   <li><b>Pool bancaire</b> : plusieurs banques financent ensemble, le plus gros prêteur est <b>chef de file</b></li>
+   <li><b>Euronext</b> (Paris, Bruxelles, Milan…) : organise les échanges, fait fonctionner les plateformes, fixe les règles, diffuse l'information. Régulé par l'<b>AMF</b></li>
+   <li><b>FGDR</b> : Fonds de garantie des dépôts et de résolution</li></ul></div>
+  <div class="card"><h3>Les produits</h3>
+   <ul><li><b>Livrets réglementés</b> : livret A, livret jeune, LEP, LDDS</li>
+   <li>Capital garanti, fonds euros, unités de compte, actions, obligations</li>
+   <li><b>OPCVM</b> : épargne mise en commun et investie selon une stratégie. <b>SCPI</b> : immobilier. <b>ETF</b> (trackers) : fonds coté qui réplique un indice, gestion passive</li>
+   <li><b>Action</b> = part du capital : droit de vote (AG) + droit financier (dividendes). Rendement = plus-values + dividendes ; risque de perte en capital, d'où un horizon long</li></ul></div>
+  <div class="card"><h3>Les enveloppes et l'ISR</h3>
+   <ul><li><b>PEA</b> : titres surtout européens, fiscalité douce selon la durée, <b>un seul par personne</b> (plusieurs comptes-titres possibles)</li>
+   <li><b>Assurance vie</b> : fonds euros + UC, fiscalité avantageuse après <b>8 ans</b>, transmission jusqu'à <b>152 500 € par bénéficiaire</b></li>
+   <li><b>PER</b> : préparer la retraite, versements déductibles sous conditions, bloqué sauf cas de déblocage anticipé</li>
+   <li><b>ISR</b> : critères <b>ESG</b>. E : énergie, gaz à effet de serre, déchets. S : conditions de travail, santé, égalité. G : transparence, direction, rémunération des dirigeants, anticorruption</li></ul></div>
+ </div></div>
+
+ <!-- ============ ANALYSE FINANCIERE ============ -->
+ <div class="fiche" data-m="N" style="--c:var(--N)">
+ <h3 style="margin-top:0">Les formules à connaître par cœur</h3>
+ <div class="key" data-key="N"></div>
+ <div class="cols">
+  <div class="card"><h3>L'objectif</h3>
+   <ul><li>Étudier la situation économique d'une entreprise : est-elle <b>rentable</b> ? <b>solide</b> ? peut-elle <b>rembourser</b> ? se <b>développer</b> ?</li>
+   <li><b>Entreprise</b> : organisation qui mobilise des ressources humaines, matérielles et immatérielles pour produire des biens et services et faire des bénéfices</li>
+   <li><b>3 catégories</b> : industrielle (transforme), commerciale (achète pour revendre), de services (savoir-faire). On ne compare pas des catégories différentes</li>
+   <li>Un gros CA ne veut pas dire rentable ; une entreprise peut être bénéficiaire et manquer de trésorerie (retards de paiement)</li></ul></div>
+  <div class="card"><h3>Bilan et compte de résultat</h3>
+   <ul><li><b>Bilan</b> = <b>photo</b> du patrimoine à une date. <b>Actif</b> (ce qu'elle possède) : immobilisé (durable : immobilier, véhicules) et circulant (stocks, créances, trésorerie). <b>Passif</b> (d'où vient l'argent) : capitaux propres, dettes financières, fiscales, fournisseurs</li>
+   <li><b>Actif = Passif</b> : chaque bien est financé par une ressource</li>
+   <li>Limite : une photo, on peut être positif en décembre et en difficulté en janvier</li>
+   <li><b>Compte de résultat</b> = <b>vidéo</b> d'une période : produits (CA, subventions) − charges (salaires, loyer, amortissements, intérêts) = résultat</li></ul></div>
+  <div class="card"><h3>Les 3 cycles</h3>
+   <ul><li><b>Exploitation / production</b> : achat, production, vente</li>
+   <li><b>Investissement</b> : acheter un bien durable, l'utiliser, le revendre</li>
+   <li><b>Financement</b> : autofinancement, emprunt, ouverture du capital</li>
+   <li>Vente et encaissement ne coïncident pas → besoin de trésorerie. <b>Factor</b> (affacturage) : rachète les factures et paie sous 24–48 h</li>
+   <li><b>Dotation aux amortissements</b> : perte de valeur annuelle d'une immobilisation, réduit le résultat et donc l'impôt (voiture amortie sur 10 ans = 0 en compta mais vaut encore quelque chose)</li></ul></div>
+  <div class="card"><h3>Les soldes intermédiaires de gestion</h3>
+   <div class="flow"><span>CA</span><em>→</em><span>VA</span><em>→</em><span>EBE</span><em>→</em><span>Résultat d'exploitation</span><em>→</em><span>RCAI</span><em>→</em><span>Résultat net</span></div>
+   <ul><li><b>CA</b> = quantités × prix</li>
+   <li><b>VA</b> = CA − (achats consommés + charges externes) : richesse créée</li>
+   <li><b>EBE</b> = VA (+ subventions d'exploitation) − charges de personnel − impôts et taxes : rentabilité de l'activité seule</li>
+   <li><b>Résultat d'exploitation</b> = EBE − dotations aux amortissements : performance du cœur de métier</li>
+   <li><b>RCAI</b> : résultat courant avant impôt. <b>Résultat net</b> : après impôt</li>
+   <li><b>CAF</b> = résultat net + dotations aux amortissements : ressources internes de l'exercice</li></ul></div>
+  <div class="card"><h3>Les ratios</h3>
+   <ul><li><b>Taux de VA</b> = VA ÷ CA × 100 · <b>taux d'EBE</b> = EBE ÷ CA × 100 · <b>taux de résultat net</b> = RN ÷ CA × 100</li>
+   <li><b>Autonomie financière</b> = capitaux propres ÷ total du bilan × 100</li>
+   <li><b>Endettement financier</b> = dettes financières (emprunts + découvert) ÷ capitaux propres. 0,58 = 0,58 € de dettes pour 1 € de capitaux propres</li>
+   <li><b>Liquidité générale</b> = actif circulant (stocks, créances, trésorerie) ÷ passif circulant (fournisseurs, découvert, dettes fiscales). <b>&gt; 1</b> : les dettes court terme sont couvertes</li>
+   <li><b>Taux d'évolution</b> = (valeur d'arrivée − valeur de départ) ÷ valeur de départ × 100</li></ul></div>
+  <div class="card"><h3>Le cas Nord Emballages</h3>
+   <ul><li>34 salariés, emballages carton (cosmétique, e-commerce, agroalimentaire), 14 ans, capital 200 000 €, 2 dirigeants expérimentés. Projet : ligne automatisée de <b>300 000 €</b>, dont <b>150 000 € d'apport</b></li>
+   <li><b>Risques</b> : concurrence, prix de l'énergie et du papier, réglementation environnementale</li>
+   <li><b>De N-2 à N</b> : CA 2,65 → 3,2 M€ (<b>+20,8 %</b>) ; VA 1,14 → 1,43 M€ (taux 43 → 45 %) ; EBE 392 → 535 k€ (taux 14,8 → 16,7 %) ; RE 282 → 405 k€ ; RN 182 → 277,5 k€ (<b>+52,5 %</b>, taux 6,9 → 8,7 %)</li>
+   <li><b>Structure</b> : autonomie 48,9 % ; endettement 0,79 → 0,58 ; liquidité générale <b>2,44</b></li>
+   <li>Conclusion : rentabilité en hausse, structure solide, dossier finançable</li></ul>
+   <div class="warn">Dans tes notes, l'EBE de N est écrit « 430 000 − 45 000 − 850 000 » : c'est <b>1 430 000</b> − 45 000 − 850 000 = 535 000.</div></div>
+ </div></div>
+
+ <!-- ============ AUTO ET MRH ============ -->
+ <div class="fiche" data-m="M" style="--c:var(--M)">
+ <h3 style="margin-top:0">Chiffres et coefficients à savoir</h3>
+ <div class="key" data-key="M"></div>
+ <div class="cols">
+  <div class="card"><h3>Tarifer une assurance auto</h3>
+   <ul><li><b>Art. A121-1</b> : véhicule (carte grise), zone de circulation, stationnement (rue / garage), usage (privé, travail), kilométrage, surprimes (novice, circonstances aggravantes), conducteurs (exclusif, second, prêt de volant)</li>
+   <li>Selon l'assureur : date de carte grise, marchandises, « pay as you drive », couleur</li>
+   <li><b>Prime = (prime de référence + surprimes) × CRM</b></li>
+   <li><b>Novice</b> sans conduite accompagnée : +100 % la 1re année, puis la surprime est divisée par 2 chaque année sans sinistre (50 %, 25 %)</li>
+   <li>Surprimes du cours : alcoolémie +150 %, délit de fuite +100 %</li>
+   <li><b>Franchise absolue</b> : toujours déduite. <b>Relative</b> : rien à payer si le dégât dépasse la franchise, rien d'indemnisé sinon</li></ul></div>
+  <div class="card"><h3>Le bonus-malus (CRM)</h3>
+   <ul><li>Départ à <b>1</b>. Chaque année : sans sinistre <b>× 0,95</b> ; sinistre responsable <b>× 1,25</b> ; responsabilité partagée <b>× 1,125</b></li>
+   <li>Arrondi à 2 décimales, <b>par défaut</b> (on tronque)</li>
+   <li>Maximum <b>3,50</b> ; minimum <b>0,50</b> (13 ans sans sinistre)</li>
+   <li>Malus : retour à 1 après <b>2 ans</b> sans sinistre</li>
+   <li>1re période d'observation : 10 mois (puis 12)</li>
+   <li>Suspension ≥ 3 mois : pas de réduction cette année-là</li>
+   <li>Après une longue période sans sinistre (16 ans dans ton cours), le 1er accident ne crée pas de malus</li></ul>
+   <div class="warn">Le tableau de ton cours « sinistres » indique ×1,25 pour une responsabilité partagée : c'est <b>×1,125</b> (cours auto).</div></div>
+  <div class="card"><h3>La loi Badinter (1985)</h3>
+   <ul><li>2 types de dommages : corporels (personnes) et matériels (biens)</li>
+   <li><b>4 victimes</b> : conducteur (pas protégé par la loi, sa faute réduit son indemnisation), victimes protégées (passagers, piétons, cyclistes : corporel indemnisé même fautives), superprotégées (<b>moins de 16 ans, plus de 70 ans, invalidité ≥ 80 %</b>), victimes indirectes</li>
+   <li><b>3 fautes</b> : simple (feu rouge) ; inexcusable cause exclusive de l'accident (<b>FICEA</b>, très rare, opposable aux seuls non-conducteurs, jamais aux superprotégés) ; recherche volontaire du dommage</li>
+   <li><b>Préjudices</b> : patrimoniaux / extrapatrimoniaux, temporaires (jusqu'à la <b>consolidation</b>) / permanents</li>
+   <li><b>AGIRA</b> : fichier des véhicules assurés et des victimes indemnisées</li></ul></div>
+  <div class="card"><h3>Les garanties auto</h3>
+   <ul><li>Avec l'incendie viennent obligatoirement : <b>attentat</b>, <b>tempête</b> (vent fort, projections, grêle), <b>catastrophe naturelle</b> (arrêté interministériel publié au JO, déclaration sous 30 jours, franchise <b>380 €</b>), <b>catastrophe technologique</b> (sans franchise)</li>
+   <li><b>Vol</b> : plainte + déclaration sous <b>2 jours ouvrés</b> ; <b>30 jours</b> de recherche, puis remboursement à la <b>VRADE</b> (valeur de remplacement à dire d'expert) − franchise, et le véhicule appartient à l'assureur. Couvre le véhicule, pas le contenu</li>
+   <li><b>DTA</b> (dommages tous accidents) : formule tous risques, même responsable ou tiers non identifié ; exclusion alcool et drogue</li>
+   <li><b>IRSA</b> : l'assureur de la victime l'indemnise directement puis exerce un recours forfaitaire contre l'assureur du responsable (cours : forfait de 2 030 € pour des dégâts de moins de 6 500 €)</li></ul></div>
+  <div class="card"><h3>MRH : les responsabilités</h3>
+   <ul><li><b>Obligation de moyens</b> : présumé non responsable, la victime prouve. <b>De résultat</b> : présomption de responsabilité</li>
+   <li><b>Exonérations</b> : force majeure, fait d'un tiers, faute de la victime</li>
+   <li><b>Art. 1240</b> : le fait fautif oblige à réparer. <b>1241</b> : négligence ou imprudence. <b>1242</b> : personnes et choses sous sa garde</li>
+   <li><b>Incendie qui se propage</b> : responsabilité pour faute à prouver, sauf entre propriétaire et locataire : le <b>locataire est présumé responsable</b></li>
+   <li>Responsabilités assurées : locataire envers propriétaire, propriétaire envers locataire, envers les tiers</li>
+   <li><b>Mesure du risque</b> = gravité × fréquence</li></ul></div>
+  <div class="card"><h3>MRH : garanties et indemnisation</h3>
+   <ul><li>On ne mélange pas les garanties : infiltration après tempête = <b>garantie tempête</b>. Les inondations ne relèvent pas du dégât des eaux</li>
+   <li><b>Deux assurances</b> : déclarer aux deux en le signalant, remboursement au prorata</li>
+   <li><b>IRSI</b> (dégâts des eaux, incendie en immeuble) : tranche 1 &lt; <b>1 600 € HT</b> : l'assureur indemnise sans recours ; tranche 2 de 1 600 à <b>5 000 €</b> : expertise pour compte commun, recours selon la convention</li>
+   <li><b>Vétusté déduite</b> : valeur au jour du sinistre (ordinateur, équivalent 800 €, vétusté 20 % → 640 €)</li>
+   <li><b>Valeur à neuf</b> : 1) vétusté déduite − franchise ; 2) indemnité différée si remplacement ou réparation à l'identique dans les <b>2 ans</b> sur facture, récupération de vétusté plafonnée à <b>25 %</b></li></ul></div>
+ </div></div>
+
+ <!-- ============ GESTION DES SINISTRES ============ -->
+ <div class="fiche" data-m="S" style="--c:var(--S)">
+ <h3 style="margin-top:0">Chiffres et repères</h3>
+ <div class="key" data-key="S"></div>
+ <div class="cols">
+  <div class="card"><h3>Un secteur surveillé</h3>
+   <ul><li><b>ACPR</b> : contrôle et sanctionne (jusqu'à <b>100 M€</b> ou retrait d'agrément) ; délivre l'agrément</li>
+   <li><b>CNIL</b> (RGPD), <b>DGCCRF</b> (fraudes), associations de consommateurs (UFC-Que Choisir : actions de groupe, pas de sanction), <b>CCSF</b> (avis), <b>ORIAS</b> (immatriculation des intermédiaires), <b>EIOPA</b> (Europe)</li>
+   <li>Codes des assurances, de la mutualité, de la sécurité sociale, de la consommation, des impôts</li>
+   <li>Les sanctions peuvent se <b>cumuler</b></li></ul></div>
+  <div class="card"><h3>Les branches et ce qu'on protège</h3>
+   <ul><li><b>26 branches</b> : non-vie de <b>1 à 18</b>, vie de <b>20 à 26</b> ; la <b>19 n'existe pas</b> (elle sépare les deux). Agrément par branche</li>
+   <li><b>IARD</b> : responsabilités (dommages causés aux autres) et biens (dommages subis). <b>ADP</b> : personnes</li>
+   <li><b>Art. 1240</b> : réparer le dommage causé. <b>1242</b> : parents, employeurs, choses et animaux sous sa garde</li>
+   <li>Dommages : matériels, corporels, immatériels consécutifs ou non</li>
+   <li>Dommages aux biens : incendie, accident, risques divers (vol, vandalisme, bris de glace, climat, dégât des eaux)</li></ul></div>
+  <div class="card"><h3>Sinistres et obligations</h3>
+   <ul><li>≈ <b>36 000 sinistres par jour</b> : auto 65 %, habitation 27 %, entreprises 7 % (85 % dommages, 15 % RC)</li>
+   <li>Pas de liste légale ; ≈ <b>120 assurances obligatoires</b> dans <b>5 domaines</b> : transports, habitat, sport et loisirs, professions réglementées, santé. Certaines « obligatoires de fait » (emprunteur)</li>
+   <li>Logement : RC risques locatifs pour le locataire, RC du syndicat en copropriété ; rien pour le propriétaire d'une maison ; RC vie privée non obligatoire</li>
+   <li>Contrat <b>individuel</b> (pour soi) ou <b>collectif</b> (une personne morale pour un groupe)</li>
+   <li>Mutualisation + <b>principe de nécessité de production</b> (vendre en permanence)</li></ul></div>
+  <div class="card"><h3>Le contrat et ses acteurs</h3>
+   <ul><li>Écrit, synallagmatique, avec <b>conditions particulières</b> + <b>générales</b> (+ spéciales)</li>
+   <li>Durée temporaire, ferme, annuelle à tacite reconduction ou viagère ; modification par <b>avenant</b> ; <b>note de couverture</b> = preuve avant édition</li>
+   <li><b>Souscripteur</b> (signe), <b>assuré</b> (porte le risque), <b>bénéficiaire</b> (reçoit), <b>ayants droit</b> (héritiers)</li>
+   <li><b>Assureurs</b> : SA (code des assurances : AXA, Allianz), mutuelles 45 (code de la mutualité : MGEN), SAM (MAIF, MAAF), SMA BTP, institutions de prévoyance (code de la sécurité sociale : AG2R, Malakoff)</li>
+   <li><b>Intermédiaires</b> : agents généraux (exclusifs ou non), courtiers (grossistes, détaillants), mandataires. Le courtier ne gère pas les sinistres, sauf délégation</li></ul></div>
+  <div class="card"><h3>Les 7 étapes et les sanctions</h3>
+   <div class="flow"><span>Informer, conseiller</span><em>→</em><span>Devis</span><em>→</em><span>Souscription</span><em>→</em><span>Vie du contrat</span><em>→</em><span>Sinistre</span><em>→</em><span>Fin</span><em>→</em><span>Réclamation</span></div>
+   <ul><li><b>Mauvaise foi prouvée</b> (L113-8) : nullité, même si le risque omis est sans lien avec le sinistre ; primes acquises à l'assureur ; action dans les 2 ans (L114-1)</li>
+   <li><b>Bonne foi</b> (L113-9) : avant sinistre, surprime acceptée ou résiliation <b>10 jours</b> après notification ; après sinistre, réduction proportionnelle</li></ul></div>
+  <div class="card"><h3>Les 5 étapes de gestion d'un sinistre</h3>
+   <div class="flow"><span>1 Réception</span><em>→</em><span>2 Instruction</span><em>→</em><span>3 Chiffrage, paiement</span><em>→</em><span>4 Recours</span><em>→</em><span>5 Clôture</span></div>
+   <ul><li><b>1</b> accueillir, enregistrer, vérifier le contrat, demander les justificatifs</li>
+   <li><b>2</b> circonstances, responsabilités, franchise, plafonds, exclusions, expert ou non</li>
+   <li><b>3</b> chiffrer selon le contrat, proposer, payer</li>
+   <li><b>4</b> recours contre le responsable, fraude, avocats</li>
+   <li><b>5</b> archiver, statistiques (S/P), améliorer les procédures</li></ul></div>
+  <div class="card"><h3>Le constat amiable européen</h3>
+   <ul><li>Tous accidents, seul ou à plusieurs, blessés ou non ; colonnes A et B, chacun la sienne</li>
+   <li>Seul le <b>recto</b> compte pour les responsabilités ; le verso informe l'assureur</li>
+   <li>Signé par chaque conducteur, un exemplaire chacun ; e-constat possible</li>
+   <li>Document de référence de la <b>convention IRSA</b> ; les responsabilités sont fixées par les assureurs</li></ul></div>
+  <div class="card" style="grid-column:1/-1"><h3>Accident auto : qui est indemnisé ?</h3>
+   <div class="tw"><table><thead><tr><th>Situation</th><th>Véhicule</th><th>Conducteur blessé</th><th>Tiers</th><th>Conséquences</th></tr></thead><tbody>
+    <tr><td>Seul, responsable, tous risques</td><td>Oui</td><td>Si GDC</td><td>Oui</td><td>Malus + franchise</td></tr>
+    <tr><td>Seul, responsable, au tiers</td><td>Non</td><td>Si GDC</td><td>Oui</td><td>Malus</td></tr>
+    <tr><td>À deux, non responsable</td><td>Oui, par son assureur (IDA)</td><td>Oui, par l'assureur adverse</td><td>Par la RC de l'autre</td><td>Pas de malus ; subrogation L121-12</td></tr>
+    <tr><td>À deux, responsable</td><td>Si DTA ou collision</td><td>Si GDC</td><td>Oui</td><td>Malus × 1,25 + franchise</td></tr>
+    <tr><td>À deux, partagé</td><td>50 % par l'autre, le reste si DTA</td><td>Réduit par sa faute (+ GDC)</td><td>Oui</td><td>Malus × 1,125 + franchise</td></tr></tbody></table></div>
+   <p class="mute" style="font-size:13px">GDC : garantie du conducteur. IDA : indemnisation directe de l'assuré. DTA : dommages tous accidents.</p></div>
+ </div>
+ <div class="warn">Ton cours de sinistres a les séquences 3 et 4 (évaluation, indemnisation, gestion conventionnelle) encore vides : la fiche s'arrête à ce que tu as noté. Coefficient du module : contrôle continu 30 %, partiel 70 %.</div>
+ </div>
+
+</div></section>
+
+<section data-v="flashcards" class="band"><div class="wrap fc">
+ <h2>Flashcards</h2>
+ <p class="mute">Réponds à voix haute ou sur papier, puis retourne la carte. Une carte sue monte d'une boîte, une carte ratée retourne en boîte 1. Révise d'abord la boîte 1.</p>
+ <div class="ctl">
+  <select id="fm" aria-label="Matière"></select>
+  <select id="fch" aria-label="Chapitre"></select>
+  <select id="fbx" aria-label="Boîte"><option value="0">Toutes les boîtes</option><option value="1">Boîte 1 seulement</option><option value="2">Boîte 2 seulement</option><option value="3">Boîte 3 seulement</option></select>
+  <button id="fsh">Mélanger</button>
+ </div>
+ <div class="boxes" id="bx"></div>
+ <div class="flash" id="card" tabindex="0" role="button" aria-label="Retourner la carte"><small id="fmeta"></small><div class="q" id="fq"></div><div class="a" id="fa"></div></div>
+ <div class="ctl"><button id="fko">À revoir</button><button class="pri" id="fok">Je savais</button><button id="fnx">Passer</button><span class="mute" id="fpos" style="font-size:14px"></span></div>
+ <p class="mute" style="font-size:14px">Clavier : espace pour retourner, flèche droite = je savais, flèche gauche = à revoir.</p>
+</div></section>
+
+<section data-v="quiz" class="band"><div class="wrap qz">
+ <h2>Quiz QCM</h2>
+ <div class="seg" data-seg="quiz"></div>
+ <p class="mute" id="qs">Score : 0 / 0</p>
+ <div id="qz"></div>
+ <button id="qr">Recommencer</button>
+</div></section>
+
+<section data-v="exos" class="band"><div class="wrap">
+ <h2>Exercices à refaire jusqu'à ne plus se tromper</h2>
+ <p class="mute">Chaque bouton « Nouveau cas » tire des chiffres au hasard. Calcule sur papier, saisis ta réponse, puis compare avec la correction détaillée.</p>
+ <div class="cols">
+  <div class="card exo" style="--c:var(--C)"><span class="chip" style="--c:var(--C)">Crédit immobilier</span><h3>Taux d'endettement et reste à vivre</h3>
+   <div class="case" id="te-case"></div>
+   <label>Taux d'endettement (%) <input type="number" id="te-a" step="0.1" inputmode="decimal"></label>
+   <label>Reste à vivre (€) <input type="number" id="te-b" step="1" inputmode="numeric"></label>
+   <div class="ctl"><button class="pri" id="te-ok">Corriger</button><button id="te-new">Nouveau cas</button></div>
+   <div class="res" id="te-res"></div></div>
+  <div class="card exo" style="--c:var(--C)"><span class="chip" style="--c:var(--C)">Crédit immobilier</span><h3>Montant du PTZ (zone A)</h3>
+   <div class="case" id="pz-case"></div>
+   <label>Tranche (1 à 4) <input type="number" id="pz-a" min="1" max="4" step="1" inputmode="numeric"></label>
+   <label>Montant du PTZ (€) <input type="number" id="pz-b" step="1" inputmode="numeric"></label>
+   <div class="ctl"><button class="pri" id="pz-ok">Corriger</button><button id="pz-new">Nouveau cas</button></div>
+   <div class="res" id="pz-res"></div></div>
+  <div class="card exo" style="--c:var(--A)"><span class="chip" style="--c:var(--A)">Assurance</span><h3>Règle proportionnelle de prime (L113-9)</h3>
+   <div class="case" id="rp-case"></div>
+   <label>Indemnité versée (€) <input type="number" id="rp-a" step="1" inputmode="numeric"></label>
+   <div class="ctl"><button class="pri" id="rp-ok">Corriger</button><button id="rp-new">Nouveau cas</button></div>
+   <div class="res" id="rp-res"></div></div>
+  <div class="card exo" style="--c:var(--E)"><span class="chip" style="--c:var(--E)">Entrepreneuriat</span><h3>Chiffre d'affaires et impôt sur les sociétés</h3>
+   <div class="case" id="ca-case"></div>
+   <label>CA annuel (€) <input type="number" id="ca-a" step="1" inputmode="numeric"></label>
+   <label>IS dû (€) <input type="number" id="ca-b" step="1" inputmode="numeric"></label>
+   <div class="ctl"><button class="pri" id="ca-ok">Corriger</button><button id="ca-new">Nouveau cas</button></div>
+   <div class="res" id="ca-res"></div></div>
+  <div class="card exo" style="--c:var(--M)"><span class="chip" style="--c:var(--M)">Assurance auto et MRH</span><h3>Bonus-malus (CRM)</h3>
+   <div class="case" id="cr-case"></div>
+   <label>CRM final <input type="number" id="cr-a" step="0.01" inputmode="decimal"></label>
+   <label>Prime à payer (€) <input type="number" id="cr-b" step="1" inputmode="numeric"></label>
+   <div class="ctl"><button class="pri" id="cr-ok">Corriger</button><button id="cr-new">Nouveau cas</button></div>
+   <div class="res" id="cr-res"></div></div>
+  <div class="card exo" style="--c:var(--M)"><span class="chip" style="--c:var(--M)">Assurance auto et MRH</span><h3>Vétusté et valeur à neuf</h3>
+   <div class="case" id="vt-case"></div>
+   <label>Indemnité immédiate (€) <input type="number" id="vt-a" step="1" inputmode="numeric"></label>
+   <label>Indemnité différée (€) <input type="number" id="vt-b" step="1" inputmode="numeric"></label>
+   <div class="ctl"><button class="pri" id="vt-ok">Corriger</button><button id="vt-new">Nouveau cas</button></div>
+   <div class="res" id="vt-res"></div></div>
+  <div class="card exo" style="--c:var(--N)"><span class="chip" style="--c:var(--N)">Analyse financière</span><h3>Soldes intermédiaires de gestion</h3>
+   <div class="case" id="sg-case"></div>
+   <label>Valeur ajoutée (€) <input type="number" id="sg-a" step="1" inputmode="numeric"></label>
+   <label>EBE (€) <input type="number" id="sg-b" step="1" inputmode="numeric"></label>
+   <label>Résultat d'exploitation (€) <input type="number" id="sg-c" step="1" inputmode="numeric"></label>
+   <label>Taux d'EBE (%) <input type="number" id="sg-d" step="0.1" inputmode="decimal"></label>
+   <div class="ctl"><button class="pri" id="sg-ok">Corriger</button><button id="sg-new">Nouveau cas</button></div>
+   <div class="res" id="sg-res"></div></div>
+  <div class="card exo" style="--c:var(--N)"><span class="chip" style="--c:var(--N)">Analyse financière</span><h3>Ratios de structure</h3>
+   <div class="case" id="rs-case"></div>
+   <label>Autonomie financière (%) <input type="number" id="rs-a" step="0.1" inputmode="decimal"></label>
+   <label>Endettement financier <input type="number" id="rs-b" step="0.01" inputmode="decimal"></label>
+   <label>Liquidité générale <input type="number" id="rs-c" step="0.01" inputmode="decimal"></label>
+   <div class="ctl"><button class="pri" id="rs-ok">Corriger</button><button id="rs-new">Nouveau cas</button></div>
+   <div class="res" id="rs-res"></div></div>
+  <div class="card exo" style="--c:var(--L);grid-column:1/-1"><span class="chip" style="--c:var(--L)">Culture générale</span><h3>Compteur de mots pour le résumé</h3>
+   <p class="mute" style="font-size:14px">Colle ou écris ton résumé. Convention utilisée : la ponctuation ne compte pas, « aujourd'hui » = 1 mot, une élision (l', d', qu') compte pour 1 mot, un mot composé avec trait d'union = 1 mot. Vérifie la convention exacte de ton prof.</p>
+   <label>Nombre de mots demandé <input type="number" id="wc-t" value="100" min="10" step="10" inputmode="numeric"></label>
+   <textarea id="wc-x" aria-label="Ton résumé" placeholder="Ton résumé ici…"></textarea>
+   <p id="wc-r" style="margin-top:10px;font-weight:600">0 mot</p></div>
+ </div>
+</div></section>
+
+<section data-v="cas" class="band"><div class="wrap">
+ <h2>Cas pratiques et sujets</h2>
+ <div class="seg" data-seg="cas"></div>
+ <p class="mute">Fais ton plan ou ta réponse en temps limité, puis seulement ouvre les pistes.</p>
+ <div class="cols" id="suj"></div>
+</div></section>
+
+<section data-v="methodes" class="band"><div class="wrap">
+ <h2>Comment réviser pour la meilleure note</h2>
+ <div class="meth" id="meth"></div>
+ <h3>Le rythme de répétition espacée utilisé dans le planning</h3>
+ <div class="steps"><span>J0 apprendre</span><span class="l">J+1</span><span class="l">J+3</span><span class="l">J+7</span><span class="l">J+14</span><span class="l">J+21</span><span>Examen blanc</span></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">Contenu tiré de tes cours (Gestion des risques, Crédit immobilier + PTZ, Entrepreneuriat, Entreprise d'assurance cours 1 à 4, Culture générale, Système financier, Analyse financière + cas Nord Emballages, Assurance auto et MRH, Gestion des sinistres) ; les remarques ajoutées sont signalées en jaune.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const st=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const SUB={G:'Gestion des risques',C:'Crédit immobilier',E:'Entrepreneuriat',A:'Entreprise d\'assurance',L:'Culture générale',F:'Système financier',N:'Analyse financière',M:'Assurance auto et MRH',S:'Gestion des sinistres'};
+const LAB={...SUB,X:'À venir : marketing / macro / fondamentaux',K:'Marketing bancaire',Y:'Macroéconomie',Z:'Fondamentaux économiques et assurantiels'};
+const chip=m=>`<span class="chip" style="--c:var(--${m})">${LAB[m]}</span>`;
+const fmtE=n=>Math.round(n).toLocaleString('fr-FR')+' €';
+const rnd=(a,b,s=1)=>Math.round((a+Math.random()*(b-a))/s)*s;
+
+/* ---------- planning ---------- */
+const EXAMS=[
+ ['2027-01-11','8 h 30','G','Gestion des risques financiers'],['2027-01-11','11 h','C','Crédit immobilier et contrats d\'assurance'],['2027-01-11','14 h','E','Accompagnement à la création d\'entreprise'],
+ ['2027-01-12','8 h 30','L','Culture générale'],['2027-01-12','13 h','A','Entreprise d\'assurance et contrats'],
+ ['2027-01-13','8 h 30','F','Système financier et placements'],['2027-01-13','13 h','N','Analyse financière'],
+ ['2027-01-14','8 h 30','M','Assurance auto et habitation'],['2027-01-14','11 h','S','Gestion des sinistres'],
+ ['2027-01-15','8 h 30','K','Techniques de marketing bancaire'],['2027-01-15','13 h','Y','Introduction à la macroéconomie'],['2027-01-15','14 h 30','Z','Fondamentaux économiques et assurantiels']
+];
+const phases=[
+ ['Phase 1 · Apprendre','14 → 23 déc. : chaque cours lu activement, fiche + flashcards'],
+ ['Phase 2 · Ancrer','26 déc. → 3 janv. : répétition espacée, feuille blanche, cas'],
+ ['Phase 3 · S\'entraîner','4 → 10 janv. : un examen blanc par jour de partiel, points faibles'],
+ ['Phase 4 · Partiels','11 → 15 janv. : chaque soir, les matières du lendemain']
+];
+$('#phases').innerHTML=phases.map(p=>`<div class="ph"><b>${p[0]}</b><span>${p[1]}</span></div>`).join('');
+const plan=[
+ [[['G','Lecture active parties 1 et 2, fiche avec tes mots'],['G','Flashcards chapitres 1–2 (20 min)'],['C','Lecture active partie I : métier, SCI, SCPI, types de crédit'],['F','Partie 1 : acteurs, création monétaire, bilan bancaire']],'J0 de trois matières'],
+ [[['G','Partie 3 : maîtrise des risques et les 4 lois'],['C','Partie II : les 5 blocs, taux d\'endettement, reste à vivre, TAEG, usure'],['N','Bilan, compte de résultat, SIG, ratios']],'Écris toutes les formules sur une fiche bristol'],
+ [[['G','Parties 4 et 5 : institutions, contrôle, Bâle, BCE'],['A','Cours 1 : mécanisme, IARD, RC, personnes, répartition / capitalisation'],['N','Refaire seul les séquences 2 et 3 du cas Nord Emballages']],''],
+ [[['G','Feuille blanche : tout le plan de mémoire (J+3)'],['C','PTZ : zones, tranches, quotités, différé + exemple 260 000 €'],['F','Partie 2 : BCE, marchés, produits, enveloppes, ISR']],''],
+ [[['A','Cours 2 : secteur, Europe, distribution, organismes, assurabilité'],['E','Parties 1 et 2 : entreprendre, SWOT, business plan'],['M','Auto : tarification, CRM, Badinter, garanties']],''],
+ [[['C','Feuille blanche partie II + 3 exercices taux d\'endettement'],['E','Partie 3 : statuts, IR / IS, TVA'],['M','3 exercices de bonus-malus'],['A','Feuille blanche cours 1 (J+3)']],''],
+ [[['E','Parties 4 et 5 : financement, RH, croissance, outils'],['L','Fiche méthode : les 4 exercices, problématique, plan, résumé'],['N','3 exercices SIG (J+5)']],'Journée plus légère'],
+ [[['G','Quiz complet (J+7) + expliquer Bâle à voix haute'],['A','Cours 3 : établissements de crédit, MSU, PNB, ratios'],['S','Séquence 1 : environnement, branches, contrat, acteurs']],''],
+ [[['C','Quiz (J+7) + 3 exercices PTZ'],['A','Cours 4 (1re moitié) : principes, conseil / information, déclaration du risque'],['M','MRH : responsabilités, garanties, IRSI, vétusté et valeur à neuf']],''],
+ [[['A','Cours 4 (2e moitié) : sanctions L113-8 / L113-9, caractères, clauses + exercices'],['S','Séquence 2 : 7 étapes, sanctions, 5 étapes de gestion, constat, tableau'],['F','Feuille blanche (J+6)']],''],
+ [[['*','Pause'],['*','Optionnel : 10 min de flashcards boîte 1']],'Réveillon','off'],
+ [[['*','Pause']],'Noël','off'],
+ [[['A','Quiz cours 1–2'],['L','Résumé chronométré : un article de 400 mots en 100 mots'],['*','Flashcards boîte 1 toutes matières (20 min)']],''],
+ [[['G','Feuille blanche (J+14) + sujet de réflexion 1'],['E','Cas FitBox en 1 h chrono'],['N','Feuille blanche des formules (J+12)']],''],
+ [[['C','Feuille blanche (J+14) + cas Thomas et Julie'],['M','Exercices bonus-malus et vétusté (J+10)'],['S','Quiz + tableau « qui est indemnisé » de mémoire']],''],
+ [[['A','Feuille blanche cours 3–4 (J+7)'],['E','Tableau des statuts de mémoire + cas du café'],['F','Quiz + cas « placer 100 000 € »']],''],
+ [[['*','Quiz mélangé de toutes les matières'],['A','Cas pratiques Jean et Mme Martin'],['L','Synthèse : problématique + plan en 45 min'],['X','Créneau réservé : marketing bancaire / macro']],''],
+ [[['*','Pause'],['*','Optionnel : boîte 1 (10 min)']],'Saint-Sylvestre','off'],
+ [[['*','Pause']],'Jour de l\'an','off'],
+ [[['*','Flashcards boîte 1 + relecture de toutes les fiches (1 h)'],['X','Marketing bancaire / macro / fondamentaux : J0 si reçus']],'Reprise en douceur'],
+ [[['G','Quiz + feuille blanche (J+21)'],['C','Exercices TE et PTZ'],['N','Cas Nord Emballages complet, chronométré']],''],
+ [[['*','Examen blanc du lundi 11 : gestion des risques, crédit immo, entrepreneuriat'],['*','Correction avec les fiches']],'Aux heures réelles : 8 h 30, 11 h, 14 h'],
+ [[['*','Examen blanc du mardi 12 : culture générale + entreprise d\'assurance'],['*','Fiche d\'erreurs : une ligne par erreur']],''],
+ [[['*','Examen blanc du mercredi 13 : système financier + analyse financière'],['X','Marketing / macro / fondamentaux']],''],
+ [[['*','Examen blanc du jeudi 14 : auto et MRH + sinistres'],['X','Marketing / macro / fondamentaux']],''],
+ [[['*','Points faibles uniquement (fiche d\'erreurs)'],['X','Marketing / macro / fondamentaux : flashcards']],''],
+ [[['*','Flashcards « à revoir » de toutes les matières'],['G','Chiffres clés'],['C','Formules et tableaux PTZ'],['E','Listes et statuts']],''],
+ [[['G','Relecture légère de la fiche (45 min)'],['C','Relecture légère (45 min)'],['E','Relecture légère (45 min)'],['*','Préparer ses affaires, dormir tôt']],'Veille du 1er partiel'],
+ [[['G','Partiel 8 h 30'],['C','Partiel 11 h'],['E','Partiel 14 h'],['L','Le soir : relire la méthode (30 min)'],['A','Le soir : chiffres et articles clés (45 min)']],'Partiels','exam'],
+ [[['L','Partiel 8 h 30'],['A','Partiel 13 h'],['F','Le soir : fiche et flashcards boîte 1'],['N','Le soir : toutes les formules']],'Partiels','exam'],
+ [[['F','Partiel 8 h 30'],['N','Partiel 13 h'],['M','Le soir : CRM, Badinter, IRSI, vétusté'],['S','Le soir : 5 étapes, sanctions, tableau']],'Partiels','exam'],
+ [[['M','Partiel 8 h 30'],['S','Partiel 11 h'],['X','L\'après-midi : marketing, macro, fondamentaux']],'Partiels','exam'],
+ [[['K','Partiel 8 h 30'],['Y','Partiel 13 h'],['Z','Partiel 14 h 30']],'Dernier jour','exam']
+];
+const exam=new Date(2027,0,11);
+const fmt=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const done=st('rv-done')||{};
+$('#days').innerHTML=plan.map((d,i)=>{
+ const dt=new Date(2026,11,14+i);
+ const key=dt.getFullYear()+'-'+(dt.getMonth()+1)+'-'+dt.getDate();
+ const cls=(d[2]||'')+(+dt===+today?' today':'');
+ const items=d[0].map((t,j)=>{const id=`t-${key}-${j}`;const c=done[id]?'checked':'';return `<label class="${c?'done':''}"><input type="checkbox" id="${id}" ${c}><span>${t[0]!=='*'?chip(t[0]):''}${t[1]}</span></label>`}).join('');
+ const n=fmt.format(dt);
+ return `<div class="day ${cls}"><div class="dh"><b>${n.charAt(0).toUpperCase()+n.slice(1)}</b><span class="tag">${dt>=exam?'Partiels':'J-'+Math.round((exam-dt)/864e5)}</span></div>${items}${d[1]?`<div class="slot">${d[1]}</div>`:''}</div>`;
+}).join('');
+const prog=()=>{const all=document.querySelectorAll('#days input');const c=[...all].filter(x=>x.checked).length;$('#pb').style.width=(c/all.length*100)+'%';$('#pt').textContent=`${c} tâche${c>1?'s':''} du planning faite${c>1?'s':''} sur ${all.length}`};
+$('#days').addEventListener('change',e=>{const x=e.target;if(x.type!=='checkbox')return;done[x.id]=x.checked;st('rv-done',done);x.parentElement.classList.toggle('done',x.checked);prog()});
+prog();
+const left=Math.round((exam-today)/864e5);
+$('#cd').textContent=left>0?'J-'+left:left>=-4?'Partiels':'Fini';
+$('#cdt').textContent=left>0?'avant le 1er partiel, lundi 11 janvier à 8 h 30':left>=-4?'bon courage !':'partiels terminés';
+{const fd=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'});const days=[...new Set(EXAMS.map(e=>e[0]))];
+ $('#cal').innerHTML=days.map(d=>{const [y,mo,da]=d.split('-').map(Number);const n=fd.format(new Date(y,mo-1,da));return `<div class="ph"><b>${n.charAt(0).toUpperCase()+n.slice(1)}</b>${EXAMS.filter(e=>e[0]===d).map(e=>`<div class="ex-r"><span>${e[1]}</span>${chip(e[2]).replace(LAB[e[2]],e[3])}</div>`).join('')}</div>`}).join('')}
+
+/* ---------- chiffres clés ---------- */
+const KEY={
+ G:[['1637','crise des tulipes'],['1929','Jeudi noir'],['2008','subprimes'],['1 → 7','échelle de risque du DIC'],['70 ans','seuil fiscal assurance vie'],['15 j + 7 j','Scrivener I (cours)'],['75 000 €','seuil Scrivener II (cours)'],['35 %','endettement max (HCSF)'],['60 jours','préavis de rupture d\'un découvert'],['L313-12','article du COMOFI'],['7 ans','FICP max pendant un plan'],['5 ans','FICP après effacement'],['ECP + 45 j','limite de la conciliation'],['1974','comité de Bâle'],['8 %','fonds propres / RWA'],['100 %','ratio LCR']],
+ C:[['35 %','TE max HCSF, assurance comprise'],['25 ans','durée max HCSF'],['700–800 €','RAV pour 1 personne, + 400 €/pers.'],['3 % / 8 %','frais de notaire neuf / ancien'],['70 %','des revenus fonciers retenus'],['0,90 → 3,50 %','taux 2021 → 2026'],['17,2 %','prélèvements sociaux'],['31,4 %','flat tax'],['100 000 €','abattement donation / 15 ans'],['3–6 %','rendement SCPI'],['50–70 %','nantissement assurance vie'],['÷ 9','coût de l\'opération pour le PTZ'],['10–50 %','quotité PTZ'],['180 000 €','PTZ maximal'],['25 %','travaux mini dans l\'ancien (B2, C)'],['2 ans','sans être propriétaire'],['70 km','mutation pro (exception PTZ)'],['31/12/2027','fin du PTZ prolongé'],['4 ans','PEL mini pour le prêt'],['92 000 €','prêt PEL max'],['61 200 €','plafond PEL'],['15 300 €','plafond CEL'],['30 000 € à ≈ 1 %','prêt Action Logement'],['10 salariés','entreprise mini (Action Logement)']],
+ E:[['203 100 €','plafond micro : vente'],['83 600 €','plafond micro : services'],['2 ans','dépassement → perte du régime'],['15/05/2022','protection du patrimoine de l\'EI'],['2 à 100','associés de SARL'],['15 % / 25 %','IS, seuil 42 500 €'],['6','étapes de la création'],['5','sections du business plan'],['3','documents financiers'],['3','stratégies commerciales'],['4','KPI FitBox'],['9,99 / 19,99 / 29,99 €','offres FitBox']],
+ A:[['370,8 Md€','cotisations 2025'],['163 300','salariés du secteur'],['6,5 Md€','événements naturels 2023'],['3,7 %','France, 6e marché mondial'],['22 818','courtiers en France'],['1978','loi Spinetta (décennale)'],['10 ans','décennale après réception'],['21 ans','limite RC étudiant'],['5 ans','relevé d\'information auto'],['+ de 100','assurances obligatoires en France'],['10/02/2016','réforme du droit des contrats'],['31/12/1989','questionnaire fermé'],['L113-2','déclaration du risque'],['L113-8','nullité (mauvaise foi)'],['L113-9','proportionnelle (bonne foi)'],['2 ans','prescription L114-1'],['2015','loi Hamon : résiliation après 1 an'],['15,8 %','CET1 des banques 2022'],['65,9 %','coefficient d\'exploitation'],['165,5 Md€','PNB 2022'],['11 SI / 102 LSI','banques françaises au MSU'],['70 %','exigences liées au risque de crédit']],
+ L:[['10 pts','compréhension du texte'],['5 pts','méthodologie'],['5 pts','orthographe, grammaire, vocabulaire'],['3','parties équilibrées'],['4–5 lignes','introduction'],['± 10 %','marge du résumé'],['// 50','repère tous les 50 mots']],
+ F:[['2 %','inflation visée par la BCE'],['152 500 €','transmission assurance vie / bénéficiaire'],['8 ans','fiscalité assurance vie'],['1','PEA par personne'],['4','livrets réglementés'],['3','critères ESG'],['3','fonctions du système financier']],
+ N:[['VA','CA − achats consommés − charges externes'],['EBE','VA − personnel − impôts et taxes'],['RE','EBE − dotations aux amortissements'],['CAF','résultat net + dotations'],['CP ÷ total bilan','autonomie financière'],['DF ÷ CP','endettement financier'],['AC ÷ PC','liquidité générale, viser > 1'],['(VA − VD) ÷ VD','taux d\'évolution'],['+20,8 %','CA de Nord Emballages'],['2,44','liquidité de Nord Emballages']],
+ M:[['A121-1','critères de tarification'],['× 0,95','année sans sinistre'],['× 1,25','sinistre responsable'],['× 1,125','responsabilité partagée'],['3,50 / 0,50','CRM max / min'],['13 ans','pour atteindre 0,50'],['2 ans','sans sinistre : malus effacé'],['+100 %','surprime jeune conducteur année 1'],['1985','loi Badinter'],['16 / 70 ans / 80 %','victimes superprotégées'],['380 €','franchise cat-nat'],['2 jours ouvrés','déclarer un vol'],['30 jours','recherche du véhicule volé'],['1 600 € HT','IRSI tranche 1'],['5 000 €','IRSI tranche 2'],['25 % / 2 ans','valeur à neuf']],
+ S:[['100 M€','sanction max ACPR'],['26','branches (19 n\'existe pas)'],['1–18 / 20–26','non-vie / vie'],['36 000','sinistres par jour'],['65 / 27 / 7 %','auto / habitation / entreprises'],['≈ 120','assurances obligatoires'],['5','domaines d\'obligation'],['7','étapes de la relation'],['5','étapes de gestion d\'un sinistre'],['10 jours','résiliation L113-9'],['L121-12','subrogation'],['30 / 70 %','contrôle continu / partiel']]
+};
+document.querySelectorAll('[data-key]').forEach(el=>el.innerHTML=KEY[el.dataset.key].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join(''));
+
+/* ---------- segmented controls ---------- */
+const segs={};
+const mkSeg=(name,onChange,init)=>{const el=document.querySelector(`[data-seg="${name}"]`);segs[name]=init;
+ const draw=()=>{el.innerHTML=Object.keys(SUB).map(m=>`<button style="--c:var(--${m})" data-m="${m}" class="${m===segs[name]?'on':''}">${SUB[m]}</button>`).join('')};
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;segs[name]=b.dataset.m;draw();onChange(b.dataset.m)});draw();onChange(init)};
+mkSeg('fiche',m=>document.querySelectorAll('.fiche').forEach(f=>f.classList.toggle('on',f.dataset.m===m)),'G');
+
+/* ---------- flashcards : [matière, chapitre, question, réponse] (ne pas réordonner : la progression est indexée) ---------- */
+const C=[
+ ['G','Cartographie','Cite les 6 grands risques financiers du cours.','Systémique, marché (taux), opérationnel, change, crédit, climatique.'],
+ ['G','Cartographie','Cite 3 grands krachs avec leur date.','Crise des tulipes (1637), Jeudi noir (1929), crise des subprimes (2008).'],
+ ['G','Cartographie','Qu\'est-ce que le risque de transformation ?','Transformer des ressources courtes (dépôts) en emplois longs (crédits) : la banque doit garder assez de liquidités pour les retraits.'],
+ ['G','Cartographie','Quels sont les 4 types de risques d\'une banque ?','Transformation, contrepartie, marché / change / dettes publiques, opérationnels.'],
+ ['G','Opérations courantes','Quels risques liés aux paiements et à la vie du compte ?','Erreur (destinataire, montant, date), origine des fonds (LCB-FT, fiscal, rejets), fraude et vol des moyens de paiement, change.'],
+ ['G','Opérations courantes','Quel risque de taux sur un crédit à taux fixe ?','Un manque à gagner si les taux baissent ensuite (le taux variable expose, lui, à la hausse).'],
+ ['G','Opérations courantes','Quel fichier en cas de défaut de crédit ? Et d\'incident de chèque / carte ?','FICP pour les incidents de crédit ; FCC pour les incidents de paiement.'],
+ ['G','Opérations courantes','Cite les 4 risques d\'un placement.','Perte en capital, liquidité / durée, fiscal (assurance vie après 70 ans), informations privilégiées / conflits d\'intérêts.'],
+ ['G','Opérations courantes','Définis la volatilité.','L\'amplitude de variation du cours d\'un placement sur une période : plus elle est forte, plus le cours fluctue.'],
+ ['G','Opérations courantes','Définis la sensibilité.','La réaction d\'un titre aux variations d\'un ou plusieurs indices de marché (taux, indice financier…).'],
+ ['G','Opérations courantes','Où trouve-t-on l\'échelle de risque de 1 à 7 ?','Dans le DIC (Document d\'Informations Clés), fondée sur volatilité et sensibilité.'],
+ ['G','Opérations courantes','Cite 3 montages financiers à risque.','Immobilier en dispositif fiscal, transmission de patrimoine (donations), reprise / transmission d\'entreprise.'],
+ ['G','Maîtrise','Que signifie EBICS et pour qui ?','Electronic Banking Internet Communication Standard : échange de fichiers sécurisé pour professionnels et entreprises.'],
+ ['G','Maîtrise','Que doit faire le chargé de clientèle selon la procédure LCB-FT ?','Qualifier les opérations inhabituelles par un justificatif.'],
+ ['G','Maîtrise','Cite 3 procédures bancaires contre les erreurs et fraudes de paiement.','Recall d\'un virement, temporisation d\'un nouvel IBAN, opposition sur carte ou chéquier perdu, volé ou usurpé.'],
+ ['G','Maîtrise','Peut-on faire opposition à un chèque pour un simple litige ?','Non : seulement pour perte, vol ou utilisation frauduleuse.'],
+ ['G','Maîtrise','Loi Scrivener I : délais et apports (selon le cours) ?','Réflexion 15 j + rétractation 7 j ; infos minimales ; création du FICP.'],
+ ['G','Maîtrise','Loi Scrivener II : objet ?','Information et protection des emprunteurs en crédit immobilier.'],
+ ['G','Maîtrise','Loi Lagarde : 3 apports ?','Création du TAEG, information renforcée, assurance décès / PTIA.'],
+ ['G','Maîtrise','Loi Neiertz : objet ?','Création de la commission de surendettement.'],
+ ['G','Maîtrise','Quel taux d\'endettement maximum et qui le fixe ?','35 %, fixé par le HCSF. Dépassement possible si le reste à vivre le justifie.'],
+ ['G','Maîtrise','Comment une banque rompt-elle un découvert autorisé ?','Préavis de 60 jours, par écrit (LRAR), article L313-12 du COMOFI.'],
+ ['G','Maîtrise','À quoi servent les 2 parties du questionnaire MIF ?','Risque : appétence au risque. Connaissance : ce que le client comprend des placements.'],
+ ['G','Maîtrise','Quel triptyque respecter dans le conseil en placement ?','Risque – Durée – Rendement.'],
+ ['G','Maîtrise','Les 5 bonnes pratiques du devoir de conseil ?','Objectif du client, marges de sécurité, transparence, conformité (DIC, notice), pédagogie.'],
+ ['G','Institutions','Pourquoi la défaillance d\'une banque est-elle dangereuse au-delà de ses clients ?','Elle peut déclencher un risque systémique.'],
+ ['G','Institutions','Les 3 volets du risque de marché d\'une banque ?','Trading pour compte propre (Kerviel), obligations (OAT), change.'],
+ ['G','Institutions','Les 2 formes du risque de contrepartie ?','Client insolvable ; contrepartie qui n\'honore pas un engagement à terme (devises, options).'],
+ ['G','Institutions','Surendettement : que se passe-t-il au dépôt du dossier ?','Inscription au FICP pour la durée de la procédure ; la commission décide de la recevabilité.'],
+ ['G','Institutions','Surendettement : issue si le règlement est impossible ?','Rétablissement personnel = effacement des dettes. FICP 5 ans.'],
+ ['G','Institutions','Surendettement : durée max FICP pendant un plan ?','7 ans maximum.'],
+ ['G','Institutions','Entreprises : procédures amiables et confidentielles ?','Mandat ad hoc et conciliation (jusqu\'à 45 jours après la cessation des paiements).'],
+ ['G','Institutions','Entreprises : procédures après cessation des paiements ?','Redressement judiciaire et liquidation judiciaire.'],
+ ['G','Contrôle','Qu\'est-ce que le COMOFI ?','Le Code monétaire et financier, qui régit toute l\'activité financière.'],
+ ['G','Contrôle','Rôle de l\'ORIAS ?','Registre unique des intermédiaires (IOBSP, CIF, ALPSI, CIP, IFP).'],
+ ['G','Contrôle','Les 4 missions de l\'ACPR ?','Stabilité et agréments ; protection de la clientèle ; LCB-FT ; prévention et résolution des crises.'],
+ ['G','Contrôle','Les 3 missions de TRACFIN ?','Criminalité économique et financière ; fraude aux finances publiques ; intérêts fondamentaux de la nation.'],
+ ['G','Contrôle','Les 3 missions de l\'AMF ?','Protéger l\'épargne investie, informer les investisseurs, veiller au bon fonctionnement des marchés.'],
+ ['G','Contrôle','CCSF, AFECEI, FBF : qui fait quoi ?','CCSF : relations établissements / clients. AFECEI : intérêts collectifs des établissements. FBF : représente toutes les banques.'],
+ ['G','Contrôle','Comité de Bâle : création et composition ?','1974, superviseurs de 28 juridictions.'],
+ ['G','Contrôle','Ratio de solvabilité minimum ?','Fonds propres ÷ RWA ≥ 8 %.'],
+ ['G','Contrôle','Formule IRB des RWA et sens des lettres ?','EAD × LGD × PD × M : exposition, perte en cas de défaut, probabilité de défaut, maturité.'],
+ ['G','Contrôle','Pourquoi pondérer les actifs (RWA) ?','Prêter à l\'État est moins risqué que prêter à une start-up.'],
+ ['G','Contrôle','LCR vs NSFR ?','LCR : 100 % d\'actifs liquides court terme. NSFR : financement stable long terme.'],
+ ['G','Contrôle','Missions de la BCE et de la BDF ?','Monnaie, stabilité des prix, taux directeurs, stabilité financière, rachats d\'actifs, contrôle via l\'ACPR, fichiers.'],
+ ['G','Contrôle','Qu\'est-ce que le SEBC ?','Depuis 1999 : la BCE + les banques centrales nationales de la zone euro.'],
+ ['G','Contrôle','Qui commande les stress tests et pourquoi ?','La BCE via l\'ACPR, pour mesurer la solidité des banques systémiques.'],
+ /* ---- Crédit immobilier ---- */
+ ['C','Métier','Quel est le rôle du conseiller en crédit immobilier ?','KYC (revenus, charges, impôts, TE, RAV), analyse financière, patrimoniale et matrimoniale, explication des solutions, accompagnement jusqu\'au déblocage des fonds.'],
+ ['C','Métier','Cite les 5 qualités attendues du conseiller.','Rigueur, pédagogie, écoute, maîtrise, conseil.'],
+ ['C','Métier','Que faut-il faire avant toute simulation ?','Demander toutes les pièces justificatives, pour ne pas refaire les calculs.'],
+ ['C','Métier','Comment ont évolué les taux immobiliers ?','De 0,90 % en 2021 à 3,50 % en 2026 : crise du logement.'],
+ ['C','Patrimoine','Qu\'est-ce qu\'une SCI ?','Société civile immobilière : au moins 2 personnes possèdent et gèrent ensemble des biens immobiliers.'],
+ ['C','Patrimoine','3 avantages de la SCI ?','Cession de parts facilitée, succession optimisée (actif − passif), option pour l\'IS avec amortissement comptable.'],
+ ['C','Patrimoine','Qu\'est-ce que le démembrement ?','Pleine propriété = nue-propriété + usufruit ; plus l\'usufruitier est jeune, plus l\'usufruit vaut cher. Déconseillé en RP sauf enfant unique.'],
+ ['C','Patrimoine','Qu\'est-ce qu\'une SCPI et son rendement ?','Pierre-papier : parts d\'un parc immobilier géré par une société ; rendement de 3 à 6 %.'],
+ ['C','Patrimoine','Quels frais sur une SCPI ?','Droits d\'entrée 10–12 % + frais de gestion 10–12 %. Certaines suppriment les droits d\'entrée mais augmentent la gestion et imposent une durée.'],
+ ['C','Patrimoine','3 points à vérifier avant d\'acheter une SCPI ?','Prix de part (révisé si ±10 %), diversification, valeur de reconstitution.'],
+ ['C','Patrimoine','Définis la valeur de reconstitution d\'une SCPI.','Valeur de réalisation + tous les frais et droits pour reconstituer le patrimoine.'],
+ ['C','Patrimoine','Prélèvements sociaux et flat tax ?','17,2 % de prélèvements sociaux sur l\'immobilier ; flat tax 31,4 %.'],
+ ['C','Crédits','Crédit amortissable ?','Le plus courant : chaque mensualité contient des intérêts et du capital.'],
+ ['C','Crédits','Crédit in fine ?','On paie les intérêts pendant le prêt et tout le capital à la fin, souvent avec une assurance vie nantie (50–70 %).'],
+ ['C','Crédits','Crédit relais ?','Permet d\'acheter le nouveau bien avant d\'avoir vendu l\'ancien.'],
+ ['C','Crédits','Cite les prêts réglementés.','PTZ, PAS, prêt Action Logement, prêt conventionné.'],
+ ['C','Crédits','Les 6 acteurs d\'un crédit immobilier ?','Emprunteur, banquier, courtier, notaire, agent immobilier / promoteur, assureur et organisme de caution.'],
+ ['C','Analyse','Les 5 blocs d\'analyse d\'un dossier ?','Situation personnelle, revenus, charges, taux d\'endettement, reste à vivre.'],
+ ['C','Analyse','À quoi sert l\'apport et quels frais couvre-t-il ?','Frais annexes : notaire (3 % neuf, 8 % ancien), garantie, dossier. Il rassure la banque.'],
+ ['C','Analyse','Quels revenus retient la banque ?','Salaires / pensions nets, revenus fonciers à 70 %, pension alimentaire pérenne, dividendes.'],
+ ['C','Analyse','Que signifie la solidarité entre co-emprunteurs ?','Chacun doit rembourser la totalité si l\'autre fait défaut.'],
+ ['C','Analyse','Charges retenues et non retenues ?','Retenues : crédits en cours, pensions versées, loyer payé. Non retenues : consommation courante.'],
+ ['C','Analyse','Formule du taux d\'endettement ?','(Charges de crédit + nouvelle mensualité, assurance incluse) ÷ revenus nets × 100.'],
+ ['C','Analyse','Que fixe la norme HCSF ?','TE ≤ 35 % assurance comprise et durée ≤ 25 ans, avec une marge de flexibilité.'],
+ ['C','Analyse','Formule et niveau attendu du reste à vivre ?','Revenus nets − (charges de crédit + nouvelle mensualité). 700–800 € pour une personne + 400 € par personne en plus.'],
+ ['C','Analyse','Qu\'est-ce que le saut de charge ?','L\'écart entre la charge de logement actuelle et la future mensualité.'],
+ ['C','Analyse','Cite 6 pièces à collecter.','3 relevés, 3 fiches de paie, contrat de travail, avis d\'imposition, CNI, compromis, justificatifs d\'apport, de domicile, bilans pour les indépendants…'],
+ ['C','Analyse','Que contient le TAEG ?','Taux nominal + frais de courtage, d\'assurance, de garantie et de dossier.'],
+ ['C','Analyse','Taux d\'usure : à quoi le compare-t-on et sanction ?','Au TAEG (pas au nominal) ; une offre au-dessus est nulle.'],
+ ['C','PTZ','Qu\'est-ce que le PTZ ?','Prêt sans intérêts ni frais, aidé par l\'État, réservé aux primo-accédants pour leur RP, toujours en complément d\'un prêt principal.'],
+ ['C','PTZ','Qui est primo-accédant ?','Pas propriétaire de sa RP depuis 2 ans (exceptions : CMI, AAH/AEEH, sinistre, séparation, mutation > 70 km).'],
+ ['C','PTZ','Quels logements finance le PTZ en 2026 ?','Neuf collectif et maison neuve partout, ancien avec travaux ≥ 25 % en B2/C, HLM vendu à l\'occupant, BRS, local transformé.'],
+ ['C','PTZ','Les 5 zones du PTZ ?','A bis, A (mêmes plafonds), B1, B2, C.'],
+ ['C','PTZ','Comment calcule-t-on le revenu retenu ?','Le plus élevé entre le RFR N-2 et le coût de l\'opération ÷ 9.'],
+ ['C','PTZ','Coefficients familiaux du PTZ ?','1 · 1,5 · 1,8 · 2,1 · 2,4 · 2,7 · 3 · 3,3 (de 1 à 8 personnes et +).'],
+ ['C','PTZ','Seuils des tranches en zone A ?','T1 ≤ 25 000 €, T2 ≤ 31 000 €, T3 ≤ 37 000 €, T4 au-delà.'],
+ ['C','PTZ','Quotités par tranche (collectif / maison) ?','T1 50/30 %, T2 40/20 %, T3 40/20 %, T4 20/10 %.'],
+ ['C','PTZ','Différé et durée par tranche ?','T1 10 ans + 15 = 25 ; T2 8 + 12 = 20 ; T3 2 + 13 = 15 ; T4 0 + 10 = 10.'],
+ ['C','PTZ','PTZ maximal ?','180 000 € : 50 % × 360 000 € (zone A, T1, 5 personnes et +, appartement neuf).'],
+ ['C','PTZ','Avec quoi le PTZ est-il cumulable ?','Prêt Action Logement, PAS, PEL, éco-PTZ, aides locales.'],
+ /* ---- Entrepreneuriat ---- */
+ ['E','Diagnostic','Définis l\'entrepreneuriat.','Créer ou reprendre une activité : repérer une opportunité, mobiliser des ressources, accepter un risque pour créer de la valeur.'],
+ ['E','Diagnostic','Les 3 enjeux de l\'entrepreneuriat ?','Innovation, création d\'emplois, dynamisme économique.'],
+ ['E','Diagnostic','Les 4 types d\'entrepreneurs ?','Startupeurs, créateurs locaux, franchisés, repreneurs.'],
+ ['E','Diagnostic','Quelles qualités, et laquelle est la plus essentielle ?','Résilience, créativité, résolution de problèmes, adaptation (la plus essentielle).'],
+ ['E','Diagnostic','D\'où viennent les idées d\'entreprise ?','Inspiration perso ou pro, observation du marché, résolution d\'un problème du quotidien.'],
+ ['E','Diagnostic','3 méthodes d\'analyse de marché ?','Collecte de données (enquêtes, stats), observation des tendances, identification des concurrents.'],
+ ['E','Diagnostic','Comment valider une idée avant de la lancer ?','Avec un prototype testé auprès d\'un petit groupe d\'utilisateurs.'],
+ ['E','Diagnostic','Les 6 étapes de la création, et la plus critique ?','Idée, étude de marché, business plan, financement, statut, lancement. La plus critique : le financement.'],
+ ['E','Diagnostic','Que croise la matrice SWOT ?','Facteurs internes (forces, faiblesses) et externes (opportunités, menaces).'],
+ ['E','Business plan','Rôle du business plan ?','Outil de pilotage et de communication pour convaincre des financeurs et prouver la viabilité.'],
+ ['E','Business plan','Les 5 sections, et la plus importante ?','Description, analyse de marché, stratégie commerciale, plan opérationnel, prévisions financières (la plus importante).'],
+ ['E','Business plan','Qu\'est-ce que la segmentation ?','Découper le marché en groupes de clients aux besoins homogènes, puis choisir sa cible.'],
+ ['E','Business plan','Les 3 stratégies commerciales ?','Différenciation, niche, coût.'],
+ ['E','Business plan','Les 3 documents des prévisions financières ?','Compte de résultat prévisionnel, bilan prévisionnel, plan de trésorerie.'],
+ ['E','Business plan','Formule du CA prévisionnel ?','Prix de vente moyen × quantités (ex : 150 × 60 € = 9 000 €/mois).'],
+ ['E','Business plan','Avantage et inconvénient d\'une levée de fonds ?','Grosses sommes sans dette, mais dilution du contrôle des fondateurs.'],
+ ['E','Juridique','Sur quoi le statut juridique a-t-il un impact ?','Responsabilité, fiscalité, régime social du dirigeant, structure.'],
+ ['E','Juridique','Avantages et limites du micro-entrepreneur ?','+ simplicité, compta allégée, cotisations sur CA, franchise de TVA. − plafonds, pas d\'associé, charges non déductibles.'],
+ ['E','Juridique','Plafonds micro 2026-2028 ?','203 100 € (vente), 83 600 € (services) ; perdu après 2 ans de dépassement.'],
+ ['E','Juridique','Protection du patrimoine de l\'entrepreneur individuel ?','Automatique depuis le 15 mai 2022, sauf fraude, manquement grave ou renonciation pour un crédit.'],
+ ['E','Juridique','EURL vs SARL ?','EURL : 1 associé. SARL : 2 à 100. Responsabilité limitée aux apports, IR ou IS.'],
+ ['E','Juridique','Pourquoi choisir la SAS / SASU ?','Grande liberté statutaire, capital en actions qui facilite l\'entrée d\'investisseurs.'],
+ ['E','Juridique','Quel statut pour démarrer seul et grandir vite ?','La SASU, qui devient SAS à l\'arrivée d\'investisseurs.'],
+ ['E','Juridique','Taux de l\'IS ?','15 % jusqu\'à 42 500 € (PME), 25 % au-delà.'],
+ ['E','Juridique','Les 3 régimes de TVA ?','Franchise (micro), réel simplifié, réel normal.'],
+ ['E','Financement','Les 2 besoins de financement ?','Fonds de démarrage et capital de croissance.'],
+ ['E','Financement','Qu\'est-ce que la love money ?','Le financement par la famille et les amis.'],
+ ['E','Financement','3 conditions pour obtenir un prêt ?','Business plan solide, apport personnel, garanties.'],
+ ['E','Financement','Intérêt du crowdfunding ?','Lever des fonds auprès de nombreux particuliers, tester le marché, créer une communauté.'],
+ ['E','Financement','Business angel vs capital-risque ?','BA : particulier qui investit son argent + conseils + réseau. Capital-risque : fonds qui prend une part du capital.'],
+ ['E','Financement','Les 3 étapes de la gestion RH ?','Recrutement, formation, fidélisation.'],
+ ['E','Croissance','Les 3 axes de croissance ?','Expansion du marché, hausse des parts de marché, diversification.'],
+ ['E','Croissance','Croissance organique vs externe ?','Organique : développement interne. Externe : acquisition, fusion (clients ou compétences rapidement).'],
+ ['E','Croissance','CRM vs ERP ?','CRM : relation et suivi client. ERP : gestion centralisée (stocks, achats, ventes, compta).'],
+ ['E','Croissance','Duo d\'outils indispensable pour une petite entreprise ?','CRM + outil de comptabilité.'],
+ ['E','FitBox','Modèle économique recommandé pour FitBox ?','Freemium : base gratuite + abonnements payants.'],
+ ['E','FitBox','Les 4 KPI de FitBox ?','Taux de conversion, taux de rétention, MRR, MAU.'],
+ /* ---- Assurance ---- */
+ ['A','Cours 1','Définis l\'assurance.','Transfert d\'un risque à un assureur contre une prime ; l\'assureur indemnise en cas de sinistre.'],
+ ['A','Cours 1','Qu\'est-ce que la mutualisation ?','Les cotisations de nombreux assurés paient les sinistres de quelques-uns.'],
+ ['A','Cours 1','Que signifie IARD ?','Incendie, Accidents et Risques Divers.'],
+ ['A','Cours 1','Principe indemnitaire vs forfaitaire ?','Indemnitaire (dommages) : pas plus que le préjudice. Forfaitaire (personnes) : capital fixé au contrat.'],
+ ['A','Cours 1','Qui doit obligatoirement assurer son logement ?','Locataires (meublé compris) et copropriétaires, pour la RC.'],
+ ['A','Cours 1','Les 3 volets de la MRH ?','Dommages aux biens, RC de l\'assuré, RC vie privée.'],
+ ['A','Cours 1','Que ne couvre pas la MRH en principe ?','Espèces, titres et valeurs, biens professionnels, véhicules.'],
+ ['A','Cours 1','Les 3 formules d\'assurance auto ?','Tiers (minimum légal), tiers enrichi (vol, incendie, bris de glace, cat-nat), tous risques.'],
+ ['A','Cours 1','Que retrace le relevé d\'information auto ?','5 ans de sinistres, base du bonus-malus.'],
+ ['A','Cours 1','Les 3 exclusions de la RC ?','Dommages intentionnels, dommages à soi ou à ses proches, l\'objet même de la prestation.'],
+ ['A','Cours 1','RC décennale : objet, durée, loi ?','Solidité de l\'ouvrage ou impropriété à sa destination ; 10 ans après réception ; loi Spinetta 1978.'],
+ ['A','Cours 1','Multirisque pro vs industrielle ?','Pro : biens + RC + perte d\'exploitation. Industrielle : + outil de production, retrait de produits, communication de crise.'],
+ ['A','Cours 1','Qu\'est-ce que la RCMS ?','L\'assurance des dirigeants : protège leur patrimoine perso (faute de gestion, violation des statuts ou de la loi).'],
+ ['A','Cours 1','Qu\'est-ce qu\'une assurance affinitaire ?','Garantie complémentaire vendue avec un bien (casse, panne, vol), facultative.'],
+ ['A','Cours 1','Gestion en répartition ?','Les cotisations de l\'année paient les sinistres de l\'année, « à fonds perdus » : biens, RC, santé.'],
+ ['A','Cours 1','Gestion en capitalisation ?','Les cotisations sont placées, les intérêts produisent des intérêts : vie, capitalisation, retraite collective.'],
+ ['A','Cours 2','Cotisations du secteur en 2025 ?','370,8 Md€ (+5,5 %), dont vie 192,1, santé-prévoyance 98,8, dommages 79,9 Md€.'],
+ ['A','Cours 2','Top mondial de l\'assurance ?','USA (40,3 %), Chine, Japon, Royaume-Uni, Allemagne, France 6e (3,7 %).'],
+ ['A','Cours 2','Particularité de la France sur les intermédiaires ?','Seul grand marché où les courtiers (22 818) sont plus nombreux que les agents (11 696).'],
+ ['A','Cours 2','Agent vs courtier ?','L\'agent représente l\'assureur ; le courtier représente le client et consulte plusieurs assureurs.'],
+ ['A','Cours 2','Insurance Europe, AMICE, GFIA ?','IE : associations nationales (1953, renommée 2012). AMICE : mutuelles et coopératives. GFIA : mondial (2012), 87 % du marché.'],
+ ['A','Cours 2','Coassurance vs réassurance ?','Coassurance : partage horizontal sur un marché. Réassurance : partage vertical mondial.'],
+ ['A','Cours 2','Les 3 conditions d\'assurabilité ?','Mesurable, aléatoire, pas géographiquement ciblé.'],
+ ['A','Cours 2','Cite 4 risques non assurables.','Sans aléa (risque d\'entreprise), politiques (guerre), non quantifiables (image), sans statistiques (terrorisme post-11/09), pénurie de capacité.'],
+ ['A','Cours 2','Qu\'est-ce que le cycle de production inversé ?','L\'assureur encaisse la prime avant de connaître le coût du sinistre.'],
+ ['A','Cours 2','Qu\'est-ce que la TPA ?','Taxe sur les primes d\'assurance (pas de TVA), versée à l\'État du risque, non harmonisée dans l\'UE.'],
+ ['A','Cours 2','Combien d\'assurances obligatoires en France ?','Plus de 100 (très peu aux Pays-Bas).'],
+ ['A','Cours 3','Qu\'est-ce qu\'un établissement de crédit et qui l\'agrée ?','Reçoit des dépôts et octroie des crédits pour son compte ; agrément de la BCE sur proposition de l\'ACPR.'],
+ ['A','Cours 3','Cite 4 critères d\'agrément d\'un établissement de crédit.','Capital minimum, programme d\'activité, qualité des actionnaires, 2 dirigeants effectifs, siège et administration dans le même pays, actif ≥ passif + capital.'],
+ ['A','Cours 3','Les 4 types d\'établissements de crédit ?','Banques commerciales et coopératives, établissements spécialisés, institutions financières, caisses de crédit municipal.'],
+ ['A','Cours 3','SI et LSI dans le MSU ?','SI (importants) : supervisés par la BCE. LSI : par l\'ACPR, indirectement par la BCE. France : 11 SI, 102 LSI.'],
+ ['A','Cours 3','Définis le PNB.','Produits − charges d\'exploitation bancaire : marge nette d\'intérêt + commissions. 165,5 Md€ en 2022.'],
+ ['A','Cours 3','Définis le coefficient d\'exploitation.','Frais de fonctionnement ÷ PNB (65,9 % en 2022).'],
+ ['A','Cours 3','ROA vs ROE ?','ROA : résultat net ÷ actifs. ROE : résultat net ÷ capitaux propres.'],
+ ['A','Cours 3','Qu\'est-ce que le CET1 ?','Les fonds propres de meilleure qualité (actions, parts sociales, réserves) ; 15,8 % en 2022.'],
+ ['A','Cours 3','Part du risque de crédit dans les exigences de fonds propres ?','Environ 70 %.'],
+ ['A','Cours 3','Les 4 rôles sociétaux de la banque ?','Intermédiation, stabilité économique, facilitation des transactions, inclusion financière.'],
+ ['A','Cours 4','Date de la réforme du droit des contrats et articles clés ?','Ordonnance du 10 février 2016 : art. 1103 (force obligatoire), 1104 (bonne foi), 1112-1 (information).'],
+ ['A','Cours 4','Les 8 caractères du contrat d\'assurance ?','Consensuel, synallagmatique, aléatoire, onéreux, successif, d\'adhésion, nommé, de bonne foi.'],
+ ['A','Cours 4','Devoir de conseil vs obligation d\'information ?','Information : renseignements objectifs. Conseil : personnalisé et adapté aux besoins (« guide sûr », Cass. 1964).'],
+ ['A','Cours 4','Que prévoit l\'article L112-2 ?','Une fiche d\'information sur le prix et les garanties avant la conclusion du contrat (+ IPID en non-vie).'],
+ ['A','Cours 4','Que prévoit l\'article L113-2 ?','L\'assuré doit répondre exactement au questionnaire et déclarer en cours de contrat les aggravations ou risques nouveaux.'],
+ ['A','Cours 4','Depuis quand le questionnaire est-il fermé ?','Loi du 31 décembre 1989 : déclaration provoquée, plus spontanée.'],
+ ['A','Cours 4','Sanction d\'une fausse déclaration intentionnelle ?','Nullité du contrat (L113-8), si elle change l\'opinion du risque ; preuve de la mauvaise foi à la charge de l\'assureur.'],
+ ['A','Cours 4','Fausse déclaration non intentionnelle découverte avant sinistre ?','L113-9 : maintien avec surprime acceptée ou résiliation.'],
+ ['A','Cours 4','Et découverte après sinistre ?','Réduction proportionnelle : indemnité × prime payée ÷ prime due.'],
+ ['A','Cours 4','Que se passe-t-il si le risque diminue ?','L113-4 : l\'assuré peut obtenir une baisse de prime.'],
+ ['A','Cours 4','Franchise vs délai de carence ?','Franchise : somme restant à charge. Carence : période après la prise d\'effet sans garantie.'],
+ ['A','Cours 4','Conditions de validité d\'une exclusion conventionnelle ?','Formelle (claire) et limitée.'],
+ ['A','Cours 4','Lois Châtel et Hamon ?','Châtel (2008) : avis d\'échéance. Hamon (2015) : résiliation libre après 1 an.'],
+ ['A','Cours 4','Peine de l\'escroquerie à l\'assurance ?','5 ans d\'emprisonnement et 375 000 € d\'amende.'],
+ /* ---- Culture générale ---- */
+ ['L','Méthode','Barème de l\'épreuve ?','10 pts compréhension, 5 pts méthodologie, 5 pts orthographe / grammaire / vocabulaire.'],
+ ['L','Méthode','Argumentaire : support, avis, construction ?','Pas de documents, avis et idées perso, intro / développement / conclusion.'],
+ ['L','Méthode','Synthèse de documents : support, avis, construction ?','Corpus, pas d\'avis perso, intro / développement apparent / pas de conclusion.'],
+ ['L','Méthode','Résumé : règles ?','1 texte, reformuler l\'auteur sans paraphrase ni avis, pas de plan, nombre de mots imposé.'],
+ ['L','Méthode','Synthèse argumentée : règles ?','Corpus + exemples + idées perso, intro / développement / conclusion.'],
+ ['L','Méthode','Les 4 étapes pour construire la problématique ?','Retirer les mots-clés, élargir le sujet, définir les mots, reformuler.'],
+ ['L','Méthode','Donne 2 plans types en 3 parties.','Pose du problème / causes / conséquences et limites ; ou sociologique / économique / écologique.'],
+ ['L','Méthode','Que contient l\'introduction ?','Accroche rapide, problématique, annonce des grandes parties (4–5 lignes).'],
+ ['L','Méthode','Que contient la conclusion ?','Une réponse à la problématique (bilan) + une ouverture.'],
+ ['L','Méthode','Règle d\'or sur les documents d\'une synthèse ?','Tous les documents doivent être cités et utilisés, idée par idée.'],
+ ['L','Méthode','Comment compter les mots d\'un résumé ?','// tous les 50 mots, total à la fin, marge ±10 %, ponctuation non comptée, « aujourd\'hui » = 1 mot.'],
+ ['L','Méthode','Que surligner à la 2e lecture d\'un résumé ?','Les idées majeures (début et fin de paragraphe) et entourer les connecteurs logiques.'],
+ /* ---- Système financier ---- */
+ ['F','Rôle','Définis le système financier.','L\'ensemble des institutions, marchés, instruments et mécanismes qui font circuler l\'argent entre les agents économiques.'],
+ ['F','Rôle','Quel est son rôle principal ?','Faire rencontrer les agents à capacité de financement et ceux à besoin de financement : transformer l\'épargne en financement de l\'économie.'],
+ ['F','Rôle','Les 3 grandes fonctions du système financier ?','Relier épargne et besoins de financement ; sécuriser paiements et liquidité ; mutualiser et gérer les risques.'],
+ ['F','Rôle','Qu\'est-ce qu\'une crise de liquidité ?','Ne pas pouvoir faire face à une échéance faute de fonds disponibles.'],
+ ['F','Rôle','Sous quelles formes l\'épargne est-elle rémunérée ?','Intérêts, dividendes, coupons.'],
+ ['F','Acteurs','Agent à capacité vs à besoin de financement ?','Capacité : dispose de fonds non utilisés. Besoin : a besoin de fonds (entreprises surtout, ménages, État).'],
+ ['F','Acteurs','Comment une banque crée-t-elle de la monnaie ?','En accordant un crédit, elle inscrit une créance à l\'actif et un dépôt au passif : de la monnaie scripturale est créée. « Les crédits font les dépôts ».'],
+ ['F','Acteurs','Qu\'est-ce qui limite la création monétaire ?','Les exigences réglementaires, le refinancement et le coût des ressources. Le remboursement détruit la monnaie.'],
+ ['F','Acteurs','Pourquoi l\'assureur est-il un investisseur institutionnel ?','Il place les sommes collectées (fonds euros en OAT, unités de compte sur les marchés).'],
+ ['F','Acteurs','Fonds euros vs unités de compte ?','Fonds euros : garanti, liquide, investi surtout en obligations d\'État. UC : valeur qui évolue avec les marchés.'],
+ ['F','Banque','Cite 3 postes de l\'actif d\'une banque.','Crédits aux ménages, prêts aux entreprises, titres souverains et réserves à la banque centrale.'],
+ ['F','Banque','Cite 3 postes du passif d\'une banque.','Dépôts à vue et épargne, livrets réglementés, capitaux propres et dettes obligataires.'],
+ ['F','Banque','Produits et charges d\'une banque ?','Produits : marge nette d\'intérêt, commissions, opérations financières. Charges : fonctionnement, provisions pour pertes, refinancement.'],
+ ['F','BCE','Qu\'est-ce que l\'Eurosystème ?','La BCE + les banques centrales nationales des pays de la zone euro.'],
+ ['F','BCE','Objectif principal de la BCE ?','La stabilité des prix : une inflation autour de 2 %.'],
+ ['F','BCE','Effet d\'une hausse des taux directeurs ?','Refinancement plus cher → crédits plus chers → moins d\'investissement et de monnaie en circulation → inflation en baisse.'],
+ ['F','Marchés','Marché primaire vs secondaire ?','Primaire : émission de nouveaux titres. Secondaire : échange de titres déjà existants.'],
+ ['F','Marchés','Financement direct vs indirect ?','Indirect : crédit bancaire (PME). Direct : obligations, augmentation de capital (grandes entreprises).'],
+ ['F','Marchés','Qu\'est-ce qu\'un pool bancaire ?','Plusieurs banques financent ensemble un projet ; le plus gros prêteur est le chef de file.'],
+ ['F','Marchés','Les 4 rôles d\'Euronext ?','Organiser les échanges, faire fonctionner les plateformes, fixer les règles de négociation, diffuser l\'information. Régulé par l\'AMF.'],
+ ['F','Produits','Les 4 livrets réglementés ?','Livret A, livret jeune, LEP, LDDS.'],
+ ['F','Produits','OPCVM et ETF ?','OPCVM : épargne mise en commun, gérée selon une stratégie. ETF : fonds coté qui réplique un indice (gestion passive).'],
+ ['F','Produits','Quels droits donne une action ?','Un droit de vote en assemblée générale et un droit financier (dividendes).'],
+ ['F','Produits','Rendement et risque d\'une action ?','Rendement = plus-values + dividendes ; risque de marché et de perte en capital → horizon long.'],
+ ['F','Enveloppes','PEA : caractéristiques ?','Titres surtout européens, fiscalité avantageuse selon la durée, un seul PEA par personne.'],
+ ['F','Enveloppes','Assurance vie : 3 atouts ?','Supports variés (fonds euros, UC), fiscalité après 8 ans, transmission jusqu\'à 152 500 € par bénéficiaire.'],
+ ['F','Enveloppes','À quoi sert le PER ?','Préparer la retraite ; versements déductibles sous conditions ; bloqué sauf déblocage anticipé.'],
+ ['F','Enveloppes','Que signifie ESG ?','Environnement (énergie, CO2, déchets), Social (conditions de travail, santé, égalité), Gouvernance (transparence, rémunérations, anticorruption).'],
+ /* ---- Analyse financière ---- */
+ ['N','Bases','Les 4 questions de l\'analyse financière ?','L\'entreprise est-elle rentable ? solide ? peut-elle rembourser ses dettes ? se développer ?'],
+ ['N','Bases','Les 3 catégories d\'entreprises ?','Industrielle (transforme), commerciale (achète pour revendre), de services (savoir-faire).'],
+ ['N','Bases','Bilan vs compte de résultat ?','Bilan : photo du patrimoine à une date. Compte de résultat : vidéo des produits et charges sur une période.'],
+ ['N','Bases','Actif immobilisé vs circulant ?','Immobilisé : biens durables (immobilier, véhicules). Circulant : stocks, créances, trésorerie.'],
+ ['N','Bases','Que contient le passif ?','Les ressources : capitaux propres, dettes financières, fiscales, fournisseurs.'],
+ ['N','Bases','Pourquoi Actif = Passif ?','Chaque élément possédé est financé par une ressource.'],
+ ['N','Bases','Les 3 cycles de l\'entreprise ?','Exploitation (production), investissement, financement (autofinancement, emprunt, capital).'],
+ ['N','Bases','Comment une entreprise bénéficiaire peut-elle manquer de trésorerie ?','Les ventes ne sont pas encaissées tout de suite (retards de paiement des clients).'],
+ ['N','Bases','Qu\'est-ce qu\'un factor ?','Un établissement qui rachète les factures et paie l\'entreprise sous 24 à 48 h.'],
+ ['N','Bases','Qu\'est-ce qu\'une dotation aux amortissements ?','La perte de valeur annuelle d\'une immobilisation : elle réduit le résultat et donc l\'impôt.'],
+ ['N','SIG','Formule de la valeur ajoutée ?','CA − (achats consommés + charges externes).'],
+ ['N','SIG','Formule de l\'EBE ?','VA (+ subventions d\'exploitation) − charges de personnel − impôts et taxes.'],
+ ['N','SIG','Formule du résultat d\'exploitation ?','EBE − dotations aux amortissements.'],
+ ['N','SIG','Que signifie RCAI ?','Résultat courant avant impôt.'],
+ ['N','SIG','Formule de la CAF (version du cours) ?','Résultat net + dotations aux amortissements.'],
+ ['N','Ratios','Taux de VA, d\'EBE, de résultat net ?','VA ÷ CA, EBE ÷ CA, RN ÷ CA, chacun × 100.'],
+ ['N','Ratios','Ratio d\'autonomie financière ?','Capitaux propres ÷ total du bilan × 100.'],
+ ['N','Ratios','Ratio d\'endettement financier ?','Dettes financières (emprunts + découvert) ÷ capitaux propres.'],
+ ['N','Ratios','Ratio de liquidité générale et lecture ?','Actif circulant ÷ passif circulant ; > 1 = dettes court terme couvertes.'],
+ ['N','Ratios','Formule d\'un taux d\'évolution ?','(Valeur d\'arrivée − valeur de départ) ÷ valeur de départ × 100.'],
+ ['N','Cas','Nord Emballages : projet et apport ?','Ligne automatisée de 300 000 €, dont 150 000 € d\'apport.'],
+ ['N','Cas','Nord Emballages : 3 risques ?','Concurrence, prix de l\'énergie (et du papier), réglementation environnementale.'],
+ ['N','Cas','Nord Emballages : évolution du CA et du résultat net ?','CA +20,8 % (2,65 → 3,2 M€) ; résultat net +52,5 % (182 → 277,5 k€).'],
+ ['N','Cas','Nord Emballages : liquidité générale ?','2,44 : l\'actif circulant couvre 2,44 fois le passif circulant.'],
+ /* ---- Auto et MRH ---- */
+ ['M','Auto','Quel article liste les critères de tarification auto ?','L\'article A121-1 du Code des assurances.'],
+ ['M','Auto','Cite 5 critères de tarification auto.','Véhicule, zone de circulation, stationnement, usage, kilométrage, surprimes, conducteurs.'],
+ ['M','Auto','Formule de la prime auto ?','(Prime de référence + surprimes) × CRM.'],
+ ['M','Auto','Surprime d\'un jeune conducteur sans conduite accompagnée ?','100 % la 1re année, puis divisée par 2 chaque année sans sinistre.'],
+ ['M','Auto','Évolution du CRM selon les cas ?','Sans sinistre × 0,95 ; responsable × 1,25 ; partagé × 1,125. Arrondi par défaut à 2 décimales.'],
+ ['M','Auto','CRM maximum et minimum ?','3,50 maximum ; 0,50 minimum (après 13 ans sans sinistre).'],
+ ['M','Auto','Quand le malus disparaît-il ?','Après 2 ans sans sinistre, le CRM revient à 1.'],
+ ['M','Auto','Franchise absolue vs relative ?','Absolue : toujours déduite. Relative : rien n\'est déduit si le dommage dépasse la franchise.'],
+ ['M','Badinter','Les 4 types de victimes selon la loi Badinter ?','Conducteur, victimes protégées, victimes superprotégées, victimes indirectes.'],
+ ['M','Badinter','Qui sont les victimes superprotégées ?','Moins de 16 ans, plus de 70 ans, invalidité d\'au moins 80 %.'],
+ ['M','Badinter','Les 3 types de faute ?','Simple ; inexcusable cause exclusive de l\'accident (FICEA) ; recherche volontaire du dommage.'],
+ ['M','Badinter','Le conducteur est-il protégé par la loi Badinter ?','Non : sa faute peut réduire ou exclure son indemnisation.'],
+ ['M','Badinter','Qu\'est-ce que la consolidation ?','Le moment où l\'état de santé est stabilisé ; elle sépare préjudices temporaires et permanents.'],
+ ['M','Garanties','Catastrophe naturelle : conditions et franchise ?','Arrêté publié au Journal officiel, déclaration sous 30 jours, franchise de 380 €.'],
+ ['M','Garanties','Catastrophe technologique vs naturelle ?','Même logique, mais sans franchise.'],
+ ['M','Garanties','Vol de véhicule : délais ?','Plainte puis déclaration sous 2 jours ouvrés ; 30 jours de recherche avant remboursement à la VRADE.'],
+ ['M','Garanties','Que signifie VRADE ?','Valeur de remplacement à dire d\'expert.'],
+ ['M','Garanties','Qu\'est-ce que la garantie DTA ?','Dommages tous accidents : répare son véhicule même responsable (tous risques), sauf alcool ou drogue.'],
+ ['M','Garanties','Principe de la convention IRSA ?','L\'assureur de la victime l\'indemnise directement, puis se retourne contre l\'assureur du responsable.'],
+ ['M','MRH','Obligation de moyens vs de résultat ?','Moyens : la victime prouve la faute. Résultat : le débiteur est présumé responsable.'],
+ ['M','MRH','Les 3 causes d\'exonération ?','Force majeure, fait d\'un tiers, faute de la victime.'],
+ ['M','MRH','Articles 1240, 1241, 1242 du Code civil ?','1240 : fait fautif. 1241 : négligence ou imprudence. 1242 : personnes et choses sous sa garde.'],
+ ['M','MRH','Incendie entre locataire et propriétaire ?','Le locataire est présumé responsable.'],
+ ['M','MRH','Tempête avec infiltration d\'eau : quelle garantie ?','La garantie tempête : on ne mélange pas les garanties.'],
+ ['M','MRH','Les tranches de la convention IRSI ?','Tranche 1 < 1 600 € HT : indemnisation sans recours. Tranche 2 de 1 600 à 5 000 € : expertise pour compte commun.'],
+ ['M','MRH','Indemnisation en valeur à neuf ?','1) vétusté déduite − franchise ; 2) si remplacement à l\'identique dans les 2 ans, récupération de vétusté plafonnée à 25 %.'],
+ ['M','MRH','Comment mesure-t-on un risque ?','Gravité × fréquence.'],
+ /* ---- Gestion des sinistres ---- */
+ ['S','Environnement','Sanctions possibles de l\'ACPR ?','Jusqu\'à 100 M€ ou retrait d\'agrément.'],
+ ['S','Environnement','Cite 5 organismes qui encadrent l\'assurance.','ACPR, CNIL, DGCCRF, CCSF, ORIAS, EIOPA, associations de consommateurs.'],
+ ['S','Environnement','Combien de branches d\'assurance ?','26 : non-vie de 1 à 18, vie de 20 à 26, la 19 n\'existe pas.'],
+ ['S','Environnement','IARD vs ADP ?','IARD : responsabilités et biens. ADP : assurances de personnes.'],
+ ['S','Environnement','Répartition des sinistres en France ?','≈ 36 000 par jour : auto 65 %, habitation 27 %, entreprises 7 %.'],
+ ['S','Environnement','Combien d\'assurances obligatoires et dans quels domaines ?','≈ 120 dans 5 domaines : transports, habitat, sport et loisirs, professions réglementées, santé.'],
+ ['S','Environnement','Qu\'est-ce qu\'une assurance « obligatoire de fait » ?','Non imposée par la loi mais toujours exigée, comme l\'assurance emprunteur.'],
+ ['S','Contrat','Contrat individuel vs collectif ?','Individuel : un souscripteur pour lui-même. Collectif : une personne morale pour un groupe.'],
+ ['S','Contrat','De quoi se compose un contrat d\'assurance ?','Conditions particulières + conditions générales (+ conditions spéciales).'],
+ ['S','Contrat','Avenant vs note de couverture ?','Avenant : modifie le contrat. Note de couverture : preuve d\'assurance avant l\'édition du contrat.'],
+ ['S','Contrat','Souscripteur, assuré, bénéficiaire, ayant droit ?','Signe / porte le risque / reçoit la prestation / héritier légal.'],
+ ['S','Contrat','Les formes d\'entreprises d\'assurance ?','SA, mutuelles 45, SAM, SMA, institutions de prévoyance.'],
+ ['S','Contrat','Le courtier gère-t-il les sinistres ?','Non, il transmet à la compagnie, sauf délégation de gestion (rare).'],
+ ['S','Gestion','Les 7 étapes de la relation d\'assurance ?','Informer et conseiller, devis, souscription, vie du contrat, sinistre, fin du contrat, réclamation.'],
+ ['S','Gestion','Les 5 étapes de gestion d\'un sinistre ?','Réception, instruction, gestion technique et financière, recours et contentieux, clôture et reporting.'],
+ ['S','Gestion','Que dit L113-8 en cas de mauvaise foi prouvée ?','Nullité, même si l\'omission est sans lien avec le sinistre ; primes acquises à l\'assureur ; action dans les 2 ans.'],
+ ['S','Gestion','Que dit L113-9 avant sinistre ?','Surprime acceptée par l\'assuré, ou résiliation 10 jours après notification.'],
+ ['S','Gestion','Constat amiable : quelle face compte ?','Le recto, pour les responsabilités ; le verso sert à informer l\'assureur.'],
+ ['S','Gestion','Qu\'est-ce que la subrogation (L121-12) ?','L\'assureur qui a indemnisé récupère les sommes auprès de l\'assureur du responsable.'],
+ ['S','Gestion','Accident à deux, non responsable : conséquences ?','Indemnisé par son assureur (IDA), blessures par l\'assureur adverse, pas de malus.'],
+ ['C','In fine','Définis le prêt in fine.','On paie seulement les intérêts pendant la durée du prêt, puis on rembourse tout le capital en une fois à l\'échéance.'],
+ ['C','In fine','Quelle garantie pour un prêt in fine ?','Le nantissement d\'un placement (souvent une assurance vie), plus une hypothèque.'],
+ ['C','In fine','Les 3 leviers du prêt in fine ?','L\'épargne nantie continue de rapporter, intérêts déductibles des revenus fonciers (réel), dette déductible de l\'IFI.'],
+ ['C','In fine','Revenu foncier imposable au réel ?','Loyers − charges déductibles − intérêts d\'emprunt.'],
+ ['C','In fine','Quand le prêt in fine est-il pertinent ?','Investissement locatif au réel, TMI d\'au moins 30 %, épargne importante à nantir.'],
+ ['C','In fine','Pourquoi l\'éviter pour une résidence principale ?','Pas de loyers, donc pas de déduction : plus d\'intérêts (140 000 € contre ≈ 78 000 € sur 20 ans) et un risque sur le placement.'],
+ ['C','Épargne logement','Conditions du prêt épargne logement ?','Résidence principale (achat, construction, travaux), PEL ouvert depuis au moins 4 ans.'],
+ ['C','Épargne logement','Chiffres du PEL ?','225 € à l\'ouverture, 540 €/an minimum, plafond 61 200 €, prêt jusqu\'à 92 000 €.'],
+ ['C','Épargne logement','Chiffres du CEL ?','300 € à l\'ouverture, plafond 15 300 €, droits après 18 mois, prêt jusqu\'à 23 000 €.'],
+ ['C','Épargne logement','D\'où viennent les droits à prêt ?','Des intérêts acquis sur le PEL ou le CEL ; ce n\'est pas de l\'argent disponible.'],
+ ['C','Épargne logement','Prime d\'État du PEL ?','40 % des intérêts dans la limite de 1 525 € (PEL 2002–2011) ; aucune depuis 2018.'],
+ ['C','Action Logement','Qui peut avoir le prêt Action Logement ?','Les salariés d\'entreprises privées non agricoles d\'au moins 10 salariés, sous plafonds de ressources.'],
+ ['C','Action Logement','Montant et taux du prêt Action Logement ?','Jusqu\'à 30 000 €, taux d\'environ 1 % hors assurance, jusqu\'à 25 ans.']
+];
+const chs=m=>[...new Set(C.filter(c=>c[0]===m).map(c=>c[1]))];
+$('#fm').innerHTML='<option value="">Toutes les matières</option>'+Object.keys(SUB).map(m=>`<option value="${m}">${SUB[m]}</option>`).join('');
+const fillCh=()=>{const m=$('#fm').value;$('#fch').innerHTML='<option value="">Tous les chapitres</option>'+(m?chs(m).map(c=>`<option>${c}</option>`).join(''):'');$('#fch').disabled=!m};
+const box=st('rv-box')||{};
+let deck=[],pos=0;
+const bxOf=i=>box[i]||1;
+const mast=()=>{$('#mast').innerHTML=Object.keys(SUB).map(m=>{const ids=C.map((c,i)=>i).filter(i=>C[i][0]===m);const k=ids.filter(i=>bxOf(i)===3).length;return `<div class="mrow"><span class="chip" style="--c:var(--${m})">${SUB[m]}</span><i><b style="width:${k/ids.length*100}%;background:var(--${m})"></b></i><span>${k}/${ids.length}</span></div>`}).join('')};
+const build=()=>{const m=$('#fm').value,ch=$('#fch').value,b=+$('#fbx').value;deck=C.map((c,i)=>i).filter(i=>(!m||C[i][0]===m)&&(!ch||C[i][1]===ch)&&(!b||bxOf(i)===b));pos=0;show()};
+const counts=()=>{const m=$('#fm').value;const n=[0,0,0];C.forEach((c,i)=>{if(!m||c[0]===m)n[bxOf(i)-1]++});$('#bx').innerHTML=['à revoir','en cours','maîtrisées'].map((l,i)=>`<div><b>${n[i]}</b>Boîte ${i+1} · ${l}</div>`).join('');mast()};
+const show=()=>{counts();const c=$('#card');c.classList.remove('show');if(!deck.length){$('#fmeta').textContent='';$('#fq').textContent='Aucune carte ici, bravo !';$('#fa').textContent='';$('#fpos').textContent='';return}
+ if(pos>=deck.length)pos=0;const i=deck[pos];$('#fmeta').innerHTML=`${chip(C[i][0])} · ${C[i][1]} · boîte ${bxOf(i)}`;$('#fq').textContent=C[i][2];$('#fa').textContent=C[i][3];$('#fpos').textContent=`${pos+1} / ${deck.length}`};
+const grade=ok=>{if(!deck.length)return;const i=deck[pos];box[i]=ok?Math.min(3,bxOf(i)+1):1;st('rv-box',box);pos++;show()};
+$('#card').addEventListener('click',()=>$('#card').classList.toggle('show'));
+$('#fok').addEventListener('click',()=>grade(true));
+$('#fko').addEventListener('click',()=>grade(false));
+$('#fnx').addEventListener('click',()=>{pos++;show()});
+$('#fsh').addEventListener('click',()=>{for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}pos=0;show()});
+$('#fm').addEventListener('change',()=>{fillCh();build()});$('#fch').addEventListener('change',build);$('#fbx').addEventListener('change',build);
+document.addEventListener('keydown',e=>{if(location.hash!=='#flashcards'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();$('#card').classList.toggle('show')}else if(e.key==='ArrowRight')grade(true);else if(e.key==='ArrowLeft')grade(false)});
+fillCh();build();
+
+/* ---------- quiz ---------- */
+const Q={
+ G:[
+ ['Le risque de transformation consiste à…',['Changer des euros en devises','Financer des crédits longs avec des dépôts courts','Transformer un crédit en placement'],1,'Ressources courtes → emplois longs.'],
+ ['Ratio de fonds propres minimum de Bâle ?',['3 %','8 %','35 %','100 %'],1,'Fonds propres ÷ RWA ≥ 8 %.'],
+ ['Dans RWA = EAD × LGD × PD × M, PD signifie…',['Perte en cas de défaut','Probabilité de défaut','Prix du débiteur'],1,'LGD = perte en cas de défaut.'],
+ ['Le LCR impose…',['100 % d\'actifs liquides court terme','Un financement stable long terme','8 % de fonds propres'],0,'Le NSFR concerne le long terme.'],
+ ['Préavis de rupture d\'un découvert autorisé ?',['15 jours','30 jours','60 jours','90 jours'],2,'60 jours, art. L313-12 du COMOFI.'],
+ ['Quelle loi a créé le TAEG ?',['Scrivener I','Neiertz','Lagarde','Hamon'],2,'Lagarde.'],
+ ['Quelle loi a créé la commission de surendettement ?',['Neiertz','Scrivener II','Lagarde'],0,'Neiertz.'],
+ ['Qui fixe le taux d\'endettement de 35 % ?',['La BCE','L\'ACPR','Le HCSF','La FBF'],2,'Haut Conseil de Stabilité Financière.'],
+ ['Combien de missions pour l\'ACPR ?',['2','3','4','5'],2,'Stabilité, clientèle, LCB-FT, crises.'],
+ ['Laquelle n\'est PAS une mission de l\'AMF ?',['Protéger l\'épargne investie','Délivrer les agréments bancaires','Informer les investisseurs'],1,'Les agréments relèvent de l\'ACPR / BCE.'],
+ ['Le comité de Bâle a été créé en…',['1929','1974','1999','2008'],1,'1974.'],
+ ['Après effacement des dettes, FICP pendant…',['1 an','5 ans','7 ans'],1,'5 ans ; 7 ans max pendant un plan.'],
+ ['Quelle procédure est amiable et confidentielle ?',['Redressement judiciaire','Mandat ad hoc','Liquidation judiciaire'],1,'Mandat ad hoc et conciliation.'],
+ ['Échelle de risque du DIC ?',['1 à 5','1 à 7','A à E'],1,'De 1 à 7.'],
+ ['Kerviel à la Société Générale illustre le risque…',['De contrepartie','De marché','De transformation'],1,'Trading pour compte propre.']],
+ C:[
+ ['Prêt in fine : on rembourse chaque mois…',['Capital + intérêts','Les intérêts seuls','Rien'],1,'Capital en une fois à l\'échéance.'],
+ ['Pour obtenir un prêt épargne logement, le PEL doit avoir…',['18 mois','4 ans','10 ans'],1,'18 mois, c\'est le CEL.'],
+ ['Prêt PEL maximal ?',['23 000 €','61 200 €','92 000 €'],2,''],
+ ['Prime d\'État pour un PEL ouvert en 2020 ?',['40 % des intérêts','1 525 €','Aucune'],2,'Supprimée depuis 2018.'],
+ ['Prêt Action Logement : plafond ?',['10 000 €','30 000 €','92 000 €'],1,'Taux ≈ 1 %.'],
+ ['Taux d\'endettement maximal HCSF ?',['33 % hors assurance','35 % assurance comprise','40 %'],1,'35 % assurance comprise, 25 ans max.'],
+ ['Revenus fonciers retenus à…',['50 %','70 %','100 %'],1,'70 %.'],
+ ['Le taux d\'usure se compare…',['Au taux nominal','Au TAEG','Au taux directeur'],1,'Au TAEG ; au-dessus, l\'offre est nulle.'],
+ ['Frais de notaire dans l\'ancien ?',['3 %','8 %','12 %'],1,'≈ 8 % ancien, 3 % neuf.'],
+ ['Dans un crédit in fine, le capital est remboursé…',['Chaque mois','À la fin','Jamais'],1,'Seuls les intérêts sont payés pendant le prêt.'],
+ ['Le crédit relais sert à…',['Financer des travaux','Acheter avant d\'avoir vendu','Racheter un crédit'],1,'Acheter le nouveau bien avant la vente de l\'ancien.'],
+ ['Reste à vivre attendu pour une personne seule ?',['300–400 €','700–800 €','1 500 €'],1,'+ 400 € par personne en plus.'],
+ ['Pour le PTZ, le revenu retenu est…',['Le RFR N-1','Le max entre RFR N-2 et coût ÷ 9','Le salaire net annuel'],1,'max(RFR N-2 ; coût ÷ 9).'],
+ ['Quotité PTZ pour un appartement neuf en T1 ?',['20 %','40 %','50 %'],2,'50 % (30 % pour une maison neuve).'],
+ ['Différé du PTZ en tranche 2 ?',['2 ans','8 ans','10 ans'],1,'8 ans de différé + 12 ans = 20 ans.'],
+ ['Le PTZ dans l\'ancien exige…',['Aucune condition','Travaux ≥ 25 % en zones B2 et C','Zone A uniquement'],1,'Travaux ≥ 25 % du coût total, zones B2 et C.'],
+ ['Un co-emprunteur est tenu…',['De la moitié du prêt','De la totalité du prêt','De rien si l\'autre paie'],1,'Solidarité totale.'],
+ ['Que mesure le saut de charge ?',['La hausse des taux','L\'écart entre loyer actuel et future mensualité','Le coût de l\'assurance'],1,'Capacité à absorber la nouvelle charge.'],
+ ['Rendement habituel d\'une SCPI ?',['0,5–1 %','3–6 %','10–12 %'],1,'10–12 %, ce sont les frais.']],
+ E:[
+ ['L\'étape la plus critique de la création ?',['L\'idée','Le financement','Le choix du logo'],1,'Sans financement, rien ne se concrétise.'],
+ ['La qualité la plus essentielle selon le cours ?',['Créativité','Capacité d\'adaptation','Charisme'],1,'Pour pivoter quand l\'environnement change.'],
+ ['Dans une SWOT, les opportunités sont…',['Internes positives','Externes positives','Externes négatives'],1,'Les menaces sont externes négatives.'],
+ ['La section la plus importante du business plan ?',['Description','Prévisions financières','Plan opérationnel'],1,'Elle montre comment devenir rentable.'],
+ ['Le plan de trésorerie suit…',['Le patrimoine en fin d\'année','Les encaissements et décaissements mois par mois','Le bénéfice annuel'],1,'Pour ne pas manquer de liquidités.'],
+ ['Plafond micro pour des prestations de services ?',['83 600 €','203 100 €','42 500 €'],0,'203 100 € pour la vente de marchandises.'],
+ ['Nombre d\'associés d\'une SARL ?',['1','2 à 100','Illimité'],1,'L\'EURL est la version à 1 associé.'],
+ ['Statut pour démarrer seul et lever des fonds plus tard ?',['Micro','SASU','EURL'],1,'Elle devient SAS à l\'arrivée d\'investisseurs.'],
+ ['Taux réduit d\'IS pour une PME ?',['15 % jusqu\'à 42 500 €','25 % dès le 1er euro','33 %'],0,'Puis 25 % au-delà.'],
+ ['La love money vient…',['D\'une banque','De la famille et des amis','D\'un fonds'],1,'Fonds propres.'],
+ ['Le capital-risque, c\'est…',['Un particulier qui investit','Un fonds qui prend une part du capital','Un prêt bancaire'],1,'Le particulier, c\'est le business angel.'],
+ ['Racheter un concurrent, c\'est une croissance…',['Organique','Externe','Interne'],1,'Acquisition ou fusion.'],
+ ['L\'ERP sert à…',['Gérer la relation client','Centraliser stocks, achats, ventes, compta','Faire de la pub'],1,'Le CRM gère la relation client.'],
+ ['MRR signifie…',['Revenus récurrents mensuels','Utilisateurs actifs mensuels','Taux de rétention'],0,'MAU = utilisateurs actifs.']],
+ A:[
+ ['IARD signifie…',['Incendie, Accidents et Risques Divers','Indemnité, Assurance, Risque, Dommage','Incendie, Auto, Responsabilité, Décès'],0,''],
+ ['Les assurances de personnes suivent le principe…',['Indemnitaire','Forfaitaire','Proportionnel'],1,'Capital fixé à l\'avance.'],
+ ['La gestion en répartition concerne surtout…',['L\'assurance vie','Les assurances de biens et de RC','La retraite collective'],1,'Cotisations de l\'année = sinistres de l\'année.'],
+ ['La décennale est obligatoire depuis…',['1978, loi Spinetta','1989, loi Évin','2015, loi Hamon'],0,'10 ans après réception.'],
+ ['Rang de la France sur le marché mondial ?',['2e','4e','6e'],2,'3,7 % des primes.'],
+ ['En France, il y a plus de…',['Agents que de courtiers','Courtiers que d\'agents','Bancassureurs que d\'agents'],1,'22 818 courtiers contre 11 696 agents.'],
+ ['Le courtier représente…',['L\'assureur','Le client','L\'État'],1,''],
+ ['La réassurance est une répartition…',['Horizontale sur un marché','Verticale entre acteurs mondiaux','Entre assurés'],1,'La coassurance est horizontale.'],
+ ['Qui délivre l\'agrément d\'un établissement de crédit ?',['L\'AMF','La BCE sur proposition de l\'ACPR','La FBF'],1,''],
+ ['Le coefficient d\'exploitation rapporte…',['Le résultat aux fonds propres','Les frais de fonctionnement au PNB','Les crédits aux dépôts'],1,'65,9 % en 2022.'],
+ ['Fausse déclaration intentionnelle : sanction ?',['Réduction proportionnelle','Nullité du contrat (L113-8)','Simple surprime'],1,'La proportionnelle, c\'est L113-9 (bonne foi).'],
+ ['Qui doit prouver la mauvaise foi de l\'assuré ?',['L\'assuré','L\'assureur','Le juge d\'office'],1,'La bonne foi est présumée (art. 2274 C. civ.).'],
+ ['Prime payée 400 €, prime due 500 €, dommage 10 000 € : indemnité ?',['8 000 €','10 000 €','12 500 €'],0,'10 000 × 400/500.'],
+ ['La loi Hamon permet de résilier…',['À tout moment dès le 1er jour','Après 1 an, sans motif','Jamais'],1,'Depuis 2015.'],
+ ['Le contrat d\'assurance n\'est PAS…',['Aléatoire','Synallagmatique','Gratuit'],2,'Il est à titre onéreux.'],
+ ['Une exclusion conventionnelle doit être…',['Formelle et limitée','Orale','Générale'],0,'Sinon elle est nulle.']],
+ L:[
+ ['Quel exercice n\'a pas de conclusion ?',['Argumentaire','Synthèse de documents','Synthèse argumentée'],1,'Selon ton cours.'],
+ ['Dans quel exercice donne-t-on son avis ?',['Résumé','Synthèse de documents','Argumentaire'],2,'Et dans la synthèse argumentée.'],
+ ['Marge tolérée sur le nombre de mots d\'un résumé ?',['± 5 %','± 10 %','± 25 %'],1,''],
+ ['« Aujourd\'hui » compte pour…',['1 mot','2 mots','0 mot'],0,''],
+ ['Combien de points pour l\'orthographe ?',['2','5','10'],1,'10 compréhension, 5 méthode, 5 langue.'],
+ ['Dans une synthèse, les documents…',['Peuvent être ignorés','Doivent tous être cités et utilisés','Sont recopiés'],1,''],
+ ['L\'intro annonce…',['Toutes les sous-parties','Les grandes parties seulement','La conclusion'],1,''],
+ ['Dans un résumé, on met…',['Des citations','Des exemples','Ni citations ni exemples'],2,'']],
+ F:[
+ ['Une banque qui accorde un crédit…',['Prête l\'épargne déjà déposée uniquement','Crée de la monnaie scripturale','Détruit de la monnaie'],1,'Créance à l\'actif + dépôt au passif.'],
+ ['Objectif d\'inflation de la BCE ?',['0 %','2 %','5 %'],1,''],
+ ['Une hausse des taux directeurs tend à…',['Faire monter l\'inflation','Freiner le crédit et l\'inflation','Baisser le coût des crédits'],1,''],
+ ['Sur le marché secondaire, on échange…',['Des titres neufs','Des titres déjà émis','Uniquement des devises'],1,'Le primaire, c\'est l\'émission.'],
+ ['Une PME se finance surtout…',['Par émission d\'obligations','Par crédit bancaire (financement indirect)','En bourse'],1,''],
+ ['Combien de PEA peut-on détenir ?',['Un seul','Deux','Illimité'],0,'Mais plusieurs comptes-titres.'],
+ ['Transmission en assurance vie, par bénéficiaire ?',['100 000 €','152 500 €','300 000 €'],1,''],
+ ['Un ETF…',['Réplique un indice','Est un livret réglementé','Garantit le capital'],0,'Gestion passive.'],
+ ['Le « G » de ESG concerne…',['Les gaz à effet de serre','La gouvernance','La garantie'],1,''],
+ ['Qui régule Euronext ?',['L\'ACPR','L\'AMF','La FBF'],1,''],
+ ['Le chef de file d\'un pool bancaire est…',['La plus petite banque','Le plus gros prêteur','La banque centrale'],1,'']],
+ N:[
+ ['Le bilan est…',['Une vidéo d\'une période','Une photo à une date','Un plan de trésorerie'],1,''],
+ ['VA = …',['CA − achats consommés − charges externes','CA − charges de personnel','EBE − amortissements'],0,''],
+ ['EBE = …',['VA − charges de personnel − impôts et taxes','CA − achats','RN + dotations'],0,''],
+ ['Résultat d\'exploitation = …',['EBE − dotations aux amortissements','VA − impôts','RN − dividendes'],0,''],
+ ['CAF (cours) = …',['RN + dotations aux amortissements','EBE + RN','CA − charges'],0,''],
+ ['Autonomie financière = …',['Dettes ÷ capitaux propres','Capitaux propres ÷ total du bilan','Actif circulant ÷ passif circulant'],1,''],
+ ['Liquidité générale de 0,8 signifie…',['Les dettes court terme sont couvertes','Plus de dettes court terme que d\'actif court terme','Une forte rentabilité'],1,'> 1 = couvert.'],
+ ['CA de 2,65 M€ à 3,2 M€ : évolution ?',['+17,2 %','+20,8 %','+55 %'],1,'550 000 ÷ 2 650 000.'],
+ ['Un factor…',['Rachète les factures et paie vite','Prête aux particuliers','Audite les comptes'],0,'Sous 24 à 48 h.'],
+ ['Les amortissements…',['Augmentent l\'impôt','Diminuent le résultat et l\'impôt','N\'apparaissent nulle part'],1,'']],
+ M:[
+ ['CRM après une année sans sinistre ?',['× 0,90','× 0,95','× 1,05'],1,''],
+ ['CRM après un sinistre responsable ?',['× 1,125','× 1,25','× 1,50'],1,''],
+ ['Responsabilité partagée ?',['× 1,125','× 1,25','Pas de malus'],0,''],
+ ['CRM 1 puis responsable puis partagé ?',['1,40','1,41','1,50'],0,'1 × 1,25 = 1,25 ; × 1,125 = 1,406 → 1,40 (par défaut).'],
+ ['CRM maximum ?',['2,50','3,50','5'],1,'Minimum 0,50.'],
+ ['Victime superprotégée ?',['Conducteur de 40 ans','Piéton de 75 ans','Passager de 30 ans'],1,'< 16, > 70 ans, invalidité ≥ 80 %.'],
+ ['La loi Badinter protège mal…',['Les piétons','Le conducteur','Les enfants'],1,''],
+ ['Franchise cat-nat (particulier) ?',['0 €','380 €','1 500 €'],1,'La cat techno est sans franchise.'],
+ ['Délai pour déclarer un vol ?',['2 jours ouvrés','5 jours','30 jours'],0,'30 jours, c\'est la recherche du véhicule.'],
+ ['IRSI tranche 1 ?',['Moins de 1 600 € HT','Moins de 5 000 €','Plus de 5 000 €'],0,''],
+ ['Ordinateur : équivalent 800 €, vétusté 20 % : indemnité ?',['800 €','640 €','1 000 €'],1,'800 × 0,8.'],
+ ['Récupération de vétusté en valeur à neuf plafonnée à…',['10 %','25 %','50 %'],1,'Remplacement dans les 2 ans.'],
+ ['Incendie, locataire envers propriétaire :',['Le propriétaire doit prouver la faute','Le locataire est présumé responsable','Personne n\'est responsable'],1,'']],
+ S:[
+ ['Branche qui n\'existe pas ?',['1','19','26'],1,'Elle sépare non-vie (1–18) et vie (20–26).'],
+ ['Part de l\'auto dans les sinistres ?',['27 %','65 %','7 %'],1,''],
+ ['Combien d\'assurances obligatoires environ ?',['20','120','500'],1,''],
+ ['La RC vie privée est…',['Obligatoire','Non obligatoire','Réservée aux locataires'],1,''],
+ ['Le document qui modifie un contrat est…',['La note de couverture','L\'avenant','La quittance'],1,''],
+ ['Qui porte le risque ?',['Le souscripteur','L\'assuré','Le bénéficiaire'],1,''],
+ ['La MAIF et la MAAF sont des…',['SA','SAM','Institutions de prévoyance'],1,''],
+ ['Résiliation après fausse déclaration de bonne foi : délai ?',['10 jours après notification','1 mois','Immédiate'],0,'L113-9.'],
+ ['Étape 5 de la gestion d\'un sinistre ?',['Recours','Clôture et reporting','Réception'],1,''],
+ ['Sur le constat amiable, ce qui compte pour la responsabilité est…',['Le recto','Le verso','Le croquis seul'],0,''],
+ ['Non responsable dans un accident à deux :',['Malus × 1,25','Pas de malus','Malus × 1,125'],1,'']],
+};
+let score=0,ans=0,qm='G';
+const renderQ=()=>{const L=Q[qm];score=0;ans=0;$('#qs').textContent='Score : 0 / '+L.length;$('#qz').innerHTML=L.map((q,i)=>`<div class="qq" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div>${q[3]?`<div class="ex">${q[3]}</div>`:''}</div>`).join('')};
+$('#qz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('.qq');if(d.classList.contains('done'))return;const q=Q[qm][+d.dataset.i],j=+b.dataset.j;d.classList.add('done');ans++;if(j===q[2])score++;else b.classList.add('ko');d.querySelectorAll('button')[q[2]].classList.add('ok');$('#qs').textContent=`Score : ${score} / ${ans} répondues (sur ${Q[qm].length})`});
+$('#qr').addEventListener('click',renderQ);
+mkSeg('quiz',m=>{qm=m;renderQ()},'G');
+
+/* ---------- exercices ---------- */
+const res=(id,html)=>{const r=$(id);r.innerHTML=html;r.classList.add('on')};
+const verdict=(ok)=>ok?'<span class="okt">Juste</span>':'<span class="kot">À revoir</span>';
+let te;
+const teNew=()=>{const r1=rnd(1600,3200,50),r2=Math.random()<.6?rnd(1400,2800,50):0,f=Math.random()<.4?rnd(200,600,10):0,cr=rnd(0,450,10),m=rnd(700,1700,10),ass=rnd(25,70,1),loy=rnd(550,1100,10),pers=rnd(1,4,1);te={r1,r2,f,cr,m,ass,loy,pers};
+ const rev=r1+r2+.7*f;te.rev=rev;te.te=(cr+m+ass)/rev*100;te.rav=rev-(cr+m+ass);te.need=750+400*(pers-1);te.saut=m+ass-loy;
+ $('#te-case').innerHTML=`Foyer de <b>${pers} personne${pers>1?'s':''}</b>. Salaire net ${fmtE(r1)}${r2?` + co-emprunteur ${fmtE(r2)}`:''}${f?`, loyers perçus ${fmtE(f)}/mois`:''}. Crédit auto en cours : <b>${fmtE(cr)}</b>. Nouvelle mensualité : <b>${fmtE(m)}</b> + assurance <b>${fmtE(ass)}</b>. Loyer actuel : ${fmtE(loy)}.`;
+ $('#te-a').value='';$('#te-b').value='';$('#te-res').classList.remove('on')};
+$('#te-new').addEventListener('click',teNew);
+$('#te-ok').addEventListener('click',()=>{const a=parseFloat($('#te-a').value),b=parseFloat($('#te-b').value);
+ res('#te-res',`Revenus retenus = ${te.r1}${te.r2?' + '+te.r2:''}${te.f?` + 70 % × ${te.f}`:''} = <b>${fmtE(te.rev)}</b><br>Charges = ${te.cr} + ${te.m} + ${te.ass} = <b>${fmtE(te.cr+te.m+te.ass)}</b><br>TE = ${fmtE(te.cr+te.m+te.ass)} ÷ ${fmtE(te.rev)} × 100 = <b>${te.te.toFixed(1).replace(".",",")} %</b> ${isNaN(a)?'':verdict(Math.abs(a-te.te)<=.3)} → ${te.te<=35?'conforme HCSF':'au-dessus de 35 % : hors norme, sauf dérogation'}<br>RAV = <b>${fmtE(te.rav)}</b> ${isNaN(b)?'':verdict(Math.abs(b-te.rav)<=5)} (attendu ≈ ${fmtE(te.need)} pour ${te.pers} pers. → ${te.rav>=te.need?'suffisant':'insuffisant'})<br>Saut de charge = ${te.m+te.ass} − ${te.loy} = <b>${fmtE(te.saut)}</b>`)});
+teNew();
+
+const PZ={coef:[1,1.5,1.8,2.1,2.4],ress:[49000,73500,88200,102900,117600],plaf:[150000,225000,270000,315000,360000],q:{col:[.5,.4,.4,.2],mai:[.3,.2,.2,.1]},dif:[[10,15],[8,12],[2,13],[0,10]]};
+let pz;
+const pzNew=()=>{let p,rfr,cost,type;do{p=rnd(1,5,1);type=Math.random()<.65?'col':'mai';rfr=rnd(18000,PZ.ress[p-1],500);cost=rnd(160000,420000,5000)}while(false);pz={p,type,rfr,cost};
+ const rr=Math.max(rfr,cost/9),quo=rr/PZ.coef[p-1],t=quo<=25000?1:quo<=31000?2:quo<=37000?3:4,base=Math.min(cost,PZ.plaf[p-1]),amt=PZ.q[type][t-1]*base;Object.assign(pz,{rr,quo,t,base,amt});
+ $('#pz-case').innerHTML=`Zone <b>A</b>, foyer de <b>${p} personne${p>1?'s':''}</b>, RFR N-2 <b>${fmtE(rfr)}</b>. Achat d'${type==='col'?'un <b>appartement neuf</b>':'une <b>maison individuelle neuve</b>'} pour <b>${fmtE(cost)}</b> (coût total de l'opération).`;
+ $('#pz-a').value='';$('#pz-b').value='';$('#pz-res').classList.remove('on')};
+$('#pz-new').addEventListener('click',pzNew);
+$('#pz-ok').addEventListener('click',()=>{const a=parseInt($('#pz-a').value),b=parseFloat($('#pz-b').value),d=PZ.dif[pz.t-1];
+ res('#pz-res',`Éligible : RFR ${fmtE(pz.rfr)} ≤ plafond ${fmtE(PZ.ress[pz.p-1])}<br>Revenu retenu = max(${fmtE(pz.rfr)} ; ${fmtE(pz.cost)} ÷ 9 = ${fmtE(pz.cost/9)}) = <b>${fmtE(pz.rr)}</b><br>Quotient = ${fmtE(pz.rr)} ÷ ${PZ.coef[pz.p-1].toString().replace('.',',')} = <b>${fmtE(pz.quo)}</b> → <b>tranche ${pz.t}</b> ${isNaN(a)?'':verdict(a===pz.t)}<br>Coût plafonné = min(${fmtE(pz.cost)} ; ${fmtE(PZ.plaf[pz.p-1])}) = <b>${fmtE(pz.base)}</b><br>PTZ = ${PZ.q[pz.type][pz.t-1]*100} % × ${fmtE(pz.base)} = <b>${fmtE(pz.amt)}</b> ${isNaN(b)?'':verdict(Math.abs(b-pz.amt)<=1)}<br>Remboursement : ${d[0]?d[0]+' ans de différé puis ':''}${d[1]} ans, soit ≈ ${fmtE(pz.amt/(d[1]*12))}/mois après le différé`)});
+pzNew();
+
+let rp;
+const rpNew=()=>{const dmg=rnd(2000,60000,500),due=rnd(300,1500,10),paid=Math.round(due*rnd(55,90,1)/100);rp={dmg,due,paid,ind:dmg*paid/due};
+ $('#rp-case').innerHTML=`À la souscription, l'assuré a oublié de bonne foi de déclarer une circonstance. Il paie <b>${fmtE(paid)}</b> par an ; correctement déclaré, le risque aurait coûté <b>${fmtE(due)}</b>. Un sinistre cause <b>${fmtE(dmg)}</b> de dommages. L'irrégularité est découverte après le sinistre.`;
+ $('#rp-a').value='';$('#rp-res').classList.remove('on')};
+$('#rp-new').addEventListener('click',rpNew);
+$('#rp-ok').addEventListener('click',()=>{const a=parseFloat($('#rp-a').value);res('#rp-res',`Bonne foi + découverte après sinistre → <b>L113-9 al. 3</b> : réduction proportionnelle (pas de nullité).<br>Indemnité = ${fmtE(rp.dmg)} × ${rp.paid} ÷ ${rp.due} = <b>${fmtE(rp.ind)}</b> ${isNaN(a)?'':verdict(Math.abs(a-rp.ind)<=2)}<br>Si la mauvaise foi avait été prouvée par l'assureur : nullité du contrat (L113-8), aucune indemnité.`)});
+rpNew();
+
+let ca;
+const caNew=()=>{const q=rnd(60,900,10),p=rnd(25,180,5),ch=Math.round(q*p*12*rnd(55,85,1)/100);ca={q,p,ch,ca:q*p*12};ca.ben=ca.ca-ch;ca.is=ca.ben<=0?0:Math.min(ca.ben,42500)*.15+Math.max(0,ca.ben-42500)*.25;
+ $('#ca-case').innerHTML=`Une boutique en ligne (PME à l'IS) prévoit <b>${q} commandes par mois</b> pour un panier moyen de <b>${fmtE(p)}</b>. Ses charges annuelles sont estimées à <b>${fmtE(ch)}</b>.`;
+ $('#ca-a').value='';$('#ca-b').value='';$('#ca-res').classList.remove('on')};
+$('#ca-new').addEventListener('click',caNew);
+$('#ca-ok').addEventListener('click',()=>{const a=parseFloat($('#ca-a').value),b=parseFloat($('#ca-b').value);res('#ca-res',`CA = ${ca.q} × ${ca.p} × 12 = <b>${fmtE(ca.ca)}</b> ${isNaN(a)?'':verdict(Math.abs(a-ca.ca)<=1)}<br>Bénéfice = ${fmtE(ca.ca)} − ${fmtE(ca.ch)} = <b>${fmtE(ca.ben)}</b><br>IS = 15 % × ${fmtE(Math.min(ca.ben,42500))}${ca.ben>42500?` + 25 % × ${fmtE(ca.ben-42500)}`:''} = <b>${fmtE(ca.is)}</b> ${isNaN(b)?'':verdict(Math.abs(b-ca.is)<=2)}`)});
+caNew();
+
+const fr=(x,d)=>x.toFixed(d).replace('.',',');
+let cr;
+const crNew=()=>{const ref=rnd(450,1100,10),n=rnd(3,6,1);const ev=[];for(let i=0;i<n;i++){const r=Math.random();ev.push(r<.62?0:r<.85?1:2)}
+ let c=1,clean=0;const steps=[];ev.forEach(e=>{const f=e===0?.95:e===1?1.25:1.125;let nc=Math.floor(c*f*100+1e-9)/100;if(e===0){clean++;if(c>1&&clean>=2&&nc>1){nc=1}}else clean=0;nc=Math.min(3.5,Math.max(.5,nc));steps.push([e,f,c,nc]);c=nc});
+ cr={ref,ev,c,steps};const L=['aucun sinistre','sinistre responsable','responsabilité partagée'];
+ $('#cr-case').innerHTML=`Conducteur expérimenté, CRM de départ <b>1,00</b>, prime de référence <b>${fmtE(ref)}</b>. Années suivantes : ${ev.map((e,i)=>`année ${i+1} : <b>${L[e]}</b>`).join(' · ')}. Quel CRM et quelle prime l'année suivante ?`;
+ $('#cr-a').value='';$('#cr-b').value='';$('#cr-res').classList.remove('on')};
+$('#cr-new').addEventListener('click',crNew);
+$('#cr-ok').addEventListener('click',()=>{const a=parseFloat($('#cr-a').value),b=parseFloat($('#cr-b').value),p=cr.ref*cr.c;
+ res('#cr-res',cr.steps.map((s,i)=>`Année ${i+1} : ${fr(s[2],2)} × ${fr(s[1],s[1]===1.125?3:2)} → <b>${fr(s[3],2)}</b>${s[0]===0&&s[3]===1&&s[2]*s[1]>1.0001?' (2 ans sans sinistre : retour à 1)':''}`).join('<br>')+`<br>CRM final <b>${fr(cr.c,2)}</b> ${isNaN(a)?'':verdict(Math.abs(a-cr.c)<.005)}<br>Prime = ${fmtE(cr.ref)} × ${fr(cr.c,2)} = <b>${fmtE(p)}</b> ${isNaN(b)?'':verdict(Math.abs(b-p)<=1)}<br><span class="mute">Arrondi par défaut à chaque étape ; bornes 0,50 et 3,50.</span>`)});
+crNew();
+
+let vt;
+const vtNew=()=>{const items=[['un canapé',900,2500],['un ordinateur',600,2000],['une télévision',400,1500],['un lave-linge',350,900],['une cuisine équipée',4000,12000]];const it=items[Math.floor(Math.random()*items.length)];const V=rnd(it[1],it[2],50),v=rnd(10,60,5),f=[0,150,200,300][Math.floor(Math.random()*4)];
+ const imm=Math.max(0,V*(1-v/100)-f),dif=V*Math.min(v,25)/100;vt={V,v,f,imm,dif,n:it[0]};
+ $('#vt-case').innerHTML=`Dégât des eaux : ${it[0]} détruit. Valeur de remplacement à neuf au jour du sinistre : <b>${fmtE(V)}</b>. L'expert fixe la vétusté à <b>${v} %</b>. Franchise : <b>${fmtE(f)}</b>. Contrat en valeur à neuf ; l'assuré rachète l'équivalent dans les 2 ans, facture à l'appui.`;
+ $('#vt-a').value='';$('#vt-b').value='';$('#vt-res').classList.remove('on')};
+$('#vt-new').addEventListener('click',vtNew);
+$('#vt-ok').addEventListener('click',()=>{const a=parseFloat($('#vt-a').value),b=parseFloat($('#vt-b').value);
+ res('#vt-res',`Immédiate (vétusté déduite − franchise) = ${fmtE(vt.V)} × (1 − ${vt.v} %) − ${fmtE(vt.f)} = <b>${fmtE(vt.imm)}</b> ${isNaN(a)?'':verdict(Math.abs(a-vt.imm)<=1)}<br>Différée = vétusté récupérée, plafonnée à 25 % : ${fmtE(vt.V)} × ${Math.min(vt.v,25)} % = <b>${fmtE(vt.dif)}</b> ${isNaN(b)?'':verdict(Math.abs(b-vt.dif)<=1)}${vt.v>25?`<br>La vétusté réelle (${vt.v} %) dépasse le plafond : ${fmtE(vt.V*(vt.v-25)/100)} restent à la charge de l'assuré.`:''}<br><span class="mute">Plafond de 25 % tel que présenté dans ton cours ; il varie selon les contrats.</span>`)});
+vtNew();
+
+let sg;
+const sgNew=()=>{const ca=rnd(400,4000,10)*1000,ach=Math.round(ca*rnd(30,50,1)/100/1000)*1000,ext=Math.round(ca*rnd(8,16,1)/100/1000)*1000,sub=Math.random()<.3?rnd(5,40,1)*1000:0,per=Math.round(ca*rnd(18,30,1)/100/1000)*1000,imp=Math.round(ca*rnd(1,3,.5)/100/1000)*1000,dot=Math.round(ca*rnd(2,6,1)/100/1000)*1000;
+ const va=ca-ach-ext,ebe=va+sub-per-imp,re=ebe-dot;sg={ca,ach,ext,sub,per,imp,dot,va,ebe,re,t:ebe/ca*100};
+ $('#sg-case').innerHTML=`CA <b>${fmtE(ca)}</b> · achats consommés <b>${fmtE(ach)}</b> · charges externes <b>${fmtE(ext)}</b>${sub?` · subventions d'exploitation <b>${fmtE(sub)}</b>`:''} · charges de personnel <b>${fmtE(per)}</b> · impôts et taxes <b>${fmtE(imp)}</b> · dotations aux amortissements <b>${fmtE(dot)}</b>.`;
+ ['a','b','c','d'].forEach(k=>$('#sg-'+k).value='');$('#sg-res').classList.remove('on')};
+$('#sg-new').addEventListener('click',sgNew);
+$('#sg-ok').addEventListener('click',()=>{const g=k=>parseFloat($('#sg-'+k).value),a=g('a'),b=g('b'),c=g('c'),d=g('d');
+ res('#sg-res',`VA = ${fmtE(sg.ca)} − ${fmtE(sg.ach)} − ${fmtE(sg.ext)} = <b>${fmtE(sg.va)}</b> ${isNaN(a)?'':verdict(Math.abs(a-sg.va)<=1)}<br>EBE = ${fmtE(sg.va)}${sg.sub?` + ${fmtE(sg.sub)}`:''} − ${fmtE(sg.per)} − ${fmtE(sg.imp)} = <b>${fmtE(sg.ebe)}</b> ${isNaN(b)?'':verdict(Math.abs(b-sg.ebe)<=1)}<br>Résultat d'exploitation = ${fmtE(sg.ebe)} − ${fmtE(sg.dot)} = <b>${fmtE(sg.re)}</b> ${isNaN(c)?'':verdict(Math.abs(c-sg.re)<=1)}<br>Taux d'EBE = ${fmtE(sg.ebe)} ÷ ${fmtE(sg.ca)} × 100 = <b>${fr(sg.t,1)} %</b> ${isNaN(d)?'':verdict(Math.abs(d-sg.t)<=.1)}<br>Taux de VA = <b>${fr(sg.va/sg.ca*100,1)} %</b>`)});
+sgNew();
+
+let rs;
+const rsNew=()=>{const tb=rnd(500,5000,10)*1000,cp=Math.round(tb*rnd(20,60,1)/100/1000)*1000,df=Math.round(cp*rnd(30,150,1)/100/1000)*1000,st=Math.round(tb*rnd(5,20,1)/100/1000)*1000,cl=Math.round(tb*rnd(8,25,1)/100/1000)*1000,tr=Math.round(tb*rnd(1,10,1)/100/1000)*1000,fo=Math.round(tb*rnd(6,20,1)/100/1000)*1000,fi=Math.round(tb*rnd(1,6,1)/100/1000)*1000,dc=Math.random()<.5?Math.round(tb*rnd(1,5,1)/100/1000)*1000:0;
+ rs={tb,cp,df,ac:st+cl+tr,pc:fo+fi+dc};rs.au=cp/tb*100;rs.en=df/cp;rs.li=rs.ac/rs.pc;
+ $('#rs-case').innerHTML=`Total du bilan <b>${fmtE(tb)}</b> · capitaux propres <b>${fmtE(cp)}</b> · dettes financières <b>${fmtE(df)}</b>.<br>Actif circulant : stocks <b>${fmtE(st)}</b>, créances clients <b>${fmtE(cl)}</b>, trésorerie <b>${fmtE(tr)}</b>.<br>Passif circulant : fournisseurs <b>${fmtE(fo)}</b>, dettes fiscales <b>${fmtE(fi)}</b>${dc?`, découvert <b>${fmtE(dc)}</b>`:''}.`;
+ ['a','b','c'].forEach(k=>$('#rs-'+k).value='');$('#rs-res').classList.remove('on')};
+$('#rs-new').addEventListener('click',rsNew);
+$('#rs-ok').addEventListener('click',()=>{const g=k=>parseFloat($('#rs-'+k).value),a=g('a'),b=g('b'),c=g('c');
+ res('#rs-res',`Autonomie = ${fmtE(rs.cp)} ÷ ${fmtE(rs.tb)} × 100 = <b>${fr(rs.au,1)} %</b> ${isNaN(a)?'':verdict(Math.abs(a-rs.au)<=.1)}<br>Endettement = ${fmtE(rs.df)} ÷ ${fmtE(rs.cp)} = <b>${fr(rs.en,2)}</b> ${isNaN(b)?'':verdict(Math.abs(b-rs.en)<=.01)} → ${fr(rs.en,2)} € de dettes financières pour 1 € de capitaux propres<br>Liquidité = ${fmtE(rs.ac)} ÷ ${fmtE(rs.pc)} = <b>${fr(rs.li,2)}</b> ${isNaN(c)?'':verdict(Math.abs(c-rs.li)<=.01)} → ${rs.li>=1?'les dettes court terme sont couvertes':'plus de dettes court terme que d\'actif court terme'}`)});
+rsNew();
+
+const wc=()=>{const t=$('#wc-x').value.replace(/aujourd['’]hui/gi,'aujourdhui').replace(/['’]/g,' ').replace(/[.,;:!?«»"()\[\]…—–]/g,' ').split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length;const tg=+$('#wc-t').value||100;const lo=Math.ceil(tg*.9),hi=Math.floor(tg*1.1);const ok=t>=lo&&t<=hi;
+ $('#wc-r').innerHTML=`${t} mot${t>1?'s':''} · cible ${tg} (accepté de ${lo} à ${hi}) · ${t===0?'':ok?'<span class="okt">dans la marge</span>':t<lo?`<span class="kot">il manque ${lo-t} mots</span>`:`<span class="kot">${t-hi} mots en trop</span>`}${t>=50?` · place ${Math.floor(t/50)} repère${t>=100?'s':''} //`:''}`};
+$('#wc-x').addEventListener('input',wc);$('#wc-t').addEventListener('input',wc);
+
+/* ---------- cas et sujets ---------- */
+const S={
+ G:[
+ ['La crise des subprimes 2007-2008','Crédits immobiliers US à des emprunteurs fragiles, souvent à taux variable → titrisation → hausse des taux et baisse de l\'immobilier → défauts en chaîne → faillite de Lehman Brothers (sept. 2008) → crise de liquidité et risque systémique. Lien cours : crédit, contrepartie, systémique ; réponse : Bâle III (LCR, NSFR), refinancement BCE.'],
+ ['Shadow banking / finance grise','Acteurs non bancaires qui font du crédit ou de la transformation sans les mêmes ratios. Risque : contagion vers les banques sans filet prudentiel. Lien : limites du contrôle ACPR / Bâle.'],
+ ['Le risque climatique','Risques physiques (catastrophes qui détruisent des actifs) et de transition (actifs fossiles dévalorisés). Intégré aux stress tests. Lien : 6e risque de la cartographie.'],
+ ['Une bulle spéculative sur l\'IA ?','Comparer avec les krachs du cours : valorisations très au-dessus des revenus. Conséquences : risque de marché, perte en capital, devoir de conseil (MIF, diversification).'],
+ ['Dette américaine et hausse du yen','Une hausse du yen peut déboucler le « carry trade » et provoquer des ventes forcées. Lien : risque de change, de taux, systémique.'],
+ ['Et si la France faisait défaut ?','Les banques détiennent beaucoup d\'OAT : pertes, fonds propres en baisse, ratios Bâle menacés, hausse des taux, rôle de la BCE. Citer RWA et risque systémique.']],
+ C:[
+ ['Cas : prêt in fine pour un investisseur à 41 % de TMI','200 000 € sur 15 ans à 3,50 % : intérêts 200 000 × 3,5 % = 7 000 €/an (583 €/mois), déductibles des loyers au régime réel. Économie ≈ 7 000 × (41 % + 17,2 %) ≈ 4 070 €/an. Capital reconstitué par une assurance vie nantie (60 000 € + ≈ 470 €/mois à 3 %). <b>Sans loyers</b>, sur 20 ans : 140 000 € d\'intérêts contre ≈ 78 000 € en amortissable, pour le même effort mensuel → à déconseiller.'],
+ ['Cas Paul : RP de 200 000 € avec un PEL','Apport 40 000 € → besoin 160 000 €. Droits PEL : 30 000 € à 4 % ; le reste, 130 000 €, en prêt classique à 4,80 %. Le PEL n\'est utile que si son taux est inférieur au marché ; sinon, le casser pour l\'apport. Si Paul est salarié d\'une entreprise privée de 10 salariés ou plus, ajouter un prêt Action Logement (jusqu\'à 30 000 € à ≈ 1 %) et vérifier le PTZ.'],
+ ['Cas Thomas et Julie : leur 1re résidence principale à 260 000 €','<b>Démarche attendue</b> : 1) découverte et pièces justificatives ; 2) les 5 blocs (situation, revenus, charges, TE, RAV) ; 3) éligibilité PTZ ; 4) plan de financement (apport pour les frais de notaire, prêt principal, PTZ) ; 5) garanties et assurance emprunteur (100 % par tête conseillé en RP) ; 6) TAEG sous l\'usure.<br><b>Avec les données de l\'exemple PTZ</b> (couple, zone A, RFR 40 000 €, appartement neuf) : revenu retenu 40 000 € → quotient 26 667 € → T2 → PTZ = 40 % × 225 000 = <b>90 000 €</b>, 8 ans de différé puis ≈ 625 €/mois sur 12 ans. Reste 170 000 € + frais en prêt principal et apport.'],
+ ['Question type : comparer prêt amortissable et prêt in fine','Amortissable : mensualité intérêts + capital, coût total plus faible, le plus courant. In fine : intérêts seuls, capital à la fin ; coût en intérêts plus élevé mais intéressant avec une assurance vie nantie (50–70 %) qui rapporte, et pour l\'investisseur locatif (intérêts déductibles). Risque : l\'épargne doit suffire à l\'échéance.'],
+ ['Question type : SCI ou achat en direct ?','SCI : à partir de 2 associés, cession de parts et transmission facilitées, option IS avec amortissement (loyer 10 000 − charges 3 000 − amortissement 7 000 = 0 imposable). Mais formalisme, et à l\'IS la plus-value se calcule sur la valeur amortie. En direct : simplicité, IR + 17,2 % de prélèvements sociaux.']],
+ E:[
+ ['Cas FitBox en 1 heure (15 / 10 / 15 / 15 / 10 min)','<b>1. Lancement</b> : 1 mois gratuit, influenceurs fitness ; différenciation : vidéos en direct, nutrition 100 % personnalisée, chatbot 24 h/24.<br><b>2. Offre</b> : coaching, plans nutritionnels, suivi (poids, IMC, perfs), contenus éducatifs ; 9,99 / 19,99 / 29,99 €.<br><b>3. Modèle</b> : freemium ; KPI conversion, rétention, MRR, MAU.<br><b>4. Acquisition</b> : Instagram, YouTube, TikTok, pubs ciblées, codes promo, webinaires.<br><b>5. Recommandation</b> : relier chaque élément au succès (attirer, convertir, fidéliser, mesurer).'],
+ ['Cas : un café éco-responsable avec 1 ou 2 associés','<b>Statut</b> : SARL, pour limiter la responsabilité des associés et une gestion simple. <b>Fiscalité</b> : option IR ou IS selon la rentabilité prévue (IS 15 % jusqu\'à 42 500 €). Pour aller plus loin : SWOT du café, financement (apport, love money, prêt avec business plan, crowdfunding pour fédérer une communauté).'],
+ ['Cas : une étudiante veut lancer une appli de budget','<b>Marché</b> : nombre d\'utilisateurs potentiels, applis concurrentes, fonctionnalités innovantes. <b>Validation</b> : prototype testé auprès d\'un petit groupe. <b>Statut</b> : micro ou SASU si elle vise une levée de fonds. <b>Croissance</b> : pénétration par essai gratuit, KPI de rétention.']],
+ A:[
+ ['Cas pratique 1 : Jean, 30 ans, Clio 2025 de 20 000 €, budget 700 €/an','<b>Couvertures</b> : tiers (minimum légal), tiers enrichi (vol, incendie, bris de glace, cat-nat), tous risques ; pour une voiture neuve de 20 000 € utilisée tous les jours, viser tous risques ou tiers enrichi selon les devis dans son budget.<br><b>Informations</b> (L113-2, répondre exactement) : identité, permis, relevé d\'information (aucun sinistre → bonus), véhicule, usage domicile-travail, lieu de stationnement, conducteurs, kilométrage.<br><b>Étapes</b> : comparer les devis, recevoir la fiche d\'information prix / garanties et l\'IPID (L112-2), lire CG et CP (franchises, exclusions, plafonds), signer, payer, recevoir l\'attestation. Résiliable après 1 an (Hamon).'],
+ ['Cas pratique 2 : Mme Martin, locataire à Lyon, 70 m², bijoux à 10 000 €','<b>Éléments</b> : statut de locataire (RC obligatoire), surface, étage, sécurité de l\'immeuble, situation, biens de valeur.<br><b>Garanties prioritaires</b> : RC locative et vie privée, dégât des eaux, incendie, vol / cambriolage, et <b>objets de valeur</b> à déclarer (plafond spécifique, conditions de protection).<br><b>Étapes</b> : questionnaire de déclaration du risque, devis, fiche d\'information et IPID, signature, attestation à remettre au bailleur.<br><b>Conseils</b> : lire franchises, plafonds, exclusions, délai de carence ; déclarer tout changement (L113-2) ; garder factures et photos des bijoux.'],
+ ['Question type : nullité ou proportionnelle ?','Toujours se demander : 1) l\'assuré était-il de mauvaise foi, et l\'assureur le prouve-t-il ? Oui → L113-8 nullité (si l\'opinion du risque a changé). Non → L113-9. 2) Découverte avant sinistre → surprime acceptée ou résiliation. Après → indemnité × prime payée / prime due.'],
+ ['Question type : pourquoi les assurances obligatoires freinent le marché unique','L\'État fixe les assurances obligatoires (plus de 100 en France), la fiscalité (TPA non harmonisée), les règles prudentielles. Un assureur en LPS risque de méconnaître la règle locale et peine à tarifer et mutualiser ; l\'intermédiaire peut être tenu responsable au titre du devoir de conseil.']],
+ L:[
+ ['Refaire de mémoire : corpus éthique et solidarité','Problématique, 3 grandes parties, 2 sous-parties chacune, et pour chaque idée les textes qui la nourrissent. Compare ensuite avec la fiche Culture générale.'],
+ ['Entraînement résumé (30 min)','Prends un article de presse d\'environ 400 mots, résume-le en 100 mots ±10 %. Repère les connecteurs, une idée par paragraphe, aucun exemple. Vérifie le décompte avec le compteur de l\'onglet Exercices.'],
+ ['Entraînement synthèse (45 min, sans rédiger)','Sur 3 ou 4 articles autour d\'un même thème (par ex. l\'IA et l\'emploi, la banque et le climat) : paratexte, tableau des idées par document, problématique, plan en 3 parties équilibrées avec titres accrocheurs.'],
+ ['Les pièges qui coûtent des points','Paraphraser au lieu de reformuler ; oublier un document ; donner son avis dans une synthèse ; mettre une conclusion quand elle n\'est pas attendue ; dépasser la marge de mots ; négliger l\'orthographe (5 points).']],
+ F:[
+ ['Question type : comment une banque crée-t-elle de la monnaie ?','En accordant un crédit, la banque inscrit à son <b>actif</b> une créance sur le client et à son <b>passif</b> un dépôt sur son compte : la monnaie scripturale naît du crédit (« les crédits font les dépôts »). Limites : exigences réglementaires (Bâle), besoin de refinancement auprès de la banque centrale, coût des ressources. Le remboursement détruit la monnaie.'],
+ ['Question type : la BCE relève ses taux, quelles conséquences ?','Refinancement plus cher pour les banques → taux des crédits en hausse → moins d\'investissement et de consommation à crédit → moins de monnaie en circulation → inflation qui ralentit vers 2 %. Côté épargne : livrets et fonds euros mieux rémunérés. Lien avec le crédit immobilier : 0,90 % (2021) → 3,50 % (2026).'],
+ ['Cas : un client place 100 000 €','Découverte : objectif, horizon, appétence au risque (MIF). Pistes : <b>livrets</b> pour l\'épargne de précaution ; <b>assurance vie</b> (fonds euros + UC, fiscalité après 8 ans, transmission 152 500 € par bénéficiaire) ; <b>PEA</b> pour des actions européennes à long terme ; <b>PER</b> s\'il veut préparer sa retraite et réduire son impôt. Proposer des fonds <b>ISR</b> si sensible à l\'ESG. Diversifier, remettre le DIC.']],
+ N:[
+ ['Cas complet : Nord Emballages (séquences 1 à 3)','<b>1. Présentation</b> : 34 salariés, cartonnage pour cosmétique, e-commerce, agroalimentaire, 14 ans, capital 200 000 €, 2 dirigeants. Projet : ligne de 300 000 € avec 150 000 € d\'apport.<br><b>2. Activité</b> : VA = CA − achats − charges externes (N : 3 200 000 − 1 350 000 − 420 000 = 1 430 000) ; EBE = VA − impôts − personnel (1 430 000 − 45 000 − 850 000 = 535 000) ; RE = 535 000 − 130 000 = 405 000. Taux d\'EBE 14,8 → 16,7 %, RN +52,5 %.<br><b>3. Structure</b> : autonomie 1 197 000 ÷ 2 450 000 = 48,9 % ; endettement 700 000 ÷ 1 197 000 = 0,58 ; liquidité 1 350 000 ÷ 552 500 = 2,44.<br><b>Avis</b> : rentabilité en hausse, endettement en baisse, liquidité confortable : avis favorable, en surveillant le coût de l\'énergie.'],
+ ['Méthode : rédiger un avis bancaire','1) Présenter l\'entreprise et le projet. 2) Risques et forces. 3) Activité et rentabilité (SIG, taux, évolutions). 4) Structure financière (autonomie, endettement, liquidité). 5) Capacité de remboursement (CAF vs annuités). 6) Conclusion argumentée : favorable, favorable sous conditions (garanties, apport), défavorable.']],
+ M:[
+ ['Exercice du cours : jeune conducteur assuré le 01/08/2000, prime de référence 800 €','<b>Méthode</b> : partir d\'un CRM de 1 ; 1re période de 10 mois puis 12 ; chaque année × 0,95 sans sinistre, × 1,25 responsable, × 1,125 partagé, arrondi par défaut ; retour à 1 après 2 ans sans sinistre si malus.<br><b>Surprime novice</b> : 1re année (800 + 800) × 1 = 1 600 € ; 2e année (800 + 400) × 0,95 = 1 140 €.<br><b>Accident de 2005</b> avec alcoolémie (+150 %) et délit de fuite (+100 %) : surprime de 250 %, soit 800 + 2 000 = 2 800 € avant CRM l\'année suivante.<br>Ensuite : appliquer × 1,125 pour le 20/09/2007, × 1,25 pour le 30/12/2007 et pour 2026, en tenant compte des années sans sinistre entre deux.'],
+ ['Cas : dégât des eaux en immeuble, 1 200 € chez le voisin du dessous','Convention <b>IRSI</b>, tranche 1 (&lt; 1 600 € HT) : l\'assureur gestionnaire de l\'occupant du local endommagé l\'indemnise directement et renonce à son recours. Ne pas confondre avec une inondation (cat-nat) ni avec une infiltration après tempête (garantie tempête).'],
+ ['Cas : piéton de 72 ans renversé alors qu\'il traversait au rouge','Loi Badinter : victime <b>superprotégée</b> (plus de 70 ans) : ses dommages corporels sont indemnisés, sa faute ne peut lui être opposée (sauf recherche volontaire du dommage). Indemnisation par l\'assureur RC du conducteur ; préjudices évalués après consolidation.']],
+ S:[
+ ['Cas : client sinistré qui appelle après un accident à deux','Appliquer les 5 étapes : ouvrir le dossier et vérifier le contrat, demander le constat (recto signé) et les photos ; instruire (responsabilités, franchise, exclusions, expert) ; chiffrer et indemniser ; recours via IRSA / subrogation (L121-12) ; clôturer. Expliquer au client : non responsable = pas de malus ; responsable = × 1,25 + franchise ; partagé = × 1,125.'],
+ ['Question type : fausse déclaration découverte au sinistre','Mauvaise foi prouvée par l\'assureur → L113-8 : nullité, primes conservées, même sans lien avec le sinistre, action dans les 2 ans (L114-1). Bonne foi → L113-9 : réduction proportionnelle de l\'indemnité (prime payée ÷ prime due).']]
+};
+mkSeg('cas',m=>{$('#suj').innerHTML=S[m].map(s=>`<div class="card" style="--c:var(--${m})"><h3>${s[0]}</h3><details><summary>Voir les pistes (après ton travail)</summary><p style="margin-top:8px">${s[1]}</p></details></div>`).join('')},'G');
+
+/* ---------- méthodes ---------- */
+const M=[
+ ['Rappel actif','Se tester au lieu de relire. Fermer le cours et répondre : c\'est la méthode la plus efficace. Flashcards, quiz et feuille blanche servent à ça.'],
+ ['Répétition espacée','Revoir juste avant d\'oublier : J+1, J+3, J+7, J+14, J+21. Le planning suit ce rythme pour chaque matière.'],
+ ['Système Leitner','3 boîtes : une carte ratée revient en boîte 1, revue chaque jour ; une carte sue monte et se revoit moins souvent.'],
+ ['Feuille blanche','Écrire tout ce dont tu te souviens d\'un chapitre sans notes, puis compléter en couleur. Tes trous = ta prochaine séance.'],
+ ['Méthode Feynman','Expliquer une notion (Bâle, PTZ, L113-8 / L113-9) à voix haute comme à un ami. Là où tu bloques, tu n\'as pas compris.'],
+ ['Exercices jusqu\'à l\'automatisme','Les calculs (TE, RAV, PTZ, règle proportionnelle, IS) se gagnent en les refaisant : 3 cas d\'affilée justes, puis on passe.'],
+ ['Pomodoro','25 min de travail, 5 min de pause, pause longue toutes les 4 séances. Téléphone dans une autre pièce.'],
+ ['Entrelacement','Mélanger les matières dans une même séance à partir de la phase 2 : plus dur sur le moment, mieux retenu le jour J.'],
+ ['Examens blancs et sommeil','S\'entraîner en conditions réelles, noter chaque erreur. Et dormir : la mémoire se consolide la nuit.']
+];
+$('#meth').innerHTML=M.map(m=>`<div class="card"><h3>${m[0]}</h3><p>${m[1]}</p></div>`).join('');
+
+/* ---------- routing ---------- */
+const views=['planning','fiche','flashcards','quiz','exos','cas','methodes'];
+const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'planning';document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v))};
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
