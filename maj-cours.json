@@ -1,9 +1,28 @@
 {
   "_info": "Date de dernière modification (UTC) de chaque cours Drive déjà intégré au site. Mis à jour à chaque intégration.",
-  "Systeme financier": {"matiere": "F", "integre_jusqu_a": "2026-12-14T09:44:37Z"},
-  "Gestion des sinistres en assurances": {"matiere": "S", "integre_jusqu_a": "2026-12-14T09:05:45Z"},
-  "Analyse Financière": {"matiere": "N", "integre_jusqu_a": "2026-11-23T12:57:02Z"},
-  "Assurance auto MRH": {"matiere": "M", "integre_jusqu_a": "2026-11-17T10:44:31Z"},
-  "Macro economie": {"matiere": "Y", "integre_jusqu_a": "2026-11-20T07:11:00Z", "note": "presque vide, pas encore de fiche"},
-  "prêt amortissable": {"matiere": "C", "integre_jusqu_a": "2026-10-14T12:20:05Z"}
+  "Systeme financier": {
+    "matiere": "F",
+    "integre_jusqu_a": "2026-12-14T10:02:30Z"
+  },
+  "Gestion des sinistres en assurances": {
+    "matiere": "S",
+    "integre_jusqu_a": "2026-12-14T09:05:45Z"
+  },
+  "Analyse Financière": {
+    "matiere": "N",
+    "integre_jusqu_a": "2026-11-23T12:57:02Z"
+  },
+  "Assurance auto MRH": {
+    "matiere": "M",
+    "integre_jusqu_a": "2026-11-17T10:44:31Z"
+  },
+  "Macro economie": {
+    "matiere": "Y",
+    "integre_jusqu_a": "2026-11-20T07:11:00Z",
+    "note": "presque vide, pas encore de fiche"
+  },
+  "prêt amortissable": {
+    "matiere": "C",
+    "integre_jusqu_a": "2026-10-14T12:20:05Z"
+  }
 }
