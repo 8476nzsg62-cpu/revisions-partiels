@@ -2306,9 +2306,24 @@ const VID=[{"m": "M", "n": 1, "t": "Le programme du cours", "k": "assurance-01",
  ['change','pointerup','touchend','blur'].forEach(ev=>fsr.addEventListener(ev,endDrag));
  const skip=d=>{if(cur<0||!PV.duration)return;seekTo(PV.currentTime+d);updBar();ffl.textContent=(d>0?'+':'−')+Math.abs(d)+' s';ffl.classList.remove('go');void ffl.offsetWidth;ffl.classList.add('go')};
  FD.querySelectorAll('.fsk').forEach(b=>b.addEventListener('click',()=>skip(+b.dataset.d)));
+ /* Préchargement : la vidéo suivante (puis la d'après et la précédente) est téléchargée en entier
+    pendant qu'on regarde, une à la fois, et lue depuis la mémoire quand on y arrive. */
+ const BL=new Map();let qGen=0;
+ const lite=()=>{const c=navigator.connection;return !!(c&&(c.saveData||/2g/.test(c.effectiveType||'')))};
+ const prefetch=v=>{if(BL.has(v.p))return BL.get(v.p).p;const e={url:null,ctl:window.AbortController?new AbortController():null};
+  e.p=fetch(v.p+'.mp4',e.ctl?{signal:e.ctl.signal}:{}).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(b=>{if(BL.get(v.p)!==e)return;e.url=URL.createObjectURL(b.type?b:new Blob([b],{type:'video/mp4'}))}).catch(()=>{if(BL.get(v.p)===e)BL.delete(v.p)});
+  BL.set(v.p,e);return e.p};
+ const drop=(p,e)=>{if(e.url){if(PV.src!==e.url)URL.revokeObjectURL(e.url);else return}else if(e.ctl)e.ctl.abort();BL.delete(p)};
+ const prune=i=>{const keep=new Set([i-1,i,i+1,i+2].map(j=>FL[j]&&FL[j].p).filter(Boolean));BL.forEach((e,p)=>{if(!keep.has(p))drop(p,e)})};
+ const pump=async(i,g)=>{for(const j of lite()?[i+1]:[i+1,i+2,i-1]){if(g!==qGen||FD.hidden)return;const v=FL[j];if(v)await prefetch(v)}};
+ const clearBL=()=>{qGen++;BL.forEach((e,p)=>{if(e.url)URL.revokeObjectURL(e.url);else if(e.ctl)e.ctl.abort()});BL.clear()};
  const activate=i=>{if(FD.hidden)return;const s=fsc.children[i];if(!s)return;if(cur===i&&PV.parentNode===s)return;
   stop();cur=i;s.querySelector('.fpause').hidden=true;resetBar();
-  PV.poster=FL[i].p+'.jpg';PV.src=FL[i].p+'.mp4';s.insertBefore(PV,s.querySelector('.fpause'));play()};
+  PV.poster=FL[i].p+'.jpg';
+  const e=BL.get(FL[i].p);if(e&&!e.url){if(e.ctl)e.ctl.abort();BL.delete(FL[i].p)}
+  const mem=!!(e&&e.url);PV.src=mem?e.url:FL[i].p+'.mp4';s.insertBefore(PV,s.querySelector('.fpause'));play();
+  const g=++qGen;prune(i);let go=false;const start=()=>{if(go||g!==qGen)return;go=true;pump(i,g)};
+  if(mem)start();else{PV.addEventListener('playing',start,{once:true});setTimeout(start,3000)}};
  const setFav=(i,force)=>{const v=FL[i],s=fsc.children[i];if(force&&FAV[v.k])return;if(FAV[v.k])delete FAV[v.k];else{FAV[v.k]=1;act()}st('rv-fav',FAV);
   const b=s.querySelector('.flk'),on=!!FAV[v.k];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('small').textContent=on?'Favori':'J\'aime'};
  const heart=i=>{const h=fsc.children[i].querySelector('.fheart');h.classList.remove('go');void h.offsetWidth;h.classList.add('go')};
@@ -2317,7 +2332,7 @@ const VID=[{"m": "M", "n": 1, "t": "Le programme du cours", "k": "assurance-01",
   io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.6)activate(+e.target.dataset.i)}),{root:fsc,threshold:[.6]});
   [...fsc.children].forEach(c=>io.observe(c));fsc.scrollTop=fsc.children[i].offsetTop;updMute();activate(i);
   history.pushState({feed:1},'',location.hash);$('#fx').focus({preventScroll:true})};
- const close=()=>{if(FD.hidden)return;clearTimeout(tt);if(io)io.disconnect();io=null;stop();PV.removeAttribute('src');PV.load();PV.remove();cur=-1;FD.hidden=true;fsc.innerHTML='';document.documentElement.classList.remove('feedon');draw()};
+ const close=()=>{if(FD.hidden)return;clearTimeout(tt);if(io)io.disconnect();io=null;stop();PV.removeAttribute('src');PV.load();PV.remove();clearBL();cur=-1;FD.hidden=true;fsc.innerHTML='';document.documentElement.classList.remove('feedon');draw()};
  $('#fx').addEventListener('click',()=>{const h=history.state&&history.state.feed;close();if(h)history.back()});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&!FD.hidden&&cur>=0){stop();showPause(true)}});
  window.addEventListener('pagehide',()=>{if(!FD.hidden)close()});
