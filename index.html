@@ -3413,9 +3413,13 @@ Object.keys(QX).forEach(m=>{if(Q[m])Q[m]=Q[m].concat(QX[m])});
 let score=0,ans=0,qm='G';
 let QL=[],qmode='m';
 const qk=(m,q)=>m+'|'+String(q[0]).slice(0,90);
+const QSERIE=10,QVK='rv-qvu';
+const qvLoad=()=>{try{return JSON.parse(localStorage.getItem(QVK))||{}}catch(e){return{}}};
+const qvMark=L=>{const v=qvLoad(),t=Date.now();L.forEach(([m,i])=>{v[qk(m,Q[m][i])]=t});try{localStorage.setItem(QVK,JSON.stringify(v))}catch(e){}};
+const frais=(m,ix,n)=>{const v=qvLoad();return shuf(ix.slice()).sort((a,b)=>(v[qk(m,Q[m][a])]||0)-(v[qk(m,Q[m][b])]||0)).slice(0,n)};
 const QGEN={
- m:()=>(Q[qm]||[]).map((q,i)=>[qm,i]),
- d:()=>{const o=[];Object.keys(SUB).forEach(m=>{const L=Q[m]||[];shuf(L.map((_,i)=>i)).slice(0,2).forEach(i=>o.push([m,i]))});return o},
+ m:()=>frais(qm,(Q[qm]||[]).map((_,i)=>i),QSERIE).map(i=>[qm,i]),
+ d:()=>{const o=[];Object.keys(SUB).forEach(m=>{const L=Q[m]||[];frais(m,L.map((_,i)=>i),2).forEach(i=>o.push([m,i]))});return o},
  w:()=>{const ms=Object.keys(SUB).filter(m=>(Q[m]||[]).length&&dTo(m)>=0).sort((a,b)=>prio(b)-prio(a)).slice(0,3);const o=[];
   ms.forEach(m=>Q[m].map((q,i)=>{const r=ST.q[qk(m,q)];return[i,r?(r[0]+.5)/(r[1]+1):.45+Math.random()*.1]}).sort((a,b)=>a[1]-b[1]).slice(0,5).forEach(([i])=>o.push([m,i])));return o}
 };
@@ -3430,16 +3434,16 @@ const qPend=rep=>{const c=qCtx();const o=['d','w'].filter(k=>k!==c).map(k=>{cons
  const el=$('#qrep');el.innerHTML=(rep&&ans<QL.length?`<p>Tu reprends là où tu t'étais arrêté : ${ans} / ${QL.length} réponses. « Recommencer » repart de zéro.</p>`:'')+(o.length?`<div class="ctl">${o.join('')}</div>`:'');el.hidden=!el.innerHTML};
 const qAnswer=(n,j,replay)=>{const d=$('#qz').querySelector(`[data-n="${n}"]`);if(!d||d.classList.contains('done'))return;const[m,i,pm]=QL[n];const q=Q[m][i],bs=d.querySelectorAll('.opts button');if(!bs[j])return;const bon=pm.indexOf(q[2]),ok=j===bon;d.classList.add('done');ans++;if(ok)score++;else bs[j].classList.add('ko');if(bs[bon])bs[bon].classList.add('ok');qA[n]=j;
  if(!replay){const k=qk(m,q),r=ST.q[k]||[0,0];r[1]++;if(ok)r[0]++;ST.q[k]=r;act();qSave();if(ans===QL.length)$('#qrep').hidden=true}
- qUpd();if(ans===QL.length&&qmode!=='m')qBilan()};
+ qUpd();if(ans===QL.length){if(qmode!=='m')qBilan();else $('#qres').innerHTML=`<div class="card" style="margin:18px 0"><h3>Série terminée : ${score} / ${QL.length}</h3><p class="mute" style="font-size:14px">La série suivante reprend d'abord les questions que tu n'as pas encore vues.</p><div class="ctl"><button class="pri" data-go="m">Nouvelle série</button></div></div>`}};
 const perm=(m,i)=>shuf(Q[m][i][1].map((_,k)=>k));
 const renderQ=fresh=>{const sv=fresh===true?null:qGet(qCtx());QL=(sv?sv.QL:QGEN[qmode]()).map(([m,i,p])=>[m,i,Array.isArray(p)&&p.length===Q[m][i][1].length?p:perm(m,i)]);qA={};score=0;ans=0;$('#qt').textContent=QT[qmode];$('#qres').innerHTML='';
  $('#qz').innerHTML=QL.map(([m,i],n)=>{const q=Q[m][i];return `<div class="qq" data-n="${n}"><p>${qmode!=='m'?chip(m)+'<br>':''}${n+1}. ${q[0]}</p><div class="opts">${QL[n][2].map((k,j)=>`<button data-j="${j}">${q[1][k]}</button>`).join('')}</div>${q[3]?`<div class="ex">${q[3]}</div>`:''}<button type="button" class="qsg" data-sg="1">Signaler cette question</button></div>`}).join('')||'<p class="mute">Pas encore de quiz pour cette matière : il faut au moins 3 flashcards.</p>';
- if(sv)Object.keys(sv.a||{}).forEach(n=>qAnswer(+n,+sv.a[n],true));
+ if(sv)Object.keys(sv.a||{}).forEach(n=>qAnswer(+n,+sv.a[n],true));else qvMark(QL);if(qmode==='m'){const N=(Q[qm]||[]).length;$('#qt').textContent=N>QSERIE?`Série de ${QL.length} questions tirées parmi ${N}. « Recommencer » en tire d'autres, en commençant par celles que tu n'as pas encore vues.`:''}
  if(fresh===true)qSave();qUpd();qPend(!!sv&&ans>0)};
 const qBilan=()=>{const t={};QL.forEach(([m],n)=>{const d=$('#qz').querySelector(`[data-n="${n}"]`);t[m]=t[m]||[0,0];t[m][1]++;if(!d.querySelector('.ko'))t[m][0]++});
  const rows=Object.keys(t).sort((a,b)=>t[a][0]/t[a][1]-t[b][0]/t[b][1]).map(m=>`<div class="mrow"><span>${chip(m)}</span><i><b style="width:${t[m][0]/t[m][1]*100}%;background:var(--${m})"></b></i><span>${t[m][0]}/${t[m][1]}</span></div>`).join('');
  $('#qres').innerHTML=`<div class="card" style="margin:18px 0"><h3>Ton bilan : ${score} / ${QL.length}</h3>${rows}<p class="mute" style="font-size:14px;margin-top:10px">De la matière la plus fragile à la plus solide. Ton programme adapté et ton rang sont à jour.</p><div class="ctl"><button class="pri" data-go="planning">Voir mon programme adapté</button><button data-go="w">Quiz ciblé maintenant</button></div></div>`};
-$('#qres').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='w'){qmode='w';renderQ(true);scrollTo(0,0)}else location.hash='#'+b.dataset.go});
+$('#qres').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='w'){qmode='w';renderQ(true);scrollTo(0,0)}else if(b.dataset.go==='m'){renderQ(true);scrollTo(0,0)}else location.hash='#'+b.dataset.go});
 $('#qz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('.qq');if(b.dataset.sg){const[m,i]=QL[+d.dataset.n];sigOpen({ty:'contenu',m,ctx:'Quiz : '+String(Q[m][i][0]).replace(/<[^>]+>/g,'')});return}if(b.dataset.j==null)return;qAnswer(+d.dataset.n,+b.dataset.j)});
 $('#qrep').addEventListener('click',e=>{const b=e.target.closest('[data-qres]');if(!b)return;qmode=b.dataset.qres;renderQ();scrollTo(0,0)});
 $('#qr2').addEventListener('click',()=>renderQ(true));
