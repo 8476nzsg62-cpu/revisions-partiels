@@ -206,6 +206,8 @@ html.login,html.login body{overflow:hidden}
 #adm textarea{width:100%;min-height:90px}
 .adt tr.cl-u{cursor:pointer}.adt tr.cl-u:hover td{background:rgba(0,0,0,.03)}
 .mbar{display:grid;grid-template-columns:9em minmax(0,1fr) 7.5em;gap:8px;align-items:center;font-size:13px;margin:4px 0}.mbar i{display:block;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.mbar i u{display:block;height:100%;background:var(--grad)}
+#adm .frm label{display:block;font-size:14px;color:var(--mute)}#adm .frm input{display:block;font:inherit;color:var(--ink);padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.8);width:100%;margin:4px 0 8px}
+.tl{display:grid;gap:6px;margin:8px 0}.tl label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.6);font-size:14px;cursor:pointer}.tl label.dis{opacity:.45;cursor:default}.tl small{color:var(--mute)}
 .danger{color:#c62828}.okb{color:#2e7d32}
 #an-ban{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}#an-ban[hidden]{display:none}#an-ban button{min-height:32px;padding:2px 12px;font-size:13px;flex:none}
 
@@ -1940,7 +1942,7 @@ details summary{font-weight:600}
  <div class="adm-top"><h2 id="adm-t">Administration</h2><div class="ctl" style="margin:0"><button type="button" id="adm-r" hidden>Actualiser</button><button type="button" id="adm-x">Fermer</button></div></div>
  <div class="adm-log card" id="adm-log"><p class="mute">Réservé aux gestionnaires de l'app.</p><div class="frm"><label>Code administrateur <input type="password" id="adm-code" autocomplete="off" spellcheck="false"></label></div><div class="ctl"><button class="pri" type="button" id="adm-go">Ouvrir la console</button></div><p class="kot" id="adm-lm" role="status"></p></div>
  <div id="adm-in" hidden>
-  <div class="adm-tabs" role="tablist"><button type="button" data-t="dash">Tableau de bord</button><button type="button" data-t="users">Inscrits</button><button type="button" data-t="codes">Codes d'accès</button><button type="button" data-t="sig">Signalements</button><button type="button" data-t="cl">Classement</button><button type="button" data-t="ann">Annonces et notifications</button><button type="button" data-t="cont">Contenu</button></div>
+  <div class="adm-tabs" role="tablist"><button type="button" data-t="dash">Tableau de bord</button><button type="button" data-t="users">Inscrits</button><button type="button" data-t="codes">Codes d'accès</button><button type="button" data-t="sig">Signalements</button><button type="button" data-t="cl">Classement</button><button type="button" data-t="ann">Annonces et notifications</button><button type="button" data-t="test">Tests de notification</button><button type="button" data-t="cont">Contenu</button></div>
   <p class="mute" id="adm-st" role="status" style="font-size:14px"></p>
   <div id="adm-v"></div>
  </div>
@@ -3712,7 +3714,7 @@ async function admRefresh(msg){admSt.textContent='Actualisation…';try{await ad
 const admUsers=()=>(AD.data.users||[]);
 const admU=id=>admUsers().find(u=>u.id===id);
 function admShow(t){AD.tab=t;document.querySelectorAll('.adm-tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t?'true':'false'));
- ({dash:admDash,users:admUsersV,codes:admCodes,sig:admSig,cl:admCl,ann:admAnn,cont:admCont})[t]()}
+ ({dash:admDash,users:admUsersV,codes:admCodes,sig:admSig,cl:admCl,ann:admAnn,cont:admCont,test:admTest})[t]()}
 
 function admDash(){const U=admUsers(),S=AD.stats||{},cs=AD.data.codes,now=Date.now();
  const act=h=>U.filter(u=>!u.off&&u.derniere&&now-Date.parse(u.derniere)<h*36e5).length;
@@ -3816,6 +3818,34 @@ admV.addEventListener('click',async e=>{const b=e.target.closest('button,tr.cl-u
  }catch(err){admSt.textContent=/incorrect/.test(err.message)?'Code administrateur incorrect.':'Action impossible : '+err.message}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!admEl.hidden)admClose()});
 if(location.hash==='#admin')admOpen();
+
+
+/* ---------- console : tests de notification ---------- */
+AD.app=null;AD.res={};AD.moi='';
+const plat=h=>/apple/.test(h)?'iPhone / iPad':/fcm|google/.test(h)?'Android ou Chrome':/mozilla/.test(h)?'Firefox':/windows|notify/.test(h)?'Windows':h||'?';
+const stLib=x=>x==null?'':x.statut>=200&&x.statut<300?'<span class="okb">reçu par le service</span>':x.statut===404||x.statut===410?'<span class="danger">abonnement expiré (supprimé)</span>':x.statut===403?'<span class="danger">refusé (403)</span>':'<span class="danger">échec'+(x.statut?' ('+x.statut+')':'')+'</span>';
+async function admTest(){admSt.textContent='Chargement des appareils…';
+ try{AD.app=(await ap('/admin/appareils')).liste}catch(e){admSt.textContent='Le serveur ne répond pas.';return}
+ AD.moiK='';try{const sub=await abo();if(sub){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sub.endpoint)));AD.moiK='sub:'+btoa(String.fromCharCode(...h)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'').slice(0,24)}}catch(e){}
+ const nb={};AD.app.forEach(a=>{if(a.uid)nb[a.uid]=(nb[a.uid]||0)+1});
+ const U=admUsers().slice().sort((a,b)=>(a.nom+a.prenom).localeCompare(b.nom+b.prenom,'fr'));
+ admSt.textContent=`${AD.app.length} appareil${AD.app.length>1?'s':''} abonné${AD.app.length>1?'s':''} · ${AD.app.filter(a=>a.uid).length} relié${AD.app.filter(a=>a.uid).length>1?'s':''} à un compte`;
+ admV.innerHTML=`<div class="card" style="margin-bottom:14px"><h3>Message</h3><div class="frm"><label>Titre <input id="tn-t" maxlength="60" value="Test de notification"></label></div><textarea id="tn-m" maxlength="180">Ceci est un test envoyé depuis la console d'administration.</textarea>
+ <div class="ctl" style="margin-top:8px"><button type="button" class="pri" id="tn-app">Envoyer aux appareils cochés</button><button type="button" class="pri" id="tn-pro">Envoyer aux profils cochés</button><button type="button" id="adm-test">Tester sur cet appareil</button></div></div>
+ <div class="adm-g"><div class="card"><div class="adm-top" style="margin:0"><h3 style="margin:0">Appareils</h3><button type="button" data-all="tn-a">Tout cocher</button></div><div class="tl">${AD.app.map(a=>{const r=AD.res[a.k];return `<label><input type="checkbox" name="tn-a" value="${esc(a.k)}"><span><b>${esc(plat(a.hote))}</b>${a.nom?' · '+esc(a.nom):a.uid?' · '+esc(a.uid):' · <small>non relié à un compte</small>'}<br><small>Rappel ${a.tous===1?'chaque jour':'tous les '+a.tous+' jours'} à ${esc(a.heure||'')} · dernier rappel ${a.dernier?esc(a.dernier.split('-').reverse().join('/')):'jamais'}${AD.moiK===a.k?' · <b>cet appareil</b>':''}</small></span><span>${stLib(r)}</span></label>`}).join('')||'<p class="mute">Aucun appareil abonné.</p>'}</div></div>
+ <div class="card"><div class="adm-top" style="margin:0"><h3 style="margin:0">Profils</h3><button type="button" data-all="tn-p">Tout cocher</button></div><div class="tl">${U.map(u=>{const n=nb[u.id]||0;return `<label class="${n?'':'dis'}"><input type="checkbox" name="tn-p" value="${esc(u.id)}"${n?'':' disabled'}><span><b>${esc(u.prenom+' '+u.nom)}</b> <small>${PNo[u.parcours]||''}</small><br><small>${n?n+' appareil'+(n>1?'s':'')+' relié'+(n>1?'s':''):'aucun appareil relié'}</small></span><span></span></label>`}).join('')||'<p class="mute">Aucun inscrit.</p>'}</div>
+ <p class="mute" style="font-size:13px">Un profil apparaît grisé tant que la personne n'a pas ouvert l'app avec les notifications activées depuis la mise à jour.</p></div></div>`}
+admV.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.all){const L=[...admV.querySelectorAll(`input[name="${b.dataset.all}"]:not(:disabled)`)];const v=!L.every(x=>x.checked);L.forEach(x=>x.checked=v);return}
+ if(b.id!=='tn-app'&&b.id!=='tn-pro')return;
+ const nm=b.id==='tn-app'?'tn-a':'tn-p';const sel=[...admV.querySelectorAll(`input[name="${nm}"]:checked`)].map(x=>x.value);
+ if(!sel.length){admSt.textContent=b.id==='tn-app'?'Coche au moins un appareil.':'Coche au moins un profil.';return}
+ const t=$('#tn-m').value.trim();if(t.length<3){admSt.textContent='Écris un message.';return}
+ b.disabled=true;admSt.textContent='Envoi en cours…';
+ try{const r=await ap('/admin/diffuser',Object.assign({titre:$('#tn-t').value,texte:t,cible:'tous'},b.id==='tn-app'?{cles:sel}:{ids:sel}));
+  AD.res={};(r.details||[]).forEach(x=>AD.res[x.k]=x);b.disabled=false;await admTest();
+  admSt.textContent=`Envoyé : ${r.envoyes} reçu${r.envoyes>1?'s':''} par le service de notification${r.echecs?', '+r.echecs+' échec'+(r.echecs>1?'s':''):''}. Le détail s'affiche à côté de chaque appareil.`}
+ catch(err){b.disabled=false;admSt.textContent='Envoi impossible : '+err.message}});
 
 /* ---------- relier l'appareil abonné au compte ---------- */
 (async()=>{if(!PROF||!PUSH_API||!pushOK)return;let l='';try{l=localStorage.getItem('rv-lie')||''}catch(e){}if(l===PROF.id)return;

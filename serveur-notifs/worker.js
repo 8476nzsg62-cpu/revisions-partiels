@@ -550,17 +550,38 @@ export default {
           await env.RV.put('cfg:annonce', JSON.stringify(a));
           return json({ ok: true, annonce: a }, 200, ok);
         }
+        if (chemin === '/admin/appareils') {
+          const liste = [], noms = {};
+          let curseur;
+          do {
+            const page = await env.RV.list({ prefix: 'sub:', cursor: curseur });
+            for (const k of page.keys) {
+              const a = await env.RV.get(k.name, 'json');
+              if (!a) continue;
+              let hote = '';
+              try { hote = new URL(a.endpoint).hostname; } catch { /* rien */ }
+              if (a.uid && !(a.uid in noms)) { const u = await env.RV.get('u:' + a.uid, 'json'); noms[a.uid] = u ? u.prenom + ' ' + u.nom : null; }
+              liste.push({ k: k.name, hote, uid: a.uid || null, nom: a.uid ? noms[a.uid] : null, heure: a.heure, tous: a.tous, debut: a.debut, fin: a.fin, dernier: a.dernier });
+            }
+            curseur = page.list_complete ? undefined : page.cursor;
+          } while (curseur);
+          return json({ liste }, 200, ok);
+        }
         if (chemin === '/admin/diffuser') {
           const titre = propre(d.titre, 60) || 'Révisions partiels', texte = propre(d.texte, 180);
           if (texte.length < 3) return json({ erreur: 'message trop court' }, 400, ok);
           const cible = d.cible, uid = norm(d.id);
-          const parc = {};
+          const cles = Array.isArray(d.cles) ? new Set(d.cles.map(String).slice(0, 500)) : null;
+          const ids = Array.isArray(d.ids) ? new Set(d.ids.map(norm).slice(0, 500)) : null;
+          const parc = {}, details = [];
           let envoyes = 0, echecs = 0, curseur;
           do {
             const page = await env.RV.list({ prefix: 'sub:', cursor: curseur });
             for (const k of page.keys) {
               const abo = await env.RV.get(k.name, 'json');
               if (!abo) continue;
+              if (cles && !cles.has(k.name)) continue;
+              if (ids && !ids.has(abo.uid)) continue;
               if (cible === 'id' && abo.uid !== uid) continue;
               if (cible === 'BP' || cible === 'BA') {
                 if (!abo.uid) continue;
@@ -569,12 +590,13 @@ export default {
               }
               try {
                 const r = await envoyer(env, abo, { title: titre, body: texte, url: APP });
+                details.push({ k: k.name, statut: r.status });
                 if (r.ok) envoyes++; else { echecs++; if (r.status === 404 || r.status === 410) await env.RV.delete(k.name); }
-              } catch { echecs++; }
+              } catch (e) { echecs++; details.push({ k: k.name, statut: 0, erreur: String(e.message || e).slice(0, 80) }); }
             }
             curseur = page.list_complete ? undefined : page.cursor;
           } while (curseur);
-          return json({ ok: true, envoyes, echecs }, 200, ok);
+          return json({ ok: true, envoyes, echecs, details }, 200, ok);
         }
         return json({ erreur: 'introuvable' }, 404, ok);
       }
