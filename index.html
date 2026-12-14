@@ -1995,7 +1995,7 @@ const dk=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 let rankUpd=null;
 const act=()=>{const k=dk();ST.d[k]=(ST.d[k]||0)+1;st('rv-st',ST);if(rankUpd)rankUpd()};
 const SUB={G:'Gestion des risques',C:'Crédit immobilier',E:'Entrepreneuriat',A:'Entreprise d\'assurance',L:'Culture générale',F:'Système financier',N:'Analyse financière',M:'Assurance auto et MRH',S:'Gestion des sinistres',Y:'Macroéconomie',B1:'Fondamentaux banque et assurance',R:'Relation client',P:'Approche patrimoniale',V:'Fiscalité des revenus'};
-const LAB={...SUB,X:'À venir : marketing / macro / fondamentaux',K:'Marketing bancaire',Y:'Macroéconomie',Z:'Fondamentaux économiques et assurantiels'};
+const LAB={...SUB,X:'À venir : marketing / fondamentaux éco',K:'Marketing bancaire',Y:'Macroéconomie',Z:'Fondamentaux économiques et assurantiels'};
 const chip=m=>`<span class="chip" style="--c:var(--${m})">${LAB[m]}</span>`;
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rid=()=>Math.random().toString(36).slice(2,10).padEnd(8,'0');
@@ -2066,38 +2066,38 @@ const phases=[
 $('#phases').innerHTML=phases.map(p=>`<div class="ph"><b>${p[0]}</b><span>${p[1]}</span></div>`).join('');
 const plan=[
  [[['G','Lecture active parties 1 et 2, fiche avec tes mots'],['G','Flashcards chapitres 1–2 (20 min)'],['C','Lecture active partie I : métier, SCI, SCPI, types de crédit'],['F','Partie 1 : acteurs, création monétaire, bilan bancaire']],'J0 de trois matières'],
- [[['G','Partie 3 : maîtrise des risques et les 4 lois'],['C','Partie II : les 5 blocs, taux d\'endettement, reste à vivre, TAEG, usure'],['N','Bilan, compte de résultat, SIG, ratios']],'Écris toutes les formules sur une fiche bristol'],
- [[['G','Parties 4 et 5 : institutions, contrôle, Bâle, BCE'],['A','Cours 1 : mécanisme, IARD, RC, personnes, répartition / capitalisation'],['N','Refaire seul les séquences 2 et 3 du cas Nord Emballages']],''],
- [[['G','Feuille blanche : tout le plan de mémoire (J+3)'],['C','PTZ : zones, tranches, quotités, différé + exemple 260 000 €'],['F','Partie 2 : BCE, marchés, produits, enveloppes, ISR']],''],
- [[['A','Cours 2 : secteur, Europe, distribution, organismes, assurabilité'],['E','Parties 1 et 2 : entreprendre, SWOT, business plan'],['M','Auto : tarification, CRM, Badinter, garanties']],''],
- [[['C','Feuille blanche partie II + 3 exercices taux d\'endettement'],['E','Partie 3 : statuts, IR / IS, TVA'],['M','3 exercices de bonus-malus'],['A','Feuille blanche cours 1 (J+3)']],''],
- [[['E','Parties 4 et 5 : financement, RH, croissance, outils'],['L','Fiche méthode : les 4 exercices, problématique, plan, résumé'],['N','3 exercices SIG (J+5)']],'Journée plus légère'],
- [[['G','Quiz complet (J+7) + expliquer Bâle à voix haute'],['A','Cours 3 : établissements de crédit, MSU, PNB, ratios'],['S','Séquence 1 : environnement, branches, contrat, acteurs']],''],
- [[['C','Quiz (J+7) + 3 exercices PTZ'],['A','Cours 4 (1re moitié) : principes, conseil / information, déclaration du risque'],['M','MRH : responsabilités, garanties, IRSI, vétusté et valeur à neuf']],''],
- [[['A','Cours 4 (2e moitié) : sanctions L113-8 / L113-9, caractères, clauses + exercices'],['S','Séquence 2 : 7 étapes, sanctions, 5 étapes de gestion, constat, tableau'],['F','Feuille blanche (J+6)']],''],
+ [[['G','Partie 3 : maîtrise des risques et les 4 lois'],['C','Partie II : les 5 blocs, taux d\'endettement, reste à vivre, TAEG, usure'],['N','Bilan, compte de résultat, SIG, ratios'],['B1','Banques : types, bilan, PNB, soldes intermédiaires']],'Écris toutes les formules sur une fiche bristol'],
+ [[['G','Parties 4 et 5 : institutions, contrôle, Bâle, BCE'],['A','Cours 1 : mécanisme, IARD, RC, personnes, répartition / capitalisation'],['N','Refaire seul les séquences 2 et 3 du cas Nord Emballages'],['B1','Régulation, risques, Bâle, fondamentaux de l\'assurance']],''],
+ [[['G','Feuille blanche : tout le plan de mémoire (J+3)'],['C','PTZ : zones, tranches, quotités, différé + exemple 260 000 €'],['F','Partie 2 : BCE, marchés, produits, enveloppes, ISR'],['Y','Macro partie 1 : monnaie, création monétaire, Fisher, Keynes, Friedman']],''],
+ [[['A','Cours 2 : secteur, Europe, distribution, organismes, assurabilité'],['E','Parties 1 et 2 : entreprendre, SWOT, business plan'],['M','Auto : tarification, CRM, Badinter, garanties'],['V','Fiscalité : méthode, parts, barème, décote, frais réels']],''],
+ [[['C','Feuille blanche partie II + 3 exercices taux d\'endettement'],['E','Partie 3 : statuts, IR / IS, TVA'],['M','3 exercices de bonus-malus'],['A','Feuille blanche cours 1 (J+3)'],['B1','Assurance vie, PER, transmission et abattements']],''],
+ [[['E','Parties 4 et 5 : financement, RH, croissance, outils'],['L','Fiche méthode : les 4 exercices, problématique, plan, résumé'],['N','3 exercices SIG (J+5)'],['C','Cours : prêt relais, PAS, garanties, assurance emprunteur, délais'],['R','Relation client : profils, 4 phases, découverte, CAP, objections']],'Journée plus légère'],
+ [[['G','Quiz complet (J+7) + expliquer Bâle à voix haute'],['A','Cours 3 : établissements de crédit, MSU, PNB, ratios'],['S','Séquence 1 : environnement, branches, contrat, acteurs'],['Y','Macro : politique monétaire, changes, euro, histoire des dévaluations']],''],
+ [[['C','Quiz (J+7) + 3 exercices PTZ'],['A','Cours 4 (1re moitié) : principes, conseil / information, déclaration du risque'],['M','MRH : responsabilités, garanties, IRSI, vétusté et valeur à neuf'],['V','Fiscalité : PFU ou barème, assurance vie, PEA, compte-titres']],''],
+ [[['A','Cours 4 (2e moitié) : sanctions L113-8 / L113-9, caractères, clauses + exercices'],['S','Séquence 2 : 7 étapes, sanctions, 5 étapes de gestion, constat, tableau'],['F','Feuille blanche (J+6)'],['P','Approche patrimoniale : patrimoine, indivision / démembrement, cas Isabelle']],''],
  [[['*','Pause'],['*','Optionnel : 10 min de flashcards boîte 1']],'Réveillon','off'],
  [[['*','Pause']],'Noël','off'],
- [[['A','Quiz cours 1–2'],['L','Résumé chronométré : un article de 400 mots en 100 mots'],['*','Flashcards boîte 1 toutes matières (20 min)']],''],
- [[['G','Feuille blanche (J+14) + sujet de réflexion 1'],['E','Cas FitBox en 1 h chrono'],['N','Feuille blanche des formules (J+12)']],''],
+ [[['A','Quiz cours 1–2'],['L','Résumé chronométré : un article de 400 mots en 100 mots'],['*','Flashcards boîte 1 toutes matières (20 min)'],['Y','Macro : croissance, de Malthus à Schumpeter, capital humain'],['B1','Feuille blanche + cas pratiques assurance vie et succession']],''],
+ [[['G','Feuille blanche (J+14) + sujet de réflexion 1'],['E','Cas FitBox en 1 h chrono'],['N','Feuille blanche des formules (J+12)'],['V','Fiscalité : revenus locatifs et plus-values immobilières']],''],
  [[['C','Feuille blanche (J+14) + cas Thomas et Julie'],['M','Exercices bonus-malus et vétusté (J+10)'],['S','Quiz + tableau « qui est indemnisé » de mémoire'],['M','Annale licence pro : cas Louchon (1 h)']],''],
- [[['A','Feuille blanche cours 3–4 (J+7)'],['E','Tableau des statuts de mémoire + cas du café'],['F','Quiz + cas « placer 100 000 € »']],''],
- [[['*','Quiz mélangé de toutes les matières'],['A','Cas pratiques Jean et Mme Martin'],['L','Synthèse : problématique + plan en 45 min'],['X','Créneau réservé : marketing bancaire / macro']],''],
+ [[['A','Feuille blanche cours 3–4 (J+7)'],['E','Tableau des statuts de mémoire + cas du café'],['F','Quiz + cas « placer 100 000 € »'],['Y','Macro : inégalités, public choice, maladie hollandaise'],['R','Jeu de rôle chronométré avec la grille des 19 critères']],''],
+ [[['*','Quiz mélangé de toutes les matières'],['A','Cas pratiques Jean et Mme Martin'],['L','Synthèse : problématique + plan en 45 min'],['Y','Macro : quiz + tableau keynésien / schumpétérien de mémoire'],['B1','Quiz complet fondamentaux banque et assurance']],''],
  [[['*','Pause'],['*','Optionnel : boîte 1 (10 min)']],'Saint-Sylvestre','off'],
  [[['*','Pause']],'Jour de l\'an','off'],
- [[['*','Flashcards boîte 1 + relecture de toutes les fiches (1 h)'],['X','Marketing bancaire / macro / fondamentaux : J0 si reçus']],'Reprise en douceur'],
- [[['G','Quiz + feuille blanche (J+21)'],['C','Exercices TE et PTZ'],['N','Cas Nord Emballages complet, chronométré']],''],
- [[['*','Examen blanc du lundi 11 : gestion des risques, crédit immo, entrepreneuriat'],['*','Correction avec les fiches']],'Aux heures réelles : 8 h 30, 11 h, 14 h'],
- [[['*','Examen blanc du mardi 12 : culture générale + entreprise d\'assurance'],['*','Fiche d\'erreurs : une ligne par erreur'],['A','Annale : dissertation Solvabilité, plan en 45 min']],''],
- [[['*','Examen blanc du mercredi 13 : système financier + analyse financière'],['X','Marketing / macro / fondamentaux']],''],
- [[['*','Examen blanc du jeudi 14 : auto et MRH + sinistres'],['X','Marketing / macro / fondamentaux'],['S','Annale BTS 2025 : cas Germain (IRSI), 1 h']],''],
- [[['*','Points faibles uniquement (fiche d\'erreurs)'],['X','Marketing / macro / fondamentaux : flashcards']],''],
- [[['*','Flashcards « à revoir » de toutes les matières'],['G','Chiffres clés'],['C','Formules et tableaux PTZ'],['E','Listes et statuts']],''],
- [[['G','Relecture légère de la fiche (45 min)'],['C','Relecture légère (45 min)'],['E','Relecture légère (45 min)'],['*','Préparer ses affaires, dormir tôt']],'Veille du 1er partiel'],
- [[['G','Partiel 8 h 30'],['C','Partiel 11 h'],['E','Partiel 14 h'],['L','Le soir : relire la méthode (30 min)'],['A','Le soir : chiffres et articles clés (45 min)']],'Partiels','exam'],
- [[['L','Partiel 8 h 30'],['A','Partiel 13 h'],['F','Le soir : fiche et flashcards boîte 1'],['N','Le soir : toutes les formules']],'Partiels','exam'],
- [[['F','Partiel 8 h 30'],['N','Partiel 13 h'],['M','Le soir : CRM, Badinter, IRSI, vétusté'],['S','Le soir : 5 étapes, sanctions, tableau']],'Partiels','exam'],
- [[['M','Partiel 8 h 30'],['S','Partiel 11 h'],['X','L\'après-midi : marketing, macro, fondamentaux']],'Partiels','exam'],
- [[['K','Partiel 8 h 30'],['Y','Partiel 13 h'],['Z','Partiel 14 h 30']],'Dernier jour','exam']
+ [[['*','Flashcards boîte 1 + relecture de toutes les fiches (1 h)'],['Y','Macro : feuille blanche des 4 parties'],['X','Marketing bancaire / fondamentaux éco : J0 si le cours arrive']],'Reprise en douceur'],
+ [[['G','Quiz + feuille blanche (J+21)'],['C','Exercices TE et PTZ'],['N','Cas Nord Emballages complet, chronométré'],['C','Exercices garanties (hypothèque, PPD, caution) et assurance emprunteur'],['V','Cas Martin, Leroy, Dubois, Garnier en temps limité']],''],
+ [[['*','Examen blanc du lundi 11 : gestion des risques, crédit immo, entrepreneuriat'],['*','Correction avec les fiches'],['B1','Examen blanc fondamentaux (créneau de 14 h)']],'Aux heures réelles : 8 h 30, 11 h, 14 h'],
+ [[['*','Examen blanc du mardi 12 : culture générale + entreprise d\'assurance'],['*','Fiche d\'erreurs : une ligne par erreur'],['A','Annale : dissertation Solvabilité, plan en 45 min'],['R','Relation client : relire la méthode et les techniques de prix']],''],
+ [[['*','Examen blanc du mercredi 13 : système financier + analyse financière'],['Y','Macro : sujet d\'interprétation, la dette française vue par le public choice puis par Schumpeter (45 min)']],''],
+ [[['*','Examen blanc du jeudi 14 : auto et MRH + sinistres'],['Y','Macro : flashcards + chiffres clés'],['S','Annale BTS 2025 : cas Germain (IRSI), 1 h']],''],
+ [[['*','Points faibles uniquement (fiche d\'erreurs)'],['Y','Macro : points faibles et définitions (activité / emploi, endogène / exogène)']],''],
+ [[['*','Flashcards « à revoir » de toutes les matières'],['G','Chiffres clés'],['C','Formules et tableaux PTZ'],['E','Listes et statuts'],['B1','Chiffres clés : abattements, assurance vie, FGDR']],''],
+ [[['G','Relecture légère de la fiche (45 min)'],['C','Relecture légère (45 min)'],['E','Relecture légère (45 min)'],['*','Préparer ses affaires, dormir tôt'],['B1','Relecture légère (45 min)']],'Veille du 1er partiel'],
+ [[['G','Partiel 8 h 30'],['C','Partiel 11 h'],['E','Partiel 14 h'],['L','Le soir : relire la méthode (30 min)'],['A','Le soir : chiffres et articles clés (45 min)'],['B1','Partiel 14 h (Bancassurance)']],'Partiels','exam'],
+ [[['L','Partiel 8 h 30'],['A','Partiel 13 h'],['F','Le soir : fiche et flashcards boîte 1'],['N','Le soir : toutes les formules'],['B2','Partiel 13 h : matière à confirmer']],'Partiels','exam'],
+ [[['F','Partiel 8 h 30'],['N','Partiel 13 h'],['M','Le soir : CRM, Badinter, IRSI, vétusté'],['S','Le soir : 5 étapes, sanctions, tableau'],['B3','Partiel 13 h : matière à confirmer']],'Partiels','exam'],
+ [[['M','Partiel 8 h 30'],['S','Partiel 11 h'],['Y','L\'après-midi : macro (fiche + flashcards boîte 1)']],'Partiels','exam'],
+ [[['K','Partiel 8 h 30'],['B4','Partiel 8 h 30 : matière à confirmer'],['Y','Partiel 13 h'],['Z','Partiel 14 h 30']],'Dernier jour','exam']
 ];
 const exam=new Date(2027,0,11);
 const fmt=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'});
