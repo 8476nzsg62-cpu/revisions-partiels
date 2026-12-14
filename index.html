@@ -209,7 +209,7 @@ html.feedon,html.feedon body{overflow:hidden}
 .fsc{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .fsc::-webkit-scrollbar{display:none}
 .fs{position:relative;height:100%;width:min(100%,calc(100dvh * 9 / 16));margin:0 auto;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden;-webkit-tap-highlight-color:transparent}
-.fs video{height:100%;width:100%;object-fit:cover;background:#000}
+.fs .fpo,.fs .fvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .finfo{position:absolute;left:16px;right:86px;bottom:calc(26px + env(safe-area-inset-bottom));font-size:14px;line-height:1.35;text-shadow:0 1px 6px rgba(0,0,0,.7);pointer-events:none}
 .finfo .chip{color:#fff}.finfo b{display:block;margin-top:4px;font-size:17px}
 .fside{position:absolute;right:10px;bottom:calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -2269,31 +2269,35 @@ const VID=[{"m": "M", "n": 1, "t": "Le programme du cours", "k": "assurance-01",
  const FD=document.createElement('div');FD.id='feed';FD.hidden=true;FD.setAttribute('role','dialog');FD.setAttribute('aria-modal','true');FD.setAttribute('aria-label','Vidéos en défilement');
  FD.innerHTML='<div class="fsc" id="fsc"></div><button class="fx" id="fx" type="button" aria-label="Fermer">✕</button><button class="fm" id="fmu" type="button" aria-label="Couper le son">🔊</button>';
  document.body.appendChild(FD);
- const fsc=FD.querySelector('#fsc');let FL=[],muted=false,io=null,last=0,lastI=-1,tt=0,cur=-1;
- const slide=(v,i)=>`<div class="fs" data-i="${i}"><video playsinline webkit-playsinline loop preload="none" poster="${v.p}.jpg" data-src="${v.p}.mp4"></video><div class="fpause" hidden>▶</div><div class="fheart"></div><div class="finfo">${chip(v.m)} · ép. ${v.n}<b>${esc(v.t)}</b></div><div class="fside"><button class="flk ${FAV[v.k]?'on':''}" type="button" aria-pressed="${!!FAV[v.k]}" aria-label="Favori"><span>♥</span><small>${FAV[v.k]?'Favori':'J\'aime'}</small></button><span class="fnum">${i+1} / ${FL.length}</span></div><div class="fbar"><i></i></div></div>`;
- const vids=()=>[...fsc.querySelectorAll('video')];
- const updMute=()=>{$('#fmu').textContent=muted?'🔇':'🔊';$('#fmu').setAttribute('aria-label',muted?'Activer le son':'Couper le son');vids().forEach(v=>v.muted=muted)};
- const ALLV=new Set();
- const play=v=>{if(FD.hidden||!v.isConnected)return;ALLV.add(v);v.muted=muted;const p=v.play();if(p)p.catch(e=>{if(e&&e.name==='NotAllowedError'&&!FD.hidden&&v.isConnected&&!muted){muted=true;updMute();v.play().catch(()=>{})}})};
- const stopAll=()=>{clearTimeout(tt);ALLV.forEach(v=>{try{v.pause();v.muted=true;v.removeAttribute('src');v.load()}catch(e){}});ALLV.clear();document.querySelectorAll('#feed video').forEach(v=>{v.pause();v.muted=true})};
- const activate=i=>{if(FD.hidden)return;cur=i;vids().forEach((v,j)=>{const d=Math.abs(j-i);if(d<=1&&!v.getAttribute('src')){v.src=v.dataset.src;v.preload='auto'}else if(d>2&&v.getAttribute('src')){v.pause();v.removeAttribute('src');v.load()}if(j!==i)v.pause()});
-  const s=fsc.children[i];s.querySelector('.fpause').hidden=true;play(s.querySelector('video'))};
+ const fsc=FD.querySelector('#fsc');let FL=[],muted=false,io=null,last=0,lastI=-1,tt=0,cur=-1,want=false;
+ /* Un seul lecteur vidéo pour tout le défilement : impossible d'avoir deux sons en même temps. */
+ const PV=document.createElement('video');PV.className='fvid';PV.loop=true;PV.playsInline=true;PV.setAttribute('playsinline','');PV.setAttribute('webkit-playsinline','');PV.preload='auto';PV.disablePictureInPicture=true;
+ const slide=(v,i)=>`<div class="fs" data-i="${i}"><img class="fpo" src="${v.p}.jpg" alt="" loading="${Math.abs(i)<3?'eager':'lazy'}"><div class="fpause" hidden>▶</div><div class="fheart"></div><div class="finfo">${chip(v.m)} · ép. ${v.n}<b>${esc(v.t)}</b></div><div class="fside"><button class="flk ${FAV[v.k]?'on':''}" type="button" aria-pressed="${!!FAV[v.k]}" aria-label="Favori"><span>♥</span><small>${FAV[v.k]?'Favori':'J\'aime'}</small></button><span class="fnum">${i+1} / ${FL.length}</span></div><div class="fbar"><i></i></div></div>`;
+ const updMute=()=>{$('#fmu').textContent=muted?'🔇':'🔊';$('#fmu').setAttribute('aria-label',muted?'Activer le son':'Couper le son');PV.muted=muted};
+ const showPause=on=>{const s=fsc.children[cur];if(s)s.querySelector('.fpause').hidden=!on};
+ const play=()=>{if(FD.hidden||cur<0)return;want=true;PV.muted=muted;const p=PV.play();if(p)p.catch(e=>{if(e&&e.name==='NotAllowedError'&&want&&!FD.hidden&&!muted){muted=true;updMute();PV.play().catch(()=>{})}})};
+ const stop=()=>{want=false;PV.pause()};
+ /* garde-fou : si le navigateur relance la vidéo alors qu'on ne le veut pas, on la remet en pause */
+ PV.addEventListener('play',()=>{if(!want||FD.hidden)PV.pause()});
+ PV.addEventListener('timeupdate',()=>{if(cur<0||!PV.duration)return;const s=fsc.children[cur];if(s)s.querySelector('.fbar i').style.width=(PV.currentTime/PV.duration*100)+'%';const k=FL[cur]&&FL[cur].k;if(k&&!VU[k]&&PV.currentTime/PV.duration>.85){VU[k]=1;st('rv-vu',VU);act()}});
+ const activate=i=>{if(FD.hidden)return;const s=fsc.children[i];if(!s)return;if(cur===i&&PV.parentNode===s)return;
+  stop();cur=i;s.querySelector('.fpause').hidden=true;s.querySelector('.fbar i').style.width='0';
+  PV.poster=FL[i].p+'.jpg';PV.src=FL[i].p+'.mp4';s.insertBefore(PV,s.querySelector('.fpause'));play()};
  const setFav=(i,force)=>{const v=FL[i],s=fsc.children[i];if(force&&FAV[v.k])return;if(FAV[v.k])delete FAV[v.k];else{FAV[v.k]=1;act()}st('rv-fav',FAV);
   const b=s.querySelector('.flk'),on=!!FAV[v.k];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('small').textContent=on?'Favori':'J\'aime'};
  const heart=i=>{const h=fsc.children[i].querySelector('.fheart');h.classList.remove('go');void h.offsetWidth;h.classList.add('go')};
- const togglePause=i=>{if(FD.hidden)return;const s=fsc.children[i];if(!s)return;const v=s.querySelector('video');if(v.paused){play(v);s.querySelector('.fpause').hidden=true}else{v.pause();s.querySelector('.fpause').hidden=false}};
- window.openFeed=i=>{FL=list();if(!FL.length)return;fsc.innerHTML=FL.map(slide).join('');FD.hidden=false;document.documentElement.classList.add('feedon');
-  vids().forEach((v,j)=>v.addEventListener('timeupdate',()=>{if(!v.duration)return;fsc.children[j].querySelector('.fbar i').style.width=(v.currentTime/v.duration*100)+'%';const k=FL[j].k;if(!VU[k]&&v.currentTime/v.duration>.85){VU[k]=1;st('rv-vu',VU);act()}}));
+ const togglePause=i=>{if(FD.hidden||i!==cur)return;if(PV.paused){play();showPause(false)}else{stop();showPause(true)}};
+ window.openFeed=i=>{FL=list();if(!FL.length)return;fsc.innerHTML=FL.map(slide).join('');FD.hidden=false;document.documentElement.classList.add('feedon');cur=-1;
   io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.6)activate(+e.target.dataset.i)}),{root:fsc,threshold:[.6]});
-  [...fsc.children].forEach(c=>io.observe(c));fsc.scrollTop=fsc.children[i].offsetTop;activate(i);updMute();
+  [...fsc.children].forEach(c=>io.observe(c));fsc.scrollTop=fsc.children[i].offsetTop;updMute();activate(i);
   history.pushState({feed:1},'',location.hash);$('#fx').focus({preventScroll:true})};
- const close=()=>{if(FD.hidden)return;if(io)io.disconnect();io=null;cur=-1;stopAll();FD.hidden=true;fsc.innerHTML='';FD.hidden=true;document.documentElement.classList.remove('feedon');draw()};
+ const close=()=>{if(FD.hidden)return;clearTimeout(tt);if(io)io.disconnect();io=null;stop();PV.removeAttribute('src');PV.load();PV.remove();cur=-1;FD.hidden=true;fsc.innerHTML='';document.documentElement.classList.remove('feedon');draw()};
  $('#fx').addEventListener('click',()=>{const h=history.state&&history.state.feed;close();if(h)history.back()});
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&!FD.hidden&&cur>=0){const s=fsc.children[cur];if(s){s.querySelector('video').pause();s.querySelector('.fpause').hidden=false}}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!FD.hidden&&cur>=0){stop();showPause(true)}});
  window.addEventListener('pagehide',()=>{if(!FD.hidden)close()});
  window.addEventListener('hashchange',()=>{if(!FD.hidden)close()});
  window.addEventListener('popstate',close);
- $('#fmu').addEventListener('click',()=>{muted=!muted;updMute();if(!muted&&cur>=0)play(fsc.children[cur].querySelector('video'))});
+ $('#fmu').addEventListener('click',()=>{muted=!muted;updMute();if(!muted&&cur>=0&&PV.paused){play();showPause(false)}});
  fsc.addEventListener('click',e=>{const s=e.target.closest('.fs');if(!s)return;const i=+s.dataset.i;
   if(e.target.closest('.flk')){setFav(i);if(FAV[FL[i].k])heart(i);return}
   const now=Date.now();if(now-last<300&&lastI===i){clearTimeout(tt);last=0;setFav(i,true);heart(i);return}
