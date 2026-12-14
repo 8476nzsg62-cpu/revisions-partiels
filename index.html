@@ -191,6 +191,24 @@ dialog#sig::backdrop{background:rgba(30,10,20,.28);-webkit-backdrop-filter:blur(
 html.login,html.login body{overflow:hidden}
 #login{position:fixed;inset:0;z-index:3000;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
 #login[hidden]{display:none}
+#adm{position:fixed;inset:0;z-index:3100;background:var(--bg);overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,4vw) 48px}
+#adm[hidden]{display:none}
+#adm .adm-w{max-width:1180px;margin:0 auto}
+.adm-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 14px}.adm-top h2{margin:0}
+.adm-top>.ctl{display:flex;gap:8px;flex-wrap:nowrap;flex:none}.adm-top h2{font-size:clamp(24px,6vw,38px)}
+@media(max-width:600px){#adm .adm-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}#adm .adm-tabs button{flex:none}.adm-top>.ctl button{padding:6px 12px;min-height:38px}}
+.adm-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.adm-tabs button[aria-selected=true]{background:var(--grad);color:#fff}
+.adm-log{max-width:420px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin-bottom:16px}
+.kpi div{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:12px 14px}.kpi b{display:block;font-size:26px;line-height:1.1}.kpi span{font-size:13px;color:var(--mute)}
+.adm-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.adm-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.adm-f input,.adm-f select,#adm textarea{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.8);color:var(--ink)}
+#adm textarea{width:100%;min-height:90px}
+.adt tr.cl-u{cursor:pointer}.adt tr.cl-u:hover td{background:rgba(0,0,0,.03)}
+.mbar{display:grid;grid-template-columns:9em minmax(0,1fr) 7.5em;gap:8px;align-items:center;font-size:13px;margin:4px 0}.mbar i{display:block;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.mbar i u{display:block;height:100%;background:var(--grad)}
+.danger{color:#c62828}.okb{color:#2e7d32}
+#an-ban{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}#an-ban[hidden]{display:none}#an-ban button{min-height:32px;padding:2px 12px;font-size:13px;flex:none}
+
 .lg-box{width:min(420px,100%);text-align:center}.lg-box .frm{text-align:left;margin:14px 0}.lg-box .ctl{justify-content:center}
 .lg-logo{width:72px;height:72px;margin:0 auto 14px;border-radius:20px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:var(--sh)}
 .lg-box h2{margin:0 0 6px}.lg-box h2::after{margin-left:auto;margin-right:auto}.lg-id{font-size:40px;margin:4px 0 10px}
@@ -531,6 +549,7 @@ details summary{font-weight:600}
 
 <main>
 <section data-v="planning" class="band"><div class="wrap">
+ <div class="warn" id="an-ban" hidden></div>
  <div class="warn" id="n-ban" hidden></div>
  <div id="adapt"></div>
 </div></section>
@@ -1908,7 +1927,7 @@ details summary{font-weight:600}
   <details id="ad"><summary>Administration</summary>
    <p class="mute" style="font-size:15px">Pour les gestionnaires de l'app : lire les erreurs signalées dans les fiches.</p>
    <div class="frm" style="margin:10px 0"><label>Code administrateur <input type="text" id="ad-code" autocomplete="off" spellcheck="false"></label></div>
-   <div class="ctl"><button type="button" id="ad-go">Signalements</button><button type="button" id="ad-acc">Inscrits et codes</button><button type="button" id="ad-cl">Classement complet</button><button type="button" id="ad-csv">Exporter en Excel</button></div>
+   <div class="ctl"><button type="button" id="ad-go">Signalements</button><button type="button" id="ad-acc">Inscrits et codes</button><button type="button" id="ad-cl">Classement complet</button><button type="button" id="ad-csv">Exporter en Excel</button><button type="button" class="pri" id="ad-con">Console complète</button></div>
    <label class="chk" id="ad-nl" hidden><input type="checkbox" id="ad-notif"> <span>Recevoir chaque nouveau signalement en notification sur cet appareil</span></label>
    <p class="mute" id="ad-st" style="font-size:14px" role="status"></p>
    <div id="ad-li"></div>
@@ -1917,6 +1936,15 @@ details summary{font-weight:600}
  <p class="mute" style="font-size:13px;margin:14px 4px 0">Sans réseau, l'app s'ouvre avec la dernière version consultée ; elle se met à jour dès que le réseau revient.</p>
  <p class="mute" style="font-size:13px;margin:14px 4px 0">Les notifications push suivent automatiquement les changements de rythme faits ici. Pour les rappels du calendrier : supprime l'événement « Réviser les partiels » dans Calendrier (« Supprimer tous les événements futurs »), puis recrée-les.</p>
 </dialog>
+<div id="adm" hidden role="dialog" aria-modal="true" aria-labelledby="adm-t"><div class="adm-w">
+ <div class="adm-top"><h2 id="adm-t">Administration</h2><div class="ctl" style="margin:0"><button type="button" id="adm-r" hidden>Actualiser</button><button type="button" id="adm-x">Fermer</button></div></div>
+ <div class="adm-log card" id="adm-log"><p class="mute">Réservé aux gestionnaires de l'app.</p><div class="frm"><label>Code administrateur <input type="password" id="adm-code" autocomplete="off" spellcheck="false"></label></div><div class="ctl"><button class="pri" type="button" id="adm-go">Ouvrir la console</button></div><p class="kot" id="adm-lm" role="status"></p></div>
+ <div id="adm-in" hidden>
+  <div class="adm-tabs" role="tablist"><button type="button" data-t="dash">Tableau de bord</button><button type="button" data-t="users">Inscrits</button><button type="button" data-t="codes">Codes d'accès</button><button type="button" data-t="sig">Signalements</button><button type="button" data-t="cl">Classement</button><button type="button" data-t="ann">Annonces et notifications</button><button type="button" data-t="cont">Contenu</button></div>
+  <p class="mute" id="adm-st" role="status" style="font-size:14px"></p>
+  <div id="adm-v"></div>
+ </div>
+</div></div>
 <div id="login" hidden role="dialog" aria-modal="true" aria-labelledby="lg-t">
  <div class="lg-box">
   <div class="lg-logo" aria-hidden="true">ABF</div>
@@ -2080,6 +2108,7 @@ EXAMS.push(['2027-01-11','14 h','B1','Fondamentaux bancaires et assurance'],['20
 const MONP=PROF&&PARCOURS[PROF.parcours]?PROF.parcours:'BP',AUTREP=MONP==='BP'?'BA':'BP';
 const HORS=new Set(PROF&&PROF.autres?[]:PROPRES[AUTREP]);
 HORS.forEach(m=>delete SUB[m]);
+const EXALL=EXAMS.slice();
 for(let i=EXAMS.length-1;i>=0;i--)if(PROPRES[AUTREP].includes(EXAMS[i][2]))EXAMS.splice(i,1);
 {const hm=h=>{const x=String(h).match(/(\d+)\s*h\s*(\d*)/);return x?+x[1]*60+(+x[2]||0):0};EXAMS.sort((a,b)=>a[0].localeCompare(b[0])||hm(a[1])-hm(b[1]))}
 plan.forEach(d=>{d[0]=d[0].filter(t=>!HORS.has(t[0]))});
@@ -3475,7 +3504,7 @@ const voir=(on,test,off)=>{npOn.hidden=!on;npTest.hidden=!test;npOff.hidden=!off
 const abo=async()=>{if(!pushOK)return null;try{const r=await navigator.serviceWorker.getRegistration();return r?await r.pushManager.getSubscription():null}catch(e){return null}};
 const rythme=()=>{const n=every();return (n===1?'tous les jours':'tous les '+n+' jours')+' à '+(nh.value||SET.h).replace(':',' h ')+", jusqu'au "+(nu.value||SET.u).split('-').reverse().join('/')};
 const poste=(chemin,corps)=>fetch(PUSH_API+chemin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corps)}).then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.erreur||r.status);return j}));
-const envoiAbo=sub=>poste('/abonnement',{abonnement:sub.toJSON(),tous:every(),heure:nh.value||SET.h,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone)||'Europe/Paris',debut:nd.value||SET.d,fin:nu.value||SET.u});
+const envoiAbo=sub=>poste('/abonnement',{uid:PROF?PROF.id:undefined,abonnement:sub.toJSON(),tous:every(),heure:nh.value||SET.h,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone)||'Europe/Paris',debut:nd.value||SET.d,fin:nu.value||SET.u});
 async function etatPush(){
  voir(false,false,false);
  if(!PUSH_API){npst.textContent="Bientôt disponible : le serveur des notifications n'est pas encore en ligne. En attendant, utilise le calendrier.";return}
@@ -3554,7 +3583,7 @@ $('#sig-send').addEventListener('click',async()=>{
 /* ---------- état pour des notifications ciblées ---------- */
 const etatRev=()=>{const ms=Object.keys(SUB).filter(m=>dTo(m)>=0&&idsOf(m).length).sort((a,b)=>prio(b)-prio(a));const m=ms[0];if(!m)return{b1:0,top:''};return{b1:idsOf(m).filter(i=>bxOf(i)===1).length,top:String(SUB[m]).replace(/<[^>]+>/g,'').replace(/&#39;/g,"'").replace(/&amp;/g,'&')}};
 const tous=(k,h)=>{try{const v=+localStorage.getItem(k)||0;if(Date.now()-v<h*36e5)return false;localStorage.setItem(k,String(Date.now()));return true}catch(e){return false}};
-async function majEtat(force){if(!PUSH_API||!pushOK)return;if(!force&&!tous('rv-t-etat',3))return;const sub=await abo();if(!sub)return;try{await poste('/etat',{endpoint:sub.endpoint,etat:etatRev()})}catch(e){}}
+async function majEtat(force){if(!PUSH_API||!pushOK)return;if(!force&&!tous('rv-t-etat',3))return;const sub=await abo();if(!sub)return;try{await poste('/etat',{endpoint:sub.endpoint,etat:etatRev(),uid:PROF?PROF.id:undefined})}catch(e){}}
 
 /* ---------- compte, synchronisation, temps passé ---------- */
 const CLES=['rv-box','rv-done','rv-st','rv-user','rv-set','rv-fav','rv-vu','rv-cc'];
@@ -3569,6 +3598,7 @@ async function synchro(force){
  try{
   const j=await poste('/acces/sync',{id:PROF.id,temps:tps,score:r.tot,rang:RK[Math.min(19,Math.floor(r.tot/5))],serie:r.sr,public:PROF.public!==false,parcours:PROF.parcours});
   try{localStorage.setItem('rv-tps',String(Math.max(0,(+localStorage.getItem('rv-tps')||0)-tps)))}catch(e){}
+  if(j&&j.impose&&j.profil){const ch=j.profil.parcours!==PROF.parcours;Object.assign(PROF,{prenom:j.profil.prenom,nom:j.profil.nom,parcours:j.profil.parcours,public:j.profil.public});svCompte();if(ch){location.reload();return true}}
   const d={};CLES.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){}});
   await postTxt('/acces/progression?id='+encodeURIComponent(PROF.id),JSON.stringify(d));
   try{localStorage.setItem('rv-t-sv',String(Date.now()))}catch(e){}
@@ -3625,7 +3655,7 @@ $('#lg-ok').addEventListener('click',async()=>{if(!lgProf)return;const p=lgProf;
  // la progression déjà sur cet appareil part sur le compte
  try{const d={};CLES.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){}});await postTxt('/acces/progression?id='+encodeURIComponent(p.id),JSON.stringify(d))}catch(e){}
  location.reload()});
-$('#lg-adm').addEventListener('click',()=>{fill();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');$('#ad').open=true;setTimeout(()=>$('#ad').scrollIntoView({block:'start'}),50)});
+$('#lg-adm').addEventListener('click',()=>admOpen());
 
 /* ---------- administration ---------- */
 const adC=$('#ad-code'),adSt=$('#ad-st'),adLi=$('#ad-li');
@@ -3664,6 +3694,131 @@ async function adExport(){if(!await adAcces())return;const U2=adUsers();const q=
 $('#ad-acc').addEventListener('click',adInscrits);$('#ad-cl').addEventListener('click',adClassement);$('#ad-csv').addEventListener('click',adExport);
 adLi.addEventListener('click',async e=>{const b=e.target.closest('[data-code]');if(b){try{await poste('/admin/code',{code:adC.value.trim(),c:b.dataset.code,off:b.dataset.off==='1'})}catch(err){}adInscrits();return}
  if(e.target.closest('#ad-plus')){try{await poste('/admin/codes-ajouter',{code:adC.value.trim(),n:20})}catch(err){}adInscrits()}});
+
+
+/* ---------- console d'administration ---------- */
+const AD={code:'',data:null,stats:null,tab:'dash',q:'',fp:'',tri:'der',fc:'tous',sel:null,arm:''};
+const admEl=$('#adm'),admV=$('#adm-v'),admSt=$('#adm-st');
+const ap=(ch,o)=>poste(ch,Object.assign({code:AD.code},o||{}));
+const ago=x=>{if(!x)return'jamais';const m=(Date.now()-Date.parse(x))/6e4;return m<2?'à l\'instant':m<60?Math.round(m)+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' j'};
+function admOpen(){admEl.hidden=false;document.documentElement.style.overflow='hidden';let c='';try{c=localStorage.getItem('rv-admin')||''}catch(e){}
+ if(AD.data){admShow(AD.tab);return}if(c){$('#adm-code').value=c;admLogin()}else{$('#adm-log').hidden=false;$('#adm-in').hidden=true;setTimeout(()=>$('#adm-code').focus(),50)}}
+function admClose(){admEl.hidden=true;document.documentElement.style.overflow=''}
+async function admLoad(){const r=await Promise.all([ap('/admin/acces'),ap('/admin/stats')]);AD.data=r[0];AD.stats=r[1]}
+async function admLogin(){const c=$('#adm-code').value.trim();if(!c)return;$('#adm-lm').textContent='Connexion…';AD.code=c;
+ try{await admLoad();try{localStorage.setItem('rv-admin',c)}catch(e){}adC.value=c;$('#adm-log').hidden=true;$('#adm-in').hidden=false;$('#adm-r').hidden=false;$('#adm-lm').textContent='';admShow(AD.tab)}
+ catch(e){AD.data=null;$('#adm-lm').textContent=/incorrect/.test(e.message)?'Code administrateur incorrect.':'Le serveur ne répond pas.';$('#adm-log').hidden=false;$('#adm-in').hidden=true}}
+async function admRefresh(msg){admSt.textContent='Actualisation…';try{await admLoad();admSt.textContent=msg||'';admShow(AD.tab)}catch(e){admSt.textContent='Le serveur ne répond pas.'}}
+const admUsers=()=>(AD.data.users||[]);
+const admU=id=>admUsers().find(u=>u.id===id);
+function admShow(t){AD.tab=t;document.querySelectorAll('.adm-tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t?'true':'false'));
+ ({dash:admDash,users:admUsersV,codes:admCodes,sig:admSig,cl:admCl,ann:admAnn,cont:admCont})[t]()}
+
+function admDash(){const U=admUsers(),S=AD.stats||{},cs=AD.data.codes,now=Date.now();
+ const act=h=>U.filter(u=>!u.off&&u.derniere&&now-Date.parse(u.derniere)<h*36e5).length;
+ const tps=U.reduce((a,u)=>a+(u.temps||0),0);const libres=cs.filter(x=>!x.id&&!x.off).length;
+ const bp=U.filter(u=>u.parcours==='BP').length,ba=U.filter(u=>u.parcours==='BA').length;
+ const top=U.filter(u=>!u.off).sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,5);
+ const dormeurs=U.filter(u=>!u.off&&(!u.derniere||now-Date.parse(u.derniere)>7*864e5)).sort((a,b)=>Date.parse(a.derniere||0)-Date.parse(b.derniere||0));
+ const recents=U.slice().sort((a,b)=>Date.parse(b.derniere||0)-Date.parse(a.derniere||0)).slice(0,8);
+ admSt.textContent='';
+ admV.innerHTML=`<div class="kpi"><div><b>${U.length}</b><span>inscrits (${bp} Banque+, ${ba} Bancassurance)</span></div><div><b>${act(24)}</b><span>actifs sur 24 h</span></div><div><b>${act(168)}</b><span>actifs sur 7 jours</span></div><div><b>${hmn(tps)}</b><span>de révision au total${U.length?', '+hmn(tps/U.length)+' en moyenne':''}</span></div><div><b>${libres}</b><span>codes libres sur ${cs.length}</span></div><div><b>${S.sig||0}</b><span>signalement${S.sig>1?'s':''} à traiter</span></div><div><b>${S.subs||0}</b><span>appareils abonnés aux notifications (${S.lies||0} liés à un compte)</span></div><div><b>${S.ia||0}/${S.iaMax||40}</b><span>analyses IA aujourd'hui</span></div></div>
+ <div class="adm-g"><div class="card"><h3>En tête du classement</h3><ol class="cl">${top.map((u,i)=>`<li><b>${i+1}</b><span>${esc(u.prenom+' '+u.nom)}</span><span class="mute" style="flex:none">${u.score||0} pts</span></li>`).join('')||'<li>Personne pour l\'instant.</li>'}</ol></div>
+ <div class="card"><h3>Dernières connexions</h3>${recents.map(u=>`<div class="mbar" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(u.prenom+' '+u.nom)} <span class="mute">${PNo[u.parcours]||''}</span></span><span class="mute">${ago(u.derniere)}</span></div>`).join('')||'<p class="mute">Aucune.</p>'}</div>
+ <div class="card"><h3>À relancer</h3><p class="mute" style="font-size:14px">Pas de connexion depuis plus de 7 jours.</p>${dormeurs.slice(0,12).map(u=>`<div class="mbar" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(u.prenom+' '+u.nom)}</span><span class="mute">${ago(u.derniere)}</span></div>`).join('')||'<p class="mute">Tout le monde est actif.</p>'}</div>
+ <div class="card"><h3>Annonce en cours</h3>${S.annonce?`<p>${esc(S.annonce.texte)}</p><p class="mute" style="font-size:13px">${S.annonce.cible==='tous'?'Tout le monde':PNo[S.annonce.cible]} · jusqu'au ${dfr(S.annonce.fin)}</p>`:'<p class="mute">Aucune annonce affichée.</p>'}<div class="ctl"><button type="button" data-go="ann">Gérer</button></div></div></div>`}
+
+function admUsersV(){const q=AD.q.toLowerCase();let L=admUsers().filter(u=>(!AD.fp||u.parcours===AD.fp)&&(!q||(u.prenom+' '+u.nom+' '+u.id+' '+u.code).toLowerCase().includes(q)));
+ const tri={der:(a,b)=>Date.parse(b.derniere||0)-Date.parse(a.derniere||0),nom:(a,b)=>(a.nom+a.prenom).localeCompare(b.nom+b.prenom,'fr'),tps:(a,b)=>(b.temps||0)-(a.temps||0),score:(a,b)=>(b.score||0)-(a.score||0),ins:(a,b)=>Date.parse(b.cree||0)-Date.parse(a.cree||0)}[AD.tri];L.sort(tri);
+ admSt.textContent=`${L.length} inscrit${L.length>1?'s':''} affiché${L.length>1?'s':''}. Touche une ligne pour ouvrir la fiche.`;
+ admV.innerHTML=`<div class="adm-f"><input type="search" id="adm-q" placeholder="Rechercher un nom ou un code" value="${esc(AD.q)}"><select id="adm-fp"><option value="">Tous les parcours</option><option value="BP"${AD.fp==='BP'?' selected':''}>Banque+</option><option value="BA"${AD.fp==='BA'?' selected':''}>Bancassurance</option></select><select id="adm-tri">${[['der','Dernière connexion'],['nom','Nom'],['tps','Temps passé'],['score','Score'],['ins','Inscription']].map(o=>`<option value="${o[0]}"${AD.tri===o[0]?' selected':''}>Trier : ${o[1]}</option>`).join('')}</select><button type="button" id="adm-csv">Exporter en Excel</button></div>
+ <div id="adm-det"></div>
+ <div class="adw"><table class="adt"><thead><tr><th>Nom</th><th>Code</th><th>Parcours</th><th>Dernière connexion</th><th>Temps</th><th>Score</th><th>Statut</th></tr></thead><tbody>${L.map(u=>`<tr class="cl-u" data-u="${esc(u.id)}"><td class="${u.off?'off':''}"><b>${esc(u.prenom+' '+u.nom)}</b></td><td>${esc(u.id)}<br><span class="mute">${esc(u.code||'')}</span></td><td>${PNo[u.parcours]||''}</td><td>${ago(u.derniere)}</td><td>${hmn(u.temps)}</td><td>${u.score||0} · ${esc(u.rang||'G')}</td><td>${u.off?'<span class="danger">désactivé</span>':u.public===false?'hors classement':'actif'}</td></tr>`).join('')||'<tr><td colspan="7">Aucun inscrit.</td></tr>'}</tbody></table></div>`;
+ if(AD.sel)admDetail(AD.sel)}
+
+async function admDetail(id){const u=admU(id);const box=$('#adm-det');if(!u||!box){AD.sel=null;return}AD.sel=id;
+ box.innerHTML=`<div class="card" style="margin-bottom:14px"><p class="mute">Chargement de la progression…</p></div>`;
+ let p={};try{const r=await ap('/admin/progression',{id});p=JSON.parse(r.p||'{}')}catch(e){}
+ let bx={},sd={};try{bx=JSON.parse(p['rv-box']||'{}')||{}}catch(e){}try{sd=(JSON.parse(p['rv-st']||'{}')||{}).d||{}}catch(e){}
+ const parM={};for(let i=0;i<BASE;i++){const m=C[i][0];parM[m]=parM[m]||{t:0,v:0,ok:0};parM[m].t++;const b=bx[i];if(b){parM[m].v++;if(b>=3)parM[m].ok++}}
+ const ms=Object.keys(parM).filter(m=>LAB[m]&&(PROPRES.BP.concat(PROPRES.BA).includes(m)?PROPRES[u.parcours]&&PROPRES[u.parcours].includes(m):true));
+ const j7=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return sd[dk(d)]||0});const mx=Math.max(1,...j7);
+ const arm=AD.arm===id;
+ box.innerHTML=`<div class="card" style="margin-bottom:14px"><div class="adm-top" style="margin-top:0"><h3 style="margin:0">${esc(u.prenom+' '+u.nom)} <span class="mute" style="font-weight:400">· ${esc(u.id)}</span></h3><button type="button" data-close="1">Fermer la fiche</button></div>
+ <p class="mute" style="font-size:14px">${PNo[u.parcours]||''} · code d'accès ${esc(u.code||'')} (ligne ${u.ligne||''}) · inscrit le ${dfr(u.cree)} · dernière connexion ${dfr(u.derniere)||'jamais'} · ${hmn(u.temps)} de révision · score ${u.score||0}, rang ${esc(u.rang||'G')}${u.serie>1?', série de '+u.serie+' jours':''}</p>
+ <div class="adm-g"><div><b style="font-size:14px">Cartes maîtrisées par matière</b>${ms.map(m=>{const x=parM[m];return `<div class="mbar"><span>${esc(LAB[m])}</span><i><u style="width:${Math.round(x.ok/x.t*100)}%"></u></i><span class="mute">${x.ok}/${x.t} · ${x.v} vues</span></div>`}).join('')}</div>
+ <div><b style="font-size:14px">Activité sur 14 jours</b><div style="display:flex;gap:4px;align-items:flex-end;height:70px;margin:8px 0">${j7.map(v=>`<span title="${v}" style="flex:1;background:var(--grad);border-radius:4px;opacity:${v?1:.15};height:${Math.max(4,Math.round(v/mx*66))}px"></span>`).join('')}</div><p class="mute" style="font-size:13px">${j7.reduce((a,b)=>a+b,0)} actions (cartes, quiz, tâches) ces 14 derniers jours.</p></div></div>
+ <div class="adm-f" style="margin-top:12px"><input id="adm-pre" value="${esc(u.prenom)}" aria-label="Prénom" style="width:9em"><input id="adm-nom" value="${esc(u.nom)}" aria-label="Nom" style="width:9em"><select id="adm-par"><option value="BP"${u.parcours==='BP'?' selected':''}>Banque+</option><option value="BA"${u.parcours==='BA'?' selected':''}>Bancassurance</option></select><label class="chk" style="margin:0"><input type="checkbox" id="adm-pub"${u.public!==false?' checked':''}> <span>Classement public</span></label><button type="button" class="pri" data-save="${esc(id)}">Enregistrer</button></div>
+ <div class="adm-f"><input id="adm-msg" placeholder="Notification à cette personne" style="flex:1;min-width:12em" maxlength="180"><button type="button" data-push="${esc(id)}">Envoyer</button></div>
+ <div class="ctl"><button type="button" data-off="${esc(u.code||'')}" data-v="${u.off?'0':'1'}">${u.off?'Réactiver le compte':'Désactiver le compte'}</button><button type="button" class="danger" data-del="${esc(id)}">${arm?'Confirmer la suppression définitive':'Supprimer le compte'}</button></div>
+ <p class="mute" style="font-size:13px">Les changements de nom, de parcours et de classement s'appliquent sur l'appareil de la personne à sa prochaine synchronisation. Supprimer efface le compte et la progression ; le code d'accès est désactivé.</p></div>`}
+
+function admCodes(){const cs=AD.data.codes,f=AD.fc;const L=cs.filter(x=>f==='tous'||(f==='libres'&&!x.id&&!x.off)||(f==='pris'&&x.id)||(f==='off'&&x.off));const U2={};admUsers().forEach(u=>U2[u.id]=u);
+ const libres=cs.filter(x=>!x.id&&!x.off);
+ admSt.textContent=`${cs.filter(x=>x.id).length} utilisés · ${libres.length} libres · ${cs.filter(x=>x.off).length} désactivés · ${cs.length} au total`;
+ admV.innerHTML=`<div class="adm-f"><select id="adm-fc">${[['tous','Tous les codes'],['libres','Libres'],['pris','Utilisés'],['off','Désactivés']].map(o=>`<option value="${o[0]}"${f===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select><input type="number" id="adm-n" min="1" max="100" value="20" style="width:6em" aria-label="Nombre de codes"><button type="button" id="adm-add">Ajouter des codes</button><button type="button" id="adm-copy">Copier les codes libres</button><button type="button" id="adm-csv">Exporter en Excel</button></div>
+ <div class="adw"><table class="adt"><thead><tr><th>Ligne</th><th>Code</th><th>Utilisé par</th><th>Statut</th><th></th></tr></thead><tbody>${L.map(x=>{const u=x.id?U2[x.id]:null;return `<tr><td>${x.ligne}</td><td class="${x.off?'off':''}"><b class="lib">${esc(x.c)}</b></td><td>${u?esc(u.prenom+' '+u.nom)+' <span class="mute">('+esc(x.id)+')</span>':x.id?esc(x.id):'<span class="mute">libre</span>'}</td><td>${x.off?'<span class="danger">désactivé</span>':x.id?'utilisé':'libre'}</td><td><button type="button" data-off="${esc(x.c)}" data-v="${x.off?'0':'1'}">${x.off?'Réactiver':'Désactiver'}</button></td></tr>`}).join('')}</tbody></table></div>`}
+
+async function admSig(){admSt.textContent='Chargement…';let L=[];try{L=(await ap('/admin/signalements')).liste}catch(e){admSt.textContent='Le serveur ne répond pas.';return}
+ let n=false;try{n=localStorage.getItem('rv-admin-n')==='1'}catch(e){}
+ admSt.textContent=L.length?L.length+' signalement'+(L.length>1?'s':'')+' à traiter':'Aucun signalement.';
+ admV.innerHTML=`<label class="chk"><input type="checkbox" id="adm-sn"${n?' checked':''}> <span>Recevoir chaque nouveau signalement en notification sur cet appareil</span></label><div class="card" style="margin-top:10px">${L.map(x=>`<div class="sgl"><span class="mute" style="font-size:13px">${dfr(x.date)}${x.matiere?' · '+esc(x.matiere):''}${x.qui?' · '+esc(x.qui):''}</span><p>${esc(x.texte)}</p><button type="button" data-sig="${esc(x.id)}">Traité, supprimer</button></div>`).join('')||'<p class="mute">Rien à traiter.</p>'}</div>`}
+
+function admCl(){const L=admUsers().filter(u=>!u.off).sort((a,b)=>(b.score||0)-(a.score||0)||(b.serie||0)-(a.serie||0));
+ admSt.textContent='Classement complet, y compris les personnes masquées du classement public.';
+ admV.innerHTML=`<div class="card"><ol class="cl">${L.map((u,i)=>`<li><b>${i+1}</b><span>${esc(u.prenom+' '+u.nom)}${u.public===false?' <span class="mute">(masqué)</span>':''}</span><span class="mute" style="flex:none">${PNo[u.parcours]||''} · rang ${esc(u.rang||'G')} · ${u.score||0} pts${u.serie>1?' · '+u.serie+' j':''}</span></li>`).join('')||'<li>Personne pour l\'instant.</li>'}</ol></div>`}
+
+function admAnn(){const a=(AD.stats||{}).annonce;admSt.textContent='';
+ const cib=id=>`<select id="${id}"><option value="tous">Tout le monde</option><option value="BP">Banque+</option><option value="BA">Bancassurance</option></select>`;
+ admV.innerHTML=`<div class="adm-g"><div class="card"><h3>Bannière dans l'app</h3><p class="mute" style="font-size:14px">S'affiche en haut de l'accueil jusqu'à ce que la personne la ferme. Une seule bannière à la fois.</p>${a?`<div class="warn" style="margin:8px 0"><b>En cours</b> (${a.cible==='tous'?'tout le monde':PNo[a.cible]}, jusqu'au ${dfr(a.fin)}) : ${esc(a.texte)}</div><div class="ctl"><button type="button" id="adm-anx">Retirer la bannière</button></div>`:''}
+ <textarea id="adm-at" maxlength="400" placeholder="Ex. : les fiches de macro sont complètes, bon courage pour vendredi !"></textarea><div class="adm-f" style="margin-top:8px">${cib('adm-ac')}<label>Pendant <input type="number" id="adm-aj" min="1" max="60" value="7" style="width:5em"> jours</label><button type="button" class="pri" id="adm-ago">Publier</button></div></div>
+ <div class="card"><h3>Notification push</h3><p class="mute" style="font-size:14px">Envoyée tout de suite aux appareils abonnés (${(AD.stats||{}).subs||0}). Le ciblage par parcours ne touche que les appareils liés à un compte (${(AD.stats||{}).lies||0}).</p>
+ <div class="frm"><label>Titre <input id="adm-nt" maxlength="60" value="Révisions partiels"></label></div><textarea id="adm-nm" maxlength="180" placeholder="Message (180 caractères au plus)"></textarea><div class="adm-f" style="margin-top:8px">${cib('adm-nc')}<button type="button" class="pri" id="adm-ngo">${AD.arm==='push'?'Confirmer l\'envoi':'Envoyer'}</button></div></div></div>`}
+
+async function admCont(){admSt.textContent='';let maj={};try{maj=await (await fetch('maj-cours.json',{cache:'no-store'})).json()}catch(e){}
+ const fiches=[...document.querySelectorAll('.fiche[data-m]')].map(f=>f.dataset.m).filter((m,i,a)=>a.indexOf(m)===i&&LAB[m]&&!/^u/.test(m));
+ const nC=m=>{let n=0;for(let i=0;i<BASE;i++)if(C[i][0]===m)n++;return n};
+ const ex=m=>{const e=EXALL.find(x=>x[2]===m);return e?e[0].split('-').reverse().join('/')+' '+e[1]:'—'};
+ const par=m=>PROPRES.BP.includes(m)?'Banque+':PROPRES.BA.includes(m)?'Bancassurance':'Commun';
+ const sources=Object.entries(maj).filter(([k])=>k!=='_info');
+ admV.innerHTML=`<div class="card"><h3>Matières</h3><div class="adw"><table class="adt"><thead><tr><th>Matière</th><th>Parcours</th><th>Partiel</th><th>Flashcards</th><th>Quiz</th><th>Chiffres clés</th></tr></thead><tbody>${fiches.map(m=>`<tr><td><b>${esc(LAB[m])}</b></td><td>${par(m)}</td><td>${ex(m)}</td><td>${nC(m)}</td><td>${(Q[m]||[]).length}</td><td>${(KEY[m]||[]).length}</td></tr>`).join('')}</tbody></table></div>
+ <p class="mute" style="font-size:13px">Examens sans fiche : ${EXALL.filter(e=>!fiches.includes(e[2])).map(e=>esc(e[3])).join(', ')||'aucun'}.</p></div>
+ <div class="card" style="margin-top:14px"><h3>Cours intégrés depuis le Drive</h3><div class="adw"><table class="adt"><thead><tr><th>Source</th><th>Matière</th><th>Version intégrée</th><th>Note</th></tr></thead><tbody>${sources.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(LAB[v.matiere]||v.matiere||'')}</td><td>${dfr(v.integre_jusqu_a)}</td><td class="mute">${esc(v.note||v.parcours||'')}</td></tr>`).join('')}</tbody></table></div>
+ <p class="mute" style="font-size:13px">Les fiches se mettent à jour chaque soir à partir du Drive. Pour une nouvelle matière, il faut le demander à Claude.</p></div>`}
+
+$('#adm-x').addEventListener('click',admClose);$('#adm-go').addEventListener('click',admLogin);$('#adm-code').addEventListener('keydown',e=>{if(e.key==='Enter')admLogin()});
+$('#adm-r').addEventListener('click',()=>admRefresh());$('#ad-con').addEventListener('click',()=>{dlg.close&&dlg.close();admOpen()});
+document.querySelector('.adm-tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){AD.arm='';admShow(b.dataset.t)}});
+admV.addEventListener('input',e=>{if(e.target.id==='adm-q'){AD.q=e.target.value;const p=e.target.selectionStart;admUsersV();const q=$('#adm-q');q.focus();try{q.setSelectionRange(p,p)}catch(x){}}});
+admV.addEventListener('change',async e=>{const t=e.target;
+ if(t.id==='adm-fp'){AD.fp=t.value;admUsersV()}else if(t.id==='adm-tri'){AD.tri=t.value;admUsersV()}else if(t.id==='adm-fc'){AD.fc=t.value;admCodes()}
+ else if(t.id==='adm-sn'){const sub=await abo();if(!sub){t.checked=false;admSt.textContent='Active d\'abord les notifications push dans les paramètres.';return}
+  try{await ap('/admin/abonner',{endpoint:sub.endpoint,retirer:!t.checked});localStorage.setItem('rv-admin-n',t.checked?'1':'0');admSt.textContent=t.checked?'Tu recevras chaque signalement en notification.':'Notifications de signalement coupées.'}catch(err){admSt.textContent='Réglage non enregistré.'}}});
+admV.addEventListener('click',async e=>{const b=e.target.closest('button,tr.cl-u');if(!b)return;const D=b.dataset;
+ try{
+ if(D.go){admShow(D.go);return}
+ if(D.u){AD.arm='';AD.sel=D.u;admDetail(D.u);$('#adm-det').scrollIntoView({block:'start',behavior:'smooth'});return}
+ if(D.close){AD.sel=null;$('#adm-det').innerHTML='';return}
+ if(b.id==='adm-csv'){adExport();admSt.textContent='Fichier Excel créé.';return}
+ if(D.save){await ap('/admin/utilisateur',{id:D.save,prenom:$('#adm-pre').value,nom:$('#adm-nom').value,parcours:$('#adm-par').value,public:$('#adm-pub').checked});await admRefresh('Modifications enregistrées.');return}
+ if(D.push){const t=$('#adm-msg').value.trim();if(t.length<3){admSt.textContent='Écris un message.';return}const r=await ap('/admin/diffuser',{cible:'id',id:D.push,titre:'Révisions partiels',texte:t});admSt.textContent=r.envoyes?'Notification envoyée sur '+r.envoyes+' appareil'+(r.envoyes>1?'s':'')+'.':'Aucun appareil abonné aux notifications pour ce compte.';$('#adm-msg').value='';return}
+ if(D.off!==undefined){await ap('/admin/code',{c:D.off,off:D.v==='1'});await admRefresh(D.v==='1'?'Désactivé.':'Réactivé.');return}
+ if(D.del){if(AD.arm!==D.del){AD.arm=D.del;admDetail(D.del);return}AD.arm='';AD.sel=null;await ap('/admin/supprimer-compte',{id:D.del});await admRefresh('Compte supprimé.');return}
+ if(b.id==='adm-add'){await ap('/admin/codes-ajouter',{n:+$('#adm-n').value||20});await admRefresh('Codes ajoutés.');return}
+ if(b.id==='adm-copy'){const t=AD.data.codes.filter(x=>!x.id&&!x.off).map(x=>x.c).join(' ');try{await navigator.clipboard.writeText(t);admSt.textContent='Codes libres copiés.'}catch(err){admSt.textContent=t}return}
+ if(D.sig){await ap('/admin/supprimer',{id:D.sig});await admLoad();admSig();return}
+ if(b.id==='adm-anx'){await ap('/admin/annonce',{retirer:true});await admRefresh('Bannière retirée.');return}
+ if(b.id==='adm-ago'){const t=$('#adm-at').value.trim();if(t.length<3){admSt.textContent='Écris le texte de la bannière.';return}await ap('/admin/annonce',{texte:t,cible:$('#adm-ac').value,jours:+$('#adm-aj').value||7});await admRefresh('Bannière publiée.');return}
+ if(b.id==='adm-ngo'){const t=$('#adm-nm').value.trim();if(t.length<3){admSt.textContent='Écris le message.';return}
+  if(AD.arm!=='push'){AD.arm='push';b.textContent='Confirmer l\'envoi';admSt.textContent='Vérifie le message, puis confirme.';return}
+  AD.arm='';b.disabled=true;admSt.textContent='Envoi en cours…';const r=await ap('/admin/diffuser',{titre:$('#adm-nt').value,texte:t,cible:$('#adm-nc').value});b.disabled=false;b.textContent='Envoyer';$('#adm-nm').value='';admSt.textContent=`Notification envoyée sur ${r.envoyes} appareil${r.envoyes>1?'s':''}${r.echecs?' ('+r.echecs+' échec'+(r.echecs>1?'s':'')+')':''}.`;return}
+ }catch(err){admSt.textContent=/incorrect/.test(err.message)?'Code administrateur incorrect.':'Action impossible : '+err.message}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!admEl.hidden)admClose()});
+if(location.hash==='#admin')admOpen();
+
+/* ---------- bannière d'annonce ---------- */
+(async()=>{if(!PROF||!PUSH_API)return;try{const r=await poste('/annonce',{parcours:PROF.parcours});const a=r.annonce;if(!a)return;let vu='';try{vu=localStorage.getItem('rv-ann-vu')||''}catch(e){}if(vu===a.id)return;
+ const el=$('#an-ban');el.innerHTML=`<span>${esc(a.texte)}</span><button type="button">Fermer</button>`;el.hidden=false;el.querySelector('button').addEventListener('click',()=>{el.hidden=true;try{localStorage.setItem('rv-ann-vu',a.id)}catch(e){}})}catch(e){}})();
 
 /* ---------- ouverture des paramètres et envois automatiques ---------- */
 $('#prm-open').addEventListener('click',()=>{cpAff();if(PROF){clOn.checked=PROF.public!==false;chCl()}thSel.value=SET.th||'auto'});
