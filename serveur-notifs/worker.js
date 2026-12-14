@@ -114,6 +114,64 @@ function message(jour, etat) {
   return { title: 'Réviser les partiels', body: avant + suite, url: APP + '#planning' };
 }
 
+
+// ---------- Analyse d'un cours par une IA (onglet « Mes cours ») ----------
+// Claude (API Anthropic) si le secret ANTHROPIC_API_KEY est défini, sinon Workers AI (liaison AI).
+const IA_PAR_JOUR = 40;
+const CONSIGNE = `Tu es enseignant en licence professionnelle banque, assurance, finance. À partir du cours fourni, tu prépares le matériel de révision d'un étudiant pour ses partiels.
+Règles :
+- Reste fidèle au cours. N'invente aucun chiffre, aucune date, aucun article de loi, aucun taux qui n'y figure pas.
+- Si le cours contient une erreur évidente (calcul faux, notion inversée), garde l'information du cours et ajoute un point qui commence par « À vérifier : » pour l'expliquer.
+- Français clair et précis, phrases courtes, définitions intégrées dans la phrase.
+- Réponds uniquement par un objet JSON valide, sans aucun texte avant ou après, de la forme :
+{"fiche":[{"titre":"titre de la partie","points":["Notion : explication courte", "..."]}],
+ "cles":[["valeur ou formule","ce qu'elle désigne"]],
+ "cartes":[["question","réponse","chapitre"]],
+ "qcm":[["question",["choix 1","choix 2","choix 3"],0,"explication de la bonne réponse"]]}
+Contenu attendu :
+- fiche : 3 à 10 parties qui suivent le plan du cours, 3 à 10 points par partie, l'essentiel à retenir ;
+- cles : 4 à 12 chiffres, seuils, dates ou formules clés tirés du cours (aucun si le cours n'en a pas) ;
+- cartes : 15 à 60 flashcards qui couvrent tout le cours, une notion par carte, réponses courtes ;
+- qcm : 8 à 20 questions à 3 choix, mauvaises réponses plausibles, index (0, 1 ou 2) de la bonne réponse, explication d'une phrase.`;
+
+const txt = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
+function nettoyerIA(o) {
+  const arr = (x) => (Array.isArray(x) ? x : []);
+  const fiche = arr(o.fiche).slice(0, 12).map((p) => ({ titre: txt(p && p.titre, 90), points: arr(p && p.points).slice(0, 14).map((x) => txt(x, 420)).filter(Boolean) })).filter((p) => p.titre && p.points.length);
+  const cles = arr(o.cles).slice(0, 14).filter((k) => Array.isArray(k) && k.length >= 2).map((k) => [txt(k[0], 40), txt(k[1], 90)]).filter((k) => k[0] && k[1]);
+  const cartes = arr(o.cartes).slice(0, 90).filter((k) => Array.isArray(k) && k.length >= 2).map((k) => [txt(k[0], 300), txt(k[1], 900), txt(k[2], 60)]).filter((k) => k[0].length > 2 && k[1].length > 1);
+  const qcm = arr(o.qcm).slice(0, 30).filter((q) => Array.isArray(q) && Array.isArray(q[1]) && q[1].length >= 2 && q[1].length <= 4)
+    .map((q) => [txt(q[0], 300), q[1].map((c) => txt(c, 200)), Math.round(+q[2]), txt(q[3], 420)])
+    .filter((q) => q[0] && q[1].every(Boolean) && q[2] >= 0 && q[2] < q[1].length);
+  return { fiche, cles, cartes, qcm };
+}
+function extraireJSON(t) {
+  if (t && typeof t === 'object') return t;
+  t = String(t || '');
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a < 0 || b <= a) throw new Error('réponse illisible');
+  return JSON.parse(t.slice(a, b + 1));
+}
+async function analyser(env, titre, matiere, texte) {
+  const demande = `Matière : ${matiere || 'non précisée'}\nTitre du cours : ${titre}\n\nCOURS :\n${texte}`;
+  if (env.ANTHROPIC_API_KEY) {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      body: JSON.stringify({ model: env.MODELE_CLAUDE || 'claude-sonnet-5-5', max_tokens: 12000, system: CONSIGNE, messages: [{ role: 'user', content: demande }] }),
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error('Claude : ' + ((j.error && j.error.message) || r.status));
+    return { ...nettoyerIA(extraireJSON((j.content || []).map((c) => c.text || '').join(''))), par: 'Claude' };
+  }
+  if (!env.AI) throw new Error('aucune IA configurée sur le serveur');
+  const r = await env.AI.run(env.MODELE_WAI || '@cf/meta/llama-3.3-70b-instruct-fp8-fast', {
+    messages: [{ role: 'system', content: CONSIGNE }, { role: 'user', content: demande }],
+    max_tokens: 6000, temperature: 0.2,
+  });
+  return { ...nettoyerIA(extraireJSON(r && r.response)), par: 'Workers AI' };
+}
+
 const alea = (n) => {
   const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   return Array.from(crypto.getRandomValues(new Uint8Array(n)), (x) => A[x % A.length]).join('');
@@ -175,7 +233,7 @@ export default {
       if (req.method !== 'POST') return json({ erreur: 'introuvable' }, 404, ok);
       if (origine && !ORIGINES.includes(origine)) return json({ erreur: 'origine refusée' }, 403, ok);
       const texte = await req.text();
-      if (texte.length > 4000) return json({ erreur: 'trop long' }, 413, ok);
+      if (texte.length > (chemin === '/ia' ? 250000 : chemin === '/sauvegarde' ? 450000 : 4000)) return json({ erreur: 'trop long' }, 413, ok);
       const d = JSON.parse(texte || '{}');
 
       if (chemin === '/abonnement') {
@@ -211,6 +269,22 @@ export default {
         abo.etat = { b1: Math.max(0, Math.min(9999, Math.round(+d.etat.b1 || 0))), top: propre(d.etat.top, 40) };
         await env.RV.put(cle, JSON.stringify(abo));
         return json({ ok: true }, 200, ok);
+      }
+
+
+      if (chemin === '/ia') {
+        const texte = String(d.texte || '').trim();
+        if (texte.length < 200) return json({ erreur: 'cours trop court' }, 400, ok);
+        const max = env.ANTHROPIC_API_KEY ? 60000 : 14000;
+        const jour = new Date().toISOString().slice(0, 10);
+        const n = +(await env.RV.get('ia:' + jour)) || 0;
+        if (n >= IA_PAR_JOUR) return json({ erreur: `limite de ${IA_PAR_JOUR} analyses par jour atteinte pour l'app : réessaie demain ou utilise « Créer automatiquement ».` }, 429, ok);
+        await env.RV.put('ia:' + jour, String(n + 1), { expirationTtl: 3 * 86400 });
+        let res;
+        try { res = await analyser(env, propre(d.titre, 80), propre(d.matiere, 60), texte.slice(0, max)); }
+        catch (e) { return json({ erreur: String(e.message || e).slice(0, 160) }, 502, ok); }
+        if (!res.cartes.length && !res.fiche.length) return json({ erreur: "l'IA n'a rien produit d'exploitable" }, 502, ok);
+        return json({ ...res, tronque: texte.length > max }, 200, ok);
       }
 
       // Sauvegarde de la progression : le code (12 caractères) est la seule clé d'accès.

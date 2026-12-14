@@ -18,3 +18,10 @@ Vérification : `https://revisions-notifs.<compte>.workers.dev/cle` doit renvoye
 ## Ce que voit l'utilisateur
 
 Sur iPhone (iOS 16.4 ou plus récent), les notifications ne marchent que dans l'app ajoutée à l'écran d'accueil depuis Safari. Sur Android et ordinateur, directement dans le navigateur. Chacun active les notifications une fois, sur son appareil.
+
+## Analyse des cours par l'IA (onglet « Mes cours »)
+
+Route `/ia` : le cours collé ou importé est analysé par une IA qui renvoie une fiche structurée, des chiffres clés, des flashcards et des questions de quiz. Limite : 40 analyses par jour pour toute l'app.
+
+- Par défaut : Workers AI de Cloudflare (liaison `AI`), compris dans le compte gratuit, cours tronqué à 14 000 caractères.
+- Plus précis : ajouter dans le Worker le secret `ANTHROPIC_API_KEY` (clé créée sur console.anthropic.com, facturée à l'usage). Le serveur utilise alors Claude, cours jusqu'à 60 000 caractères. Variable facultative `MODELE_CLAUDE` pour changer de modèle.

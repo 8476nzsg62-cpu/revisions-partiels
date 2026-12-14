@@ -7,5 +7,11 @@ compatibility_date = "2026-12-01"
 binding = "RV"
 id = "4612a297df8d44999e61956cbf313421"
 
+[ai]
+binding = "AI"
+
+# Facultatif : clé Claude pour des analyses plus précises
+# wrangler secret put ANTHROPIC_API_KEY
+
 [triggers]
 crons = ["*/15 * * * *"]

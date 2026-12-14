@@ -1037,7 +1037,8 @@ dialog#sig::backdrop{background:rgba(30,10,20,.28);-webkit-backdrop-filter:blur(
    <label>Fichier Word, PowerPoint ou texte (.docx, .pptx, .txt, .md) <input type="file" id="u-f" accept=".docx,.pptx,.txt,.md"></label>
    <label>ou colle le texte du cours <textarea id="u-x" placeholder="Colle ton cours ici…"></textarea></label>
    <p class="mute" style="font-size:14px;margin:0">Pour de bonnes flashcards : des titres, et des lignes « Terme : définition » ou « Formule = calcul ». Une ligne qui finit par « : » suivie d'une liste donne une carte « cite les… ». Fichier Pages : Fichier › Exporter vers › Word. PDF : copie-colle le texte.</p>
-   <div class="ctl"><button class="pri" id="u-go">Créer la fiche et les flashcards</button><span id="u-msg"></span></div>
+   <div class="ctl"><button class="pri" id="u-ia">Créer avec l'IA (plus précis)</button><button id="u-go">Créer automatiquement</button><span id="u-msg"></span></div>
+   <p class="mute" style="font-size:14px;margin:0">Avec l'IA, le cours est envoyé au serveur de l'app pour être analysé : fiche structurée, chiffres clés, flashcards et questions de quiz. Compte jusqu'à une minute. Relis toujours le résultat.</p>
   </div></div>
  <div id="u-prev" class="ustack" hidden>
   <div class="card"><h3>2. Vérifie les flashcards</h3><p class="mute" id="u-pn"></p><div id="u-cards"></div>
@@ -1171,7 +1172,12 @@ const parse=(text,title)=>{
  }
  return{secs:secs.filter(x=>x.it.length),cards}};
 const fmtL=s=>{let e=esc(s);const m=e.match(/^([^:]{2,70}?)\s*:\s+/);if(m)e=`<b>${m[1]}</b> : `+e.slice(m[0].length);return e};
-const ficheHTML=co=>{const{secs}=parse(co.text||'',co.t);
+const iaOK=co=>co&&co.ia&&Array.isArray(co.ia.fiche)&&co.ia.fiche.length;
+const ficheIA=co=>{const ia=co.ia,cl=Array.isArray(ia.cles)?ia.cles.filter(k=>Array.isArray(k)&&k.length>=2):[];
+ return `<h3 style="margin-top:0">${esc(co.t)} <span class="chip" style="--c:var(--${co.m})">ajout perso · IA</span></h3>`
+ +(cl.length?`<div class="key">${cl.map(k=>`<div><b>${esc(String(k[0]))}</b><span>${esc(String(k[1]))}</span></div>`).join('')}</div>`:'')
+ +'<div class="cols">'+ia.fiche.filter(x=>x&&Array.isArray(x.points)).map(x=>`<div class="card"><h3>${esc(String(x.titre||''))}</h3><ul>${x.points.map(t=>`<li>${fmtL(String(t))}</li>`).join('')}</ul></div>`).join('')+'</div>'};
+const ficheHTML=co=>{if(iaOK(co))return ficheIA(co);const{secs}=parse(co.text||'',co.t);
  let h=`<h3 style="margin-top:0">${esc(co.t)} <span class="chip" style="--c:var(--${co.m})">ajout perso</span></h3>`;
  if(!secs.length)return h+`<div class="card"><ul>${co.cards.map(k=>`<li><b>${esc(k[0])}</b> ${esc(k[1])}</li>`).join('')}</ul></div>`;
  return h+'<div class="cols">'+secs.map(s=>{let o=`<div class="card"><h3>${esc(s.h)}</h3>`,ul=false;
@@ -1846,6 +1852,9 @@ $('#qr').addEventListener('click',renderQ);
 Object.keys(SUB).forEach(m=>{if(Q[m])return;const cs=C.filter(c=>c[0]===m);if(cs.length<3){Q[m]=[];return}
  const cut=x=>x.length>160?x.slice(0,157)+'…':x;
  Q[m]=shuf(cs.slice()).slice(0,15).map(c=>{const others=[...new Set(cs.filter(o=>o[3]!==c[3]).map(o=>o[3]))];const opts=shuf([c[3],...shuf(others).slice(0,2)]);return[esc(c[2]),opts.map(o=>esc(cut(o))),opts.indexOf(c[3]),'']})});
+U.courses.forEach(co=>{if(!SUB[co.m]||!co.ia||!Array.isArray(co.ia.qcm))return;
+ const qs=co.ia.qcm.filter(x=>Array.isArray(x)&&Array.isArray(x[1])&&x[1].length>=2&&Number.isInteger(x[2])&&x[2]>=0&&x[2]<x[1].length).map(x=>[esc(String(x[0])),x[1].map(o=>esc(String(o))),x[2],esc(String(x[3]||''))]);
+ Q[co.m]=(Q[co.m]||[]).concat(qs)});
 mkSeg('quiz',m=>{qm=m;qmode='m';renderQ()},'G');
 
 /* ---------- niveau, programme adapté et rang ---------- */
@@ -2118,8 +2127,29 @@ $('#u-go').addEventListener('click',()=>{
  const old=draft&&draft.id?U.courses.find(c=>c.id===draft.id):null;
  const{cards}=parse(text,t);
  if(old)cards.forEach(k=>{const o=old.cards.find(x=>x[0]===k[0]);if(o)k[3]=o[3]});
- draft={id:draft&&draft.id||null,m,ns,t,text,cards};
+ draft={id:draft&&draft.id||null,m,ns,t,text,cards,ia:null};
  msg(text.trim()?'':'Pas de texte : ajoute tes cartes à la main ci-dessous.',!!text.trim());drawPrev();$('#u-prev').scrollIntoView({behavior:'smooth',block:'start'})});
+
+/* création avec l'IA (serveur de l'app) */
+const SRV='https://revisions-notifs.revisions-abf.workers.dev';
+$('#u-ia').addEventListener('click',async()=>{
+ let m=sel.value,ns=null;
+ if(m==='__new'){const n=$('#u-mn').value.trim();if(!n){msg('Donne un nom à la nouvelle matière.',false);return}
+  const ex=Object.keys(U.subs).find(k=>U.subs[k].n.toLowerCase()===n.toLowerCase());if(ex)m=ex;else{m='u'+rid();ns={n:n.slice(0,60),c:okColor($('#u-mc').value)}}}
+ const t=($('#u-t').value.trim()||'Mon cours').slice(0,80),text=$('#u-x').value.trim();
+ if(text.length<200){msg('Colle ou importe d\'abord le cours (au moins quelques paragraphes).',false);return}
+ const b=$('#u-ia');b.disabled=true;msg('L\'IA analyse ton cours, ça peut prendre une minute…',true);
+ try{
+  const r=await fetch(SRV+'/ia',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({titre:t,matiere:(ns?ns.n:String(SUB[m]||'')).replace(/<[^>]+>/g,''),texte:text})});
+  const j=await r.json();if(!r.ok)throw new Error(j.erreur||'erreur');
+  const old=draft&&draft.id?U.courses.find(c=>c.id===draft.id):null;
+  const cards=j.cartes.map(k=>[k[0],k[1],(k[2]||t).slice(0,60),rid()]);
+  if(old)cards.forEach(k=>{const o=old.cards.find(x=>x[0]===k[0]);if(o)k[3]=o[3]});
+  draft={id:draft&&draft.id||null,m,ns,t,text,cards,ia:{fiche:j.fiche,cles:j.cles,qcm:j.qcm,par:j.par}};
+  msg(`Fait par l'IA : fiche de ${j.fiche.length} parties, ${j.cles.length} chiffres clés, ${cards.length} flashcards, ${j.qcm.length} questions de quiz.`,true);
+  drawPrev();$('#u-prev').scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(e){msg(/limite/.test(e.message)?e.message:'L\'IA n\'a pas pu traiter le cours ('+esc(e.message)+'). Réessaie, ou utilise « Créer automatiquement ».',false)}
+ finally{b.disabled=false}});
 $('#u-add').addEventListener('click',()=>{const q=$('#u-q').value.trim(),a=$('#u-a').value.trim();if(!q||!a)return;
  if(!draft){$('#u-go').click();if(!draft)return}
  sync();draft.cards.push([q.slice(0,300),a.slice(0,1500),draft.t.slice(0,60),rid()]);$('#u-q').value='';$('#u-a').value='';drawPrev()});
@@ -2127,7 +2157,7 @@ $('#u-cancel').addEventListener('click',()=>{draft=null;drawPrev();msg('')});
 $('#u-save').addEventListener('click',()=>{sync();const cards=draft.cards.filter(k=>k[0].trim()&&k[1].trim());
  if(!cards.length&&!draft.text.trim()){msg('Rien à enregistrer.',false);return}
  if(draft.ns)U.subs[draft.m]=draft.ns;
- const co={id:draft.id||rid(),m:draft.m,t:draft.t,text:draft.text,cards};
+ const co={id:draft.id||rid(),m:draft.m,t:draft.t,text:draft.text,cards};if(draft.ia)co.ia=draft.ia;
  const i=U.courses.findIndex(c=>c.id===co.id);if(i>=0)U.courses[i]=co;else U.courses.push(co);
  saveU();SS.set('rv-flash',`« ${co.t} » enregistré : ${cards.length} flashcards. Retrouve-le dans Fiches, Flashcards et Quiz.`);location.hash='#ajout';location.reload()});
 
@@ -2136,7 +2166,7 @@ const drawList=()=>{$('#u-list').innerHTML=U.courses.length?U.courses.map(co=>`<
 drawList();
 const fl=SS.get('rv-flash');if(fl){SS.del('rv-flash');$('#u-sm2').innerHTML=`<span class="okt">${esc(fl)}</span>`}
 $('#u-list').addEventListener('click',e=>{const ed=e.target.closest('[data-ed]'),rm=e.target.closest('[data-rm]');
- if(ed){const co=U.courses.find(c=>c.id===ed.dataset.ed);sel.value=co.m;$('#u-new').hidden=true;$('#u-t').value=co.t;$('#u-x').value=co.text;draft={id:co.id,m:co.m,ns:null,t:co.t,text:co.text,cards:co.cards.map(k=>k.slice())};drawPrev();$('#u-form').scrollIntoView({behavior:'smooth'})}
+ if(ed){const co=U.courses.find(c=>c.id===ed.dataset.ed);sel.value=co.m;$('#u-new').hidden=true;$('#u-t').value=co.t;$('#u-x').value=co.text;draft={id:co.id,m:co.m,ns:null,t:co.t,text:co.text,cards:co.cards.map(k=>k.slice()),ia:co.ia||null};drawPrev();$('#u-form').scrollIntoView({behavior:'smooth'})}
  if(rm){const co=U.courses.find(c=>c.id===rm.dataset.rm);if(!confirm(`Supprimer « ${co.t} » et ses ${co.cards.length} flashcards ?`))return;
   U.courses=U.courses.filter(c=>c!==co);co.cards.forEach(k=>delete box['u:'+k[3]]);st('rv-box',box);
   if(U.subs[co.m]&&!U.courses.some(c=>c.m===co.m))delete U.subs[co.m];saveU();location.reload()}});
