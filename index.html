@@ -532,6 +532,7 @@ details summary{font-weight:600}
 .hm b{font-size:14px;font-weight:600;line-height:1.2}
 .hm div{display:flex;gap:4px}
 .hm button{flex:1;min-height:32px;padding:3px 2px;font-size:12.5px}
+.hm .hmv{flex:none;justify-self:start;min-height:0;padding:2px 9px;font-size:12px;border-radius:99px;background:transparent;border:1px solid var(--line2);color:var(--mute)}
 .fhl{animation:fhl 1.6s ease-out}
 @keyframes fhl{0%{background:rgba(255,200,0,.45)}100%{background:transparent}}
 .qtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
@@ -3476,8 +3477,10 @@ window.goM=(g,m,o)=>{o=o||{};
  if(g==='flashcards'){$('#fm').value=m;fillCh();if(o.ch&&chs(m).includes(o.ch))$('#fch').value=o.ch;$('#fbx').value=o.b1?'1':'0';build();if(o.b1&&!deck.length){$('#fbx').value='0';build()}location.hash='#flashcards';hautVue();return}
  if(g==='quiz'){qmode='m';location.hash='#quiz';const sb=document.querySelector(`[data-seg="quiz"] button[data-m="${m}"]`);if(sb)sb.click();else renderQ();hautVue();return}
  if(g==='exos'){location.hash='#exos';const ex=document.querySelector(`.exo[style*="--${m})"]`);if(ex)setTimeout(()=>versEl(ex),60);else hautVue();return}
+ if(g==='videos'&&window.vidGo){vidGo(m);return}
  location.hash='#'+g;hautVue()};
 const ROM={i:1,ii:2,iii:3,iv:4,v:5,vi:6};
+const nVid=m=>{try{return VID.filter(v=>v.m===m).length}catch(e){return 0}};
 const ficheH=(m,tx)=>{const f=document.querySelector(`.fiche[data-m="${m}"]`);if(!f)return null;const hs=[...f.querySelectorAll('h3')];if(!hs.length)return null;const t=sansAcc(tx);
  const mm=t.match(/(?:parties?|cours|seances?|chapitres?)\s+([0-9]+|[ivx]+)\b/);if(mm){const n=ROM[mm[1]]||+mm[1];const h=hs.find(h=>{const x=sansAcc(h.textContent).trim();return x.startsWith(n+'.')||x.startsWith('cours '+n+' ')||x.startsWith('cours '+n+'·')||new RegExp('^(partie|cours|seance) '+n+'\\b').test(x)});if(h)return h}
  const mots=t.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>=4&&!/^(lecture|active|fiche|avec|tes|mots|refaire|seul|puis|relire|cours|partie|parties|feuille|blanche|tout|toute|toutes|exercices?|minutes?|exemple)$/.test(w));
@@ -3513,7 +3516,7 @@ const t=TD.t.filter(x=>Array.isArray(x)&&SUB[x[1]]&&/^a-[0-9-]+-[A-Z]-[12]$/.tes
  ${any?'':'<div class="hdiag"><span>Fais le test diagnostic (5 min) pour que le programme s\'adapte à toi.</span><button class="pri" data-go="d">Lancer le test</button></div>'}
  <div class="hcard">${mine}${tasks}<div class="hfoot"><i class="pbar"><b style="width:${nb?ok/nb*100:0}%"></b></i><span>${ok} / ${nb}</span></div></div>
  ${nxt}
- <h3 class="ksub">Mes matières</h3><div class="hmat">${Object.keys(SUB).filter(m=>idsOf(m).length).map(m=>`<div class="hm" style="--c:var(--${m})"><b>${SUB[m]}</b><div><button type="button" data-mgo="fiche" data-m="${m}">Fiche</button><button type="button" data-mgo="flashcards" data-m="${m}">Cartes</button><button type="button" data-mgo="quiz" data-m="${m}">Quiz</button></div></div>`).join('')}</div>
+ <h3 class="ksub">Mes matières</h3><div class="hmat">${Object.keys(SUB).filter(m=>idsOf(m).length).map(m=>`<div class="hm" style="--c:var(--${m})"><b>${SUB[m]}</b>${nVid(m)?`<button type="button" class="hmv" data-mgo="videos" data-m="${m}">▶ ${nVid(m)} vidéo${nVid(m)>1?'s':''}</button>`:''}<div><button type="button" data-mgo="fiche" data-m="${m}">Fiche</button><button type="button" data-mgo="flashcards" data-m="${m}">Cartes</button><button type="button" data-mgo="quiz" data-m="${m}">Quiz</button></div></div>`).join('')}</div>
  <h3 class="ksub">À travailler en priorité</h3><div class="hcard hprio">${pr}</div></div>`;
  const t3=top.slice(0,3);document.querySelectorAll('#days label[data-m]').forEach(l=>l.classList.toggle('prio',t3.includes(l.dataset.m)))};
 $('#adapt').addEventListener('click',e=>{const tb=e.target.closest('[data-tgo],[data-mgo]');if(tb){e.preventDefault();if(tb.dataset.mgo)goM(tb.dataset.mgo,tb.dataset.m);else goT(tb.dataset.tgo,tb.dataset.tx);return}const b=e.target.closest('button[data-go]');if(!b)return;const g=b.dataset.go,m=b.dataset.m;
@@ -3981,6 +3984,7 @@ const VQ=[{"k": "assurance-02", "q": "Quel article du Code des assurances fixe l
  vsq.addEventListener('focus',()=>{loadAll()},{once:true});
  vsr.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;if(vf){vf='';draw()}const i=list().findIndex(v=>v.k===b.dataset.k);if(i>=0)openFeed(i,+b.dataset.t)});
  window.vidGo=m=>{vf=m;draw();location.hash='#videos';scrollTo(0,0)};
+ try{renderAdapt()}catch(e){}
  window.vidBtn=m=>{const b=$('#vid-open'),n=VID.filter(v=>v.m===m).length;b.hidden=!n;b.textContent=`Vidéos de ce cours (${n})`;b.dataset.m=m};
  $('#vid-open').addEventListener('click',e=>vidGo(e.currentTarget.dataset.m));
  draw();vidBtn(segs.fiche)}
