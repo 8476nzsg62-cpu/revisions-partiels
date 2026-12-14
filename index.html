@@ -524,6 +524,27 @@ details summary{font-weight:600}
 .hdiag span{flex:1 1 220px}
 .hp .chip{justify-self:start;text-align:left}
 @media(max-width:760px){.hp{grid-template-columns:minmax(0,1fr) 3em auto}.hp .pbar{display:none}header .brand{display:none!important}header #cdt{font-size:11.5px}header h1{grid-row:1/3;align-self:center}.hrank{grid-row:3}}
+.trow{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line2)}
+.trow label{flex:1;border-bottom:0!important}
+.tgo{flex:none;min-height:34px;padding:4px 12px;font-size:13.5px;white-space:nowrap}
+.hmat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(165px,100%),1fr));gap:8px}
+.hm{background:var(--surface);border:1px solid var(--line2);border-left:5px solid var(--c);border-radius:14px;padding:9px 9px 9px 11px;display:grid;gap:7px;align-content:space-between}
+.hm b{font-size:14px;font-weight:600;line-height:1.2}
+.hm div{display:flex;gap:4px}
+.hm button{flex:1;min-height:32px;padding:3px 2px;font-size:12.5px}
+.fhl{animation:fhl 1.6s ease-out}
+@keyframes fhl{0%{background:rgba(255,200,0,.45)}100%{background:transparent}}
+.qtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.qtop #qs{font-size:15px;color:var(--mute)}
+.qtop .pbar{flex:1 1 120px;margin-top:0}.qtop .pbar b{background:var(--grad);transition:width .3s}
+.qtop button{min-height:36px;padding:5px 14px;font-size:14px}
+.qrep{padding:12px 16px;border-radius:var(--r);background:rgba(216,27,96,.06);font-size:14.5px;margin-bottom:14px}
+.qrep p{margin:0 0 6px}.qrep .ctl{margin:6px 0 0}
+body[data-sw=g] section[data-v].on{animation:swg .26s ease-out}
+body[data-sw=d] section[data-v].on{animation:swd .26s ease-out}
+@keyframes swg{from{transform:translateX(36px);opacity:.35}}
+@keyframes swd{from{transform:translateX(-36px);opacity:.35}}
+@media(prefers-reduced-motion:reduce){body[data-sw] section[data-v].on,.fhl{animation:none}}
 /* ===== fin accueil ===== */
 </style>
 </head>
@@ -1735,7 +1756,8 @@ details summary{font-weight:600}
  <div class="ctl" style="margin-bottom:16px"><button class="pri" id="qdiag">Test diagnostic : toutes les matières</button><button id="qweak">Quiz ciblé sur mes points faibles</button></div>
  <div class="seg" data-seg="quiz"></div>
  <p class="mute" id="qt"></p>
- <p class="mute" id="qs">Score : 0 / 0</p>
+ <div class="qtop"><span id="qs">Score : 0 / 0</span><i class="pbar"><b id="qpb" style="width:0"></b></i><button type="button" id="qr2">Recommencer</button></div>
+ <div id="qrep" class="qrep" hidden></div>
  <div id="qz"></div>
  <div id="qres"></div>
  <button id="qr">Recommencer</button>
@@ -2903,18 +2925,31 @@ const QGEN={
   ms.forEach(m=>Q[m].map((q,i)=>{const r=ST.q[qk(m,q)];return[i,r?(r[0]+.5)/(r[1]+1):.45+Math.random()*.1]}).sort((a,b)=>a[1]-b[1]).slice(0,5).forEach(([i])=>o.push([m,i])));return o}
 };
 const QT={m:'',d:'Test diagnostic : 2 questions par matière. À la fin, tu vois où tu en es et ton programme s\'adapte.',w:'Quiz ciblé : tes 3 matières prioritaires, en commençant par les questions ratées ou jamais vues.'};
-const renderQ=()=>{QL=QGEN[qmode]();score=0;ans=0;$('#qs').textContent='Score : 0 / '+QL.length;$('#qt').textContent=QT[qmode];$('#qres').innerHTML='';
- $('#qz').innerHTML=QL.map(([m,i],n)=>{const q=Q[m][i];return `<div class="qq" data-n="${n}"><p>${qmode!=='m'?chip(m)+'<br>':''}${n+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div>${q[3]?`<div class="ex">${q[3]}</div>`:''}<button type="button" class="qsg" data-sg="1">Signaler cette question</button></div>`}).join('')||'<p class="mute">Pas encore de quiz pour cette matière : il faut au moins 3 flashcards.</p>'};
+const QSK='rv-qz',QN={d:'le test diagnostic',w:'le quiz ciblé'};let qA={};
+const qCtx=()=>qmode==='m'?'m:'+qm:qmode;
+const qLoad=()=>{try{return JSON.parse(localStorage.getItem(QSK))||{}}catch(e){return{}}};
+const qSave=()=>{const all=qLoad(),c=qCtx();if(!ans)delete all[c];else all[c]={QL,k:QL.map(([m,i])=>qk(m,Q[m][i])),a:qA,t:Date.now()};try{localStorage.setItem(QSK,JSON.stringify(all))}catch(e){}};
+const qGet=c=>{const x=qLoad()[c];if(!x||!Array.isArray(x.QL)||!x.QL.length||!Array.isArray(x.k)||Date.now()-x.t>30*864e5)return null;return x.QL.every(([m,i],n)=>Q[m]&&Q[m][i]&&qk(m,Q[m][i])===x.k[n])?x:null};
+const qUpd=()=>{$('#qs').textContent=ans?`Score : ${score} / ${ans} répondues (sur ${QL.length})`:'Score : 0 / '+QL.length;$('#qpb').style.width=(QL.length?ans/QL.length*100:0)+'%'};
+const qPend=rep=>{const c=qCtx();const o=['d','w'].filter(k=>k!==c).map(k=>{const x=qGet(k);if(!x)return'';const n=Object.keys(x.a||{}).length;if(!n||n>=x.QL.length)return'';return `<button type="button" data-qres="${k}">Reprendre ${QN[k]} (${n} / ${x.QL.length})</button>`}).filter(Boolean);
+ const el=$('#qrep');el.innerHTML=(rep&&ans<QL.length?`<p>Tu reprends là où tu t'étais arrêté : ${ans} / ${QL.length} réponses. « Recommencer » repart de zéro.</p>`:'')+(o.length?`<div class="ctl">${o.join('')}</div>`:'');el.hidden=!el.innerHTML};
+const qAnswer=(n,j,replay)=>{const d=$('#qz').querySelector(`[data-n="${n}"]`);if(!d||d.classList.contains('done'))return;const[m,i]=QL[n];const q=Q[m][i],bs=d.querySelectorAll('.opts button');if(!bs[j])return;const ok=j===q[2];d.classList.add('done');ans++;if(ok)score++;else bs[j].classList.add('ko');if(bs[q[2]])bs[q[2]].classList.add('ok');qA[n]=j;
+ if(!replay){const k=qk(m,q),r=ST.q[k]||[0,0];r[1]++;if(ok)r[0]++;ST.q[k]=r;act();qSave();if(ans===QL.length)$('#qrep').hidden=true}
+ qUpd();if(ans===QL.length&&qmode!=='m')qBilan()};
+const renderQ=fresh=>{const sv=fresh===true?null:qGet(qCtx());QL=sv?sv.QL:QGEN[qmode]();qA={};score=0;ans=0;$('#qt').textContent=QT[qmode];$('#qres').innerHTML='';
+ $('#qz').innerHTML=QL.map(([m,i],n)=>{const q=Q[m][i];return `<div class="qq" data-n="${n}"><p>${qmode!=='m'?chip(m)+'<br>':''}${n+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div>${q[3]?`<div class="ex">${q[3]}</div>`:''}<button type="button" class="qsg" data-sg="1">Signaler cette question</button></div>`}).join('')||'<p class="mute">Pas encore de quiz pour cette matière : il faut au moins 3 flashcards.</p>';
+ if(sv)Object.keys(sv.a||{}).forEach(n=>qAnswer(+n,+sv.a[n],true));
+ if(fresh===true)qSave();qUpd();qPend(!!sv&&ans>0)};
 const qBilan=()=>{const t={};QL.forEach(([m],n)=>{const d=$('#qz').querySelector(`[data-n="${n}"]`);t[m]=t[m]||[0,0];t[m][1]++;if(!d.querySelector('.ko'))t[m][0]++});
  const rows=Object.keys(t).sort((a,b)=>t[a][0]/t[a][1]-t[b][0]/t[b][1]).map(m=>`<div class="mrow"><span>${chip(m)}</span><i><b style="width:${t[m][0]/t[m][1]*100}%;background:var(--${m})"></b></i><span>${t[m][0]}/${t[m][1]}</span></div>`).join('');
  $('#qres').innerHTML=`<div class="card" style="margin:18px 0"><h3>Ton bilan : ${score} / ${QL.length}</h3>${rows}<p class="mute" style="font-size:14px;margin-top:10px">De la matière la plus fragile à la plus solide. Ton programme adapté et ton rang sont à jour.</p><div class="ctl"><button class="pri" data-go="planning">Voir mon programme adapté</button><button data-go="w">Quiz ciblé maintenant</button></div></div>`};
-$('#qres').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='w'){qmode='w';renderQ();scrollTo(0,0)}else location.hash='#'+b.dataset.go});
-$('#qz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('.qq');if(b.dataset.sg){const[m,i]=QL[+d.dataset.n];sigOpen({ty:'contenu',m,ctx:'Quiz : '+String(Q[m][i][0]).replace(/<[^>]+>/g,'')});return}if(d.classList.contains('done'))return;const[m,i]=QL[+d.dataset.n];const q=Q[m][i],ok=+b.dataset.j===q[2];d.classList.add('done');ans++;if(ok)score++;else b.classList.add('ko');d.querySelectorAll('.opts button')[q[2]].classList.add('ok');
- const k=qk(m,q),r=ST.q[k]||[0,0];r[1]++;if(ok)r[0]++;ST.q[k]=r;act();
- $('#qs').textContent=`Score : ${score} / ${ans} répondues (sur ${QL.length})`;if(ans===QL.length&&qmode!=='m')qBilan()});
+$('#qres').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='w'){qmode='w';renderQ(true);scrollTo(0,0)}else location.hash='#'+b.dataset.go});
+$('#qz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('.qq');if(b.dataset.sg){const[m,i]=QL[+d.dataset.n];sigOpen({ty:'contenu',m,ctx:'Quiz : '+String(Q[m][i][0]).replace(/<[^>]+>/g,'')});return}if(b.dataset.j==null)return;qAnswer(+d.dataset.n,+b.dataset.j)});
+$('#qrep').addEventListener('click',e=>{const b=e.target.closest('[data-qres]');if(!b)return;qmode=b.dataset.qres;renderQ();scrollTo(0,0)});
+$('#qr2').addEventListener('click',()=>renderQ(true));
 $('#qdiag').addEventListener('click',()=>{qmode='d';renderQ()});
 $('#qweak').addEventListener('click',()=>{qmode='w';renderQ()});
-$('#qr').addEventListener('click',renderQ);
+$('#qr').addEventListener('click',()=>{renderQ(true);scrollTo(0,0)});
 Object.keys(SUB).forEach(m=>{if(Q[m])return;const cs=C.filter(c=>c[0]===m);if(cs.length<3){Q[m]=[];return}
  const cut=x=>x.length>160?x.slice(0,157)+'…':x;
  Q[m]=shuf(cs.slice()).slice(0,15).map(c=>{const others=[...new Set(cs.filter(o=>o[3]!==c[3]).map(o=>o[3]))];const opts=shuf([c[3],...shuf(others).slice(0,2)]);return[esc(c[2]),opts.map(o=>esc(cut(o))),opts.indexOf(c[3]),'']})});
@@ -2931,6 +2966,29 @@ const know=m=>{const[ok,n]=qStat(m),c=cardM(m);if(!n)return c*.8;const w=Math.mi
 const dTo=m=>{const e=EXAMS.find(x=>x[2]===m);if(!e)return 30;const v=Math.round((new Date(e[0]+'T00:00')-today)/864e5);return v};
 const prio=m=>(1-know(m))*(1+14/Math.max(2,dTo(m)));
 const weakCh=m=>{const g={};idsOf(m).forEach(i=>{const c=C[i][1];g[c]=g[c]||[0,0];g[c][0]+=bxOf(i);g[c][1]++});let best=null,bv=9;for(const c in g){if(g[c][1]<2)continue;const v=g[c][0]/g[c][1];if(v<bv){bv=v;best=c}}return best};
+const sansAcc=x=>String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const navH=()=>{const n=document.querySelector('nav');return n?n.getBoundingClientRect().height+14:60};
+const versEl=el=>{if(!el)return;requestAnimationFrame(()=>{const y=el.getBoundingClientRect().top+scrollY-navH();scrollTo(0,Math.max(0,y));el.classList.remove('fhl');void el.offsetWidth;el.classList.add('fhl')})};
+const hautVue=()=>{const hh=document.querySelector('header').offsetHeight;setTimeout(()=>{if(scrollY>hh)scrollTo(0,hh)},0)};
+window.goM=(g,m,o)=>{o=o||{};
+ if(g==='fiche'){location.hash='#fiche';const sb=document.querySelector(`[data-seg="fiche"] button[data-m="${m}"]`);if(sb)sb.click();if(o.h)setTimeout(()=>versEl(o.h),60);else hautVue();return}
+ if(g==='flashcards'){$('#fm').value=m;fillCh();if(o.ch&&chs(m).includes(o.ch))$('#fch').value=o.ch;$('#fbx').value=o.b1?'1':'0';build();if(o.b1&&!deck.length){$('#fbx').value='0';build()}location.hash='#flashcards';hautVue();return}
+ if(g==='quiz'){qmode='m';location.hash='#quiz';const sb=document.querySelector(`[data-seg="quiz"] button[data-m="${m}"]`);if(sb)sb.click();else renderQ();hautVue();return}
+ if(g==='exos'){location.hash='#exos';const ex=document.querySelector(`.exo[style*="--${m})"]`);if(ex)setTimeout(()=>versEl(ex),60);else hautVue();return}
+ location.hash='#'+g;hautVue()};
+const ROM={i:1,ii:2,iii:3,iv:4,v:5,vi:6};
+const ficheH=(m,tx)=>{const f=document.querySelector(`.fiche[data-m="${m}"]`);if(!f)return null;const hs=[...f.querySelectorAll('h3')];if(!hs.length)return null;const t=sansAcc(tx);
+ const mm=t.match(/(?:parties?|cours|seances?|chapitres?)\s+([0-9]+|[ivx]+)\b/);if(mm){const n=ROM[mm[1]]||+mm[1];const h=hs.find(h=>{const x=sansAcc(h.textContent).trim();return x.startsWith(n+'.')||x.startsWith('cours '+n+' ')||x.startsWith('cours '+n+'·')||new RegExp('^(partie|cours|seance) '+n+'\\b').test(x)});if(h)return h}
+ const mots=t.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>=4&&!/^(lecture|active|fiche|avec|tes|mots|refaire|seul|puis|relire|cours|partie|parties|feuille|blanche|tout|toute|toutes|exercices?|minutes?|exemple)$/.test(w));
+ let best=null,bv=0;hs.forEach(h=>{const x=sansAcc(h.textContent);const v=mots.reduce((a,w)=>a+(x.includes(w)?1:0),0);if(v>bv){bv=v;best=h}});return best};
+window.goT=(m,tx)=>{const t=sansAcc(tx);
+ if(/flashcard|\bcartes?\b/.test(t)){const ch=chs(m).find(c=>t.includes(sansAcc(c)));goM('flashcards',m,{ch,b1:/boite 1/.test(t)});return}
+ if(/quiz|qcm|diagnostic/.test(t)){goM('quiz',m);return}
+ if(/annale|examen blanc|sujet/.test(t)){goM('annales',m);return}
+ if(/nord emballages|fitbox|\bcas\b/.test(t)&&document.querySelector('section[data-v=cas]')){goM('cas',m);return}
+ if(/exercice|bonus-malus|taux d.endettement|reste a vivre/.test(t)&&document.querySelector(`.exo[style*="--${m})"]`)){goM('exos',m);return}
+ if(/video/.test(t)&&window.vidGo){vidGo(m);return}
+ goM('fiche',m,{h:ficheH(m,tx)})};
 const renderAdapt=()=>{const ms=Object.keys(SUB).filter(m=>dTo(m)>=0&&idsOf(m).length).sort((a,b)=>prio(b)-prio(a));
  if(!ms.length){$('#adapt').innerHTML='';return}
  const any=qStat()[1]>0||Object.keys(box).length>0,top=ms.slice(0,4);
@@ -2940,9 +2998,10 @@ const renderAdapt=()=>{const ms=Object.keys(SUB).filter(m=>dTo(m)>=0&&idsOf(m).l
   <div class="ctl"><button data-go="f" data-m="${m}" data-ch="${ch?esc(ch):''}">Cartes à revoir</button><button data-go="q" data-m="${m}">Quiz</button></div></div>`}).join('');
  const day=dk();let TD=st('rv-today');if(!TD||TD.d!==day||!Array.isArray(TD.t)){TD={d:day,t:top.slice(0,2).map(m=>{const ch=weakCh(m);return[`a-${day}-${m}-1`,m,`20 min de flashcards boîte 1${ch?' : '+ch:''}`]}).concat(top.slice(0,1).map(m=>[`a-${day}-${m}-2`,m,'Quiz ciblé, puis relire les explications des erreurs']))};st('rv-today',TD)}
 const t=TD.t.filter(x=>Array.isArray(x)&&SUB[x[1]]&&/^a-[0-9-]+-[A-Z]-[12]$/.test(x[0]));
- const tasks=t.map(([id,m,x])=>`<label class="${done[id]?'done':''}"><input type="checkbox" id="${id}" ${done[id]?'checked':''}><span>${chip(m)}${esc(String(x))}</span></label>`).join('');
+ const tgo=(m,x)=>`<button type="button" class="tgo" data-tgo="${esc(m)}" data-tx="${esc(x)}">Ouvrir</button>`;
+ const tasks=t.map(([id,m,x])=>`<div class="trow"><label class="${done[id]?'done':''}"><input type="checkbox" id="${id}" ${done[id]?'checked':''}><span>${chip(m)}${esc(String(x))}</span></label>${tgo(m,String(x))}</div>`).join('');
  const tl=document.querySelector('#days .day.today');
- const mine=tl?[...tl.querySelectorAll('label')].map(l=>{const x=l.querySelector('input');return `<label class="${x.checked?'done':''}"><input type="checkbox" id="h-${x.id}" ${x.checked?'checked':''}><span>${l.querySelector('span').innerHTML}</span></label>`}).join(''):'';
+ const mine=tl?[...tl.querySelectorAll('label')].map(l=>{const x=l.querySelector('input'),sp=l.querySelector('span'),m=l.dataset.m,tx=([...sp.childNodes].filter(n=>!(n.classList&&n.classList.contains('chip'))).map(n=>n.textContent).join('').trim());return `<div class="trow"><label class="${x.checked?'done':''}"><input type="checkbox" id="h-${x.id}" ${x.checked?'checked':''}><span>${sp.innerHTML}</span></label>${m&&SUB[m]?tgo(m,tx):''}</div>`}).join(''):'';
  const nb=(mine.match(/<label/g)||[]).length+t.length,ok=(mine.match(/ checked>/g)||[]).length+t.filter(([id])=>done[id]).length;
  const nx=EXAMS.find(e=>new Date(e[0]+'T00:00')>=today);
  const fdl=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(today);
@@ -2952,9 +3011,10 @@ const t=TD.t.filter(x=>Array.isArray(x)&&SUB[x[1]]&&/^a-[0-9-]+-[A-Z]-[12]$/.tes
  ${any?'':'<div class="hdiag"><span>Fais le test diagnostic (5 min) pour que le programme s\'adapte à toi.</span><button class="pri" data-go="d">Lancer le test</button></div>'}
  <div class="hcard">${mine}${tasks}<div class="hfoot"><i class="pbar"><b style="width:${nb?ok/nb*100:0}%"></b></i><span>${ok} / ${nb}</span></div></div>
  ${nxt}
+ <h3 class="ksub">Mes matières</h3><div class="hmat">${Object.keys(SUB).filter(m=>idsOf(m).length).map(m=>`<div class="hm" style="--c:var(--${m})"><b>${SUB[m]}</b><div><button type="button" data-mgo="fiche" data-m="${m}">Fiche</button><button type="button" data-mgo="flashcards" data-m="${m}">Cartes</button><button type="button" data-mgo="quiz" data-m="${m}">Quiz</button></div></div>`).join('')}</div>
  <h3 class="ksub">À travailler en priorité</h3><div class="hcard hprio">${pr}</div></div>`;
  const t3=top.slice(0,3);document.querySelectorAll('#days label[data-m]').forEach(l=>l.classList.toggle('prio',t3.includes(l.dataset.m)))};
-$('#adapt').addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(!b)return;const g=b.dataset.go,m=b.dataset.m;
+$('#adapt').addEventListener('click',e=>{const tb=e.target.closest('[data-tgo],[data-mgo]');if(tb){e.preventDefault();if(tb.dataset.mgo)goM(tb.dataset.mgo,tb.dataset.m);else goT(tb.dataset.tgo,tb.dataset.tx);return}const b=e.target.closest('button[data-go]');if(!b)return;const g=b.dataset.go,m=b.dataset.m;
  if(g==='d'){location.hash='#quiz';qmode='d';renderQ()}
  else if(g==='q'){location.hash='#quiz';const sb=document.querySelector(`[data-seg="quiz"] button[data-m="${m}"]`);if(sb)sb.click()}
  else if(g==='f'){$('#fm').value=m;fillCh();if(b.dataset.ch)$('#fch').value=b.dataset.ch;$('#fbx').value='1';build();if(!deck.length){$('#fbx').value='0';build()}location.hash='#flashcards'}});
@@ -3465,6 +3525,18 @@ const views=['planning','calendrier','progres','fiche','flashcards','quiz','exos
 const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'planning';document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on&&matchMedia('(max-width:760px)').matches)try{a.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}})};
 document.querySelector('nav').addEventListener('click',e=>{if(!e.target.closest('a'))return;const hh=document.querySelector('header').offsetHeight;setTimeout(()=>{if(scrollY>hh)scrollTo(0,hh)},0)});
 window.addEventListener('hashchange',route);route();
+/* ---------- gestes : glisser pour changer d'onglet (mobile) ---------- */
+{const ORD=[...document.querySelectorAll('nav a')].map(a=>a.getAttribute('href').slice(1)).filter(v=>views.includes(v));let sx=0,sy=0,t0=0,go=false;
+ const ouvert=()=>[...document.querySelectorAll('dialog')].some(d=>d.open)||[...document.querySelectorAll('#login,#adm,#feed')].some(x=>!x.hidden);
+ const defile=el=>{for(;el&&el!==document.body;el=el.parentElement){if(el.scrollWidth>el.clientWidth+2){const o=getComputedStyle(el).overflowX;if(o==='auto'||o==='scroll')return true}}return false};
+ addEventListener('touchstart',e=>{go=false;if(e.touches.length!==1)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;t0=Date.now();
+  go=sx>28&&sx<innerWidth-16&&!ouvert()&&!e.target.closest('#card,.flash,nav,input,textarea,select,[contenteditable],.noswipe,video')&&!defile(e.target)},{passive:true});
+ addEventListener('touchmove',e=>{if(go&&e.touches.length>1)go=false},{passive:true});
+ addEventListener('touchend',e=>{if(!go)return;go=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8||Date.now()-t0>800)return;try{if(String(getSelection()).length)return}catch(err){}
+  const cur=location.hash.slice(1),i=ORD.indexOf(views.includes(cur)?cur:'planning'),j=i+(dx<0?1:-1);if(i<0||j<0||j>=ORD.length)return;
+  document.body.dataset.sw=dx<0?'g':'d';location.hash='#'+ORD[j];hautVue2();setTimeout(()=>{delete document.body.dataset.sw},320)},{passive:true});
+ const hautVue2=()=>{const hh=document.querySelector('header').offsetHeight;if(scrollY>hh)scrollTo(0,hh)};}
 /* pastille de rang dans l'en-tête (le détail est dans l'onglet Progrès) */
 {const host=document.querySelector('header .top>div:first-child');if(host&&!document.querySelector('.hrank')){const a=document.createElement('a');a.className='hrank';a.href='#progres';a.setAttribute('aria-label','Voir ma progression');host.appendChild(a);
  const upd=()=>{const L=document.querySelector('#rank .rl'),t=document.querySelector('#rank .rk span');if(!L)return;const sc=(t&&t.textContent.split('·')[0]||'').trim();a.innerHTML=`<i>${esc(L.textContent)}</i>Rang ${esc(L.textContent)} <span>${esc(sc)}</span>`};
