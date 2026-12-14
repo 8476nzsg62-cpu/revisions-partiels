@@ -1,0 +1,211 @@
+// Serveur de notifications push de l'app « Révisions partiels ».
+// Cloudflare Worker (format module) avec :
+//  - un espace KV lié sous le nom RV (abonnements + clés VAPID) ;
+//  - un déclencheur planifié toutes les 15 minutes (*/15 * * * *).
+// Aucune clé à copier : la paire VAPID est générée au premier appel et rangée dans le KV.
+
+const APP = 'https://8476nzsg62-cpu.github.io/revisions-partiels/';
+const ORIGINES = ['https://8476nzsg62-cpu.github.io'];
+const PREMIER_PARTIEL = '2027-01-11';
+const PUSH_HOTES = /(^|\.)(fcm\.googleapis\.com|push\.apple\.com|push\.services\.mozilla\.com|notify\.windows\.com)$/;
+
+const te = new TextEncoder();
+const b64u = (buf) => {
+  const b = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  let s = '';
+  for (const x of b) s += String.fromCharCode(x);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+const unb64u = (s) => {
+  s = s.replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+};
+const cat = (...parts) => {
+  const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+};
+
+async function hkdf(salt, ikm, info, len) {
+  const k = await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info }, k, len * 8));
+}
+
+// Chiffrement RFC 8291 (aes128gcm). opts.asKeys / opts.salt servent uniquement aux tests.
+export async function chiffrer(abo, texte, opts = {}) {
+  const uaPublic = unb64u(abo.keys.p256dh);
+  const auth = unb64u(abo.keys.auth);
+  const as = opts.asKeys || await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  const asPublic = new Uint8Array(await crypto.subtle.exportKey('raw', as.publicKey));
+  const uaKey = await crypto.subtle.importKey('raw', uaPublic, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const secret = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: uaKey }, as.privateKey, 256));
+  const ikm = await hkdf(auth, secret, cat(te.encode('WebPush: info\0'), uaPublic, asPublic), 32);
+  const salt = opts.salt || crypto.getRandomValues(new Uint8Array(16));
+  const cek = await hkdf(salt, ikm, te.encode('Content-Encoding: aes128gcm\0'), 16);
+  const nonce = await hkdf(salt, ikm, te.encode('Content-Encoding: nonce\0'), 12);
+  const aes = await crypto.subtle.importKey('raw', cek, 'AES-GCM', false, ['encrypt']);
+  const chiffre = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, aes, cat(te.encode(texte), new Uint8Array([2]))));
+  const entete = new Uint8Array(21);
+  entete.set(salt, 0);
+  new DataView(entete.buffer).setUint32(16, 4096);
+  entete[20] = asPublic.length;
+  return cat(entete, asPublic, chiffre);
+}
+
+async function clesVapid(env) {
+  const deja = await env.RV.get('cfg:vapid', 'json');
+  if (deja) return deja;
+  const paire = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  const cles = {
+    publique: b64u(await crypto.subtle.exportKey('raw', paire.publicKey)),
+    privee: await crypto.subtle.exportKey('jwk', paire.privateKey),
+  };
+  await env.RV.put('cfg:vapid', JSON.stringify(cles));
+  return cles;
+}
+
+async function jetonVapid(cles, endpoint) {
+  const aud = new URL(endpoint).origin;
+  const enTete = b64u(te.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
+  const corps = b64u(te.encode(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: APP })));
+  const cle = await crypto.subtle.importKey('jwk', cles.privee, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, cle, te.encode(enTete + '.' + corps));
+  return `vapid t=${enTete}.${corps}.${b64u(sig)}, k=${cles.publique}`;
+}
+
+async function envoyer(env, abo, message) {
+  const cles = await clesVapid(env);
+  const corps = await chiffrer(abo, JSON.stringify(message));
+  return fetch(abo.endpoint, {
+    method: 'POST',
+    headers: {
+      Authorization: await jetonVapid(cles, abo.endpoint),
+      'Content-Encoding': 'aes128gcm',
+      'Content-Type': 'application/octet-stream',
+      TTL: '43200',
+      Urgency: 'normal',
+    },
+    body: corps,
+  });
+}
+
+const cleAbo = async (endpoint) => 'sub:' + b64u(await crypto.subtle.digest('SHA-256', te.encode(endpoint))).slice(0, 24);
+
+function heureLocale(date, tz) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+    timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(date).map((x) => [x.type, x.value]));
+  return { jour: `${p.year}-${p.month}-${p.day}`, minutes: +p.hour * 60 + +p.minute };
+}
+const ecart = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
+
+function message(jour) {
+  const j = ecart(jour, PREMIER_PARTIEL);
+  const avant = j > 1 ? `J-${j} avant le premier partiel. ` : j === 1 ? 'Premier partiel demain. ' : '';
+  return { title: 'Réviser les partiels', body: avant + "C'est l'heure de ta séance : ouvre ton programme du jour.", url: APP + '#planning' };
+}
+
+// À envoyer maintenant ? Fenêtre d'une heure après l'heure choisie, au plus une fois par jour.
+export function aEnvoyer(abo, maintenant) {
+  let l;
+  try { l = heureLocale(maintenant, abo.tz); } catch { return false; }
+  const [h, m] = abo.heure.split(':').map(Number);
+  const cible = h * 60 + m;
+  if (l.minutes < cible || l.minutes >= cible + 60) return false;
+  if (abo.dernier === l.jour) return false;
+  if (l.jour < abo.debut || (abo.fin && l.jour > abo.fin)) return false;
+  return ecart(abo.debut, l.jour) % abo.tous === 0;
+}
+
+const json = (obj, status, origine) => new Response(JSON.stringify(obj), {
+  status: status || 200,
+  headers: {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Access-Control-Allow-Origin': origine || ORIGINES[0],
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    Vary: 'Origin',
+  },
+});
+
+function valider(d) {
+  const a = d && d.abonnement;
+  if (!a || typeof a.endpoint !== 'string' || !a.keys || !a.keys.p256dh || !a.keys.auth) return 'abonnement manquant';
+  let hote;
+  try { hote = new URL(a.endpoint).hostname; } catch { return 'adresse invalide'; }
+  if (!PUSH_HOTES.test(hote)) return 'service de push inconnu';
+  const tous = Math.round(+d.tous);
+  if (!(tous >= 1 && tous <= 30)) return 'rythme invalide';
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(d.heure || '')) return 'heure invalide';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.debut || '')) return 'date de début invalide';
+  if (d.fin && !/^\d{4}-\d{2}-\d{2}$/.test(d.fin)) return 'date de fin invalide';
+  try { new Intl.DateTimeFormat('fr', { timeZone: d.tz }); } catch { return 'fuseau horaire invalide'; }
+  return null;
+}
+
+export default {
+  async fetch(req, env) {
+    const origine = req.headers.get('Origin');
+    const ok = ORIGINES.includes(origine) ? origine : ORIGINES[0];
+    if (req.method === 'OPTIONS') return json({}, 204, ok);
+    const chemin = new URL(req.url).pathname;
+    try {
+      if (req.method === 'GET' && chemin === '/cle') return json({ cle: (await clesVapid(env)).publique }, 200, ok);
+      if (req.method !== 'POST') return json({ erreur: 'introuvable' }, 404, ok);
+      if (origine && !ORIGINES.includes(origine)) return json({ erreur: 'origine refusée' }, 403, ok);
+      const texte = await req.text();
+      if (texte.length > 4000) return json({ erreur: 'trop long' }, 413, ok);
+      const d = JSON.parse(texte || '{}');
+
+      if (chemin === '/abonnement') {
+        const err = valider(d);
+        if (err) return json({ erreur: err }, 400, ok);
+        const cle = await cleAbo(d.abonnement.endpoint);
+        const avant = await env.RV.get(cle, 'json');
+        await env.RV.put(cle, JSON.stringify({
+          endpoint: d.abonnement.endpoint,
+          keys: { p256dh: d.abonnement.keys.p256dh, auth: d.abonnement.keys.auth },
+          tous: Math.round(+d.tous), heure: d.heure, tz: d.tz, debut: d.debut, fin: d.fin || null,
+          dernier: avant ? avant.dernier : null,
+        }));
+        return json({ ok: true }, 200, ok);
+      }
+      if (chemin === '/desabonnement') {
+        if (typeof d.endpoint !== 'string') return json({ erreur: 'adresse manquante' }, 400, ok);
+        await env.RV.delete(await cleAbo(d.endpoint));
+        return json({ ok: true }, 200, ok);
+      }
+      if (chemin === '/test') {
+        if (typeof d.endpoint !== 'string') return json({ erreur: 'adresse manquante' }, 400, ok);
+        const abo = await env.RV.get(await cleAbo(d.endpoint), 'json');
+        if (!abo) return json({ erreur: 'abonnement introuvable' }, 404, ok);
+        const r = await envoyer(env, abo, { title: 'Notifications activées', body: 'Tu recevras tes rappels de révision ici.', url: APP });
+        return json({ ok: r.ok, statut: r.status }, r.ok ? 200 : 502, ok);
+      }
+      return json({ erreur: 'introuvable' }, 404, ok);
+    } catch (e) {
+      return json({ erreur: 'erreur serveur' }, 500, ok);
+    }
+  },
+
+  async scheduled(evt, env) {
+    const maintenant = new Date(evt.scheduledTime);
+    let curseur;
+    do {
+      const page = await env.RV.list({ prefix: 'sub:', cursor: curseur });
+      for (const k of page.keys) {
+        const abo = await env.RV.get(k.name, 'json');
+        if (!abo || !aEnvoyer(abo, maintenant)) continue;
+        const jour = heureLocale(maintenant, abo.tz).jour;
+        try {
+          const r = await envoyer(env, abo, message(jour));
+          if (r.status === 404 || r.status === 410) await env.RV.delete(k.name);
+          else if (r.ok) await env.RV.put(k.name, JSON.stringify({ ...abo, dernier: jour }));
+        } catch { /* on réessaiera au prochain passage */ }
+      }
+      curseur = page.list_complete ? undefined : page.cursor;
+    } while (curseur);
+  },
+};

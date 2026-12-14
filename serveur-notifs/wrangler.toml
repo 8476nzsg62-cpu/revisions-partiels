@@ -1,0 +1,11 @@
+# Serveur de notifications de l'app « Révisions partiels »
+name = "revisions-notifs"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "RV"
+id = "A_REMPLIR_APRES_CREATION_DU_KV"
+
+[triggers]
+crons = ["*/15 * * * *"]
