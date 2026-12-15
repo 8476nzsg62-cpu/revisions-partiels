@@ -2483,7 +2483,7 @@ section[data-v].swv{display:block!important;position:absolute;left:0;right:0;poi
   <details id="ad"><summary>Administration</summary>
    <p class="mute" style="font-size:15px">Pour les gestionnaires de l'app : lire les problèmes et erreurs signalés.</p>
    <div class="frm" style="margin:10px 0"><label>Code administrateur <input type="text" id="ad-code" autocomplete="off" spellcheck="false"></label></div>
-   <div class="ctl"><button type="button" id="ad-go">Signalements</button><button type="button" id="ad-acc">Inscrits et codes</button><button type="button" id="ad-cl">Classement complet</button><button type="button" id="ad-csv">Exporter en Excel</button><button type="button" class="pri" id="ad-con">Console complète</button></div>
+   <div class="ctl"><button type="button" id="ad-go">Signalements</button><button type="button" id="ad-acc">Inscrits et codes</button><button type="button" id="ad-cl">Classement complet</button><button type="button" id="ad-csv">Exporter en Excel</button><button type="button" id="ad-act">Remplir les actualités</button><button type="button" class="pri" id="ad-con">Console complète</button></div>
    <label class="chk" id="ad-nl" hidden><input type="checkbox" id="ad-notif"> <span>Recevoir chaque nouveau signalement en notification sur cet appareil</span></label>
    <p class="mute" id="ad-st" style="font-size:14px" role="status"></p>
    <div id="ad-li"></div>
@@ -4638,6 +4638,10 @@ async function adCharger(){const c=adC.value.trim();if(!c)return;adSt.textConten
   adLi.innerHTML=r.liste.map(x=>`<div class="sgl"><span class="mute" style="font-size:13px">${new Date(x.date).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}${x.matiere?' · '+esc(x.matiere):''}${x.qui?' · '+esc(x.qui):''}</span><p>${esc(x.texte)}</p><button type="button" data-sup="${esc(x.id)}">Traité, supprimer</button></div>`).join('')}
  catch(e){adSt.textContent=/incorrect/.test(e.message)?'Code administrateur incorrect.':'Le serveur ne répond pas.'}}
 $('#ad-go').addEventListener('click',adCharger);
+$('#ad-act').addEventListener('click',async()=>{const c=adC.value.trim();if(!c){adSt.textContent='Entre le code administrateur.';return}
+ let tot=0;for(let i=0;i<2;i++){adSt.textContent=`Recherche et résumé d'articles… (${i+1}/2, environ 30 secondes)`;
+  try{const r=await poste('/admin/actus-maj',{code:c,n:5,nf:8});tot+=r.ajoutes||0}catch(e){adSt.textContent=/incorrect/.test(e.message)?'Code administrateur incorrect.':'Le serveur ne répond pas.';return}}
+ adSt.textContent=`${tot} article${tot>1?'s':''} ajouté${tot>1?'s':''} au fil d'actualités.`;try{localStorage.removeItem('rv-actus')}catch(e){}});
 adLi.addEventListener('click',async e=>{const b=e.target.closest('[data-sup]');if(!b)return;try{await poste('/admin/supprimer',{code:adC.value.trim(),id:b.dataset.sup})}catch(err){}adCharger()});
 $('#ad-notif').addEventListener('change',async e=>{const sub=await abo();if(!sub){e.target.checked=false;adSt.textContent='Active d\'abord les notifications push dans la rubrique du haut.';return}
  try{await poste('/admin/abonner',{code:adC.value.trim(),endpoint:sub.endpoint,retirer:!e.target.checked});localStorage.setItem('rv-admin-n',e.target.checked?'1':'0');adSt.textContent=e.target.checked?'Tu recevras chaque signalement en notification.':'Notifications de signalement coupées.'}catch(err){adSt.textContent='Réglage non enregistré.'}});
