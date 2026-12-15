@@ -4,6 +4,9 @@
   python3 outils/beta.py preparer "Titre" "changement 1" "changement 2" ...
       Copie index.html et fiches.html de l'arbre de travail vers beta/, note le commit de départ,
       puis remet index.html et fiches.html à leur version publiée (git) : seule beta/ change.
+  python3 outils/beta.py reprendre
+      Remet le contenu de beta/ dans index.html et fiches.html de l'arbre de travail (sans rien publier),
+      pour continuer à travailler sur la version de test ; finir par « preparer » qui le range dans beta/.
   python3 outils/beta.py promouvoir
       Fusionne beta/ dans la version publique (fusion à trois voies avec le commit de départ,
       pour garder ce que d'autres ont modifié entre-temps), puis vide beta/.
@@ -36,9 +39,21 @@ def preparer(titre, changements):
             s = s.replace('<head>', '<head>\n' + ENTETE, 1)
         ecrire(os.path.join(BETA, nom), s)
         git('checkout', '--', nom)
-    ecrire(os.path.join(BETA, 'notes.json'), json.dumps({'titre': titre, 'date': datetime.date.today().strftime('%d/%m/%Y'),
+    np = os.path.join(BETA, 'notes.json')
+    if os.path.exists(np):
+        ancien = json.loads(lire(np)); base = ancien.get('base', base)
+        changements = ancien.get('changements', []) + [c for c in changements if c not in ancien.get('changements', [])]
+        titre = ancien.get('titre', '') + ' · ' + titre if titre else ancien.get('titre', '')
+    ecrire(np, json.dumps({'titre': titre, 'date': datetime.date.today().strftime('%d/%m/%Y'),
         'base': base, 'changements': changements}, ensure_ascii=False, indent=1) + '\n')
     print('Version de test prête dans beta/ (départ', base[:7] + ')')
+
+def reprendre():
+    for nom in FICHIERS:
+        b = lire(os.path.join(BETA, nom))
+        if nom == 'index.html': b = b.replace('\n' + ENTETE, '', 1)
+        ecrire(os.path.join(RACINE, nom), b)
+    print('beta/ recopiée dans l\'arbre de travail.')
 
 def promouvoir():
     n = json.loads(lire(os.path.join(BETA, 'notes.json')))
@@ -62,6 +77,8 @@ def promouvoir():
 if __name__ == '__main__':
     if len(sys.argv) >= 2 and sys.argv[1] == 'preparer':
         preparer(sys.argv[2] if len(sys.argv) > 2 else 'Nouveautés en test', sys.argv[3:])
+    elif len(sys.argv) >= 2 and sys.argv[1] == 'reprendre':
+        reprendre()
     elif len(sys.argv) >= 2 and sys.argv[1] == 'promouvoir':
         promouvoir()
     else:
