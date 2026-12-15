@@ -2645,7 +2645,7 @@ const rankCalc=()=>{const ds=k=>{const d=new Date(today);d.setDate(d.getDate()-k
  const ass=Math.min(100,a14/14*70+Math.min(sr,7)/7*30),con=cardM()*100,[ok,n]=qStat(),qz=n?ok/n*100*(.3+.7*Math.min(1,n/200)):0;
  return{ass,con,qz,tot:Math.round(.3*ass+.4*con+.3*qz),sr,a14,n}};
 /* XP : sans limite, par matière. Le score sur 100 (rankCalc) reste envoyé pour l'administration. */
-const XPV={carte:2,bonne:5,perte:1,jour:20,serie:50,cap:500};
+const XPV={carte:5,bonne:5,perte:1,jour:20,serie:50,cap:500}   /* 5 XP par bonne réponse, où qu'elle soit donnée (quiz, examen blanc, flashcards, exercices, jeux), une fois par jour et par question */;
 const TIT=[[0,'Apprenti'],[200,'Mage'],[500,'Grand mage'],[1000,'Super mage'],[2000,'Ultra mage'],[3500,'Mage expert'],[5500,'Archimage'],[8000,'Mage suprême'],[11000,'Mage légendaire'],[15000,'Mage ultime']];
 const titre=xp=>{xp=Math.max(0,xp|0);let i=0;while(i+1<TIT.length&&xp>=TIT[i+1][0])i++;
  if(i<TIT.length-1)return{t:TIT[i][1],n:i+1,bas:TIT[i][0],haut:TIT[i+1][0],suiv:TIT[i+1][1]};
@@ -2684,7 +2684,7 @@ const renderRank=()=>{const M=xpMat(),tot=Object.values(M).reduce((a,v)=>a+v,0),
  +`<div class="mrow" title="Prochain titre"><span class="mute">${esc(T.suiv)}</span><i><b style="width:${pc}%;background:linear-gradient(90deg,#ff9f0a,#ff375f,#bf5af2)"></b></i><span>${(T.haut-tot).toLocaleString('fr-FR')}</span></div>`
  +`<p class="mute" style="font-size:14px;margin:4px 0 0">Encore ${(T.haut-tot).toLocaleString('fr-FR')} XP pour devenir ${esc(T.suiv)}. Cette semaine : ${sem.toLocaleString('fr-FR')} XP${r.sr>1?` · série de ${r.sr} jours`:''}.</p>`
  +(mats.length?`<details class="rkd"><summary>Mes titres par matière</summary><ul class="xpm">${mats.map(m=>`<li>${chip(m)}<span>${esc(titre(M[m]).t)}</span><b>${M[m].toLocaleString('fr-FR')} XP</b></li>`).join('')}</ul></details>`:'')
- +`<details class="rkd"><summary>Comment gagner des XP ?</summary><p>Carte réussie : <b>+${XPV.carte} XP</b>. Bonne réponse au quiz ou à l'examen blanc : <b>+${XPV.bonne} XP</b>. Mauvaise réponse : <b>−${XPV.perte} XP</b>. Premier exercice du jour : <b>+${XPV.jour} XP</b>. Tous les 7 jours de suite : <b>+${XPV.serie} XP</b>.</p><p>Une carte ou une question rapporte des XP une fois par jour. Au plus ${XPV.cap} XP par matière et par jour. Une erreur ne fait jamais perdre les XP des jours d'avant.</p><p>Titres : ${TIT.map(x=>`${x[1]} (${x[0].toLocaleString('fr-FR')})`).join(', ')}, puis une étoile de plus tous les 5 000 XP. Il n'y a pas de maximum.</p></details>`};
+ +`<details class="rkd"><summary>Comment gagner des XP ?</summary><p>Chaque bonne réponse vaut <b>+${XPV.bonne} XP</b>, où que tu la donnes : flashcard sue, quiz, examen blanc, exercice chiffré juste, jeux (question juste, paire trouvée, ordre remis sans faute). Mauvaise réponse à un QCM : <b>−${XPV.perte} XP</b>. Premier exercice du jour : <b>+${XPV.jour} XP</b>. Tous les 7 jours de suite : <b>+${XPV.serie} XP</b>.</p><p>Une carte ou une question rapporte des XP une fois par jour. Au plus ${XPV.cap} XP par matière et par jour. Une erreur ne fait jamais perdre les XP des jours d'avant.</p><p>Titres : ${TIT.map(x=>`${x[1]} (${x[0].toLocaleString('fr-FR')})`).join(', ')}, puis une étoile de plus tous les 5 000 XP. Il n'y a pas de maximum.</p></details>`};
 rankUpd=()=>{renderRank();renderAdapt()};rankUpd();
 
 /* ---------- thèmes à débloquer (un tirage à chaque nouveau titre) ---------- */
@@ -2717,6 +2717,11 @@ rankUpd=()=>{renderRank();renderAdapt()};rankUpd();
  const ultime=()=>{try{return titre(xpTot()).t.startsWith('Mage ultime')}catch(e){return false}};
  if(!S){S={own:['classique'],cur:'classique',lv:niv(),pend:1,auto:1,prem:1};save()}
  S.own=S.own||['classique'];if(!S.own.includes('classique'))S.own.unshift('classique');
+ {/* thèmes gagnés avant la refonte du 15/12 : on donne leur équivalent actuel au lieu de les perdre */
+  const MIG={menthe:'sauge',ocean:'abysse',foret:'sapin',sunset:'corail',pastel:'lavande',cafe:'sable',matcha:'lin',glacier:'givre',lingot:'artdeco',coffre:'graphite',marches:'euro',crypto:'amethyste',espace:'nuit',neon:'opale',lave:'peche',synth:'aurore'};
+  const ok=id=>id==='classique'||SKS.some(k=>k.id===id);let ch=false;
+  const own=[];S.own.forEach(id=>{const n=ok(id)?id:MIG[id];if(n!==id)ch=true;if(n&&!own.includes(n))own.push(n)});
+  if(ch){S.own=own;if(!ok(S.cur))S.cur=MIG[S.cur]&&own.includes(MIG[S.cur])?MIG[S.cur]:'classique';save()}}
  applique(S.cur);
  /* vue d'un thème (carte, galerie) */
  const vue=k=>`background:radial-gradient(circle at 75% 25%,${k.c[0]} 0 18%,transparent 19%),radial-gradient(circle at 25% 70%,${k.c[1]} 0 14%,transparent 15%),linear-gradient(135deg,${k.g[0]},${k.g[1]} 55%,${k.g[2]})`;
@@ -2857,7 +2862,7 @@ rankUpd=()=>{renderRank();renderAdapt()};rankUpd();
  const bloc=()=>{const pg=document.getElementById('pg');if(!pg||!pg.firstChild)return;let b=document.getElementById('medb');if(!b){b=document.createElement('div');b.id='medb';b.className='card';pg.appendChild(b)}
   const n=MED.filter(m=>M.e[m[0]]).length;
   b.innerHTML=`<div class="medh"><h3>Médailles</h3><span class="mute">${n} / ${MED.length}</span></div><div class="medg">${MED.map(m=>{const on=!!M.e[m[0]];return `<div class="medc${on?'':' lk'}" title="${m[2]}">${ico(m,on)}<b>${m[1]}</b><small>${on?'Obtenue le '+new Date(M.e[m[0]]).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):m[2]}</small></div>`}).join('')}</div>`};
- document.addEventListener('click',e=>{const b=e.target.closest('button[id$="-ok"]');if(b){const r=document.getElementById(b.id.replace(/-ok$/,'-res'));if(r)setTimeout(()=>{if(r.querySelector('.okt')&&!r.querySelector('.kot')&&r.dataset.med!==r.innerHTML.length+''){r.dataset.med=r.innerHTML.length+'';window.medEv('calc')}},60)}
+ document.addEventListener('click',e=>{const b=e.target.closest('button[id$="-ok"]');if(b){const r=document.getElementById(b.id.replace(/-ok$/,'-res'));if(r)setTimeout(()=>{if(r.querySelector('.okt')&&!r.querySelector('.kot')&&r.dataset.med!==r.innerHTML.length+''){r.dataset.med=r.innerHTML.length+'';window.medEv('calc');const cd=b.closest('.card'),ch=cd&&cd.querySelector('.chip'),mm=ch&&(/--([A-Z0-9]+)\)/.exec(ch.getAttribute('style')||'')||[])[1];if(mm)try{xpGain(mm,'x:'+b.id+':'+(cd.querySelector('p')||cd).textContent.slice(0,80),XPV.bonne)}catch(e){}}},60)}
   const l=e.target.closest('[data-a="lire"]');if(l)window.medEv('lu')},true);
  const _ru=rankUpd;rankUpd=()=>{_ru();try{verif()}catch(e){}};
  window.addEventListener('hashchange',()=>setTimeout(bloc,80));setTimeout(()=>{verif();bloc()},400);
@@ -4166,7 +4171,7 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
    ${hote?`<button type="button" class="pri arbig" data-a="lancer">Lancer${L.length<2?' (seul pour l\'instant)':''}</button>`:'<p class="arwait">En attente du lancement par '+esc(cfg.hnom||'l\'hôte')+'…</p>'}</div></div>`};
  /* compte à rebours 3, 2, 1 */
  let tmr=null,tq=null;
- const compte=ms=>{ouvreArene();partie={fini:false,s:0,v:3,ok:0,n:0,rate:[]};let n=Math.max(1,Math.ceil(ms/1000));
+ const compte=ms=>{ouvreArene();partie={fini:false,s:0,v:3,ok:0,n:0,rate:[],xp0:monXp()};let n=Math.max(1,Math.ceil(ms/1000));
   AR.innerHTML=`<div class="arw">${tete()}<div class="arj"></div><div class="arcd"><b>${n}</b></div></div>`;barre();SFX.tic();
   clearInterval(tmr);tmr=setInterval(()=>{n--;const b=AR.querySelector('.arcd b');if(n<=0){clearInterval(tmr);SFX.go();if(b){b.textContent='Go !';b.classList.add('go')}setTimeout(demarre,500);return}SFX.tic();if(b){b.textContent=n;b.style.animation='none';void b.offsetWidth;b.style.animation=''}},1000)};
  const maj=()=>{const p=partie;if(salon)envoie({t:'maj',s:p.s,v:p.v,ok:p.ok,n:p.n,fini:p.fini});if(joueurs[moi])Object.assign(joueurs[moi],{s:p.s,v:p.v,ok:p.ok,n:p.n,fini:p.fini});barre()};
@@ -4174,11 +4179,11 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
  const demarre=()=>{AR.innerHTML=`<div class="arw">${tete()}<div class="arj"></div><div class="arg"></div>${salon?`<div class="are">${EMO.map(e=>`<button type="button" data-e="${e}">${e}</button>`).join('')}</div>`:''}</div>`;barre();musique(true);
   ({royale:jRoyale,chrono:jChrono,paires:jPaires,ordre:jOrdre})[cfg.jeu]()};
  const fin=()=>{const p=partie;if(!p||p.fini)return;p.fini=true;clearInterval(tmr);clearTimeout(tq);musique(false);maj();
-  let x=Math.min(80,p.ok*4);const mm=cfg.m&&cfg.m!=='*'&&BASE_SUB.includes(cfg.m)?cfg.m:(BASE_SUB.find(k=>SUB[k])||BASE_SUB[0]);try{if(x)xpGain(mm,'jeu:'+code+':'+(cfg.cree||0),x)}catch(e){x=0}p.xp=x;try{act()}catch(e){}resultats()};
+  p.xp=Math.max(0,monXp()-(p.xp0||0));try{act()}catch(e){}resultats()};
  /* --- QCM partagé par la battle royale et le chrono --- */
  const qcm=(item,dur,apres)=>{const r=resoudreQ(item);if(!r)return apres(null);const g=corps();
   g.innerHTML=`<div class="arqz"><p class="arm">${chip(r.m)}</p><h3>${r.q[0]}</h3>${dur?`<i class="art"><b style="animation-duration:${dur}s"></b></i>`:''}<div class="aro">${r.p.map((k,j)=>`<button type="button" data-j="${j}">${r.q[1][k]}</button>`).join('')}</div></div>`;
-  const t0=Date.now();let fait=false;const rep=j=>{if(fait)return;fait=true;clearTimeout(tq);const bon=r.p.indexOf(r.q[2]),ok=j===bon,bs=g.querySelectorAll('.aro button');bs.forEach(b=>b.disabled=true);if(bs[bon])bs[bon].classList.add('ok');if(j>=0&&!ok&&bs[j])bs[j].classList.add('ko');
+  const t0=Date.now();let fait=false;const rep=j=>{if(fait)return;fait=true;clearTimeout(tq);const bon=r.p.indexOf(r.q[2]),ok=j===bon,_x=(()=>{try{xpGain(r.m,'q:'+QK(r.m,r.q),ok?XPV.bonne:-XPV.perte,true)}catch(e){}})(),bs=g.querySelectorAll('.aro button');bs.forEach(b=>b.disabled=true);if(bs[bon])bs[bon].classList.add('ok');if(j>=0&&!ok&&bs[j])bs[j].classList.add('ko');
    if(ok){SFX.ok();etincelles(bs[bon])}else{SFX.ko();partie.rate.push([r.m,r.q[0],r.q[1][r.q[2]]])}apres(ok,(Date.now()-t0)/1000)};
   g.onclick=e=>{const b=e.target.closest('.aro button');if(b)rep(+b.dataset.j)};if(dur)tq=setTimeout(()=>rep(-1),dur*1000)};
  const jRoyale=()=>{const L=cfg.items;let i=0;const suite=()=>{if(partie.fini)return;if(i>=L.length||partie.v<=0)return fin();
@@ -4191,13 +4196,13 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
   corps().innerHTML=`<div class="arpa">${T.map((c,j)=>`<button type="button" class="arc ${c.k}" data-j="${j}"><span class="dos">?</span><span class="face">${esc(c.t)}</span></button>`).join('')}</div>`;
   corps().onclick=e=>{const b=e.target.closest('.arc');if(!b||b.classList.contains('vu')||b.classList.contains('tr')||ouv.length>=2)return;SFX.flip();b.classList.add('vu');ouv.push(b);
    if(ouv.length===2){const[a,c]=ouv,A=T[+a.dataset.j],C=T[+c.dataset.j];
-    if(A.i===C.i&&A.k!==C.k){setTimeout(()=>{a.classList.add('tr');c.classList.add('tr');etincelles(c);SFX.ok();ouv=[];trouve++;partie.ok++;partie.n++;partie.s=Math.max(0,trouve*150-err*20);maj();if(trouve===P.length){partie.s+=Math.max(0,300-Math.round((Date.now()-t0)/1000)*5);fin()}},250)}
+    if(A.i===C.i&&A.k!==C.k){try{xpGain(P[A.i][0],'k:'+P[A.i][1],XPV.bonne,true)}catch(e){}setTimeout(()=>{a.classList.add('tr');c.classList.add('tr');etincelles(c);SFX.ok();ouv=[];trouve++;partie.ok++;partie.n++;partie.s=Math.max(0,trouve*150-err*20);maj();if(trouve===P.length){partie.s+=Math.max(0,300-Math.round((Date.now()-t0)/1000)*5);fin()}},250)}
     else{err++;partie.n++;const p=P[A.i];if(!partie.rate.some(x=>x[1]===p[1]))partie.rate.push([p[0],p[1],p[2]]);SFX.ko();setTimeout(()=>{a.classList.remove('vu');c.classList.remove('vu');ouv=[]},900)}}}};
  const jOrdre=()=>{const L=cfg.items;if(!L.length){corps().innerHTML='<p class="arvide">Pas de schéma à remettre dans l\'ordre pour cette matière.</p>';return setTimeout(fin,1500)}let i=0;
   const suite=()=>{if(partie.fini)return;if(i>=L.length)return fin();const [m,st]=L[i++];let pris=[],errs=0;const melo=mel(st.map((_,k)=>k));
    const dessine=()=>{corps().innerHTML=`<div class="arqz"><p class="arm">${chip(m)} · ${i} / ${L.length}</p><h3>Remets les étapes dans l'ordre</h3><ol class="aror">${pris.map(k=>`<li>${esc(st[k])}</li>`).join('')}${st.slice(pris.length).map(()=>'<li class="vide"></li>').join('')}</ol><div class="aro">${melo.filter(k=>!pris.includes(k)).map(k=>`<button type="button" data-k="${k}">${esc(st[k])}</button>`).join('')}</div></div>`};
    dessine();corps().onclick=e=>{const b=e.target.closest('.aro button');if(!b)return;const k=+b.dataset.k;
-    if(k===pris.length){pris.push(k);SFX.flip();dessine();if(pris.length===st.length){partie.n++;partie.ok+=errs?0:1;partie.s+=Math.max(50,200-errs*40);SFX.ok();etincelles(corps().querySelector('.aror'));maj();setTimeout(suite,900)}}
+    if(k===pris.length){pris.push(k);SFX.flip();dessine();if(pris.length===st.length){partie.n++;partie.ok+=errs?0:1;if(!errs)try{xpGain(m,'o:'+st[0],XPV.bonne,true)}catch(e){}partie.s+=Math.max(50,200-errs*40);SFX.ok();etincelles(corps().querySelector('.aror'));maj();setTimeout(suite,900)}}
     else{errs++;SFX.ko();b.classList.add('ko');setTimeout(()=>b.classList.remove('ko'),400);if(errs===1)partie.rate.push([m,'Ordre : '+st[0]+'…',st.join(' → ')])}}};suite()};
  /* --- résultats --- */
  const resultats=()=>{const p=partie;if(!p||!p.fini)return;const L=listeJ();const tous=!salon||L.filter(j=>j.en!==false).every(j=>j.fini||(cfg.jeu==='royale'&&j.v===0));
