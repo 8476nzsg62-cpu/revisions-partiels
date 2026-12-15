@@ -1,0 +1,774 @@
+{
+ "titre": "Révisions · exemple",
+ "nom_court": "Révisions",
+ "parcours": "Licence pro",
+ "debut": "2027-01-04",
+ "pied": "Exemple de pack : deux matières tirées des cours de la licence pro ABF.",
+ "serveur": "",
+ "matieres": {
+  "K": {
+   "nom": "Marketing bancaire",
+   "couleur": "#d6336c"
+  },
+  "I": {
+   "nom": "Principes de l'assurance",
+   "couleur": "#1098ad"
+  }
+ },
+ "examens": [
+  [
+   "2027-01-15",
+   "8 h 30",
+   "K",
+   "Techniques de marketing bancaire"
+  ],
+  [
+   "2027-01-18",
+   "13 h",
+   "I",
+   "Principes de l'assurance"
+  ]
+ ],
+ "chiffres": {
+  "K": [
+   [
+    "4",
+    "variables contrôlables (4P)"
+   ],
+   [
+    "6",
+    "étapes pour gérer le prix"
+   ],
+   [
+    "7",
+    "statuts de marque"
+   ],
+   [
+    "6",
+    "objectifs de la publicité"
+   ]
+  ],
+  "I": [
+   [
+    "70 / 30",
+    "QCM / questions ouvertes"
+   ],
+   [
+    "4",
+    "lois fondamentales"
+   ],
+   [
+    "5 ans",
+    "prescription de droit commun"
+   ],
+   [
+    "2 ans",
+    "prescription d'un contrat d'assurance"
+   ]
+  ]
+ },
+ "fiches": [
+  {
+   "matiere": "K",
+   "chapitres": [
+    {
+     "titre": "Le marketing des produits : les 4 variables contrôlables",
+     "points": [
+      "On les appelle <b>contrôlables</b> parce que l'entreprise décide elle-même de chacune, à la différence du marché, de la concurrence ou de la réglementation"
+     ]
+    },
+    {
+     "titre": "Le prix, vu des deux côtés",
+     "points": [
+      "<b>Producteur</b> : la somme d'argent qu'il demande pour vendre le produit. Elle doit <b>durablement couvrir ses coûts</b>",
+      "<b>Consommateur</b> : le prix adapté est la somme qu'il <b>accepte de verser</b> pour acheter le produit",
+      "Les distributeurs utilisent des grilles tarifaires pour maximiser leurs ventes"
+     ]
+    },
+    {
+     "titre": "La publicité",
+     "points": [
+      "Principe : plus on voit une chose, plus on l'apprécie. La publicité cherche d'abord à être <b>mémorisée</b>",
+      "<b>Mix média</b> : les grands médias, numérotés 1 à 5 dans le cours mais pas détaillés [À VÉRIFIER avec ton cours : en général télévision, presse, radio, affichage, cinéma ou internet]",
+      "<b>Autres canaux</b> (6 à 10) : objets publicitaires, relations publiques, événementiel, sponsoring, mécénat"
+     ]
+    },
+    {
+     "titre": "Les biais cognitifs",
+     "points": [
+      "<b>Biais cognitif</b> : déviation systématique et inconsciente dans le traitement de l'information. Le cerveau économise son énergie de réflexion et s'écarte de la logique. Plus de 200 biais sont identifiés",
+      "Le biais de départ : on porte son attention sur ce qui est désirable ou inquiétant et on oublie le reste"
+     ]
+    },
+    {
+     "titre": "Commercialiser",
+     "points": [
+      "Le cours note qu'il peut être utile de penser le pilotage en premier, pour savoir comment mesurer l'efficacité de la vente"
+     ]
+    }
+   ]
+  },
+  {
+   "matiere": "I",
+   "chapitres": [
+    {
+     "titre": "Un peu d'histoire",
+     "points": [
+      "<b>Prêt à la grosse aventure</b> (Grèce antique) : le banquier finance le transport maritime. Bateau arrivé : le commerçant rembourse avec 50 % en plus. Bateau coulé : il ne rembourse rien. Interdit par le pape en 1234 pour usure",
+      "1424 : première société d'assurance maritime, avec une cotisation contre la perte des marchandises",
+      "Incendie de Londres (1666) : naissance de l'assurance des bâtiments quelques années plus tard",
+      "<b>Lloyd's</b> (Edward Lloyd) : des particuliers fortunés se regroupent pour garantir des risques maritimes contre rémunération ; Lloyd prélève une commission et garde une trésorerie en cas de défaillance de l'un d'eux",
+      "Tables de mortalité (Halley, 1693) : elles rendent possible l'assurance vie, avec une première compagnie anglaise en 1762",
+      "<b>Tontine</b> (Lorenzo Tonti) : épargne mise en commun et regroupée par âge et sexe. En cas de vie, les survivants se partagent l'enveloppe ; en cas de décès, ce sont les héritiers des personnes décédées",
+      "1946 : nationalisation des grandes compagnies ; elles sont ensuite reprivatisées. Années 1990 : concentration, avec Allianz et AXA comme leaders européens"
+     ]
+    },
+    {
+     "titre": "Rôles de l'assurance",
+     "points": [
+      "Protéger le <b>patrimoine</b> (des personnes physiques et morales)",
+      "Protéger les <b>personnes</b>",
+      "Le <b>bien-être social</b>",
+      "<b>Investisseur</b> : les assureurs placent les primes encaissées. Ils font partie des « zinzins », le surnom des investisseurs institutionnels",
+      "La <b>prévention</b> : réduire le nombre et la gravité des sinistres, qui sont le « fonds de commerce » de l'assurance"
+     ]
+    },
+    {
+     "titre": "Le secteur",
+     "points": [
+      "Environ 700 organismes en France. Fédérations citées : FFSA (sociétés) et GEMA (mutuelles) ; AGEA pour les agents généraux, CSCA pour les courtiers",
+      "Parts de marché (2021, selon le cours) : bancassureurs 22 % (Pacifica, assureurs du Crédit Mutuel), courtiers et agents 57 %, réseaux salariés et sociétés sans intermédiaire 21 %"
+     ]
+    },
+    {
+     "titre": "Les 4 lois fondamentales",
+     "points": [
+      "Elles se combinent : s'il en manque une, l'assurance ne fonctionne pas",
+      "<b>1. Produire</b> : assurer le plus grand nombre de risques pour permettre la compensation (mutualisation)",
+      "<b>2. Réunir des risques semblables</b> : sélectionner des risques homogènes et de bonne qualité (qualité de souscription)",
+      "<b>3. Disperser les risques</b> : ne pas tout assurer dans un même secteur",
+      "<b>4. Diviser les risques</b> : coassurance et réassurance"
+     ]
+    },
+    {
+     "titre": "Coassurance et réassurance",
+     "points": [
+      "<b>Traités</b> : obligatoire (cession et acceptation imposées) ; facultatif (libre des deux côtés) ; facultatif-obligatoire (le cédant choisit, le réassureur doit accepter)",
+      "<b>Proportionnelle</b> : liée au risque (ex. 10 % des contrats cédés, le réassureur paie 10 % des sinistres). <b>Non proportionnelle</b> : liée au montant du sinistre"
+     ]
+    },
+    {
+     "titre": "ACPR et intermédiaires",
+     "points": [
+      "<b>ACPR</b> (Autorité de contrôle prudentiel et de résolution) : stabilité du système (agréments, solvabilité) et protection des assurés (contrats bien rédigés, règles déontologiques)",
+      "<b>Mandat</b> : confier à un tiers le pouvoir d'agir en son nom"
+     ]
+    },
+    {
+     "titre": "La responsabilité civile",
+     "points": [
+      "RC civile (Code civil, répare le tiers) ≠ pénale (ordre public, <b>non assurable</b>)",
+      "3 éléments : un <b>dommage</b> (corporel, matériel, moral), un <b>fait dommageable</b> (intentionnel : délictuel ; non intentionnel : quasi délictuel), un <b>lien de causalité</b>",
+      "<b>Présumée</b> : la victime n'a rien à prouver ; on s'exonère par la force majeure (imprévisible, irrésistible, extérieure), le fait d'un tiers ou la faute de la victime. <b>Non présumée</b> : la victime prouve les 3 éléments",
+      "Extracontractuelle : du fait personnel ; d'autrui (artisans, commettants, parents, instituteurs) ; des choses (le gardien : usage, direction, contrôle) ; des animaux (sauf animal sauvage comme le lapin de garenne) ; des bâtiments",
+      "Contractuelle : obligation de moyens ou de résultat",
+      "<b>Prescription</b> : 5 ans en droit commun, 10 ans pour un dommage corporel, 2 ans pour agir sur un contrat d'assurance",
+      "<b>Base fait dommageable</b> (particuliers) : c'est la date du fait qui compte",
+      "<b>Base réclamation</b> (professionnels, la plus fréquente) : l'assureur en place au moment de la réclamation paie, quelle que soit la date du fait non prescrit (reprise du passé). La <b>garantie subséquente</b> couvre au moins 5 ans après la fin du contrat",
+      "Contrats : MRH et RC vie privée pour les particuliers ; RC exploitation, RC après livraison, RC professionnelle pour les pros"
+     ]
+    },
+    {
+     "titre": "Automobile",
+     "points": [
+      "RC auto obligatoire depuis le 27/02/1958, précisée par la <b>loi Badinter</b> (1985) sur l'implication du VTM (véhicule terrestre à moteur) et les droits des victimes. Tramway et train ne sont pas concernés ; les véhicules de l'État échappent à l'obligation",
+      "Conducteur responsable : pas indemnisé (partiellement s'il est partiellement responsable). Victimes : corporel sans limite ; matériel plafonné (1 million d'euros selon le cours [À VÉRIFIER : le plancher légal a été revalorisé])",
+      "<b>Superprotégées</b> : moins de 16 ans, plus de 70 ans, invalidité ≥ 80 %. Seule la faute intentionnelle leur est opposable. Autres victimes (piétons, passagers, cyclistes) : faute inexcusable ou intentionnelle",
+      "La <b>déchéance</b> n'est pas opposable à la victime ; la <b>nullité</b> l'est. <b>FGAO</b> (1951) : indemnise quand l'auteur est inconnu ou non assuré. <b>Subrogation légale</b> : l'assureur qui a payé prend la place de son assuré pour se retourner contre le responsable",
+      "<b>Groupe</b> (rapport poids/puissance) : base de la prime RC. <b>Classe</b> : valeur à neuf du véhicule",
+      "Tarif : zone, usage, garanties, antécédents. Seul le <b>CRM</b> est fixé par le Code des assurances : de 0,50 à 3,50, 13 ans pour passer de 1 à 0,50, gel après 3 ans à 0,50, retour rapide à 1 après 2 ans sans accident",
+      "<b>BCT</b> : désigne un assureur et fixe la prime pour qui est refusé partout. <b>FVA</b> : fichier des véhicules assurés"
+     ]
+    },
+    {
+     "titre": "Incendie et MRH",
+     "points": [
+      "<b>Incendie</b> : combustion avec flamme hors d'un foyer normal. Catastrophe naturelle obligatoire dès qu'on souscrit une garantie dommages. Contrats multirisques <b>indexés</b> sur un indice",
+      "MRH : murs, contenu, RC",
+      "Fausse déclaration : intentionnelle → <b>nullité</b> ; non intentionnelle → <b>règle proportionnelle</b> de primes (RPP) ou de capitaux (RPC)",
+      "<b>RPP</b> : indemnité = sinistre × cotisation payée ÷ cotisation qui aurait dû l'être",
+      "Valeurs : <b>d'usage</b> (remplacement à neuf − vétusté), <b>vénale</b> (prix de vente, rare), <b>à neuf</b> (valeur d'usage majorée d'un pourcentage), <b>agréée</b> (fixée d'avance à dire d'expert). VRADE : valeur de remplacement à dire d'expert",
+      "<b>Perte d'exploitation</b> (multirisque pro et industrielle) : remettre l'entreprise dans sa situation financière d'avant le sinistre. Base : marge brute = CA − charges variables = charges fixes + résultat net"
+     ]
+    },
+    {
+     "titre": "Assurance de personnes",
+     "points": [
+      "Complément du régime de base né avec la Sécurité sociale (4 octobre 1945). Répartition horizontale : des actifs vers les retraités et les malades. 85 % des prestations sont financées par le travail, le reste par la CSG et la CRDS",
+      "Régimes : salariés, TNS, fonction publique, agricole (MSA). Seule la santé est commune à tous",
+      "Hausse des dépenses de santé : offre de soins, allongement de la vie, niveau de vie, progrès technique",
+      "Prestations <b>en nature</b> (soins) et <b>en espèces</b> (revenus de remplacement)",
+      "Retraite : 172 trimestres (43 ans) pour le taux plein selon le cours [À VÉRIFIER : la réforme de 2023 a été suspendue fin 2025]",
+      "Prévoyance : contrats individuels ou collectifs (adhésion obligatoire, encadrée par la loi Evin, ou facultative). <b>ANI</b> : complémentaire santé collective obligatoire, payée au moins à 50 % par l'employeur",
+      "<b>PTIA</b> : perte totale et irréversible d'autonomie, souvent associée au décès. <b>ITT</b> : indemnités journalières qui compensent la perte de revenus",
+      "<b>Assurance vie</b> : contrat aléatoire. Acteurs : compagnie, souscripteur, assuré (sur qui repose le risque), bénéficiaire(s), qui touchent le capital hors succession. Versements uniques ou périodiques"
+     ]
+    }
+   ]
+  }
+ ],
+ "cartes": [
+  [
+   "K",
+   "Marketing mix",
+   "Quelles sont les 4 variables contrôlables du marketing ?",
+   "Place (le marché, la distribution), Produit, Prix, Promotion."
+  ],
+  [
+   "K",
+   "Prix",
+   "Le prix du point de vue du producteur ?",
+   "La somme qu'il demande pour vendre ; elle doit durablement couvrir ses coûts."
+  ],
+  [
+   "K",
+   "Prix",
+   "Le prix du point de vue du consommateur ?",
+   "La somme qu'il accepte de verser pour acheter le produit."
+  ],
+  [
+   "K",
+   "Prix",
+   "Les 6 étapes pour gérer un prix ?",
+   "Estimer les coûts, choisir les éléments de tarification, fixer la grille, simuler, mesurer la sensibilité de la demande, comparer à la concurrence."
+  ],
+  [
+   "K",
+   "Prix",
+   "Que doit couvrir le prix d'un crédit immobilier ?",
+   "Le coût du risque, le coût de refinancement interne (refinancement, marge, frais de siège), le temps commercial et administratif, les frais commerciaux."
+  ],
+  [
+   "K",
+   "Marque",
+   "Marque-ombrelle et marque-gamme : la différence ?",
+   "Gamme : un nom pour un ensemble homogène de produits (Lexus). Ombrelle : un nom pour un ensemble hétérogène (Peugeot)."
+  ],
+  [
+   "K",
+   "Marque",
+   "Qu'est-ce qu'un branduit ?",
+   "Un produit désigné par son seul nom de marque (Jeep)."
+  ],
+  [
+   "K",
+   "Marque",
+   "Qu'est-ce qu'une griffe ?",
+   "Le nom du créateur, qui signe un style ou une qualité (Pininfarina)."
+  ],
+  [
+   "K",
+   "Publicité",
+   "Les 6 objectifs de la publicité, dans l'ordre ?",
+   "Attirer l'attention, faire connaître, être mémorisé, être crédible, susciter l'achat, accélérer la décision."
+  ],
+  [
+   "K",
+   "Publicité",
+   "Les canaux hors mix média cités en cours ?",
+   "Objets publicitaires, relations publiques, événementiel, sponsoring, mécénat."
+  ],
+  [
+   "K",
+   "Biais cognitifs",
+   "Définis un biais cognitif.",
+   "Une déviation systématique et inconsciente du traitement de l'information, pour économiser de l'énergie de réflexion, qui écarte le raisonnement de la logique."
+  ],
+  [
+   "K",
+   "Biais cognitifs",
+   "Qu'est-ce que l'ancrage ?",
+   "Ne retenir que la première information comme point de comparaison (« qui parle le premier a raison »)."
+  ],
+  [
+   "K",
+   "Biais cognitifs",
+   "Qu'est-ce que l'effet de simple exposition ?",
+   "Plus on voit quelque chose, plus on l'apprécie (Zajonc, 1968). C'est le principe de la publicité."
+  ],
+  [
+   "K",
+   "Biais cognitifs",
+   "Qu'est-ce que la réactance ?",
+   "Faire le contraire de ce qui semble imposé, pour prouver sa liberté."
+  ],
+  [
+   "K",
+   "Biais cognitifs",
+   "Qu'est-ce que l'aversion à la perte ?",
+   "Perdre fait 2 à 10 fois plus mal que gagner la même chose ne fait plaisir (chiffres du cours)."
+  ],
+  [
+   "K",
+   "Biais cognitifs",
+   "Qu'est-ce que l'effet Barnum ?",
+   "Croire qu'une information générale s'applique personnellement à soi (Bertram Forer)."
+  ],
+  [
+   "K",
+   "Biais cognitifs",
+   "Qu'est-ce que le biais du coût irrécupérable ?",
+   "Continuer un projet parce qu'on y a déjà investi. En vente : faire sentir au client le temps déjà passé pour qu'il ne parte pas."
+  ],
+  [
+   "K",
+   "Commercialisation",
+   "Les 5 étapes pour animer un réseau commercial ?",
+   "Informer, former, animer et inciter, piloter, rémunérer et remercier."
+  ],
+  [
+   "K",
+   "Commercialisation",
+   "Les 5 étapes de la vente à distance ?",
+   "Informer, présenter le produit, valoriser l'utilisation, prendre la commande, se faire payer."
+  ],
+  [
+   "I",
+   "Examen",
+   "Format de l'examen de principes de l'assurance ?",
+   "QCM (70 %) puis questions ouvertes (30 %). Les dates ne sont pas demandées."
+  ],
+  [
+   "I",
+   "Histoire",
+   "Qu'est-ce que le prêt à la grosse aventure ?",
+   "Le banquier finance un transport maritime : si le bateau arrive, il est remboursé avec 50 % en plus ; s'il coule, il ne reçoit rien. Interdit pour usure."
+  ],
+  [
+   "I",
+   "Histoire",
+   "Quel événement lance l'assurance des bâtiments ?",
+   "Le grand incendie de Londres (1666)."
+  ],
+  [
+   "I",
+   "Histoire",
+   "Qu'est-ce qu'une tontine ?",
+   "Une épargne mise en commun et répartie, au terme, entre les survivants (tontine en cas de vie) ou les héritiers des décédés (en cas de décès)."
+  ],
+  [
+   "I",
+   "Rôles",
+   "Les 5 rôles de l'assurance ?",
+   "Protéger le patrimoine, protéger les personnes, le bien-être social, investir, prévenir les sinistres."
+  ],
+  [
+   "I",
+   "Secteur",
+   "Les 3 familles d'organismes et leurs codes ?",
+   "Sociétés d'assurance (Code des assurances), mutuelles (Code de la mutualité), institutions de prévoyance (Code de la Sécurité sociale)."
+  ],
+  [
+   "I",
+   "Lois fondamentales",
+   "Les 4 lois fondamentales de l'assurance ?",
+   "Produire, réunir des risques semblables, disperser les risques, diviser les risques."
+  ],
+  [
+   "I",
+   "Division des risques",
+   "Coassurance : qui est l'apériteur ?",
+   "L'assureur qui souscrit et gère le risque ; les autres sont coassureurs, sans solidarité entre eux."
+  ],
+  [
+   "I",
+   "Division des risques",
+   "Les 3 traités de réassurance ?",
+   "Obligatoire (cession et acceptation imposées), facultatif (libre des deux côtés), facultatif-obligatoire (le cédant choisit, le réassureur doit accepter)."
+  ],
+  [
+   "I",
+   "Division des risques",
+   "Réassurance proportionnelle et non proportionnelle ?",
+   "Proportionnelle : liée au risque (part du portefeuille cédée). Non proportionnelle : liée au montant du sinistre."
+  ],
+  [
+   "I",
+   "ACPR",
+   "Les 2 missions de l'ACPR ?",
+   "Stabilité du système (agréments, solvabilité) et protection des assurés (contrats, déontologie)."
+  ],
+  [
+   "I",
+   "Intermédiaires",
+   "Agent général et courtier : de qui sont-ils mandataires ?",
+   "Agent : de la compagnie. Courtier : de son client."
+  ],
+  [
+   "I",
+   "Responsabilité civile",
+   "Les 3 éléments de la RC ?",
+   "Un dommage, un fait dommageable, un lien de causalité."
+  ],
+  [
+   "I",
+   "Responsabilité civile",
+   "Pourquoi la responsabilité pénale n'est-elle pas assurable ?",
+   "Elle sanctionne une atteinte à l'ordre public : l'assurer supprimerait toute limite."
+  ],
+  [
+   "I",
+   "Responsabilité civile",
+   "Les 3 causes d'exonération d'une RC présumée ?",
+   "Force majeure, fait d'un tiers, faute de la victime."
+  ],
+  [
+   "I",
+   "Responsabilité civile",
+   "Délais de prescription ?",
+   "5 ans en droit commun, 10 ans pour un dommage corporel, 2 ans pour agir sur un contrat d'assurance."
+  ],
+  [
+   "I",
+   "Responsabilité civile",
+   "Base réclamation : qui paie ?",
+   "L'assureur en place au moment de la réclamation, quelle que soit la date du fait non prescrit. Garantie subséquente d'au moins 5 ans."
+  ],
+  [
+   "I",
+   "Automobile",
+   "Qui sont les victimes superprotégées de la loi Badinter ?",
+   "Moins de 16 ans, plus de 70 ans, invalidité d'au moins 80 %. Seule leur faute intentionnelle est opposable."
+  ],
+  [
+   "I",
+   "Automobile",
+   "Déchéance et nullité : lesquelles sont opposables à la victime ?",
+   "La nullité l'est ; la déchéance ne l'est pas."
+  ],
+  [
+   "I",
+   "Automobile",
+   "Que fait le FGAO ?",
+   "Il indemnise les victimes quand l'auteur de l'accident est inconnu ou non assuré."
+  ],
+  [
+   "I",
+   "Automobile",
+   "Groupe et classe d'un véhicule ?",
+   "Groupe : rapport poids/puissance, base de la prime RC. Classe : valeur à neuf du véhicule."
+  ],
+  [
+   "I",
+   "Automobile",
+   "Rôle du BCT ?",
+   "Désigner un assureur et fixer la prime pour une personne refusée partout en assurance obligatoire."
+  ],
+  [
+   "I",
+   "Incendie et MRH",
+   "Sanctions d'une fausse déclaration ?",
+   "Intentionnelle : nullité du contrat. Non intentionnelle : règle proportionnelle de primes ou de capitaux."
+  ],
+  [
+   "I",
+   "Incendie et MRH",
+   "Formule de la règle proportionnelle de prime ?",
+   "Indemnité = sinistre × cotisation payée ÷ cotisation qui aurait dû être payée."
+  ],
+  [
+   "I",
+   "Incendie et MRH",
+   "Base de la garantie perte d'exploitation ?",
+   "La marge brute : CA − charges variables, ou charges fixes + résultat net."
+  ],
+  [
+   "I",
+   "Assurance de personnes",
+   "Que prévoit l'ANI en santé ?",
+   "Une complémentaire santé collective obligatoire, financée au moins à 50 % par l'employeur."
+  ],
+  [
+   "I",
+   "Assurance de personnes",
+   "Les 4 acteurs d'une assurance vie ?",
+   "La compagnie, le souscripteur, l'assuré (sur qui repose le risque), le ou les bénéficiaires."
+  ]
+ ],
+ "quiz": {
+  "K": [
+   [
+    "Les 4 variables contrôlables du marketing :",
+    [
+     "Place, produit, prix, promotion",
+     "Prix, publicité, profit, personnel",
+     "Produit, prix, profit, presse"
+    ],
+    0,
+    ""
+   ],
+   [
+    "Pour le producteur, le prix doit d'abord…",
+    [
+     "Être le plus bas du marché",
+     "Couvrir durablement ses coûts",
+     "Suivre l'inflation"
+    ],
+    1,
+    ""
+   ],
+   [
+    "Peugeot, un même nom pour des produits très différents, c'est une marque…",
+    [
+     "Gamme",
+     "Ombrelle",
+     "Griffe"
+    ],
+    1,
+    "Gamme : produits homogènes (Lexus)."
+   ],
+   [
+    "Jeep, produit désigné par son seul nom de marque :",
+    [
+     "Branduit",
+     "Marque-ligne",
+     "Marque-caution"
+    ],
+    0,
+    ""
+   ],
+   [
+    "Premier objectif de la publicité selon le cours :",
+    [
+     "Susciter l'achat",
+     "Attirer l'attention",
+     "Être crédible"
+    ],
+    1,
+    "Puis faire connaître, être mémorisé, être crédible, susciter l'achat, accélérer la décision."
+   ],
+   [
+    "« Plus tu vois quelque chose, plus tu l'apprécies » :",
+    [
+     "Ancrage",
+     "Simple exposition",
+     "Réactance"
+    ],
+    1,
+    "Zajonc, 1968."
+   ],
+   [
+    "Trop d'options proposées au client…",
+    [
+     "Accélère la décision",
+     "Freine la décision",
+     "N'a aucun effet"
+    ],
+    1,
+    "Iyengar et Lepper, 2000."
+   ],
+   [
+    "Un compte à rebours sur une offre joue sur…",
+    [
+     "La rareté",
+     "La réciprocité",
+     "L'effet Barnum"
+    ],
+    0,
+    ""
+   ],
+   [
+    "Un client fait l'inverse de ce que le conseiller lui impose :",
+    [
+     "Preuve sociale",
+     "Réactance",
+     "Halo"
+    ],
+    1,
+    ""
+   ],
+   [
+    "Continuer un projet parce qu'on y a déjà investi :",
+    [
+     "Coût irrécupérable",
+     "Cadrage",
+     "FOMO"
+    ],
+    0,
+    ""
+   ],
+   [
+    "Première étape pour animer un réseau commercial :",
+    [
+     "Rémunérer",
+     "Informer",
+     "Piloter"
+    ],
+    1,
+    "Informer, former, animer, piloter, rémunérer."
+   ]
+  ],
+  "I": [
+   [
+    "Format de l'examen annoncé par le prof :",
+    [
+     "100 % QCM",
+     "70 % QCM, 30 % questions ouvertes",
+     "Uniquement des cas pratiques"
+    ],
+    1,
+    ""
+   ],
+   [
+    "Les mutuelles sont régies par…",
+    [
+     "Le Code des assurances",
+     "Le Code de la mutualité",
+     "Le Code de la Sécurité sociale"
+    ],
+    1,
+    ""
+   ],
+   [
+    "AG2R ou Malakoff sont des…",
+    [
+     "Mutuelles",
+     "Institutions de prévoyance",
+     "Courtiers"
+    ],
+    1,
+    "Régies par le Code de la Sécurité sociale."
+   ],
+   [
+    "Laquelle n'est pas une loi fondamentale de l'assurance ?",
+    [
+     "Disperser les risques",
+     "Diviser les risques",
+     "Augmenter les primes"
+    ],
+    2,
+    "Produire, réunir des risques semblables, disperser, diviser."
+   ],
+   [
+    "En coassurance, l'assureur qui mène le contrat s'appelle…",
+    [
+     "Le cédant",
+     "L'apériteur",
+     "Le réassureur"
+    ],
+    1,
+    ""
+   ],
+   [
+    "Traité où le cédant choisit et le réassureur doit accepter :",
+    [
+     "Obligatoire",
+     "Facultatif",
+     "Facultatif-obligatoire"
+    ],
+    2,
+    ""
+   ],
+   [
+    "Le courtier est le mandataire…",
+    [
+     "De la compagnie",
+     "De son client",
+     "De l'ACPR"
+    ],
+    1,
+    ""
+   ],
+   [
+    "La responsabilité pénale est-elle assurable ?",
+    [
+     "Oui",
+     "Non",
+     "Seulement pour les pros"
+    ],
+    1,
+    ""
+   ],
+   [
+    "Prescription pour un dommage corporel :",
+    [
+     "2 ans",
+     "5 ans",
+     "10 ans"
+    ],
+    2,
+    "5 ans en droit commun, 2 ans pour un contrat d'assurance."
+   ],
+   [
+    "En base fait dommageable, le contrat doit être en cours…",
+    [
+     "Au moment du fait dommageable",
+     "Au moment de la réclamation",
+     "Au moment du jugement"
+    ],
+    0,
+    "Article L124-5 du Code des assurances."
+   ],
+   [
+    "Victime de 72 ans renversée : quelle faute peut lui être opposée ?",
+    [
+     "Toute faute",
+     "La faute inexcusable",
+     "Seulement la faute intentionnelle"
+    ],
+    2,
+    "Plus de 70 ans : victime superprotégée."
+   ],
+   [
+    "Opposable à la victime d'un accident :",
+    [
+     "La déchéance",
+     "La nullité du contrat",
+     "Les deux"
+    ],
+    1,
+    ""
+   ],
+   [
+    "Le groupe d'un véhicule dépend…",
+    [
+     "De sa valeur à neuf",
+     "Du rapport poids/puissance",
+     "De la couleur"
+    ],
+    1,
+    "La classe dépend de la valeur à neuf."
+   ],
+   [
+    "Fausse déclaration intentionnelle :",
+    [
+     "Règle proportionnelle",
+     "Nullité du contrat",
+     "Aucune sanction"
+    ],
+    1,
+    ""
+   ],
+   [
+    "Perte d'exploitation : la marge brute vaut…",
+    [
+     "CA − charges fixes",
+     "Charges fixes + résultat net",
+     "Résultat net − charges variables"
+    ],
+    1,
+    "Aussi CA − charges variables."
+   ],
+   [
+    "L'ANI impose à l'employeur de payer au moins…",
+    [
+     "25 % de la complémentaire santé",
+     "50 %",
+     "100 %"
+    ],
+    1,
+    ""
+   ]
+  ]
+ }
+}
