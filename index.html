@@ -818,6 +818,7 @@ html[data-skin="supreme"] h1,html[data-skin="supreme"] h2,html[data-skin="suprem
 .bth{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--mute)}.bth b{color:var(--ink);font-size:16px}
 .btt{height:6px;border-radius:6px;background:var(--soft,rgba(0,0,0,.06));overflow:hidden;margin:10px 0 14px}.btt i{display:block;height:100%;background:var(--grad);transform-origin:left;transform:scaleX(1)}
 .btp{font-weight:600;line-height:1.45;margin:0 0 12px}
+.sytoast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--surface,#fff);color:var(--ink);padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:14px;font-weight:600;z-index:70;max-width:calc(100vw - 32px);text-align:center}
 </style>
 </head>
 <body>
@@ -3466,6 +3467,30 @@ const svCompte=()=>st('rv-prof',PROF);
 const postTxt=(chemin,txt)=>fetch(PUSH_API+chemin,{method:'POST',headers:{'Content-Type':'text/plain'},body:txt}).then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.erreur||r.status);return j}));
 let actif=Date.now();['pointerdown','keydown','scroll','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{actif=Date.now()},{passive:true,capture:true}));
 setInterval(()=>{if(PROF&&document.visibilityState==='visible'&&Date.now()-actif<120000){try{localStorage.setItem('rv-tps',String((+localStorage.getItem('rv-tps')||0)+15))}catch(e){}}},15000);
+/* progression liée au profil : chaque appareil récupère, à l'ouverture et au retour dans l'app, ce que les autres ont envoyé */
+const DEV=(()=>{let x='x';try{x=localStorage.getItem('rv-dev');if(!x){x=Math.random().toString(36).slice(2,10);localStorage.setItem('rv-dev',x)}}catch(e){}return x})();
+const jp=s=>{try{return JSON.parse(s)}catch(e){return null}};
+const fusDM=(a,b,rn)=>{if(Array.isArray(a)&&Array.isArray(b)){const v=new Set(a.map(x=>JSON.stringify(x)));return a.concat(b.filter(x=>!v.has(JSON.stringify(x))))}
+ if(a&&b&&typeof a==='object'&&typeof b==='object'){const o={...a};for(const k in b)o[k]=k in a?fusDM(a[k],b[k],rn):b[k];return o}
+ if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);return rn?b:a};
+const fusion=(k,l,r,rn)=>{if(l==null)return r;if(r==null||typeof l!==typeof r)return rn&&r!=null?r:l;
+ if(k==='rv-box'||k==='rv-err'){if(typeof l!=='object')return rn?r:l;const o={...l};for(const x in r)if(!(x in l)||rn)o[x]=r[x];return o}
+ if(k==='rv-st'){const o={...l},q={...(l.q||{})};for(const x in r.q||{}){const a=q[x],b=r.q[x];q[x]=Array.isArray(a)&&Array.isArray(b)?[Math.max(a[0],b[0]),Math.max(a[1],b[1])]:a||b}o.q=q;o.d=fusDM(l.d||{},r.d||{},rn);return o}
+ if(k==='rv-skin'){const o={...l};o.own=[...new Set([...(l.own||[]),...(r.own||[])])];o.lv=Math.max(l.lv||0,r.lv||0);return o}
+ if(['rv-exam','rv-done','rv-vu','rv-fav','rv-med'].includes(k))return fusDM(l,r,rn);
+ return rn?r:l};
+let tirEnCours=false;
+async function tirer(){if(!PROF||!PUSH_API||tirEnCours)return false;tirEnCours=true;
+ try{let last=0,push=0;try{last=+localStorage.getItem('rv-t-pull')||0;push=+localStorage.getItem('rv-t-sv')||0}catch(e){}
+  const d=await fetch(PUSH_API+'/acces/recuperer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:PROF.id})}).then(r=>r.ok?r.json():null).catch(()=>null);
+  if(!d||!d._t||d._dev===DEV||d._t<=last)return false;
+  const rn=d._t>push;let ch=false;
+  CLES.forEach(k=>{if(d[k]==null)return;let l=null;try{l=localStorage.getItem(k)}catch(e){}
+   if(l==null){try{localStorage.setItem(k,d[k]);ch=true}catch(e){}return}
+   const m=fusion(k,jp(l),jp(d[k]),rn);if(m==null)return;const s=JSON.stringify(m);if(s!==l){try{localStorage.setItem(k,s);ch=true}catch(e){}}});
+  try{localStorage.setItem('rv-t-pull',String(d._t))}catch(e){}
+  if(ch){try{sessionStorage.setItem('rv-tire','1')}catch(e){}location.reload();return true}return false}
+ finally{tirEnCours=false}}
 async function synchro(force){
  if(!PROF||!PUSH_API)return false;if(!force&&!tous('rv-t-sync',0.25))return false;
  let tps=0;try{tps=+localStorage.getItem('rv-tps')||0}catch(e){}
@@ -3475,21 +3500,21 @@ async function synchro(force){
   if(j&&j.xp)xpAligne(xpEnv,j.xp);
   try{localStorage.setItem('rv-tps',String(Math.max(0,(+localStorage.getItem('rv-tps')||0)-tps)))}catch(e){}
   if(j&&j.impose&&j.profil){const ch=j.profil.parcours!==PROF.parcours;Object.assign(PROF,{prenom:j.profil.prenom,nom:j.profil.nom,parcours:j.profil.parcours,public:j.profil.public});svCompte();if(ch){location.reload();return true}}
-  const d={};CLES.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){}});
+  const d={_t:Date.now(),_dev:DEV};CLES.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){}});
   await postTxt('/acces/progression?id='+encodeURIComponent(PROF.id),JSON.stringify(d));
   try{localStorage.setItem('rv-t-sv',String(Date.now()))}catch(e){}
   return true}catch(e){if(/désactivé/.test(e.message)){try{localStorage.removeItem('rv-prof')}catch(x){}location.reload()}return false}}
 const cpAff=()=>{if(!PROF)return;let t='';try{t=localStorage.getItem('rv-t-sv')}catch(e){}
  $('#cp-st').innerHTML=`Connecté : <b>${esc(PROF.prenom)} ${esc(PROF.nom)}</b> · code personnel <span class="code" style="font-size:17px">${esc(PROF.id)}</span>`;
  $('#cp-par').value=PROF.parcours;$('#cp-aut').checked=!!PROF.autres;$('#cp-aut-l').textContent='Afficher aussi les matières '+(PROF.parcours==='BP'?'Bancassurance':'Banque+');
- $('#cp-sy').textContent=t?'Progression enregistrée sur le serveur le '+new Date(+t).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})+'. Elle se synchronise toute seule.':'Progression pas encore envoyée.'};
+ $('#cp-sy').textContent=t?'Progression liée à ton compte : tu la retrouves sur tous tes appareils. Dernier envoi le '+new Date(+t).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})+'. Elle se synchronise toute seule.':'Progression pas encore envoyée.'};
 $('#cp-par').addEventListener('change',async e=>{PROF.parcours=e.target.value;svCompte();await synchro(true);location.reload()});
 $('#cp-aut').addEventListener('change',e=>{PROF.autres=e.target.checked;svCompte();location.reload()});
 $('#cp-sync').addEventListener('click',async()=>{$('#cp-sy').textContent='Synchronisation…';const ok=await synchro(true);cpAff();if(!ok)$('#cp-sy').textContent='Le serveur ne répond pas : réessaie plus tard.'});
 $('#cp-out').addEventListener('click',async()=>{if(!confirm('Te déconnecter de cet appareil ? Ta progression est d\'abord envoyée sur le serveur, puis effacée de cet appareil.'))return;
  $('#cp-sy').textContent='Envoi de ta progression…';const ok=await synchro(true);
  if(!ok&&!confirm('L\'envoi a échoué : ta progression récente sera perdue sur cet appareil. Te déconnecter quand même ?'))return;
- try{CLES.concat(['rv-prof','rv-tps','rv-t-sync','rv-t-sv','rv-t-etat']).forEach(k=>localStorage.removeItem(k))}catch(e){}
+ try{CLES.concat(['rv-prof','rv-tps','rv-t-sync','rv-t-sv','rv-t-etat','rv-t-pull','rv-t-tire']).forEach(k=>localStorage.removeItem(k))}catch(e){}
  try{await fetch('porte/sortie',{method:'POST'})}catch(e){}location.reload()});
 
 /* ---------- classement ---------- */
@@ -3523,7 +3548,7 @@ $('#lg-go').addEventListener('click',async()=>{const c=$('#lg-code').value.trim(
   if(r.progression){let local=false;try{local=!!localStorage.getItem('rv-box')}catch(e){}
    if(local)ecrase=confirm('Remplacer la progression de cet appareil par celle de ton compte ?');
    if(ecrase){const d=await fetch(PUSH_API+'/acces/recuperer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:p.id})}).then(x=>x.json());
-    try{CLES.forEach(k=>{const v=d[k];if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)})}catch(e){}}}
+    try{CLES.forEach(k=>{const v=d[k];if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)});if(d._t)localStorage.setItem('rv-t-pull',String(d._t))}catch(e){}}}
   st('rv-prof',{id:p.id,prenom:p.prenom,nom:p.nom,parcours:p.parcours,public:p.public,autres:false});location.reload()}
  catch(e){lgMsg(e.message==='code inconnu'?'Code inconnu : vérifie-le, ou demande un code aux gestionnaires de l\'app.':e.message.charAt(0).toUpperCase()+e.message.slice(1)+'.')}
  finally{$('#lg-go').disabled=false}});
@@ -3777,7 +3802,9 @@ if(PROF)setTimeout(()=>{if(admEl.hidden&&!document.querySelector('dialog[open]')
 
 /* ---------- ouverture des paramètres et envois automatiques ---------- */
 $('#prm-open').addEventListener('click',()=>{cpAff();if(PROF){clOn.checked=PROF.public!==false;chCl()}thSel.value=SET.th||'auto'});
-if(PROF){majEtat(false);synchro(false);setInterval(()=>{if(document.visibilityState==='visible')synchro(false)},15*60000)}
+if(PROF){majEtat(false);tirer().then(r=>{if(!r)synchro(false)});setInterval(()=>{if(document.visibilityState==='visible')synchro(false)},15*60000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&PROF&&tous('rv-t-tire',1/60))tirer()});
+try{if(sessionStorage.getItem('rv-tire')){sessionStorage.removeItem('rv-tire');setTimeout(()=>{const t=document.createElement('div');t.className='sytoast';t.textContent='Progression mise à jour depuis ton autre appareil';document.body.appendChild(t);setTimeout(()=>t.remove(),4000)},600)}}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&PROF){if(tous('rv-t-sync-h',0.04))synchro(true);majEtat(false)}});
 
 /* ---------- actualités ---------- */
