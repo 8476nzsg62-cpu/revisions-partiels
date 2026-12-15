@@ -365,9 +365,45 @@ async function codesAcces(env) {
 }
 const initiale = (t) => (String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().match(/[A-Z]/) || ['X'])[0];
 const profilPublic = (u) => ({ id: u.id, prenom: u.prenom, nom: u.nom, parcours: u.parcours, public: u.public !== false });
+// XP : sans maximum, par matière. Le téléphone envoie ses totaux ; le serveur n'accepte
+// qu'une hausse limitée par jour et par matière, pour qu'on ne puisse pas s'inventer des XP.
+const XP_CAP_JOUR = 600, XP_CAP_BONUS = 100, XP_CAP_DEPART = 20000, XP_BAISSE_MAX = 200;
+const heureParis = () => new Date(Date.now() + 3600e3);
+const jourXp = () => heureParis().toISOString().slice(0, 10);
+const semaineXp = () => { const d = heureParis(); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
+const xpTotal = (xp) => Object.values(xp || {}).reduce((a, v) => a + v, 0);
+function majXp(u, recu) {
+  if (!recu || typeof recu !== 'object' || Array.isArray(recu)) return;
+  const propres = {};
+  for (const [k, v] of Object.entries(recu).slice(0, 40)) {
+    if (/^(_|[A-Z][A-Z0-9]?)$/.test(k) && Number.isFinite(+v)) propres[k] = Math.max(0, Math.min(1e7, Math.round(+v)));
+  }
+  const jour = jourXp(), sem = semaineXp();
+  if (!u.sem || u.sem.w !== sem) u.sem = { w: sem, v: 0 };
+  if (!u.xp) {
+    // Première synchro : on reprend la progression déjà faite, dans une limite raisonnable.
+    u.xp = {};
+    for (const k in propres) u.xp[k] = Math.min(propres[k], XP_CAP_DEPART);
+    u.xj = { j: jour, g: {} };
+    return;
+  }
+  if (!u.xj || u.xj.j !== jour) u.xj = { j: jour, g: {} };
+  for (const k in propres) {
+    const avant = u.xp[k] || 0;
+    let delta = propres[k] - avant;
+    if (delta > 0) {
+      const reste = Math.max(0, (k === '_' ? XP_CAP_BONUS : XP_CAP_JOUR) - (u.xj.g[k] || 0));
+      delta = Math.min(delta, reste);
+      u.xj.g[k] = (u.xj.g[k] || 0) + delta;
+    } else delta = Math.max(delta, -XP_BAISSE_MAX);
+    if (!delta) continue;
+    u.xp[k] = Math.max(0, avant + delta);
+    u.sem.v = Math.max(0, u.sem.v + delta);
+  }
+}
 async function majClassement(env, u) {
   const liste = ((await env.RV.get('cfg:cl2', 'json')) || []).filter((x) => x.id !== u.id);
-  if (!u.off) liste.push({ id: u.id, prenom: u.prenom, nom: u.nom, parcours: u.parcours, score: u.score || 0, rang: u.rang || 'G', serie: u.serie || 0, public: u.public !== false, maj: u.derniere });
+  if (!u.off) liste.push({ id: u.id, prenom: u.prenom, nom: u.nom, parcours: u.parcours, score: u.score || 0, rang: u.rang || 'G', serie: u.serie || 0, xp: u.xp || {}, sem: u.sem || null, public: u.public !== false, maj: u.derniere });
   liste.sort((a, b) => b.score - a.score || b.serie - a.serie);
   await env.RV.put('cfg:cl2', JSON.stringify(liste));
 }
@@ -528,12 +564,13 @@ export default {
         const id = norm(d.id);
         const u = await env.RV.get('u:' + id, 'json');
         if (!u || u.off) return json({ erreur: 'compte inconnu ou désactivé' }, 403, ok);
-        const avant = JSON.stringify([u.score, u.rang, u.serie, u.public, u.parcours]);
+        const avant = JSON.stringify([u.score, u.rang, u.serie, u.public, u.parcours, u.xp, u.sem]);
         u.derniere = new Date().toISOString();
         u.temps = (u.temps || 0) + Math.max(0, Math.min(3600, Math.round(+d.temps || 0)));
         if (d.score != null) u.score = Math.max(0, Math.min(100, Math.round(+d.score || 0)));
         if (d.rang) u.rang = propre(d.rang, 1);
         if (d.serie != null) u.serie = Math.max(0, Math.min(99, Math.round(+d.serie || 0)));
+        majXp(u, d.xp);
         const impose = !!u.imp;
         if (impose) delete u.imp;
         else {
@@ -541,7 +578,7 @@ export default {
           if (PARCOURS_OK.includes(d.parcours)) u.parcours = d.parcours;
         }
         await env.RV.put('u:' + id, JSON.stringify(u));
-        if (JSON.stringify([u.score, u.rang, u.serie, u.public, u.parcours]) !== avant) await majClassement(env, u);
+        if (JSON.stringify([u.score, u.rang, u.serie, u.public, u.parcours, u.xp, u.sem]) !== avant) await majClassement(env, u);
         return json({ ok: true, profil: profilPublic(u), impose }, 200, ok);
       }
       if (chemin === '/acces/progression') {
@@ -568,7 +605,8 @@ export default {
       if (chemin === '/classement2') {
         const id = norm(d.id);
         const liste = ((await env.RV.get('cfg:cl2', 'json')) || []).filter((x) => x.public || x.id === id);
-        return json({ liste: liste.map((x) => ({ nom: x.prenom + ' ' + x.nom.charAt(0) + '.', parcours: x.parcours, score: x.score, rang: x.rang, serie: x.serie, moi: x.id === id, cache: !x.public })) }, 200, ok);
+        const sem = semaineXp();
+        return json({ liste: liste.map((x) => ({ nom: x.prenom + ' ' + x.nom.charAt(0) + '.', parcours: x.parcours, score: x.score, rang: x.rang, serie: x.serie, xp: x.xp || {}, tot: xpTotal(x.xp), sem: x.sem && x.sem.w === sem ? x.sem.v : 0, moi: x.id === id, cache: !x.public })) }, 200, ok);
       }
 
       // Sauvegarde de la progression : le code (12 caractères) est la seule clé d'accès.

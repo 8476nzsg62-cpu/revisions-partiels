@@ -150,7 +150,9 @@ footer{color:var(--mute);font-size:14px}
 .rkwrap{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
 .rk{display:flex;align-items:center;gap:14px;margin-bottom:8px}.rk b{font-size:17px}.rk span{display:block;font-size:14px;color:var(--mute)}
 .rl{font-size:40px;font-weight:800;width:62px;height:62px;flex:none;display:grid;place-items:center;border-radius:18px;color:#fff;background:var(--grad);box-shadow:0 6px 18px rgba(255,55,95,.3)}
-.rkd{font-size:13px;color:var(--mute);margin-top:6px}.rkd summary{cursor:pointer}.rkd p{margin:6px 0 0}
+.rkd{font-size:13px;color:var(--mute);margin-top:6px}.cl li .clx{flex:1;min-width:0}.cl li .clx span{display:block}.cl li .clx small{display:block;font-size:13px;color:var(--mute);font-weight:400}.cl li strong{flex:none;font-size:15px}.xpm{list-style:none;padding:0;margin:6px 0 0}.xpm li{display:flex;align-items:center;gap:8px;padding:4px 0}.xpm li span{flex:1}.xpm li b{font-size:13px}
+#xpt{position:fixed;white-space:nowrap;left:50%;bottom:90px;z-index:60;transform:translate(-50%,12px);padding:8px 16px;border-radius:999px;background:linear-gradient(90deg,#ff9f0a,#ff375f,#bf5af2);color:#fff;font-weight:800;font-size:16px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 6px 18px rgba(255,55,95,.35)}#xpt.on{opacity:1;transform:translate(-50%,0)}#xpt.neg{background:#8e8e93}
+@media (prefers-reduced-motion:reduce){#xpt{transition:none}}.rkd summary{cursor:pointer}.rkd p{margin:6px 0 0}
 .pr{padding:12px 0;border-top:1px solid var(--line)}.prh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.prh>b{width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.06);display:grid;place-items:center;font-size:12px}
 .pbar{display:block;height:6px;border-radius:3px;background:rgba(0,0,0,.06);margin-top:8px;overflow:hidden}.pbar b{display:block;height:100%;border-radius:3px}
 .day label.prio>span::after{content:"prioritaire";margin-left:6px;font-size:11px;font-weight:600;color:#ff3b30;background:rgba(255,59,48,.1);padding:1px 7px;border-radius:999px}
@@ -2473,6 +2475,7 @@ section[data-v].swv{display:block!important;position:absolute;left:0;right:0;poi
   <h3>Classement de la promo</h3>
   <p class="mute" style="font-size:15px">Un seul classement pour les deux parcours, avec ton prénom et l'initiale de ton nom. Tu peux ne pas y apparaître ; les gestionnaires de l'app voient toujours le classement complet.</p>
   <label class="chk" style="margin-top:6px"><input type="checkbox" id="cl-on"> <span>Apparaître dans le classement public</span></label>
+  <div class="frm" style="margin:10px 0 0"><label>Classement <select id="cl-vue"><option value="tot">Total</option><option value="sem">Cette semaine</option></select></label></div>
   <ol class="cl" id="cl-li"></ol>
   <p class="mute" id="cl-st" style="font-size:14px" role="status"></p>
  </div>
@@ -3372,7 +3375,7 @@ const build=()=>{const m=$('#fm').value,ch=$('#fch').value,b=+$('#fbx').value;de
 const counts=()=>{const m=$('#fm').value;const n=[0,0,0];C.forEach((c,i)=>{if(m?c[0]===m:!!SUB[c[0]])n[bxOf(i)-1]++});$('#bx').innerHTML=['à revoir','en cours','maîtrisées'].map((l,i)=>`<div><b>${n[i]}</b>Boîte ${i+1} · ${l}</div>`).join('');mast()};
 const show=()=>{counts();if(window.tpReset)setTimeout(tpReset,0);const c=$('#card');c.classList.add('nt');c.classList.remove('show','nx');void c.offsetWidth;c.classList.remove('nt');c.classList.add('nx');if(!deck.length){$('#fmeta').textContent='';$('#fq').textContent='Aucune carte ici, bravo !';$('#fq2').textContent='';$('#fa').textContent='';$('#fpos').textContent='';return}
  if(pos>=deck.length)pos=0;const i=deck[pos];$('#fmeta').innerHTML=`${chip(C[i][0])} · ${esc(C[i][1])} · boîte ${bxOf(i)}`;$('#fq').textContent=C[i][2];$('#fq2').textContent=C[i][2];$('#fa').textContent=C[i][3];$('#fpos').textContent=`${pos+1} / ${deck.length}`};
-const grade=ok=>{if(!deck.length)return;const i=deck[pos];box[kOf(i)]=ok?Math.min(3,bxOf(i)+1):1;st('rv-box',box);pos++;show();act()};
+const grade=ok=>{if(!deck.length)return;const i=deck[pos];box[kOf(i)]=ok?Math.min(3,bxOf(i)+1):1;st('rv-box',box);if(ok)xpGain(C[i][0],'c:'+kOf(i),XPV.carte);pos++;show();act()};
 $('#card').addEventListener('click',()=>$('#card').classList.toggle('show'));
 $('#card').addEventListener('animationend',()=>$('#card').classList.remove('nx'));
 /* mode « taper la réponse » : on écrit avant de retourner, l'app repère les mots-clés retrouvés */
@@ -3626,7 +3629,7 @@ const qUpd=()=>{$('#qs').textContent=ans?`Score : ${score} / ${ans} répondues (
 const qPend=rep=>{const c=qCtx();const o=['d','w'].filter(k=>k!==c).map(k=>{const x=qGet(k);if(!x)return'';const n=Object.keys(x.a||{}).length;if(!n||n>=x.QL.length)return'';return `<button type="button" data-qres="${k}">Reprendre ${QN[k]} (${n} / ${x.QL.length})</button>`}).filter(Boolean);
  const el=$('#qrep');el.innerHTML=(rep&&ans<QL.length?`<p>Tu reprends là où tu t'étais arrêté : ${ans} / ${QL.length} réponses. « Recommencer » repart de zéro.</p>`:'')+(o.length?`<div class="ctl">${o.join('')}</div>`:'');el.hidden=!el.innerHTML};
 const qAnswer=(n,j,replay)=>{const d=$('#qz').querySelector(`[data-n="${n}"]`);if(!d||d.classList.contains('done'))return;const[m,i,pm]=QL[n];const q=Q[m][i],bs=d.querySelectorAll('.opts button');if(!bs[j])return;const bon=pm.indexOf(q[2]),ok=j===bon;d.classList.add('done');ans++;if(ok)score++;else bs[j].classList.add('ko');if(bs[bon])bs[bon].classList.add('ok');qA[n]=j;
- if(!replay){const k=qk(m,q),r=ST.q[k]||[0,0];r[1]++;if(ok)r[0]++;ST.q[k]=r;errMark(m,q,ok);act();qSave();if(ans===QL.length)$('#qrep').hidden=true}
+ if(!replay){const k=qk(m,q),r=ST.q[k]||[0,0];r[1]++;if(ok)r[0]++;ST.q[k]=r;errMark(m,q,ok);xpGain(m,'q:'+k,ok?XPV.bonne:-XPV.perte);act();qSave();if(ans===QL.length)$('#qrep').hidden=true}
  qUpd();if(ans===QL.length){if(qmode==='e'){const n=nErr();$('#qres').innerHTML=`<div class="card" style="margin:18px 0"><h3>Carnet : ${score} / ${QL.length}</h3><p class="mute" style="font-size:14px">${n?`Il reste ${n} question${n>1?'s':''} dans ton carnet, dont ${nErr(1)} à revoir dès maintenant.`:'Ton carnet est vide : bravo.'}</p><div class="ctl">${nErr(1)?'<button class="pri" data-go="e">Continuer le carnet</button>':''}<button data-go="planning">Retour à l'accueil</button></div></div>`;qErrB()}else if(qmode!=='m')qBilan();else $('#qres').innerHTML=`<div class="card" style="margin:18px 0"><h3>Série terminée : ${score} / ${QL.length}</h3><p class="mute" style="font-size:14px">La série suivante reprend d'abord les questions que tu n'as pas encore vues.</p><div class="ctl"><button class="pri" data-go="m">Nouvelle série</button></div></div>`}};
 const perm=(m,i)=>shuf(Q[m][i][1].map((_,k)=>k));
 const renderQ=fresh=>{{const x=$('#exam');if(x&&!st('rv-exq')){x.hidden=true;x.innerHTML='';x.parentElement.classList.remove('xon')}}const sv=fresh===true?null:qGet(qCtx());QL=(sv?sv.QL:QGEN[qmode]()).map(([m,i,p])=>[m,i,Array.isArray(p)&&p.length===Q[m][i][1].length?p:perm(m,i)]);qA={};score=0;ans=0;$('#qt').textContent=QT[qmode];$('#qres').innerHTML='';
@@ -3665,7 +3668,7 @@ $('#qerr').addEventListener('click',()=>{qmode='e';renderQ(true)});
   clearInterval(xT);xT=setInterval(tick,1000);tick()};
  const fin=auto=>{if(!XS)return;clearInterval(xT);const x=XS;XS=null;st(XK,null);let ok=0;
   const rows=x.L.map(([i,p],n)=>{const q=Q[x.m][i],j=x.a[n],bon=p.indexOf(q[2]),juste=j===bon;if(juste)ok++;
-   const k=qk(x.m,q),r=ST.q[k]||[0,0];r[1]++;if(juste)r[0]++;ST.q[k]=r;errMark(x.m,q,juste);
+   const k=qk(x.m,q),r=ST.q[k]||[0,0];r[1]++;if(juste)r[0]++;ST.q[k]=r;errMark(x.m,q,juste);if(juste||j!=null)xpGain(x.m,'q:'+k,juste?XPV.bonne:-XPV.perte,1);
    return `<div class="xq ${juste?'okq':'ko'}"><p>${n+1}. ${q[0]}</p><div class="opts">${p.map((kk,jj)=>`<button disabled class="${jj===bon?'ok':jj===j?'ko':''}">${q[1][kk]}</button>`).join('')}</div>${j==null?'<p class="kot" style="font-size:14px;margin-top:6px">Sans réponse</p>':''}${q[3]?`<div class="ex">${q[3]}</div>`:''}</div>`}).join('');
   const N=x.L.length,note=Math.round(ok/N*40)/2,dur=Math.min(x.min*6e4,Date.now()-x.deb);
   const h=hist();h.push({m:x.m,ok,n:N,note,dur,t:Date.now()});st(XH,h.slice(-50));act();
@@ -3769,11 +3772,42 @@ const rankCalc=()=>{const ds=k=>{const d=new Date(today);d.setDate(d.getDate()-k
  let sr=0,k=ST.d[ds(0)]?0:1;while(ST.d[ds(k)]){sr++;k++}
  const ass=Math.min(100,a14/14*70+Math.min(sr,7)/7*30),con=cardM()*100,[ok,n]=qStat(),qz=n?ok/n*100*(.3+.7*Math.min(1,n/200)):0;
  return{ass,con,qz,tot:Math.round(.3*ass+.4*con+.3*qz),sr,a14,n}};
-const renderRank=()=>{const r=rankCalc(),i=Math.min(19,Math.floor(r.tot/5)),L=RK[i];
- const bar=(t,v,h)=>`<div class="mrow" title="${h}"><span class="mute">${t}</span><i><b style="width:${v}%;background:linear-gradient(90deg,#ff9f0a,#ff375f,#bf5af2)"></b></i><span>${Math.round(v)}</span></div>`;
- $('#rank').innerHTML=`<div class="rk"><div class="rl">${L}</div><div><b>Rang ${L}</b><span>${r.tot} / 100${i<19?` · rang ${RK[i+1]} à ${(i+1)*5} pts`:' · rang maximal !'}</span></div></div>`
- +bar('Assiduité',r.ass,`${r.a14} jour(s) actif(s) sur 14, série de ${r.sr} j`)+bar('Connaissances',r.con,'Cartes en boîte 2 et 3')+bar('Quiz',r.qz,`${r.n} réponses`)
- +`<details class="rkd"><summary>Comment monter de rang ?</summary><p>20 rangs, de <b>G</b> (départ) à <b>Z</b> (sommet), un rang tous les 5 points. Score sur 100 : 30 % assiduité (jours où tu as révisé sur les 14 derniers et ta série de jours d'affilée), 40 % connaissances (cartes en boîte 2 et 3), 30 % quiz (taux de réussite, qui compte pleinement à partir de 200 réponses). Le rang baisse si tu arrêtes de réviser.</p></details>`};
+/* XP : sans limite, par matière. Le score sur 100 (rankCalc) reste envoyé pour l'administration. */
+const XPV={carte:2,bonne:5,perte:1,jour:20,serie:50,cap:500};
+const TIT=[[0,'Apprenti'],[200,'Mage'],[500,'Grand mage'],[1000,'Super mage'],[2000,'Ultra mage'],[3500,'Mage expert'],[5500,'Archimage'],[8000,'Mage suprême'],[11000,'Mage légendaire'],[15000,'Mage ultime']];
+const titre=xp=>{xp=Math.max(0,xp|0);let i=0;while(i+1<TIT.length&&xp>=TIT[i+1][0])i++;
+ if(i<TIT.length-1)return{t:TIT[i][1],n:i+1,bas:TIT[i][0],haut:TIT[i+1][0],suiv:TIT[i+1][1]};
+ const e=1+Math.floor((xp-15000)/5000),bas=15000+(e-1)*5000;return{t:'Mage ultime '+(e<4?'★'.repeat(e):'★×'+e),n:TIT.length+e-1,bas,haut:bas+5000,suiv:'Mage ultime '+(e+1<4?'★'.repeat(e+1):'★×'+(e+1))}};
+const lundi=()=>{const d=new Date(today);d.setDate(d.getDate()-(d.getDay()+6)%7);d.setHours(0,0,0,0);return d};
+const xpInit=()=>{ST.x=ST.x||{};ST.xk=ST.xk||{};const dj=dk();for(const k in ST.xk)if(ST.xk[k]!==dj)delete ST.xk[k];
+ if(!ST.x0){const o={};BASE_SUB.forEach(m=>{const[ok]=qStat(m);let v=ok*XPV.bonne;idsOf(m).forEach(i=>{v+=(bxOf(i)-1)*XPV.carte});if(v)o[m]=v});o._=Object.keys(ST.d).filter(k=>ST.d[k]).length*XPV.jour;ST.x0=o;st('rv-st',ST)}};
+xpInit();
+/* total par matière (« _ » = bonus de jour et de série, compté seulement dans le total) */
+const xpMat=()=>{const o={...ST.x0};for(const d in ST.x)for(const m in ST.x[d])o[m]=(o[m]||0)+ST.x[d][m];return o};
+const xpTot=()=>Object.values(xpMat()).reduce((a,v)=>a+v,0);
+const xpSem=()=>{const l=lundi();let v=0;for(const d in ST.x){const[y,mo,j]=d.split('-').map(Number);if(new Date(y,mo-1,j)>=l)for(const m in ST.x[d])v+=ST.x[d][m]}return v};
+let xpTo=null;
+const xpToast=(v,t)=>{let e=$('#xpt');if(!e){e=document.createElement('div');e.id='xpt';e.setAttribute('aria-hidden','true');document.body.appendChild(e)}
+ e.className=v<0?'neg':'';e.textContent=(t?t+' · ':'')+(v>0?'+':'−')+Math.abs(v)+' XP';e.classList.add('on');clearTimeout(xpTo);xpTo=setTimeout(()=>e.classList.remove('on'),1400)};
+/* une carte ou une question rapporte au plus une fois par jour ; une mauvaise réponse retire 1 XP,
+   sans jamais descendre sous 0 pour la matière ce jour-là (les XP des jours passés sont acquis) */
+const xpGain=(m,cle,v,muet)=>{if(!BASE_SUB.includes(m)||!v)return;const dj=dk();ST.x=ST.x||{};ST.xk=ST.xk||{};let bonus=0,lab='';
+ if(!ST.x[dj]){ST.x[dj]={_:XPV.jour};bonus=XPV.jour;lab='Jour de révision';
+  const y=new Date(today);let sr=1;for(;;){y.setDate(y.getDate()-1);if(ST.d[dk(y)])sr++;else break}
+  if(sr%7===0){ST.x[dj]._+=XPV.serie;bonus+=XPV.serie;lab='Série de '+sr+' jours'}}
+ const J=ST.x[dj],cur=J[m]||0;let g=0;
+ if(v>0){if(ST.xk[cle]!==dj){g=Math.max(0,Math.min(v,XPV.cap-cur));ST.xk[cle]=dj}}
+ else g=Math.max(-cur,v);
+ if(g)J[m]=cur+g;st('rv-st',ST);
+ if(!muet&&(g||bonus))xpToast(g+bonus||g,bonus?lab:'');};
+const renderRank=()=>{const M=xpMat(),tot=Object.values(M).reduce((a,v)=>a+v,0),T=titre(tot),r=rankCalc(),sem=xpSem();
+ const pc=Math.min(100,(tot-T.bas)/(T.haut-T.bas)*100);
+ const mats=BASE_SUB.filter(m=>M[m]>0).sort((a,b)=>M[b]-M[a]);
+ $('#rank').innerHTML=`<div class="rk"><div class="rl" aria-hidden="true">🧙</div><div><b>${esc(T.t)}</b><span>${tot.toLocaleString('fr-FR')} XP · niveau ${T.n}</span></div></div>`
+ +`<div class="mrow" title="Prochain titre"><span class="mute">${esc(T.suiv)}</span><i><b style="width:${pc}%;background:linear-gradient(90deg,#ff9f0a,#ff375f,#bf5af2)"></b></i><span>${(T.haut-tot).toLocaleString('fr-FR')}</span></div>`
+ +`<p class="mute" style="font-size:14px;margin:4px 0 0">Encore ${(T.haut-tot).toLocaleString('fr-FR')} XP pour devenir ${esc(T.suiv)}. Cette semaine : ${sem.toLocaleString('fr-FR')} XP${r.sr>1?` · série de ${r.sr} jours`:''}.</p>`
+ +(mats.length?`<details class="rkd"><summary>Mes titres par matière</summary><ul class="xpm">${mats.map(m=>`<li>${chip(m)}<span>${esc(titre(M[m]).t)}</span><b>${M[m].toLocaleString('fr-FR')} XP</b></li>`).join('')}</ul></details>`:'')
+ +`<details class="rkd"><summary>Comment gagner des XP ?</summary><p>Carte réussie : <b>+${XPV.carte} XP</b>. Bonne réponse au quiz ou à l'examen blanc : <b>+${XPV.bonne} XP</b>. Mauvaise réponse : <b>−${XPV.perte} XP</b>. Premier exercice du jour : <b>+${XPV.jour} XP</b>. Tous les 7 jours de suite : <b>+${XPV.serie} XP</b>.</p><p>Une carte ou une question rapporte des XP une fois par jour. Au plus ${XPV.cap} XP par matière et par jour. Une erreur ne fait jamais perdre les XP des jours d'avant.</p><p>Titres : ${TIT.map(x=>`${x[1]} (${x[0].toLocaleString('fr-FR')})`).join(', ')}, puis une étoile de plus tous les 5 000 XP. Il n'y a pas de maximum.</p></details>`};
 rankUpd=()=>{renderRank();renderAdapt()};rankUpd();
 
 /* ---------- annales ---------- */
@@ -4517,7 +4551,7 @@ async function synchro(force){
  let tps=0;try{tps=+localStorage.getItem('rv-tps')||0}catch(e){}
  const r=rankCalc();
  try{
-  const j=await poste('/acces/sync',{id:PROF.id,temps:tps,score:r.tot,rang:RK[Math.min(19,Math.floor(r.tot/5))],serie:r.sr,public:PROF.public!==false,parcours:PROF.parcours});
+  const j=await poste('/acces/sync',{id:PROF.id,temps:tps,score:r.tot,rang:RK[Math.min(19,Math.floor(r.tot/5))],serie:r.sr,xp:xpMat(),public:PROF.public!==false,parcours:PROF.parcours});
   try{localStorage.setItem('rv-tps',String(Math.max(0,(+localStorage.getItem('rv-tps')||0)-tps)))}catch(e){}
   if(j&&j.impose&&j.profil){const ch=j.profil.parcours!==PROF.parcours;Object.assign(PROF,{prenom:j.profil.prenom,nom:j.profil.nom,parcours:j.profil.parcours,public:j.profil.public});svCompte();if(ch){location.reload();return true}}
   const d={};CLES.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){}});
@@ -4540,7 +4574,16 @@ $('#cp-out').addEventListener('click',async()=>{if(!confirm('Te déconnecter de 
 /* ---------- classement ---------- */
 const clOn=$('#cl-on'),clLi=$('#cl-li'),clSt=$('#cl-st');
 const PN={BP:'Banque+',BA:'Bancassurance'};
-const affCl=l=>{clLi.innerHTML=(l||[]).slice(0,50).map((x,i)=>`<li class="${x.moi?'moi':''}"><b>${i+1}</b><span>${esc(x.nom)}${x.cache?' (masqué)':''}</span><span class="mute" style="flex:none">${PN[x.parcours]||''} · rang ${esc(x.rang)} · ${x.score} pts${x.serie>1?' · '+x.serie+' j':''}</span></li>`).join('');clSt.textContent=(l&&l.length)?'':'Personne dans le classement pour l\'instant.'};
+const clVue=$('#cl-vue');let clL=null;
+clVue.insertAdjacentHTML('beforeend',BASE_SUB.map(m=>`<option value="${m}">${esc(SUB[m])}</option>`).join(''));
+const affCl=l=>{if(l)clL=l;l=clL||[];
+ if(l.length&&l[0].tot==null){clVue.parentNode.hidden=true;clLi.innerHTML=l.slice(0,50).map((x,i)=>`<li class="${x.moi?'moi':''}"><b>${i+1}</b><span>${esc(x.nom)}${x.cache?' (masqué)':''}</span><span class="mute" style="flex:none">${PN[x.parcours]||''} · rang ${esc(x.rang)} · ${x.score} pts${x.serie>1?' · '+x.serie+' j':''}</span></li>`).join('');clSt.textContent='';return}
+ clVue.parentNode.hidden=false;const v=clVue.value,val=x=>v==='tot'?x.tot:v==='sem'?x.sem:((x.xp||{})[v]||0);
+ const L=l.map(x=>({...x,v:val(x)})).filter(x=>x.v>0||x.moi).sort((a,b)=>b.v-a.v);
+ clLi.innerHTML=L.slice(0,50).map((x,i)=>`<li class="${x.moi?'moi':''}"><b>${i<3&&x.v>0?['🥇','🥈','🥉'][i]:i+1}</b><div class="clx"><span>${esc(x.nom)}${x.cache?' (masqué)':''}</span><small>${esc(titre(v==='sem'?x.tot:x.v).t)} · ${PN[x.parcours]||''}${x.serie>1?' · '+x.serie+' j de suite':''}</small></div><strong>${x.v.toLocaleString('fr-FR')} XP</strong></li>`).join('');
+ const mi=L.findIndex(x=>x.moi);
+ clSt.textContent=!L.length?'Personne dans ce classement pour l\'instant.':mi>0?`Tu es ${mi+1}e. ${L[mi-1].nom} a ${(L[mi-1].v-L[mi].v).toLocaleString('fr-FR')} XP de plus que toi.`:mi===0&&L.length>1?'Tu es en tête. Garde ta place !':''};
+clVue.addEventListener('change',()=>affCl());
 async function chCl(){if(!PUSH_API)return;try{affCl((await poste('/classement2',{id:PROF?PROF.id:''})).liste)}catch(e){clSt.textContent='Classement indisponible pour le moment.'}}
 clOn.addEventListener('change',async()=>{if(!PROF)return;PROF.public=clOn.checked;svCompte();await synchro(true);chCl()});
 
