@@ -12,10 +12,20 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   // Les vidéos passent directement par le réseau (lecture par morceaux, pas de copie hors ligne).
   if (new URL(req.url).pathname.includes('/videos/')) return;
-  e.respondWith(fetch(req, { cache: 'no-cache' }).then((rep) => {
+  // Réseau lent (métro, train) : au bout de 4 s, on sert la copie en cache si elle existe ;
+  // la réponse du réseau met quand même le cache à jour pour la prochaine ouverture.
+  const secours = () => caches.match(req, { ignoreSearch: true }).then((r) => r || (req.mode === 'navigate' ? caches.match('./', { ignoreSearch: true }) : undefined));
+  const reseau = fetch(req, { cache: 'no-cache' }).then((rep) => {
     if (rep.ok) { const copie = rep.clone(); caches.open(CACHE).then((c) => c.put(req, copie)); }
     return rep;
-  }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('./', { ignoreSearch: true }))));
+  });
+  e.waitUntil(reseau.catch(() => {}));
+  e.respondWith(new Promise((ok) => {
+    let fini = false;
+    const t = setTimeout(() => secours().then((r) => { if (r && !fini) { fini = true; ok(r); } }), 4000);
+    reseau.then((rep) => { if (!fini) { fini = true; clearTimeout(t); ok(rep); } })
+      .catch(() => { clearTimeout(t); secours().then((r) => { if (!fini) { fini = true; ok(r || Response.error()); } }); });
+  }));
 });
 
 self.addEventListener('push', (e) => {
