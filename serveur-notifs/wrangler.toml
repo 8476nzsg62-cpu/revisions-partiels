@@ -15,3 +15,12 @@ binding = "AI"
 
 [triggers]
 crons = ["*/15 * * * *"]
+
+# Salons de jeu en temps réel (un Durable Object par partie)
+[[durable_objects.bindings]]
+name = "SALON"
+class_name = "Salon"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Salon"]

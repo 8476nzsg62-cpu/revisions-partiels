@@ -427,6 +427,7 @@ async function codeAdmin(env) {
   return c;
 }
 const hache = async (t) => b64u(await crypto.subtle.digest('SHA-256', te.encode(t))).slice(0, 32);
+const poignee = async (id) => b64u(await crypto.subtle.digest('SHA-256', te.encode('rv-joueur:' + id))).slice(0, 12);
 const propre = (t, n) => String(t || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
 
 // À envoyer maintenant ? Fenêtre d'une heure après l'heure choisie, au plus une fois par jour.
@@ -473,6 +474,14 @@ export default {
     const ok = autorise(origine) ? origine : ORIGINES[0];
     if (req.method === 'OPTIONS') return json({}, 204, ok);
     const chemin = new URL(req.url).pathname;
+    // ---------- jeux en ligne : connexion temps réel au salon (Durable Object) ----------
+    if (chemin.startsWith('/jeu/ws/')) {
+      if (!autorise(origine)) return new Response('origine refusée', { status: 403 });
+      if (req.headers.get('Upgrade') !== 'websocket') return new Response('websocket attendu', { status: 426 });
+      if (!env.SALON) return new Response('salons indisponibles', { status: 503 });
+      const code = chemin.slice(8).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      return env.SALON.get(env.SALON.idFromName(code)).fetch(req);
+    }
     try {
       if (req.method === 'GET' && chemin === '/cle') return json({ cle: (await clesVapid(env)).publique }, 200, ok);
       if (req.method !== 'POST') return json({ erreur: 'introuvable' }, 404, ok);
@@ -802,6 +811,61 @@ export default {
         return json({ erreur: 'introuvable' }, 404, ok);
       }
 
+      // ---------- jeux en ligne : créer une partie, inviter, lister les joueurs ----------
+      if (chemin.startsWith('/jeu/')) {
+        const id = norm(d.id);
+        const moi = id ? await poignee(id) : '';
+        if (chemin === '/jeu/joueurs') {
+          const liste = ((await env.RV.get('cfg:cl2', 'json')) || []).filter((x) => x.public && x.id !== id);
+          const out = [];
+          for (const x of liste.slice(0, 200)) out.push({ h: await poignee(x.id), nom: x.prenom + ' ' + String(x.nom || '').charAt(0) + '.', parcours: x.parcours, xp: xpTotal(x.xp) });
+          return json({ moi, liste: out.sort((a, b) => b.xp - a.xp) }, 200, ok);
+        }
+        if (!id) return json({ erreur: 'compte requis' }, 400, ok);
+        if (chemin === '/jeu/creer') {
+          if (!env.SALON) return json({ erreur: 'salons indisponibles : serveur à redéployer' }, 503, ok);
+          const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', o = crypto.getRandomValues(new Uint8Array(5));
+          let code = ''; for (let i = 0; i < 5; i++) code += A[o[i] % A.length];
+          const jeu = ['royale', 'paires', 'chrono', 'ordre'].includes(d.jeu) ? d.jeu : 'royale';
+          const cfg = { jeu, m: propre(d.m, 4), mnom: propre(d.mnom, 40), items: Array.isArray(d.items) ? d.items.slice(0, 60) : [], hote: moi, hnom: propre(d.nom, 24), cree: Date.now() };
+          const r = await env.SALON.get(env.SALON.idFromName(code)).fetch('https://salon/config', { method: 'POST', body: JSON.stringify(cfg) });
+          if (!r.ok) return json({ erreur: 'salon non créé' }, 500, ok);
+          // invitations : liste par joueur (2 h) + notification push
+          const tous = d.invites === 'tous';
+          const cibles = new Set(Array.isArray(d.invites) ? d.invites.map(String).slice(0, 40) : []);
+          const comptes = ((await env.RV.get('cfg:cl2', 'json')) || []).filter((x) => x.public && x.id !== id);
+          const uids = [];
+          for (const x of comptes) if (tous || cibles.has(await poignee(x.id))) uids.push(x.id);
+          const NOMS = { royale: 'battle royale', paires: 'partie de Paires', chrono: 'Chrono 60 s', ordre: 'partie de Remets dans l\'ordre' };
+          const titre = cfg.hnom + ' t\'invite à ' + (jeu === 'chrono' ? 'un ' : 'une ') + NOMS[jeu] + (cfg.mnom ? ' en ' + cfg.mnom : '');
+          const inv = { code, jeu, de: cfg.hnom, m: cfg.mnom, t: Date.now(), titre };
+          for (const u of uids) {
+            const k = 'inv:' + u, l = ((await env.RV.get(k, 'json')) || []).filter((x) => Date.now() - x.t < 2 * 3600e3).slice(-9);
+            l.push(inv); await env.RV.put(k, JSON.stringify(l), { expirationTtl: 2 * 3600 });
+          }
+          let envoyes = 0;
+          if (uids.length) {
+            const set = new Set(uids); let curseur;
+            do {
+              const page = await env.RV.list({ prefix: 'sub:', cursor: curseur });
+              for (const k of page.keys) {
+                const abo = await env.RV.get(k.name, 'json');
+                if (!abo || !set.has(abo.uid)) continue;
+                try { const rr = await envoyer(env, abo, { title: 'Invitation à jouer', body: titre + ' · code ' + code, url: APP + '#jeux' }); if (rr.ok) envoyes++; } catch (e) {}
+              }
+              curseur = page.list_complete ? undefined : page.cursor;
+            } while (curseur);
+          }
+          return json({ code, moi, invites: uids.length, notifies: envoyes }, 200, ok);
+        }
+        if (chemin === '/jeu/invitations') {
+          const k = 'inv:' + id, l = ((await env.RV.get(k, 'json')) || []).filter((x) => Date.now() - x.t < 2 * 3600e3);
+          if (d.vu) { const code = String(d.vu).toUpperCase(); const r2 = l.filter((x) => x.code !== code); if (r2.length !== l.length) await env.RV.put(k, JSON.stringify(r2), { expirationTtl: 2 * 3600 }); return json({ moi, liste: r2 }, 200, ok); }
+          return json({ moi, liste: l }, 200, ok);
+        }
+        return json({ erreur: 'introuvable' }, 404, ok);
+      }
+
       // ---------- battle : salons rejoints avec un code ----------
       if (chemin.startsWith('/battle/')) {
         const code = String(d.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
@@ -898,3 +962,57 @@ export default {
     try { await majActus(env); } catch { /* sans gravité */ }
   },
 };
+
+
+// ---------- Salon de jeu : un Durable Object par code, connexions WebSocket en hibernation ----------
+export class Salon {
+  constructor(ctx, env) { this.ctx = ctx; this.env = env; }
+  async etat() { return (await this.ctx.storage.get('e')) || null; }
+  async garde(e) { await this.ctx.storage.put('e', e); await this.ctx.storage.setAlarm(Date.now() + 3 * 3600e3); }
+  async alarm() { await this.ctx.storage.deleteAll(); for (const ws of this.ctx.getWebSockets()) try { ws.close(1000, 'fin'); } catch (e) {} }
+  diffuse(msg, sauf) { const t = JSON.stringify(msg); for (const ws of this.ctx.getWebSockets()) if (ws !== sauf) try { ws.send(t); } catch (e) {} }
+  vue(e) { return { t: 'etat', cfg: e.cfg, lance: e.lance || null, joueurs: Object.values(e.j), now: Date.now() }; }
+  async fetch(req) {
+    const url = new URL(req.url);
+    if (url.pathname === '/config') {
+      const cfg = await req.json();
+      await this.garde({ cfg, j: {}, lance: null });
+      return new Response('ok');
+    }
+    const e = await this.etat();
+    if (!e) return new Response('salon introuvable', { status: 404 });
+    if (this.ctx.getWebSockets().length >= 30) return new Response('salon complet', { status: 403 });
+    const [client, serveur] = Object.values(new WebSocketPair());
+    this.ctx.acceptWebSocket(serveur);
+    return new Response(null, { status: 101, webSocket: client });
+  }
+  async webSocketMessage(ws, brut) {
+    let m; try { m = JSON.parse(brut); } catch (e) { return; }
+    const e = await this.etat(); if (!e) { ws.close(1000, 'salon fermé'); return; }
+    const att = ws.deserializeAttachment() || {};
+    const P = (s, n) => String(s || '').replace(/[<>]/g, '').slice(0, n);
+    if (m.t === 'hello') {
+      const h = P(m.h, 16).replace(/[^A-Za-z0-9_-]/g, ''); if (!h) return;
+      ws.serializeAttachment({ h });
+      const ancien = e.j[h];
+      e.j[h] = { h, nom: P(m.nom, 24) || 'Joueur', av: P(m.av, 4), titre: P(m.titre, 24), xp: Math.max(0, +m.xp || 0), s: ancien ? ancien.s : 0, v: ancien ? ancien.v : 3, ok: ancien ? ancien.ok : 0, n: ancien ? ancien.n : 0, fini: ancien ? ancien.fini : false, en: true };
+      await this.garde(e); ws.send(JSON.stringify(this.vue(e))); this.diffuse({ t: 'p', j: e.j[h] }, ws); return;
+    }
+    const h = att.h; if (!h || !e.j[h]) return;
+    if (m.t === 'go' && h === e.cfg.hote && !e.lance) { e.lance = Date.now() + 3500; await this.garde(e); this.diffuse(this.vue(e)); return; }
+    if (m.t === 'maj') {
+      const j = e.j[h]; j.s = Math.max(0, Math.min(99999, Math.round(+m.s || 0))); j.v = Math.max(0, Math.min(9, Math.round(+m.v))); j.ok = Math.round(+m.ok || 0); j.n = Math.round(+m.n || 0); j.fini = !!m.fini;
+      await this.garde(e); this.diffuse({ t: 'p', j }); return;
+    }
+    if (m.t === 'emo') { const em = P(m.e, 8); if (em) this.diffuse({ t: 'emo', h, e: em }); return; }
+    if (m.t === 'revanche' && h === e.cfg.hote) {
+      e.cfg = { ...e.cfg, items: Array.isArray(m.items) ? m.items.slice(0, 60) : e.cfg.items, cree: Date.now() }; e.lance = null;
+      for (const k in e.j) Object.assign(e.j[k], { s: 0, v: 3, ok: 0, n: 0, fini: false });
+      await this.garde(e); this.diffuse(this.vue(e)); return;
+    }
+  }
+  async webSocketClose(ws) {
+    const att = ws.deserializeAttachment() || {}, e = await this.etat();
+    if (e && att.h && e.j[att.h]) { e.j[att.h].en = false; await this.garde(e); this.diffuse({ t: 'p', j: e.j[att.h] }); }
+  }
+}
