@@ -960,11 +960,11 @@ export default {
       }
       curseur = page.list_complete ? undefined : page.cursor;
     } while (curseur);
-    // Actualités : rien la nuit, une fournée de 10 articles au passage de 6 h (heure de Paris),
+    // Actualités : rien la nuit, une fournée de 10 articles au passage de 5 h 45 (heure de Paris), prête avant 5 h 53,
     // puis un article par passage dans la journée jusqu'au quota.
     try {
       const paris = heureLocale(maintenant, 'Europe/Paris');
-      if (paris.minutes >= 360 && paris.minutes < 420 && !(await env.RV.get('actu:matin:' + paris.jour))) {
+      if (paris.minutes >= 345 && paris.minutes < 420 && !(await env.RV.get('actu:matin:' + paris.jour))) {
         await env.RV.put('actu:matin:' + paris.jour, '1', { expirationTtl: 2 * 86400 });
         await majActus(env, 5, 8);
         await majActus(env, 5, 8);
