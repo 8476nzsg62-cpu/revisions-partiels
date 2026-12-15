@@ -819,6 +819,9 @@ html[data-skin="supreme"] h1,html[data-skin="supreme"] h2,html[data-skin="suprem
 .btt{height:6px;border-radius:6px;background:var(--soft,rgba(0,0,0,.06));overflow:hidden;margin:10px 0 14px}.btt i{display:block;height:100%;background:var(--grad);transform-origin:left;transform:scaleX(1)}
 .btp{font-weight:600;line-height:1.45;margin:0 0 12px}
 .sytoast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--surface,#fff);color:var(--ink);padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:14px;font-weight:600;z-index:70;max-width:calc(100vw - 32px);text-align:center}
+#wdgb{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:65;background:var(--surface,#fff);color:var(--ink);border-radius:20px;box-shadow:0 12px 36px rgba(0,0,0,.2);padding:16px;display:flex;flex-direction:column;gap:12px;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.9,.3,1.1);max-width:520px;margin:0 auto}
+#wdgb.on{transform:none}.wdgt{display:flex;flex-direction:column;gap:4px}.wdgt b{font-size:16px}.wdgt span{font-size:14px;color:var(--mute);line-height:1.4}
+.wdga{display:flex;flex-wrap:wrap;gap:8px}.wdga a,.wdga button{font:inherit;font-size:14px;font-weight:600;padding:10px 14px;border-radius:12px;border:1px solid var(--line2,rgba(0,0,0,.1));background:var(--soft,rgba(0,0,0,.04));color:var(--ink);text-decoration:none;cursor:pointer}.wdga a.pri{background:var(--grad,#0a84ff);color:#fff;border:0}
 </style>
 </head>
 <body>
@@ -1134,6 +1137,11 @@ html[data-skin="supreme"] h1,html[data-skin="supreme"] h2,html[data-skin="suprem
   <h3>Un problème ?</h3>
   <p class="mute" style="font-size:15px">Une erreur dans un cours, un bug, une idée : ton message arrive directement aux gestionnaires de l'app.</p>
   <div class="ctl"><button type="button" id="sig-gen">Signaler un problème</button></div>
+ </div>
+ <div class="card">
+  <h3>Widget sur l'écran d'accueil</h3>
+  <p class="mute" style="font-size:15px">Les jours avant le prochain partiel, les tâches du jour et une notion à retenir, sans ouvrir l'app. Il s'installe avec l'app Claude sur iPhone (iOS 26.4 ou plus récent).</p>
+  <div class="ctl"><button type="button" id="wdg-param">Ajouter le widget sur mon téléphone</button></div>
  </div>
  <div class="card">
   <h3>Apparence</h3>
@@ -3908,6 +3916,25 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
  B.addEventListener('input',e=>{if(e.target.id==='btcode')e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
  const entre=()=>{if(ici()){if(!jeu)vue();if(cur()){maj();lance()}}else{stop();if(jeu){clearTimeout(jeu.tm);jeu=null}}};
  window.addEventListener('hashchange',entre);entre();
+}
+
+/* rappel du widget iPhone : une ouverture sur deux, tant qu'on n'a pas dit qu'il était installé */
+{const WK='rv-wdg',WIDGET_URL='https://claude.ai/artifact/9Bs4iTYMi1yhNiGohR2B8i';
+ const lis=()=>{try{return JSON.parse(localStorage.getItem(WK))||{n:0}}catch(e){return{n:0}}},ecr=v=>{try{localStorage.setItem(WK,JSON.stringify(v))}catch(e){}};
+ const iphone=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ let nouv=false;try{nouv=!sessionStorage.getItem('rv-wdg-s');sessionStorage.setItem('rv-wdg-s','1')}catch(e){}
+ const w=lis();
+ if(iphone&&!w.ok&&nouv){w.n=(w.n||0)+1;ecr(w);
+  if(w.n%2===0)setTimeout(function essaie(){
+   if(document.querySelector('dialog[open]')||(document.getElementById('login')&&!document.getElementById('login').hidden))return setTimeout(essaie,4000);
+   montre()},3500)}
+ function montre(){if(document.getElementById('wdgb'))return;
+   const b=document.createElement('div');b.id='wdgb';b.setAttribute('role','dialog');b.setAttribute('aria-label','Widget de l\'écran d\'accueil');
+   b.innerHTML='<div class="wdgt"><b>Le compte à rebours sur ton écran d\'accueil</b><span>Le widget montre les jours avant le prochain partiel, les tâches du jour et une notion à retenir. Il s\'installe avec l\'app Claude (iOS 26.4 ou plus récent).</span></div><div class="wdga"><a class="pri" id="wdg-go" href="'+WIDGET_URL+'" target="_blank" rel="noopener">Installer le widget</a><button type="button" id="wdg-ok">C\'est déjà fait</button><button type="button" id="wdg-non">Plus tard</button></div>';
+   document.body.appendChild(b);requestAnimationFrame(()=>b.classList.add('on'));
+   const ferme=()=>{b.classList.remove('on');setTimeout(()=>b.remove(),400)};
+   b.addEventListener('click',e=>{const id=e.target.id;if(id==='wdg-ok'){const v=lis();v.ok=1;ecr(v);ferme()}else if(id==='wdg-non')ferme();else if(id==='wdg-go')setTimeout(ferme,300)})}
+ const pb=document.getElementById('wdg-param');if(pb)pb.addEventListener('click',()=>{const d=pb.closest('dialog');if(d&&d.open)d.close();setTimeout(montre,d?250:0)});
 }
 
 }
