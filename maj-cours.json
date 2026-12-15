@@ -14,8 +14,8 @@
   },
   "Assurance auto MRH": {
     "matiere": "M",
-    "integre_jusqu_a": "2026-12-15T07:36:39Z",
-    "note": "Google Doc du 15/12 (cours du 15/12 : franchise, indice FFB, règle proportionnelle) + PDF Assurance Habitation et Auto (07:18)"
+    "integre_jusqu_a": "2026-12-15T08:28:00Z",
+    "note": "Google Doc du 15/12 + PDF Habitation et Auto + QCM iCampus (26 questions) et tableur Calcule Vetusté du 15/12 (08:28)"
   },
   "Macro economie": {
     "matiere": "Y",
@@ -84,5 +84,16 @@
     "matiere": "C",
     "integre_jusqu_a": "2026-12-15T07:18:22Z",
     "note": "Cours Credit Immo M LANNOY.pdf du 15/12 : déjà couvert"
+  },
+  "Le Marketing des produits": {
+    "matiere": "K",
+    "integre_jusqu_a": "2026-12-15T11:36:46Z",
+    "note": "Google Doc de Mathis : fiche Marketing bancaire créée"
+  },
+  "Principe de l'assurance (bancassurance/BA)": {
+    "matiere": "I",
+    "integre_jusqu_a": "2026-12-15T13:08:36Z",
+    "parcours": "Bancassurance",
+    "note": "Principe de l'assurance (1).docx : fiche créée"
   }
 }
