@@ -827,7 +827,7 @@ export default {
           if (!env.SALON) return json({ erreur: 'salons indisponibles : serveur à redéployer' }, 503, ok);
           const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', o = crypto.getRandomValues(new Uint8Array(5));
           let code = ''; for (let i = 0; i < 5; i++) code += A[o[i] % A.length];
-          const jeu = ['royale', 'paires', 'chrono', 'ordre'].includes(d.jeu) ? d.jeu : 'royale';
+          const jeu = ['royale', 'paires', 'chrono', 'ordre', 'vraifaux'].includes(d.jeu) ? d.jeu : 'royale';
           const cfg = { jeu, m: propre(d.m, 4), mnom: propre(d.mnom, 40), items: Array.isArray(d.items) ? d.items.slice(0, 60) : [], hote: moi, hnom: propre(d.nom, 24), cree: Date.now() };
           const r = await env.SALON.get(env.SALON.idFromName(code)).fetch('https://salon/config', { method: 'POST', body: JSON.stringify(cfg) });
           if (!r.ok) return json({ erreur: 'salon non créé' }, 500, ok);
@@ -837,7 +837,7 @@ export default {
           const comptes = ((await env.RV.get('cfg:cl2', 'json')) || []).filter((x) => x.public && x.id !== id);
           const uids = [];
           for (const x of comptes) if (tous || cibles.has(await poignee(x.id))) uids.push(x.id);
-          const NOMS = { royale: 'battle royale', paires: 'partie de Paires', chrono: 'Chrono 60 s', ordre: 'partie de Remets dans l\'ordre' };
+          const NOMS = { royale: 'battle royale', paires: 'partie de Paires', chrono: 'Chrono 60 s', ordre: 'partie de Remets dans l\'ordre', vraifaux: 'partie de Vrai ou faux' };
           const titre = cfg.hnom + ' t\'invite à ' + (jeu === 'chrono' ? 'un ' : 'une ') + NOMS[jeu] + (cfg.mnom ? ' en ' + cfg.mnom : '');
           const inv = { code, jeu, de: cfg.hnom, m: cfg.mnom, t: Date.now(), titre };
           for (const u of uids) {
@@ -858,6 +858,19 @@ export default {
             } while (curseur);
           }
           return json({ code, moi, invites: uids.length, notifies: envoyes }, 200, ok);
+        }
+        // Défi du jour : mêmes questions pour tous (tirées côté app à partir de la date), un seul score par joueur et par jour
+        if (chemin === '/jeu/defi') {
+          const jour = heureLocale(new Date(), 'Europe/Paris').jour, k = 'defi:' + jour;
+          let l = (await env.RV.get(k, 'json')) || [];
+          if (d.s != null && !l.some((x) => x.h === moi)) {
+            const c = ((await env.RV.get('cfg:cl2', 'json')) || []).find((x) => x.id === id);
+            const nom = c && c.public ? c.prenom + ' ' + String(c.nom || '').charAt(0) + '.' : 'Joueur masqué';
+            l.push({ h: moi, nom, s: Math.max(0, Math.min(5000, Math.round(+d.s || 0))), ok: Math.max(0, Math.min(10, Math.round(+d.ok || 0))), t: Date.now() });
+            l.sort((a, b) => b.s - a.s || a.t - b.t); l = l.slice(0, 300);
+            await env.RV.put(k, JSON.stringify(l), { expirationTtl: 3 * 86400 });
+          }
+          return json({ jour, moi, liste: l.slice(0, 50), rang: l.findIndex((x) => x.h === moi) + 1, n: l.length }, 200, ok);
         }
         if (chemin === '/jeu/invitations') {
           const k = 'inv:' + id, l = ((await env.RV.get(k, 'json')) || []).filter((x) => Date.now() - x.t < 2 * 3600e3);

@@ -1,0 +1,25 @@
+# Vérifie l'app à chaque envoi sur GitHub (Thomas, Mathis, Gauthier ou la mise à jour automatique des cours).
+# Résultat visible dans l'onglet « Actions » du dépôt : coche verte = tout va bien, croix rouge = l'app est cassée.
+name: Tests de l'app
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntaxe du serveur et du service worker
+        run: node --check serveur-notifs/worker.js && node --check sw.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installer Playwright
+        run: pip install playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - name: Lancer les tests
+        run: python tests/ci.py
