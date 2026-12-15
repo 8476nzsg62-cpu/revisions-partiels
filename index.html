@@ -4826,7 +4826,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    <div class="ctl">${lie?'<button type="button" data-a="cours">Lien avec le cours</button>':''}<button type="button" class="pri" data-a="lire">Lire l'article</button></div></article>`}).join('')||`<p class="mute">${charge?'Chargement des actualités…':'Pas encore d\'actualités ici. Reviens un peu plus tard : le fil se remplit au fil de la journée.'}</p>`;
   $('#acp').hidden=F.length<=n};
  const charger=async()=>{if(charge)return;charge=1;try{const c=st(AK);if(c&&Array.isArray(c.liste)){L=c.liste;majT(c.maj);aff()}}catch(e){}aff();
-  try{const j=await poste('/actus',{});if(Array.isArray(j.liste)){L=j.liste.filter(x=>x&&x.id&&/^https:\/\//.test(x.l));st(AK,{liste:L,maj:j.maj,t:Date.now()});majT(j.maj)}}catch(e){if(!L.length)$('#acm').textContent='Hors connexion : impossible de charger les actualités.'}
+  try{const j=await poste('/actus',{});if(Array.isArray(j.liste)){L=j.liste.filter(x=>x&&x.id&&/^https:\/\//.test(x.l));st(AK,{liste:L,maj:j.maj,t:Date.now()});majT(j.maj)}}catch(e){if(!L.length)$('#acm').textContent='Actualités indisponibles pour le moment : réessaie plus tard.'}
   charge=0;aff()};
  const majT=m=>{$('#acm').textContent=m?'Dernière mise à jour '+quand(Date.parse(m)):''};
  const LE=$('#lect'),FR=$('#lfr');let ouvertH=false;
