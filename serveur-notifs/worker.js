@@ -184,6 +184,158 @@ async function analyser(env, titre, matiere, texte) {
   return { ...nettoyerIA(extraireJSON(r && r.response)), par: 'Workers AI' };
 }
 
+// ---------- Onglet « Actualités » : flux d'actualité résumés et reliés au cours ----------
+// Toutes les 15 minutes (cron), on lit 3 flux à tour de rôle et on résume au plus 1 article nouveau,
+// dans la limite de ACTUS_PAR_JOUR résumés par jour. On ne stocke que titre, lien, résumé et chiffres clés.
+const ACTUS_PAR_JOUR = 36;
+const SOURCES = [
+  { n: 'MoneyVox', u: 'https://www.moneyvox.fr/actu/rss.php', fin: 1 },
+  { n: 'Les Echos', u: 'https://services.lesechos.fr/rss/les-echos-finance-marches.xml', fin: 1 },
+  { n: 'Les Echos', u: 'https://services.lesechos.fr/rss/les-echos-economie.xml' },
+  { n: 'Les Echos', u: 'https://services.lesechos.fr/rss/les-echos-patrimoine.xml', fin: 1 },
+  { n: 'Le Monde', u: 'https://www.lemonde.fr/economie/rss_full.xml' },
+  { n: 'franceinfo', u: 'https://www.francetvinfo.fr/economie.rss' },
+  { n: 'AMF', u: 'https://www.amf-france.org/fr/flux-rss/display/30', fin: 1, pub: 1 },
+  { n: 'AMF', u: 'https://www.amf-france.org/fr/flux-rss/display/22', fin: 1, pub: 1 },
+  { n: 'Vie publique', u: 'https://www.vie-publique.fr/actualites-feeds.xml', pub: 1 },
+  { n: 'DG Trésor', u: 'https://www.tresor.economie.gouv.fr/Flux/Atom/Articles/Tags/Politique-macroeconomique', fin: 1, pub: 1 },
+  { n: 'BCE', u: 'https://www.ecb.europa.eu/rss/press.html', fin: 1, pub: 1, intl: 1 },
+  { n: 'Réserve fédérale', u: 'https://www.federalreserve.gov/feeds/press_all.xml', fin: 1, pub: 1, intl: 1 },
+  { n: 'BBC', u: 'https://feeds.bbci.co.uk/news/business/rss.xml', intl: 1 },
+  { n: 'The Guardian', u: 'https://www.theguardian.com/uk/business/rss', intl: 1 },
+  { n: 'CNBC', u: 'https://www.cnbc.com/id/10000664/device/rss/rss.html', fin: 1, intl: 1 },
+];
+const MOTS = /banq|bancaire|cr[ée]dit|taux|bce|fed\b|inflation|assur|mutuelle|[ée]pargne|livret|bourse|march[ée]s?|action|obligation|imp[ôo]t|fiscal|taxe|immobili|logement|pib|croissance|ch[ôo]mage|emploi|dette|d[ée]ficit|budget|retraite|per\b|placement|sinistre|fraude|amf|acpr|bank|rate|insur|econom|gdp|stock|bond|tax|mortgage|recession|tariff|currency|euro|dollar|crypto|bitcoin/i;
+const MATIERES = `G Gestion des risques (risques bancaires, Bâle, LCB-FT, surendettement, BCE et ACPR)
+C Crédit immobilier (taux, endettement, PTZ, assurance emprunteur, garanties)
+E Entrepreneuriat (création d'entreprise, financement, statuts)
+A Entreprise d'assurance (marché de l'assurance, contrat, prime, assureurs)
+F Système financier (BCE, taux directeurs, marchés, bourse, obligations, crises financières)
+N Analyse financière (résultats d'entreprises, rentabilité, endettement des entreprises)
+M Assurance auto et habitation (auto, MRH, bonus-malus, catastrophes)
+S Gestion des sinistres (indemnisation, catastrophes naturelles, fraude)
+Y Macroéconomie (croissance, inflation, monnaie, chômage, dette publique, inégalités, politiques économiques)
+B1 Fondamentaux banque et assurance (banques, PNB, régulation, assurance vie, PER, transmission)
+R Relation client (relation bancaire, conseil, commercial)
+P Approche patrimoniale (patrimoine, immobilier locatif, SCPI, épargne logement)
+V Fiscalité des revenus (impôt sur le revenu, PFU, revenus fonciers, plus-values, IFI)`;
+const CONSIGNE_ACTU = `Tu prépares une revue de presse pour des étudiants en licence professionnelle banque, assurance, finance (France).
+On te donne le titre, le chapeau et le début d'un article (parfois en anglais).
+Règles :
+- Écris en français, même si l'article est en anglais.
+- N'utilise que les faits du texte fourni. N'invente aucun chiffre, aucune date, aucune citation. Si le texte est trop court, résume seulement ce qu'il dit.
+- "pertinent" vaut false si l'article n'a pas de lien utile avec la banque, l'assurance, la finance, l'épargne, la fiscalité, l'immobilier ou la macroéconomie (faits divers, sport, people, publicité, offre commerciale d'une seule marque).
+- "resume" : 3 ou 4 phrases claires, sans reprendre de phrases entières de l'article.
+- "chiffres" : 0 à 4 chiffres clés tirés du texte, chacun sous la forme "valeur : ce qu'elle mesure".
+- "matiere" : le code de la matière du cours la plus liée, parmi la liste ; "partie" : 2 à 5 mots-clés de la notion du cours concernée ; "notion" : une phrase qui commence par « À relier à » et explique le lien avec le cours.
+- "theme" : banque, assurance, marches, economie, fiscalite, immobilier ou epargne.
+Matières :
+${MATIERES}
+Réponds uniquement par un objet JSON valide :
+{"pertinent":true,"titre":"titre en français","resume":"...","chiffres":["..."],"theme":"...","matiere":"Y","partie":"...","notion":"À relier à ..."}`;
+
+const ent = (t) => String(t || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;|&#39;|&rsquo;/g, "'");
+const nu = (t) => ent(String(t || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const balise = (x, b) => { const m = x.match(new RegExp('<' + b + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + b + '>', 'i')); return m ? m[1] : ''; };
+const UA = { 'user-agent': 'Mozilla/5.0 (compatible; RevisionsPartiels/1.0; +https://8476nzsg62-cpu.github.io/revisions-partiels/)', accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, text/html;q=0.8' };
+
+async function lireFlux(src) {
+  const r = await fetch(src.u, { headers: UA, redirect: 'follow' });
+  if (!r.ok) return [];
+  const x = (await r.text()).slice(0, 400000);
+  const blocs = x.match(/<item[\s>][\s\S]*?<\/item>/gi) || x.match(/<entry[\s>][\s\S]*?<\/entry>/gi) || [];
+  return blocs.slice(0, 25).map((b) => {
+    let l = nu(balise(b, 'link'));
+    if (!l) { const m = b.match(/<link[^>]*href="([^"]+)"/i); l = m ? ent(m[1]) : ''; }
+    const d = Date.parse(nu(balise(b, 'pubDate') || balise(b, 'updated') || balise(b, 'published') || balise(b, 'dc:date')));
+    return { s: src.n, l: l.trim(), t: nu(balise(b, 'title')).slice(0, 220), d: nu(balise(b, 'description') || balise(b, 'summary') || balise(b, 'content')).slice(0, 700), p: isNaN(d) ? Date.now() : d, fin: !!src.fin, pub: !!src.pub, intl: !!src.intl };
+  }).filter((it) => /^https:\/\//.test(it.l) && it.t);
+}
+
+async function lirePage(url) {
+  try {
+    const r = await fetch(url, { headers: UA, redirect: 'follow' });
+    const xfo = (r.headers.get('x-frame-options') || '').toLowerCase();
+    const csp = (r.headers.get('content-security-policy') || '').toLowerCase();
+    const fa = (csp.match(/frame-ancestors([^;]*)/) || [])[1];
+    const cadre = r.ok && !xfo && !(fa !== undefined && !/(^|\s)\*(\s|$)|8476nzsg62-cpu\.github\.io/.test(fa));
+    if (!r.ok) return { texte: '', cadre: false };
+    const h = (await r.text()).slice(0, 300000).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ');
+    const ps = (h.match(/<p[\s>][\s\S]*?<\/p>/gi) || []).map(nu).filter((p) => p.length > 60);
+    return { texte: ps.join('\n').slice(0, 3000), cadre };
+  } catch { return { texte: '', cadre: false }; }
+}
+
+async function iaActu(env, it, texte) {
+  const demande = `Source : ${it.s}${it.intl ? ' (internationale)' : ''}\nTitre : ${it.t}\nChapeau : ${it.d}\n\nDébut de l'article :\n${texte || '(non disponible)'}`;
+  if (env.ANTHROPIC_API_KEY) {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      body: JSON.stringify({ model: env.MODELE_CLAUDE_ACTU || 'claude-haiku-5-5', max_tokens: 900, system: CONSIGNE_ACTU, messages: [{ role: 'user', content: demande }] }),
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error('Claude : ' + ((j.error && j.error.message) || r.status));
+    return extraireJSON((j.content || []).map((c) => c.text || '').join(''));
+  }
+  if (!env.AI) throw new Error('aucune IA');
+  const r = await env.AI.run(env.MODELE_WAI || '@cf/meta/llama-3.3-70b-instruct-fp8-fast', {
+    messages: [{ role: 'system', content: CONSIGNE_ACTU }, { role: 'user', content: demande }], max_tokens: 700, temperature: 0.2,
+  });
+  return extraireJSON(r && r.response);
+}
+
+const CODES_M = ['G', 'C', 'E', 'A', 'F', 'N', 'M', 'S', 'Y', 'B1', 'R', 'P', 'V'];
+const THEMES = ['banque', 'assurance', 'marches', 'economie', 'fiscalite', 'immobilier', 'epargne'];
+
+// n : nombre maximal d'articles à résumer ; nf : nombre de flux lus dans ce passage
+async function majActus(env, n = 1, nf = 3) {
+  const jour = new Date().toISOString().slice(0, 10);
+  const cpt = +(await env.RV.get('actu:n:' + jour)) || 0;
+  if (cpt >= ACTUS_PAR_JOUR) return { ajoutes: 0, raison: 'quota du jour atteint' };
+  const tour = +(await env.RV.get('actu:tour')) || 0;
+  const srcs = Array.from({ length: Math.min(nf, SOURCES.length) }, (_, i) => SOURCES[(tour + i) % SOURCES.length]);
+  await env.RV.put('actu:tour', String((tour + srcs.length) % SOURCES.length));
+  const vus = new Set((await env.RV.get('actu:vus', 'json')) || []);
+  const lus = (await Promise.all(srcs.map((s) => lireFlux(s).catch(() => [])))).flat();
+  const frais = lus.filter((it) => !vus.has(it.l) && Date.now() - it.p < 4 * 864e5 && (it.fin || MOTS.test(it.t + ' ' + it.d)))
+    .sort((a, b) => b.p - a.p);
+  const liste = (await env.RV.get('cfg:actus', 'json')) || [];
+  let ajoutes = 0, faits = 0;
+  for (const it of frais) {
+    if (faits >= n || cpt + faits >= ACTUS_PAR_JOUR) break;
+    vus.add(it.l); faits++;
+    try {
+      const pg = await lirePage(it.l);
+      let r;
+      try { r = await iaActu(env, it, pg.texte); } catch { r = null; }
+      if (r && r.pertinent === false) continue;
+      if (!r) {
+        if (!it.d && !pg.texte) continue;
+        // IA indisponible : on garde l'article avec le chapeau du flux comme résumé, et toujours son lien.
+        r = { titre: it.t, resume: (it.d || pg.texte).slice(0, 600), chiffres: [], theme: 'economie' };
+      }
+      if (!String(r.resume || '').trim()) r.resume = (it.d || pg.texte || '').slice(0, 600);
+      const m = CODES_M.includes(String(r.matiere)) ? String(r.matiere) : '';
+      liste.unshift({
+        id: alea(8), s: it.s, intl: it.intl, l: it.l, p: it.p, f: pg.cadre,
+        t: propre(r.titre || it.t, 220), to: it.intl ? propre(it.t, 220) : undefined,
+        r: propre(r.resume, 900), c: (Array.isArray(r.chiffres) ? r.chiffres : []).slice(0, 4).map((x) => propre(x, 160)).filter(Boolean),
+        th: THEMES.includes(r.theme) ? r.theme : 'economie', m, pa: propre(r.partie, 80), no: propre(r.notion, 260),
+      });
+      ajoutes++;
+    } catch { /* article suivant au prochain passage */ }
+  }
+  if (faits) await env.RV.put('actu:n:' + jour, String(cpt + faits), { expirationTtl: 3 * 86400 });
+  await env.RV.put('actu:vus', JSON.stringify([...vus].slice(-1500)));
+  const garde = liste.filter((x) => Date.now() - x.p < 21 * 864e5).sort((a, b) => b.p - a.p).slice(0, 120);
+  await env.RV.put('cfg:actus', JSON.stringify(garde));
+  if (ajoutes) await env.RV.put('cfg:actus:maj', new Date().toISOString());
+  return { ajoutes, lus: lus.length, candidats: frais.length, sources: srcs.map((s) => s.n) };
+}
+
 
 // ---------- Comptes : codes d'accès, profils, progression, classement ----------
 const PARCOURS_OK = ['BP', 'BA'];
@@ -482,6 +634,7 @@ export default {
           }
           return json({ ok: true }, 200, ok);
         }
+        if (chemin === '/admin/actus-maj') return json(await majActus(env, Math.max(1, Math.min(5, Math.round(+d.n || 3))), Math.max(1, Math.min(8, Math.round(+d.nf || 5)))), 200, ok);
         if (chemin === '/admin/signalements') return json({ liste: (await env.RV.get('cfg:signalements', 'json')) || [] }, 200, ok);
         if (chemin === '/admin/supprimer') {
           const liste = ((await env.RV.get('cfg:signalements', 'json')) || []).filter((x) => x.id !== d.id);
@@ -602,6 +755,8 @@ export default {
         return json({ erreur: 'introuvable' }, 404, ok);
       }
 
+      if (chemin === '/actus') return json({ maj: await env.RV.get('cfg:actus:maj'), liste: (await env.RV.get('cfg:actus', 'json')) || [] }, 200, ok);
+
       // Classement de la promo : facultatif, avec un pseudo choisi par chacun.
       if (chemin === '/classement') {
         const liste = ((await env.RV.get('cfg:classement', 'json')) || []).filter((x) => Date.now() - Date.parse(x.maj) < 14 * 864e5);
@@ -642,5 +797,6 @@ export default {
       }
       curseur = page.list_complete ? undefined : page.cursor;
     } while (curseur);
+    try { await majActus(env); } catch { /* sans gravité */ }
   },
 };

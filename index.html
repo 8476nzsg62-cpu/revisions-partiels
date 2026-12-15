@@ -552,6 +552,22 @@ details summary{font-weight:600}
 .xcor .xq.ko{border-left:4px solid #ff3b30;padding-left:10px}.xcor .xq.okq{border-left:4px solid #34c759;padding-left:10px}
 .xcor .ex{display:block}
 .herr{display:block;width:100%;text-align:left;margin:0 0 10px;border-radius:14px;background:rgba(255,59,48,.08);border-color:rgba(255,59,48,.35);color:#b3261e;font-size:14.5px}
+.acl{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.acc{background:var(--surface);border:1px solid var(--line2);border-left:5px solid var(--c,var(--blue));border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.acc .acs{font-size:12.5px;color:var(--mute);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.acc .acs .tag{border:1px solid var(--line2);border-radius:99px;padding:1px 8px}
+.acc h3{font-size:18px;line-height:1.25;letter-spacing:-.01em}
+.acc .aco{font-size:12.5px;color:var(--mute);font-style:italic;margin-top:-4px}
+.acc p{margin:0;font-size:15px}
+.acc ul{margin:0;padding-left:18px;font-size:14px}
+.acc .acn{font-size:14px;background:rgba(0,122,255,.07);border-radius:10px;padding:8px 10px}
+.acc .ctl{margin-top:auto;padding-top:4px}.acc .ctl button{min-height:38px;padding:6px 14px;font-size:14px}
+#lect{position:fixed;inset:0;z-index:2500;background:var(--bg);display:flex;flex-direction:column}
+#lect[hidden]{display:none}
+#lect .lbar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;border-bottom:1px solid var(--line);background:var(--surface)}
+#lect .lbar span{flex:1;font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lect .lbar a{font-size:14px}
+#lect iframe{flex:1;width:100%;border:0;background:#fff}
 .qrep{padding:12px 16px;border-radius:var(--r);background:rgba(216,27,96,.06);font-size:14.5px;margin-bottom:14px}
 .qrep p{margin:0 0 6px}.qrep .ctl{margin:6px 0 0}
 main{position:relative}
@@ -593,7 +609,7 @@ section[data-v].swv{display:block!important;position:absolute;left:0;right:0;poi
 </header>
 
 <nav><div class="scroll">
- <button class="gear" id="prm-open" type="button" aria-label="Paramètres" title="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><a href="#planning">Aujourd'hui</a><a href="#calendrier">Calendrier</a><a href="#progres">Progrès</a><a href="#fiche">Fiches</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#exos">Exercices</a><a href="#cas">Cas et sujets</a><a href="#annales">Annales</a><a href="#videos">Vidéos</a><a href="#methodes">Méthodes</a><a href="#ajout">Mes cours</a>
+ <button class="gear" id="prm-open" type="button" aria-label="Paramètres" title="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><a href="#planning">Aujourd'hui</a><a href="#calendrier">Calendrier</a><a href="#progres">Progrès</a><a href="#fiche">Fiches</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#exos">Exercices</a><a href="#cas">Cas et sujets</a><a href="#annales">Annales</a><a href="#videos">Vidéos</a><a href="#actus">Actualités</a><a href="#methodes">Méthodes</a><a href="#ajout">Mes cours</a>
 </div></nav>
 
 <main>
@@ -2400,6 +2416,15 @@ section[data-v].swv{display:block!important;position:absolute;left:0;right:0;poi
   <p id="u-sm" class="mute" style="font-size:14px"></p></div>
 </div></section>
 
+<section data-v="actus" class="band"><div class="wrap">
+ <h2>Actualités</h2>
+ <p class="mute">L'actualité banque, assurance, marchés et économie, en France et à l'international, résumée en français et reliée à ton cours. Mise à jour plusieurs fois par jour. Les résumés sont faits par une IA à partir des articles : vérifie un chiffre dans l'article avant de le citer dans une copie.</p>
+ <div class="seg" id="acf"></div>
+ <p class="mute" id="acm" style="font-size:13px;margin:-10px 0 14px"></p>
+ <div id="acl" class="acl"></div>
+ <div class="ctl" style="margin-top:14px"><button id="acp" hidden>Afficher plus</button></div>
+</div></section>
+<div id="lect" hidden role="dialog" aria-modal="true" aria-label="Lecture de l'article"><div class="lbar"><button type="button" id="lfer">← Retour</button><span id="lsrc"></span><a id="lext" href="#" target="_blank" rel="noopener">Ouvrir à part</a></div><iframe id="lfr" title="Article" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe></div>
 <section data-v="methodes" class="band"><div class="wrap">
  <h2>Comment réviser pour la meilleure note</h2>
  <div class="meth" id="meth"></div>
@@ -4301,7 +4326,7 @@ $('#pg').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!
  scrollTo(0,0)});
 const maybe=()=>{if(location.hash==='#progres')render()};window.addEventListener('hashchange',maybe);maybe();
 }
-const views=['planning','calendrier','progres','fiche','flashcards','quiz','exos','cas','annales','videos','methodes','ajout'];
+const views=['planning','calendrier','progres','fiche','flashcards','quiz','exos','cas','annales','videos','actus','methodes','ajout'];
 const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'planning';document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on&&matchMedia('(max-width:760px)').matches)try{a.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}})};
 document.querySelector('nav').addEventListener('click',e=>{if(!e.target.closest('a'))return;const hh=document.querySelector('header').offsetHeight;setTimeout(()=>{if(scrollY>hh)scrollTo(0,hh)},0)});
 window.addEventListener('hashchange',route);route();
@@ -4309,7 +4334,7 @@ window.addEventListener('hashchange',route);route();
 {const ORD=[...document.querySelectorAll('nav a')].map(a=>a.getAttribute('href').slice(1)).filter(v=>views.includes(v));
  const MN=document.querySelector('main');const sec=v=>document.querySelector(`section[data-v="${v}"]`);
  let sx=0,sy=0,t0=0,etat=0,dx=0,cur=null,vois=null,dir=0,T=0,vit=0,lx=0,lt=0;
- const ouvert=()=>[...document.querySelectorAll('dialog')].some(d=>d.open)||[...document.querySelectorAll('#login,#adm,#feed')].some(x=>!x.hidden);
+ const ouvert=()=>[...document.querySelectorAll('dialog')].some(d=>d.open)||[...document.querySelectorAll('#login,#adm,#feed,#lect')].some(x=>!x.hidden);
  const defile=el=>{for(;el&&el!==document.body;el=el.parentElement){if(el.scrollWidth>el.clientWidth+2){const o=getComputedStyle(el).overflowX;if(o==='auto'||o==='scroll')return true}}return false};
  const navB=()=>{const n=document.querySelector('nav');return n?n.getBoundingClientRect().bottom+6:0};
  const idx=()=>{const c=location.hash.slice(1);return ORD.indexOf(views.includes(c)?c:'planning')};
@@ -4786,6 +4811,39 @@ if(PROF)setTimeout(()=>{if(admEl.hidden&&!document.querySelector('dialog[open]')
 $('#prm-open').addEventListener('click',()=>{cpAff();if(PROF){clOn.checked=PROF.public!==false;chCl()}thSel.value=SET.th||'auto'});
 if(PROF){majEtat(false);synchro(false);setInterval(()=>{if(document.visibilityState==='visible')synchro(false)},15*60000)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&PROF){if(tous('rv-t-sync-h',0.04))synchro(true);majEtat(false)}});
+
+/* ---------- actualités ---------- */
+{const TH={'':'Tout',banque:'Banque',assurance:'Assurance',marches:'Marchés',economie:'Économie',fiscalite:'Fiscalité',immobilier:'Immobilier',epargne:'Épargne'};
+ const AK='rv-actus';let L=[],th='',n=12,charge=0;
+ const quand=p=>{const d=(Date.now()-p)/36e5;return d<1?'il y a moins d\'une heure':d<24?`il y a ${Math.floor(d)} h`:new Date(p).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})};
+ const filt=()=>L.filter(x=>!th||x.th===th);
+ const seg=()=>{const pres=new Set(L.map(x=>x.th));$('#acf').innerHTML=Object.keys(TH).filter(k=>!k||pres.has(k)).map(k=>`<button type="button" data-th="${k}" class="${k===th?'on':''}" style="--c:var(--blue)">${TH[k]}</button>`).join('')};
+ const aff=()=>{seg();const F=filt();
+  $('#acl').innerHTML=F.slice(0,n).map(x=>{const lie=x.m&&SUB[x.m];return `<article class="acc" style="--c:var(--${lie?x.m:'blue'})" data-id="${esc(x.id)}"><div class="acs"><b>${esc(x.s)}</b>${x.intl?'<span class="tag">International · traduit</span>':''}<span>${quand(x.p)}</span><span class="tag">${TH[x.th]||'Économie'}</span></div>
+   <h3>${esc(x.t)}</h3>${x.to?`<div class="aco">${esc(x.to)}</div>`:''}<p><b>Résumé.</b> ${esc(x.r||'Résumé indisponible pour cet article : ouvre-le avec le lien ci-dessous.')}</p>${x.c&&x.c.length?`<ul>${x.c.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}
+   ${x.no?`<div class="acn">${lie?chip(x.m)+' ':''}${esc(x.no)}</div>`:''}
+   <div class="acs">Article original : <a href="${esc(x.l)}" target="_blank" rel="noopener">${esc((()=>{try{return new URL(x.l).hostname.replace(/^www\./,'')}catch(e){return x.s}})())}</a></div>
+   <div class="ctl">${lie?'<button type="button" data-a="cours">Lien avec le cours</button>':''}<button type="button" class="pri" data-a="lire">Lire l'article</button></div></article>`}).join('')||`<p class="mute">${charge?'Chargement des actualités…':'Pas encore d\'actualités ici. Reviens un peu plus tard : le fil se remplit au fil de la journée.'}</p>`;
+  $('#acp').hidden=F.length<=n};
+ const charger=async()=>{if(charge)return;charge=1;try{const c=st(AK);if(c&&Array.isArray(c.liste)){L=c.liste;majT(c.maj);aff()}}catch(e){}aff();
+  try{const j=await poste('/actus',{});if(Array.isArray(j.liste)){L=j.liste.filter(x=>x&&x.id&&/^https:\/\//.test(x.l));st(AK,{liste:L,maj:j.maj,t:Date.now()});majT(j.maj)}}catch(e){if(!L.length)$('#acm').textContent='Hors connexion : impossible de charger les actualités.'}
+  charge=0;aff()};
+ const majT=m=>{$('#acm').textContent=m?'Dernière mise à jour '+quand(Date.parse(m)):''};
+ const LE=$('#lect'),FR=$('#lfr');let ouvertH=false;
+ const fermer=()=>{if(LE.hidden)return;LE.hidden=true;FR.src='about:blank';document.documentElement.style.overflow='';if(ouvertH){ouvertH=false;history.back()}};
+ const lire=x=>{$('#lext').href=x.l;$('#lsrc').textContent=x.s+' · '+x.t;
+  if(!x.f){const w=window.open(x.l,'_blank','noopener');if(!w)location.href=x.l;return}
+  FR.src=x.l;LE.hidden=false;document.documentElement.style.overflow='hidden';history.pushState({lect:1},'');ouvertH=true};
+ $('#lfer').addEventListener('click',fermer);
+ window.addEventListener('popstate',()=>{if(!LE.hidden){ouvertH=false;fermer()}});
+ $('#acf').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;th=b.dataset.th;n=12;aff()});
+ $('#acp').addEventListener('click',()=>{n+=12;aff()});
+ $('#acl').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const x=L.find(y=>y.id===b.closest('.acc').dataset.id);if(!x)return;
+  if(b.dataset.a==='lire')lire(x);else{let h=null;try{h=ficheH(x.m,(x.pa||'')+' '+(x.no||''))}catch(er){}goM('fiche',x.m,{h})}});
+ const vu=()=>{if(location.hash==='#actus'){const c=st(AK);if(!c||!L.length||Date.now()-(c.t||0)>20*6e4)charger();else aff()}};
+ window.addEventListener('hashchange',vu);vu();
+}
+
 }
 }
 </script>
