@@ -822,6 +822,11 @@ html[data-skin="supreme"] h1,html[data-skin="supreme"] h2,html[data-skin="suprem
 #wdgb{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:65;background:var(--surface,#fff);color:var(--ink);border-radius:20px;box-shadow:0 12px 36px rgba(0,0,0,.2);padding:16px;display:flex;flex-direction:column;gap:12px;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.9,.3,1.1);max-width:520px;margin:0 auto}
 #wdgb.on{transform:none}.wdgt{display:flex;flex-direction:column;gap:4px}.wdgt b{font-size:16px}.wdgt span{font-size:14px;color:var(--mute);line-height:1.4}
 .wdga{display:flex;flex-wrap:wrap;gap:8px}.wdga a,.wdga button{font:inherit;font-size:14px;font-weight:600;padding:10px 14px;border-radius:12px;border:1px solid var(--line2,rgba(0,0,0,.1));background:var(--soft,rgba(0,0,0,.04));color:var(--ink);text-decoration:none;cursor:pointer}.wdga a.pri{background:var(--grad,#0a84ff);color:#fff;border:0}
+
+.ftog2{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 4px;padding:12px 16px;border-radius:14px;border:1.5px dashed var(--line2,rgba(0,0,0,.18));background:var(--surface,#fff);font-weight:600;font-size:15px;cursor:pointer}
+.ftog2 input{width:20px;height:20px;accent-color:var(--accent,#ff2d55)}
+.vcur{grid-column:1/-1;display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:14px;align-items:center;padding:10px;border-radius:18px;background:var(--surface,#fff);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.vcur .vt{display:flex;flex-direction:column;gap:6px}.vcbar{display:block;height:5px;border-radius:5px;background:var(--soft,rgba(0,0,0,.08));overflow:hidden}.vcbar b{display:block;height:100%;background:var(--grad,#ff2d55)}.vcre{font-size:13px;font-weight:600;color:var(--accent,#ff2d55)}
 </style>
 </head>
 <body>
@@ -881,11 +886,12 @@ html[data-skin="supreme"] h1,html[data-skin="supreme"] h2,html[data-skin="suprem
   <select id="fm" aria-label="Matière"></select>
   <select id="fch" aria-label="Chapitre"></select>
   <select id="fbx" aria-label="Boîte"><option value="0">Toutes les boîtes</option><option value="1">Boîte 1 seulement</option><option value="2">Boîte 2 seulement</option><option value="3">Boîte 3 seulement</option></select>
-  <button id="fsh">Mélanger</button>
-  <label class="ftog"><input type="checkbox" id="ftm"> ✍️ Taper la réponse</label>
+  <button id="fsh" title="Nouvel ordre, on repart de la première carte">Recommencer</button>
+
  </div>
  <div class="boxes" id="bx"></div>
  <div class="flash" id="card" tabindex="0" role="button" aria-label="Retourner la carte"><div class="fin"><div class="ff"><small id="fmeta"></small><div class="q" id="fq"></div><span class="fhint">Touche pour voir la réponse · glisse à droite si tu savais, à gauche sinon</span></div><div class="fb" aria-live="polite"><small>Réponse</small><div class="fbq" id="fq2"></div><div class="a" id="fa"></div><div class="fyou" id="fyou" hidden></div></div></div></div>
+ <label class="ftog ftog2"><input type="checkbox" id="ftm"> ✍️ Écrire ma réponse avant de retourner la carte</label>
  <div class="ftype" id="ftype" hidden><textarea id="ftin" rows="2" placeholder="Écris ta réponse de mémoire…" aria-label="Ta réponse"></textarea><button class="pri" id="ftgo" type="button">Vérifier</button></div>
  <div class="ctl"><button id="fko">À revoir</button><button class="pri" id="fok">Je savais</button><button id="fnx">Passer</button><button type="button" id="ffi" class="sgb">Voir dans la fiche</button><button type="button" id="fsg" class="sgb">Signaler cette carte</button><span class="mute" id="fpos" style="font-size:14px"></span></div>
  <p class="mute" style="font-size:14px">Sur téléphone : glisse la carte vers la droite si tu savais, vers la gauche pour la revoir. Au clavier : espace pour retourner, flèche droite = je savais, flèche gauche = à revoir.</p>
@@ -2124,10 +2130,15 @@ const box=st('rv-box')||{};
 let deck=[],pos=0;
 const bxOf=i=>box[kOf(i)]||1;
 const mast=()=>{$('#mast').innerHTML=Object.keys(SUB).map(m=>{const ids=C.map((c,i)=>i).filter(i=>C[i][0]===m);const k=ids.filter(i=>bxOf(i)===3).length;return `<div class="mrow"><span class="chip" style="--c:var(--${m})">${SUB[m]}</span><i><b style="width:${ids.length?k/ids.length*100:0}%;background:var(--${m})"></b></i><span>${k}/${ids.length}</span></div>`}).join('')};
-const build=()=>{const m=$('#fm').value,ch=$('#fch').value,b=+$('#fbx').value;deck=C.map((c,i)=>i).filter(i=>(m?C[i][0]===m:!!SUB[C[i][0]])&&(!ch||C[i][1]===ch)&&(!b||bxOf(i)===b));pos=0;show()};
+const fKey=()=>[$('#fm').value,$('#fch').value,$('#fbx').value].join('|');
+const build=()=>{const m=$('#fm').value,ch=$('#fch').value,b=+$('#fbx').value;deck=C.map((c,i)=>i).filter(i=>(m?C[i][0]===m:!!SUB[C[i][0]])&&(!ch||C[i][1]===ch)&&(!b||bxOf(i)===b));
+ /* on garde l'ordre de la série en cours (cartes mélangées) et l'endroit où l'on s'est arrêté */
+ let o={};try{o=JSON.parse(localStorage.getItem('rv-fpos'))||{}}catch(e){}const sv=o[fKey()];
+ if(sv&&Array.isArray(sv.o)){const set=new Set(deck);const KI=new Map();deck.forEach(i=>KI.set(kOf(i),i));const ord=sv.o.map(k=>KI.get(k)).filter(i=>i!=null);const rest=deck.filter(i=>!ord.includes(i));deck=ord.concat(rest);pos=Math.min(sv.p||0,deck.length)}else pos=0;show()};
+const fSave=()=>{let o={};try{o=JSON.parse(localStorage.getItem('rv-fpos'))||{}}catch(e){}o[fKey()]={p:pos,o:deck.map(kOf)};try{localStorage.setItem('rv-fpos',JSON.stringify(o))}catch(e){}};
 const counts=()=>{const m=$('#fm').value;const n=[0,0,0];C.forEach((c,i)=>{if(m?c[0]===m:!!SUB[c[0]])n[bxOf(i)-1]++});$('#bx').innerHTML=['à revoir','en cours','maîtrisées'].map((l,i)=>`<div><b>${n[i]}</b>Boîte ${i+1} · ${l}</div>`).join('');mast()};
 const show=()=>{counts();if(window.tpReset)setTimeout(tpReset,0);const c=$('#card');c.classList.add('nt');c.classList.remove('show','nx');void c.offsetWidth;c.classList.remove('nt');c.classList.add('nx');if(!deck.length){$('#fmeta').textContent='';$('#fq').textContent='Aucune carte ici, bravo !';$('#fq2').textContent='';$('#fa').textContent='';$('#fpos').textContent='';return}
- if(pos>=deck.length)pos=0;const i=deck[pos];$('#fmeta').innerHTML=`${chip(C[i][0])} · ${esc(C[i][1])} · boîte ${bxOf(i)}`;$('#fq').textContent=C[i][2];$('#fq2').textContent=C[i][2];$('#fa').textContent=C[i][3];$('#fpos').textContent=`${pos+1} / ${deck.length}`};
+ if(pos>=deck.length){$('#fmeta').textContent='';$('#fq').textContent='Série terminée : '+deck.length+' cartes revues. Touche « Recommencer » pour une nouvelle série.';$('#fq2').textContent='';$('#fa').textContent='';$('#fpos').textContent=deck.length+' / '+deck.length;fSave();return}fSave();const i=deck[pos];$('#fmeta').innerHTML=`${chip(C[i][0])} · ${esc(C[i][1])} · boîte ${bxOf(i)}`;$('#fq').textContent=C[i][2];$('#fq2').textContent=C[i][2];$('#fa').textContent=C[i][3];$('#fpos').textContent=`${pos+1} / ${deck.length}`};
 const grade=ok=>{if(!deck.length)return;const i=deck[pos];box[kOf(i)]=ok?Math.min(3,bxOf(i)+1):1;st('rv-box',box);if(ok)xpGain(C[i][0],'c:'+kOf(i),XPV.carte);pos++;show();act()};
 $('#card').addEventListener('click',()=>$('#card').classList.toggle('show'));
 $('#card').addEventListener('animationend',()=>$('#card').classList.remove('nx'));
@@ -3113,9 +3124,11 @@ const VQ=[{"k": "assurance-02", "q": "Quel article du Code des assurances fixe l
  const cnt=()=>{const L=list(),n=L.filter(v=>VU[v.k]).length,f=VID.filter(v=>FAV[v.k]).length;$('#vidn').textContent=`${L.length} vidéo${L.length>1?'s':''} · ${n} vue${n>1?'s':''} · ${f} favori${f>1?'s':''}`};
  const draw=()=>{$('#vidf').innerHTML=SER.map(([m,l])=>`<button data-m="${m}" class="${m===vf?'on':''}" style="--c:${m==='fav'?'#ff375f':'var(--'+(m||'blue')+')'}">${l}</button>`).join('');
   const L=list();$('#vplay').disabled=!L.length;
-  $('#vid').innerHTML=L.map((v,i)=>`<div class="vc ${VU[v.k]?'vu':''}" data-i="${i}"><button class="vp" type="button" aria-label="Lire : ${esc(v.t)}"><img src="${v.p}.jpg" alt="" loading="lazy"><span class="pl" aria-hidden="true"></span>${FAV[v.k]?'<span class="vh" aria-label="Favori">♥</span>':''}</button><div class="vt"><small>${chip(v.m)} · ép. ${v.n}</small>${esc(v.t)}</div></div>`).join('')||'<p class="mute">Pas encore de favori. Pendant une vidéo, appuie sur ♥ ou tape deux fois sur l\'écran.</p>';cnt()};
+  let vc=null;try{vc=JSON.parse(localStorage.getItem('rv-vcur'))}catch(e){}const vv=vc&&VID.find(v=>v.k===vc.k);
+  const enCours=vv?`<div class="vc vcur" data-k="${vv.k}" data-t="${vc.t}"><button class="vp" type="button" aria-label="Reprendre : ${esc(vv.t)}"><img src="${vv.p}.jpg" alt="" loading="lazy"><span class="pl" aria-hidden="true"></span></button><div class="vt"><small>En cours · ${chip(vv.m)} · ép. ${vv.n}</small>${esc(vv.t)}<i class="vcbar"><b style="width:${vc.d?Math.min(100,vc.t/vc.d*100):0}%"></b></i><span class="vcre">Reprendre à ${Math.floor(vc.t/60)} min ${String(vc.t%60).padStart(2,'0')}</span></div></div>`:'';
+  $('#vid').innerHTML=enCours+L.map((v,i)=>`<div class="vc ${VU[v.k]?'vu':''}" data-i="${i}"><button class="vp" type="button" aria-label="Lire : ${esc(v.t)}"><img src="${v.p}.jpg" alt="" loading="lazy"><span class="pl" aria-hidden="true"></span>${FAV[v.k]?'<span class="vh" aria-label="Favori">♥</span>':''}</button><div class="vt"><small>${chip(v.m)} · ép. ${v.n}</small>${esc(v.t)}</div></div>`).join('')||'<p class="mute">Pas encore de favori. Pendant une vidéo, appuie sur ♥ ou tape deux fois sur l\'écran.</p>';cnt()};
  $('#vidf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vf=b.dataset.m;draw()});
- $('#vid').addEventListener('click',e=>{const b=e.target.closest('.vp');if(b)openFeed(+b.closest('.vc').dataset.i)});
+ $('#vid').addEventListener('click',e=>{const b=e.target.closest('.vp');if(!b)return;const c=b.closest('.vc');if(c.dataset.k){let i=list().findIndex(v=>v.k===c.dataset.k);if(i<0){vf='';draw();i=list().findIndex(v=>v.k===c.dataset.k)}if(i>=0)openFeed(i,+c.dataset.t||0);return}openFeed(+c.dataset.i)});window.vidRedraw=()=>draw();
  $('#vplay').addEventListener('click',()=>openFeed(0));
  /* lecteur en défilement façon TikTok */
  const FD=document.createElement('div');FD.id='feed';FD.hidden=true;FD.setAttribute('role','dialog');FD.setAttribute('aria-modal','true');FD.setAttribute('aria-label','Vidéos en défilement');
@@ -3131,7 +3144,7 @@ const VQ=[{"k": "assurance-02", "q": "Quel article du Code des assurances fixe l
  const stop=()=>{want=false;PV.pause()};
  /* garde-fou : si le navigateur relance la vidéo alors qu'on ne le veut pas, on la remet en pause */
  PV.addEventListener('play',()=>{if(!want||FD.hidden)PV.pause()});
- PV.addEventListener('timeupdate',()=>{if(cur<0||!PV.duration)return;updBar();if(PV.currentTime/PV.duration>.6&&FL[cur])markSeen(FL[cur].k);const k=FL[cur]&&FL[cur].k;if(k&&!VU[k]&&PV.currentTime/PV.duration>.85){VU[k]=1;st('rv-vu',VU);act()}});
+ PV.addEventListener('timeupdate',()=>{if(cur<0||!PV.duration)return;updBar();{const kk=FL[cur]&&FL[cur].k,r=PV.currentTime/PV.duration;if(kk&&Date.now()-(window.__vcT||0)>3000){window.__vcT=Date.now();try{if(r>.85)localStorage.removeItem('rv-vcur');else if(PV.currentTime>3)localStorage.setItem('rv-vcur',JSON.stringify({k:kk,t:Math.floor(PV.currentTime),d:Math.floor(PV.duration)}))}catch(e){}}}if(PV.currentTime/PV.duration>.6&&FL[cur])markSeen(FL[cur].k);const k=FL[cur]&&FL[cur].k;if(k&&!VU[k]&&PV.currentTime/PV.duration>.85){VU[k]=1;st('rv-vu',VU);act()}});
  const fsr=FD.querySelector('#fsr'),ftc=FD.querySelector('#ftc'),ftd=FD.querySelector('#ftd'),ffl=FD.querySelector('#ffl');let dragging=false;
  const mmss=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
  const setP=r=>{r=Math.min(1,Math.max(0,r||0));fsr.value=Math.round(r*1000);fsr.style.setProperty('--p',(r*100)+'%')};
@@ -3203,7 +3216,7 @@ const VQ=[{"k": "assurance-02", "q": "Quel article du Code des assurances fixe l
   io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.6)activate(+e.target.dataset.i)}),{root:fsc,threshold:[.6]});
   [...fsc.children].forEach(c=>io.observe(c));fsc.scrollTop=fsc.children[i].offsetTop;updMute();activate(i);
   history.pushState({feed:1},'',location.hash);$('#fx').focus({preventScroll:true})};
- const close=()=>{if(FD.hidden)return;clearTimeout(tt);qOpen=false;fqz.hidden=true;fqz.innerHTML='';fsc.style.pointerEvents='';pendingSeek=null;if(io)io.disconnect();io=null;stop();PV.removeAttribute('src');PV.load();PV.remove();clearBL();cur=-1;FD.hidden=true;fsc.innerHTML='';document.documentElement.classList.remove('feedon');draw()};
+ const close=()=>{if(FD.hidden)return;clearTimeout(tt);qOpen=false;fqz.hidden=true;fqz.innerHTML='';fsc.style.pointerEvents='';pendingSeek=null;if(io)io.disconnect();io=null;stop();PV.removeAttribute('src');PV.load();PV.remove();clearBL();cur=-1;FD.hidden=true;fsc.innerHTML='';if(window.vidRedraw)setTimeout(vidRedraw,0);document.documentElement.classList.remove('feedon');draw()};
  $('#fx').addEventListener('click',()=>{const h=history.state&&history.state.feed;close();if(h)history.back()});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&!FD.hidden&&cur>=0){stop();showPause(true)}});
  window.addEventListener('pagehide',()=>{if(!FD.hidden)close()});
@@ -3470,7 +3483,7 @@ const tous=(k,h)=>{try{const v=+localStorage.getItem(k)||0;if(Date.now()-v<h*36e
 async function majEtat(force){if(!PUSH_API||!pushOK)return;if(!force&&!tous('rv-t-etat',3))return;const sub=await abo();if(!sub)return;try{await poste('/etat',{endpoint:sub.endpoint,etat:etatRev(),uid:PROF?PROF.id:undefined})}catch(e){}}
 
 /* ---------- compte, synchronisation, temps passé ---------- */
-const CLES=['rv-box','rv-done','rv-st','rv-user','rv-set','rv-fav','rv-vu','rv-cc','rv-err','rv-exam','rv-skin','rv-med'];
+const CLES=['rv-box','rv-done','rv-st','rv-user','rv-set','rv-fav','rv-vu','rv-cc','rv-err','rv-exam','rv-skin','rv-med','rv-qz','rv-fpos','rv-vcur'];
 const svCompte=()=>st('rv-prof',PROF);
 const postTxt=(chemin,txt)=>fetch(PUSH_API+chemin,{method:'POST',headers:{'Content-Type':'text/plain'},body:txt}).then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.erreur||r.status);return j}));
 let actif=Date.now();['pointerdown','keydown','scroll','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{actif=Date.now()},{passive:true,capture:true}));
