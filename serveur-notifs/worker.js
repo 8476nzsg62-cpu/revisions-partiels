@@ -292,7 +292,8 @@ const THEMES = ['banque', 'assurance', 'marches', 'economie', 'fiscalite', 'immo
 
 // n : nombre maximal d'articles à résumer ; nf : nombre de flux lus dans ce passage
 async function majActus(env, n = 1, nf = 3) {
-  const jour = new Date().toISOString().slice(0, 10);
+  // Le quota quotidien suit la journée de Paris : il repart à zéro à minuit, avant la fournée de 6 h.
+  const jour = heureLocale(new Date(), 'Europe/Paris').jour;
   const cpt = +(await env.RV.get('actu:n:' + jour)) || 0;
   if (cpt >= ACTUS_PAR_JOUR) return { ajoutes: 0, raison: 'quota du jour atteint' };
   const tour = +(await env.RV.get('actu:tour')) || 0;
@@ -959,7 +960,18 @@ export default {
       }
       curseur = page.list_complete ? undefined : page.cursor;
     } while (curseur);
-    try { await majActus(env); } catch { /* sans gravité */ }
+    // Actualités : rien la nuit, une fournée de 10 articles au passage de 6 h (heure de Paris),
+    // puis un article par passage dans la journée jusqu'au quota.
+    try {
+      const paris = heureLocale(maintenant, 'Europe/Paris');
+      if (paris.minutes >= 360 && paris.minutes < 420 && !(await env.RV.get('actu:matin:' + paris.jour))) {
+        await env.RV.put('actu:matin:' + paris.jour, '1', { expirationTtl: 2 * 86400 });
+        await majActus(env, 5, 8);
+        await majActus(env, 5, 8);
+      } else if (paris.minutes >= 420) {
+        await majActus(env);
+      }
+    } catch { /* sans gravité */ }
   },
 };
 
