@@ -802,6 +802,57 @@ export default {
         return json({ erreur: 'introuvable' }, 404, ok);
       }
 
+      // ---------- battle : salons rejoints avec un code ----------
+      if (chemin.startsWith('/battle/')) {
+        const code = String(d.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+        const pid = String(d.id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24);
+        const nom = propre(d.nom, 24) || 'Joueur';
+        const lit = (c) => env.RV.get('bt:' + c, 'json');
+        const ecrit = (c, r) => env.RV.put('bt:' + c, JSON.stringify(r), { expirationTtl: 6 * 3600 });
+        const vue = (c, r) => ({ code: c, m: r.m, q: r.q, h: r.h, deb: r.deb || null, cree: r.cree, now: Date.now(), j: Object.entries(r.j).map(([k, v]) => ({ id: k, ...v })) });
+        if (!pid) return json({ erreur: 'joueur manquant' }, 400, ok);
+        if (chemin === '/battle/creer') {
+          if (!Array.isArray(d.q) || d.q.length < 3 || d.q.length > 20) return json({ erreur: 'questions invalides' }, 400, ok);
+          const q = d.q.map((x) => [propre(x && x[0], 4), String((x && x[1]) || '').slice(0, 100), Array.isArray(x && x[2]) ? x[2].slice(0, 6).map((n) => Math.max(0, Math.min(9, n | 0))) : []]);
+          const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+          let c = '';
+          for (let k = 0; k < 6 && !c; k++) {
+            let t = '';
+            const o = crypto.getRandomValues(new Uint8Array(5));
+            for (let i = 0; i < 5; i++) t += A[o[i] % A.length];
+            if (!(await lit(t))) c = t;
+          }
+          if (!c) return json({ erreur: 'réessaie dans un instant' }, 503, ok);
+          const r = { m: propre(d.m, 4), q, h: pid, cree: Date.now(), j: { [pid]: { nom, s: null, ok: null, t: Date.now() } } };
+          await ecrit(c, r);
+          return json(vue(c, r), 200, ok);
+        }
+        const r = await lit(code);
+        if (!r) return json({ erreur: 'salon introuvable ou expiré' }, 404, ok);
+        if (chemin === '/battle/etat') return json(vue(code, r), 200, ok);
+        if (chemin === '/battle/rejoindre') {
+          if (!r.j[pid]) {
+            if (Object.keys(r.j).length >= 30) return json({ erreur: 'salon complet' }, 403, ok);
+            r.j[pid] = { nom, s: null, ok: null, t: Date.now() };
+            await ecrit(code, r);
+          }
+          return json(vue(code, r), 200, ok);
+        }
+        if (chemin === '/battle/lancer') {
+          if (r.h !== pid) return json({ erreur: "seul l'hôte peut lancer la partie" }, 403, ok);
+          if (!r.deb) { r.deb = Date.now() + 4000; await ecrit(code, r); }
+          return json(vue(code, r), 200, ok);
+        }
+        if (chemin === '/battle/fin') {
+          const s = Math.max(0, Math.min(5000, Math.round(+d.s || 0)));
+          const n = Math.max(0, Math.min(r.q.length, Math.round(+d.ok || 0)));
+          r.j[pid] = { ...(r.j[pid] || { t: Date.now() }), nom, s, ok: n };
+          await ecrit(code, r);
+          return json(vue(code, r), 200, ok);
+        }
+        return json({ erreur: 'introuvable' }, 404, ok);
+      }
+
       if (chemin === '/actus') return json({ maj: await env.RV.get('cfg:actus:maj'), liste: (await env.RV.get('cfg:actus', 'json')) || [] }, 200, ok);
 
       // Classement de la promo : facultatif, avec un pseudo choisi par chacun.
