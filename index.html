@@ -539,6 +539,19 @@ details summary{font-weight:600}
 .qtop #qs{font-size:15px;color:var(--mute)}
 .qtop .pbar{flex:1 1 120px;margin-top:0}.qtop .pbar b{background:var(--grad);transition:width .3s}
 .qtop button{min-height:36px;padding:5px 14px;font-size:14px}
+.xon>*:not(#exam){display:none!important}
+#exam[hidden]{display:none}
+.xbar{position:sticky;top:calc(var(--navh,64px) + 6px);z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin:0 0 16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line2);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.xbar .xt{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;min-width:74px}
+.xbar .xt.low{color:#b3261e}
+.xbar .xn{font-size:14px;color:var(--mute);flex:1}
+.xq{margin-bottom:18px}.xq p{margin:0 0 8px}
+.opts button.sel{background:rgba(0,122,255,.12);border-color:var(--blue);font-weight:600}
+.xset{display:grid;gap:10px;max-width:520px}.xset label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.xhist{font-size:14px;margin-top:12px}.xhist div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:6px 0}
+.xcor .xq.ko{border-left:4px solid #ff3b30;padding-left:10px}.xcor .xq.okq{border-left:4px solid #34c759;padding-left:10px}
+.xcor .ex{display:block}
+.herr{display:block;width:100%;text-align:left;margin:0 0 10px;border-radius:14px;background:rgba(255,59,48,.08);border-color:rgba(255,59,48,.35);color:#b3261e;font-size:14.5px}
 .qrep{padding:12px 16px;border-radius:var(--r);background:rgba(216,27,96,.06);font-size:14.5px;margin-bottom:14px}
 .qrep p{margin:0 0 6px}.qrep .ctl{margin:6px 0 0}
 main{position:relative}
@@ -2188,7 +2201,7 @@ section[data-v].swv{display:block!important;position:absolute;left:0;right:0;poi
 
 <section data-v="quiz" class="band"><div class="wrap qz">
  <h2>Quiz QCM</h2>
- <div class="ctl" style="margin-bottom:16px"><button class="pri" id="qdiag">Test diagnostic : toutes les matières</button><button id="qweak">Quiz ciblé sur mes points faibles</button></div>
+ <div class="ctl" style="margin-bottom:16px"><button class="pri" id="qdiag">Test diagnostic : toutes les matières</button><button id="qweak">Quiz ciblé sur mes points faibles</button><button id="qerr">Mon carnet d'erreurs</button><button id="qexam">Examen blanc chronométré</button></div>
  <div class="seg" data-seg="quiz"></div>
  <p class="mute" id="qt"></p>
  <div class="qtop"><span id="qs">Score : 0 / 0</span><i class="pbar"><b id="qpb" style="width:0"></b></i><button type="button" id="qr2">Recommencer</button></div>
@@ -2196,6 +2209,7 @@ section[data-v].swv{display:block!important;position:absolute;left:0;right:0;poi
  <div id="qz"></div>
  <div id="qres"></div>
  <button id="qr">Recommencer</button>
+ <div id="exam" hidden></div>
 </div></section>
 
 <section data-v="exos" class="band"><div class="wrap">
@@ -2269,6 +2283,54 @@ section[data-v].swv{display:block!important;position:absolute;left:0;right:0;poi
    <label>Résultat de la vente à découvert (€, négatif si perte) <input type="number" id="bs-b" step="1" inputmode="numeric"></label>
    <div class="ctl"><button class="pri" id="bs-ok">Corriger</button><button id="bs-new">Nouveau cas</button></div>
    <div class="res" id="bs-res"></div></div>
+  <div class="card exo" style="--c:var(--V)"><span class="chip" style="--c:var(--V)">Fiscalité des revenus</span><h3>Impôt sur le revenu : parts, barème, décote</h3>
+   <div class="case" id="ii-case"></div>
+   <label>Revenu imposable (€) <input type="number" id="ii-a" step="1" inputmode="decimal"></label>
+   <label>Impôt net (€) <input type="number" id="ii-b" step="1" inputmode="decimal"></label>
+   <div class="ctl"><button class="pri" id="ii-ok">Corriger</button><button id="ii-new">Nouveau cas</button></div>
+   <div class="res" id="ii-res"></div></div>
+  <div class="card exo" style="--c:var(--V)"><span class="chip" style="--c:var(--V)">Fiscalité des revenus</span><h3>Dividendes : PFU ou barème ?</h3>
+   <div class="case" id="dv-case"></div>
+   <label>Impôt au PFU (€) <input type="number" id="dv-a" step="1" inputmode="decimal"></label>
+   <label>Impôt au barème (€) <input type="number" id="dv-b" step="1" inputmode="decimal"></label>
+   <div class="ctl"><button class="pri" id="dv-ok">Corriger</button><button id="dv-new">Nouveau cas</button></div>
+   <div class="res" id="dv-res"></div></div>
+  <div class="card exo" style="--c:var(--P)"><span class="chip" style="--c:var(--P)">Approche patrimoniale</span><h3>Revenus fonciers : micro-foncier ou réel ?</h3>
+   <div class="case" id="mf-case"></div>
+   <label>Imposable au micro (€) <input type="number" id="mf-a" step="1" inputmode="decimal"></label>
+   <label>Imposable au réel (€) <input type="number" id="mf-b" step="1" inputmode="decimal"></label>
+   <div class="ctl"><button class="pri" id="mf-ok">Corriger</button><button id="mf-new">Nouveau cas</button></div>
+   <div class="res" id="mf-res"></div></div>
+  <div class="card exo" style="--c:var(--V)"><span class="chip" style="--c:var(--V)">Fiscalité des revenus</span><h3>Plus-value immobilière</h3>
+   <div class="case" id="pv-case"></div>
+   <label>Plus-value brute (€) <input type="number" id="pv-a" step="1" inputmode="decimal"></label>
+   <label>Impôt sur le revenu à 19 % (€) <input type="number" id="pv-b" step="1" inputmode="decimal"></label>
+   <div class="ctl"><button class="pri" id="pv-ok">Corriger</button><button id="pv-new">Nouveau cas</button></div>
+   <div class="res" id="pv-res"></div></div>
+  <div class="card exo" style="--c:var(--B1)"><span class="chip" style="--c:var(--B1)">Fondamentaux banque et assurance</span><h3>Rachat sur une assurance vie de plus de 8 ans</h3>
+   <div class="case" id="av-case"></div>
+   <label>Part de gains dans le rachat (€) <input type="number" id="av-a" step="1" inputmode="decimal"></label>
+   <label>Impôt sur le revenu dû (€) <input type="number" id="av-b" step="1" inputmode="decimal"></label>
+   <div class="ctl"><button class="pri" id="av-ok">Corriger</button><button id="av-new">Nouveau cas</button></div>
+   <div class="res" id="av-res"></div></div>
+  <div class="card exo" style="--c:var(--N)"><span class="chip" style="--c:var(--N)">Analyse financière</span><h3>CAF et capacité de remboursement</h3>
+   <div class="case" id="cf-case"></div>
+   <label>CAF (€) <input type="number" id="cf-a" step="1" inputmode="decimal"></label>
+   <label>Marge après toutes les annuités (€, négatif si manque) <input type="number" id="cf-b" step="1" inputmode="decimal"></label>
+   <div class="ctl"><button class="pri" id="cf-ok">Corriger</button><button id="cf-new">Nouveau cas</button></div>
+   <div class="res" id="cf-res"></div></div>
+  <div class="card exo" style="--c:var(--G)"><span class="chip" style="--c:var(--G)">Gestion des risques</span><h3>Ratio de solvabilité</h3>
+   <div class="case" id="sv-case"></div>
+   <label>Ratio de solvabilité (%) <input type="number" id="sv-a" step="0.1" inputmode="decimal"></label>
+   <label>Fonds propres manquants (M€, 0 si conforme) <input type="number" id="sv-b" step="0.1" inputmode="decimal"></label>
+   <div class="ctl"><button class="pri" id="sv-ok">Corriger</button><button id="sv-new">Nouveau cas</button></div>
+   <div class="res" id="sv-res"></div></div>
+  <div class="card exo" style="--c:var(--B1)"><span class="chip" style="--c:var(--B1)">Fondamentaux banque et assurance</span><h3>PNB et coefficient d'exploitation</h3>
+   <div class="case" id="pn-case"></div>
+   <label>PNB (M€) <input type="number" id="pn-a" step="0.01" inputmode="decimal"></label>
+   <label>Coefficient d'exploitation (%) <input type="number" id="pn-b" step="0.1" inputmode="decimal"></label>
+   <div class="ctl"><button class="pri" id="pn-ok">Corriger</button><button id="pn-new">Nouveau cas</button></div>
+   <div class="res" id="pn-res"></div></div>
   <div class="card exo" style="--c:var(--L);grid-column:1/-1"><span class="chip" style="--c:var(--L)">Culture générale</span><h3>Compteur de mots pour le résumé</h3>
    <p class="mute" style="font-size:14px">Colle ou écris ton résumé. Convention utilisée : la ponctuation ne compte pas, « aujourd'hui » = 1 mot, une élision (l', d', qu') compte pour 1 mot, un mot composé avec trait d'union = 1 mot. Vérifie la convention exacte de ton prof.</p>
    <label>Nombre de mots demandé <input type="number" id="wc-t" value="100" min="10" step="10" inputmode="numeric"></label>
@@ -3516,13 +3578,20 @@ const QSERIE=10,QVK='rv-qvu';
 const qvLoad=()=>{try{return JSON.parse(localStorage.getItem(QVK))||{}}catch(e){return{}}};
 const qvMark=L=>{const v=qvLoad(),t=Date.now();L.forEach(([m,i])=>{v[qk(m,Q[m][i])]=t});try{localStorage.setItem(QVK,JSON.stringify(v))}catch(e){}};
 const frais=(m,ix,n)=>{const v=qvLoad();return shuf(ix.slice()).sort((a,b)=>(v[qk(m,Q[m][a])]||0)-(v[qk(m,Q[m][b])]||0)).slice(0,n)};
+/* carnet d'erreurs : une question ratée revient à J+1, puis J+3, puis J+7 */
+const EK='rv-err',EJ=[1,3,7];
+const eLoad=()=>{const e=st(EK);return e&&typeof e==='object'?e:{}};
+const errMark=(m,q,ok)=>{const e=eLoad(),k=qk(m,q),x=e[k];if(!ok)e[k]={m,s:0,d:Date.now()+864e5};else if(x){x.s++;if(x.s>=EJ.length)delete e[k];else x.d=Date.now()+EJ[x.s]*864e5}else return;st(EK,e)};
+const eIdx=()=>{const e=eLoad(),o=[];Object.keys(e).forEach(k=>{const m=e[k].m,L=Q[m];if(!L)return;const i=L.findIndex(q=>qk(m,q)===k);if(i>=0)o.push([m,i,+e[k].d||0])});return o.sort((a,b)=>a[2]-b[2])};
+const nErr=due=>{try{return eIdx().filter(x=>!due||x[2]<=Date.now()).length}catch(e){return 0}};
 const QGEN={
- m:()=>frais(qm,(Q[qm]||[]).map((_,i)=>i),QSERIE).map(i=>[qm,i]),
+ m:()=>{const due=eIdx().filter(x=>x[0]===qm&&x[2]<=Date.now()).slice(0,3).map(x=>x[1]);return due.concat(frais(qm,(Q[qm]||[]).map((_,i)=>i).filter(i=>!due.includes(i)),QSERIE-due.length)).map(i=>[qm,i])},
+ e:()=>eIdx().slice(0,20).map(([m,i])=>[m,i]),
  d:()=>{const o=[];Object.keys(SUB).forEach(m=>{const L=Q[m]||[];frais(m,L.map((_,i)=>i),2).forEach(i=>o.push([m,i]))});return o},
  w:()=>{const ms=Object.keys(SUB).filter(m=>(Q[m]||[]).length&&dTo(m)>=0).sort((a,b)=>prio(b)-prio(a)).slice(0,3);const o=[];
   ms.forEach(m=>Q[m].map((q,i)=>{const r=ST.q[qk(m,q)];return[i,r?(r[0]+.5)/(r[1]+1):.45+Math.random()*.1]}).sort((a,b)=>a[1]-b[1]).slice(0,5).forEach(([i])=>o.push([m,i])));return o}
 };
-const QT={m:'',d:'Test diagnostic : 2 questions par matière. À la fin, tu vois où tu en es et ton programme s\'adapte.',w:'Quiz ciblé : tes 3 matières prioritaires, en commençant par les questions ratées ou jamais vues.'};
+const QT={e:'Carnet d\'erreurs : les questions que tu as ratées, les plus urgentes d\'abord. Réussie, une question revient dans 3 jours puis 7 jours avant de sortir du carnet ; ratée, elle revient demain.',m:'',d:'Test diagnostic : 2 questions par matière. À la fin, tu vois où tu en es et ton programme s\'adapte.',w:'Quiz ciblé : tes 3 matières prioritaires, en commençant par les questions ratées ou jamais vues.'};
 const QSK='rv-qz',QN={d:'le test diagnostic',w:'le quiz ciblé'};let qA={};
 const qCtx=()=>qmode==='m'?'m:'+qm:qmode;
 const qLoad=()=>{try{return JSON.parse(localStorage.getItem(QSK))||{}}catch(e){return{}}};
@@ -3532,22 +3601,68 @@ const qUpd=()=>{$('#qs').textContent=ans?`Score : ${score} / ${ans} répondues (
 const qPend=rep=>{const c=qCtx();const o=['d','w'].filter(k=>k!==c).map(k=>{const x=qGet(k);if(!x)return'';const n=Object.keys(x.a||{}).length;if(!n||n>=x.QL.length)return'';return `<button type="button" data-qres="${k}">Reprendre ${QN[k]} (${n} / ${x.QL.length})</button>`}).filter(Boolean);
  const el=$('#qrep');el.innerHTML=(rep&&ans<QL.length?`<p>Tu reprends là où tu t'étais arrêté : ${ans} / ${QL.length} réponses. « Recommencer » repart de zéro.</p>`:'')+(o.length?`<div class="ctl">${o.join('')}</div>`:'');el.hidden=!el.innerHTML};
 const qAnswer=(n,j,replay)=>{const d=$('#qz').querySelector(`[data-n="${n}"]`);if(!d||d.classList.contains('done'))return;const[m,i,pm]=QL[n];const q=Q[m][i],bs=d.querySelectorAll('.opts button');if(!bs[j])return;const bon=pm.indexOf(q[2]),ok=j===bon;d.classList.add('done');ans++;if(ok)score++;else bs[j].classList.add('ko');if(bs[bon])bs[bon].classList.add('ok');qA[n]=j;
- if(!replay){const k=qk(m,q),r=ST.q[k]||[0,0];r[1]++;if(ok)r[0]++;ST.q[k]=r;act();qSave();if(ans===QL.length)$('#qrep').hidden=true}
- qUpd();if(ans===QL.length){if(qmode!=='m')qBilan();else $('#qres').innerHTML=`<div class="card" style="margin:18px 0"><h3>Série terminée : ${score} / ${QL.length}</h3><p class="mute" style="font-size:14px">La série suivante reprend d'abord les questions que tu n'as pas encore vues.</p><div class="ctl"><button class="pri" data-go="m">Nouvelle série</button></div></div>`}};
+ if(!replay){const k=qk(m,q),r=ST.q[k]||[0,0];r[1]++;if(ok)r[0]++;ST.q[k]=r;errMark(m,q,ok);act();qSave();if(ans===QL.length)$('#qrep').hidden=true}
+ qUpd();if(ans===QL.length){if(qmode==='e'){const n=nErr();$('#qres').innerHTML=`<div class="card" style="margin:18px 0"><h3>Carnet : ${score} / ${QL.length}</h3><p class="mute" style="font-size:14px">${n?`Il reste ${n} question${n>1?'s':''} dans ton carnet, dont ${nErr(1)} à revoir dès maintenant.`:'Ton carnet est vide : bravo.'}</p><div class="ctl">${nErr(1)?'<button class="pri" data-go="e">Continuer le carnet</button>':''}<button data-go="planning">Retour à l'accueil</button></div></div>`;qErrB()}else if(qmode!=='m')qBilan();else $('#qres').innerHTML=`<div class="card" style="margin:18px 0"><h3>Série terminée : ${score} / ${QL.length}</h3><p class="mute" style="font-size:14px">La série suivante reprend d'abord les questions que tu n'as pas encore vues.</p><div class="ctl"><button class="pri" data-go="m">Nouvelle série</button></div></div>`}};
 const perm=(m,i)=>shuf(Q[m][i][1].map((_,k)=>k));
-const renderQ=fresh=>{const sv=fresh===true?null:qGet(qCtx());QL=(sv?sv.QL:QGEN[qmode]()).map(([m,i,p])=>[m,i,Array.isArray(p)&&p.length===Q[m][i][1].length?p:perm(m,i)]);qA={};score=0;ans=0;$('#qt').textContent=QT[qmode];$('#qres').innerHTML='';
- $('#qz').innerHTML=QL.map(([m,i],n)=>{const q=Q[m][i];return `<div class="qq" data-n="${n}"><p>${qmode!=='m'?chip(m)+'<br>':''}${n+1}. ${q[0]}</p><div class="opts">${QL[n][2].map((k,j)=>`<button data-j="${j}">${q[1][k]}</button>`).join('')}</div>${q[3]?`<div class="ex">${q[3]}</div>`:''}<button type="button" class="qsg" data-sg="1">Signaler cette question</button></div>`}).join('')||'<p class="mute">Pas encore de quiz pour cette matière : il faut au moins 3 flashcards.</p>';
+const renderQ=fresh=>{{const x=$('#exam');if(x&&!st('rv-exq')){x.hidden=true;x.innerHTML='';x.parentElement.classList.remove('xon')}}const sv=fresh===true?null:qGet(qCtx());QL=(sv?sv.QL:QGEN[qmode]()).map(([m,i,p])=>[m,i,Array.isArray(p)&&p.length===Q[m][i][1].length?p:perm(m,i)]);qA={};score=0;ans=0;$('#qt').textContent=QT[qmode];$('#qres').innerHTML='';
+ $('#qz').innerHTML=QL.map(([m,i],n)=>{const q=Q[m][i];return `<div class="qq" data-n="${n}"><p>${qmode!=='m'?chip(m)+'<br>':''}${n+1}. ${q[0]}</p><div class="opts">${QL[n][2].map((k,j)=>`<button data-j="${j}">${q[1][k]}</button>`).join('')}</div>${q[3]?`<div class="ex">${q[3]}</div>`:''}<button type="button" class="qsg" data-sg="1">Signaler cette question</button></div>`}).join('')||(qmode==='e'?'<p class="mute">Ton carnet d\'erreurs est vide. Chaque question ratée dans un quiz y entre automatiquement.</p>':'<p class="mute">Pas encore de quiz pour cette matière : il faut au moins 3 flashcards.</p>');
  if(sv)Object.keys(sv.a||{}).forEach(n=>qAnswer(+n,+sv.a[n],true));else qvMark(QL);if(qmode==='m'){const N=(Q[qm]||[]).length;$('#qt').textContent=N>QSERIE?`Série de ${QL.length} questions tirées parmi ${N}. « Recommencer » en tire d'autres, en commençant par celles que tu n'as pas encore vues.`:''}
- if(fresh===true)qSave();qUpd();qPend(!!sv&&ans>0)};
+ if(fresh===true)qSave();qUpd();qPend(!!sv&&ans>0);qErrB()};
+const qErrB=()=>{const b=$('#qerr');if(!b)return;const n=nErr(),d=nErr(1);b.textContent='Mon carnet d\'erreurs'+(n?` (${d?d+' à revoir / ':''}${n})`:'')};
 const qBilan=()=>{const t={};QL.forEach(([m],n)=>{const d=$('#qz').querySelector(`[data-n="${n}"]`);t[m]=t[m]||[0,0];t[m][1]++;if(!d.querySelector('.ko'))t[m][0]++});
  const rows=Object.keys(t).sort((a,b)=>t[a][0]/t[a][1]-t[b][0]/t[b][1]).map(m=>`<div class="mrow"><span>${chip(m)}</span><i><b style="width:${t[m][0]/t[m][1]*100}%;background:var(--${m})"></b></i><span>${t[m][0]}/${t[m][1]}</span></div>`).join('');
  $('#qres').innerHTML=`<div class="card" style="margin:18px 0"><h3>Ton bilan : ${score} / ${QL.length}</h3>${rows}<p class="mute" style="font-size:14px;margin-top:10px">De la matière la plus fragile à la plus solide. Ton programme adapté et ton rang sont à jour.</p><div class="ctl"><button class="pri" data-go="planning">Voir mon programme adapté</button><button data-go="w">Quiz ciblé maintenant</button></div></div>`};
-$('#qres').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='w'){qmode='w';renderQ(true);scrollTo(0,0)}else if(b.dataset.go==='m'){renderQ(true);scrollTo(0,0)}else location.hash='#'+b.dataset.go});
+$('#qres').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='e'){qmode='e';renderQ(true);scrollTo(0,0)}else if(b.dataset.go==='w'){qmode='w';renderQ(true);scrollTo(0,0)}else if(b.dataset.go==='m'){renderQ(true);scrollTo(0,0)}else location.hash='#'+b.dataset.go});
 $('#qz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('.qq');if(b.dataset.sg){const[m,i]=QL[+d.dataset.n];sigOpen({ty:'contenu',m,ctx:'Quiz : '+String(Q[m][i][0]).replace(/<[^>]+>/g,'')});return}if(b.dataset.j==null)return;qAnswer(+d.dataset.n,+b.dataset.j)});
 $('#qrep').addEventListener('click',e=>{const b=e.target.closest('[data-qres]');if(!b)return;qmode=b.dataset.qres;renderQ();scrollTo(0,0)});
 $('#qr2').addEventListener('click',()=>renderQ(true));
 $('#qdiag').addEventListener('click',()=>{qmode='d';renderQ()});
 $('#qweak').addEventListener('click',()=>{qmode='w';renderQ()});
+$('#qerr').addEventListener('click',()=>{qmode='e';renderQ(true)});
+/* ---------- examen blanc chronométré ---------- */
+{const XK='rv-exq',XH='rv-exam',EX=$('#exam'),WR=EX.parentElement;let XS=null,xT=null;
+ const hist=()=>{const h=st(XH);return Array.isArray(h)?h:[]};
+ const ms=()=>Object.keys(SUB).filter(m=>(Q[m]||[]).length>=10);
+ const valide=x=>x&&Q[x.m]&&Array.isArray(x.L)&&x.L.length&&Array.isArray(x.k)&&x.L.every(([i],n)=>Q[x.m][i]&&qk(x.m,Q[x.m][i])===x.k[n]);
+ const sauve=()=>st(XK,XS);
+ const quitte=()=>{clearInterval(xT);XS=null;EX.hidden=true;EX.innerHTML='';WR.classList.remove('xon')};
+ const mmss=t=>{t=Math.max(0,Math.ceil(t/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+ const tick=()=>{if(!XS)return;const r=XS.fin-Date.now(),el=EX.querySelector('.xt');if(el){el.textContent=mmss(r);el.classList.toggle('low',r<60000)}const n=EX.querySelector('.xn');if(n)n.textContent=`${Object.keys(XS.a).length} / ${XS.L.length} réponses`;if(r<=0)fin(true)};
+ const reglage=()=>{const M=ms(),cur=M.includes(qm)?qm:M[0],h=hist().slice(-6).reverse();
+  EX.innerHTML=`<h2>Examen blanc</h2><p class="mute">Des questions tirées au hasard dans la matière, un chrono, aucune correction avant la fin. Tu peux changer tes réponses tant que tu n'as pas rendu ta copie. Quand le temps est écoulé, la copie part toute seule. Les questions ratées entrent dans ton carnet d'erreurs.</p>
+  <div class="card xset"><label>Matière<select id="xm">${M.map(m=>`<option value="${m}"${m===cur?' selected':''}>${SUB[m]}</option>`).join('')}</select></label>
+  <label>Nombre de questions<select id="xn"><option value="10">10 questions</option><option value="20" selected>20 questions</option><option value="30">30 questions</option></select></label>
+  <label>Durée<select id="xd"><option value="0" selected>1 minute par question</option><option value="0.75">45 secondes par question (rythme partiel)</option><option value="1.5">1 min 30 par question</option></select></label>
+  <div class="ctl"><button class="pri" id="xgo">Commencer l'examen</button><button id="xno">Annuler</button></div>
+  ${h.length?`<div class="xhist"><b>Tes derniers examens</b>${h.map(x=>`<div><span>${chip(x.m)} ${new Date(x.t).toLocaleDateString('fr-FR')}</span><span>${String(x.note).replace('.',',')} / 20 · ${x.ok}/${x.n} en ${mmss(x.dur)}</span></div>`).join('')}</div>`:''}</div>`};
+ const copie=()=>{const q=XS.L.map(([i,p],n)=>{const Qq=Q[XS.m][i];return `<div class="xq" data-n="${n}"><p>${n+1}. ${Qq[0]}</p><div class="opts">${p.map((k,j)=>`<button data-j="${j}" class="${XS.a[n]===j?'sel':''}">${Qq[1][k]}</button>`).join('')}</div></div>`}).join('');
+  EX.innerHTML=`<h2>Examen blanc : ${SUB[XS.m]}</h2><div class="xbar"><span class="xt"></span><span class="xn"></span><button class="pri" id="xrend">Rendre ma copie</button></div>${q}<div class="ctl"><button class="pri" id="xrend2">Rendre ma copie</button><button id="xab">Abandonner</button></div>`;
+  clearInterval(xT);xT=setInterval(tick,1000);tick()};
+ const fin=auto=>{if(!XS)return;clearInterval(xT);const x=XS;XS=null;st(XK,null);let ok=0;
+  const rows=x.L.map(([i,p],n)=>{const q=Q[x.m][i],j=x.a[n],bon=p.indexOf(q[2]),juste=j===bon;if(juste)ok++;
+   const k=qk(x.m,q),r=ST.q[k]||[0,0];r[1]++;if(juste)r[0]++;ST.q[k]=r;errMark(x.m,q,juste);
+   return `<div class="xq ${juste?'okq':'ko'}"><p>${n+1}. ${q[0]}</p><div class="opts">${p.map((kk,jj)=>`<button disabled class="${jj===bon?'ok':jj===j?'ko':''}">${q[1][kk]}</button>`).join('')}</div>${j==null?'<p class="kot" style="font-size:14px;margin-top:6px">Sans réponse</p>':''}${q[3]?`<div class="ex">${q[3]}</div>`:''}</div>`}).join('');
+  const N=x.L.length,note=Math.round(ok/N*40)/2,dur=Math.min(x.min*6e4,Date.now()-x.deb);
+  const h=hist();h.push({m:x.m,ok,n:N,note,dur,t:Date.now()});st(XH,h.slice(-50));act();
+  EX.innerHTML=`<div class="card" style="margin:0 0 18px"><h2>${String(note).replace('.',',')} / 20</h2><p>${ok} bonne${ok>1?'s':''} réponse${ok>1?'s':''} sur ${N} en ${mmss(dur)}${auto?' (temps écoulé)':''}. ${note>=14?'Solide : garde ce rythme jusqu\'au partiel.':note>=10?'La moyenne est là ; reprends les erreurs ci-dessous et ton carnet demain.':'Il reste du travail : relis la fiche puis refais un examen dans deux jours.'}</p>
+  <div class="ctl"><button class="pri" id="xnew">Nouvel examen</button><button id="xq">Retour au quiz</button><button id="xf">Ouvrir la fiche</button></div></div><h3 style="margin-bottom:12px">Correction</h3><div class="xcor">${rows}</div>`;
+  EX.dataset.m=x.m;scrollTo(0,0)};
+ const ouvre=()=>{WR.classList.add('xon');EX.hidden=false;const sv=st(XK);
+  if(valide(sv)){XS=sv;if(XS.fin<=Date.now())fin(true);else copie()}else{st(XK,null);reglage()}scrollTo(0,0)};
+ EX.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='xgo'){const m=$('#xm').value,n=+$('#xn').value,f=+$('#xd').value||1,L=shuf((Q[m]||[]).map((_,i)=>i)).slice(0,n);const min=Math.max(5,Math.round(L.length*f));
+   XS={m,L:L.map(i=>[i,perm(m,i)]),k:L.map(i=>qk(m,Q[m][i])),a:{},deb:Date.now(),fin:Date.now()+min*6e4,min};sauve();copie();scrollTo(0,0);return}
+  if(b.id==='xno'||b.id==='xq'){quitte();return}
+  if(b.id==='xnew'){reglage();return}
+  if(b.id==='xf'){const m=EX.dataset.m;quitte();goM('fiche',m);return}
+  if(b.id==='xab'){if(confirm('Abandonner l\'examen ? Tes réponses seront perdues.')){st(XK,null);quitte()}return}
+  if(b.id==='xrend'||b.id==='xrend2'){const r=XS.L.length-Object.keys(XS.a).length;if(r&&!confirm(`Il reste ${r} question${r>1?'s':''} sans réponse. Rendre quand même ?`))return;fin(false);return}
+  if(b.dataset.j!=null&&XS){const d=b.closest('.xq'),n=+d.dataset.n;XS.a[n]=+b.dataset.j;d.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));sauve();tick()}});
+ $('#qexam').addEventListener('click',ouvre);
+ document.querySelector('[data-seg="quiz"]').addEventListener('click',()=>{if(!XS)quitte()});
+ window.addEventListener('hashchange',()=>{if(!XS&&location.hash!=='#quiz')quitte()});
+}
+
 $('#qr').addEventListener('click',()=>{renderQ(true);scrollTo(0,0)});
 Object.keys(SUB).forEach(m=>{if(Q[m])return;const cs=C.filter(c=>c[0]===m);if(cs.length<3){Q[m]=[];return}
  const cut=x=>x.length>160?x.slice(0,157)+'…':x;
@@ -3570,6 +3685,7 @@ const navH=()=>{const n=document.querySelector('nav');return n?n.getBoundingClie
 const versEl=el=>{if(!el)return;requestAnimationFrame(()=>{const y=el.getBoundingClientRect().top+scrollY-navH();scrollTo(0,Math.max(0,y));el.classList.remove('fhl');void el.offsetWidth;el.classList.add('fhl')})};
 const hautVue=()=>{const hh=document.querySelector('header').offsetHeight;setTimeout(()=>{if(scrollY>hh)scrollTo(0,hh)},0)};
 window.goM=(g,m,o)=>{o=o||{};
+ if(g==='erreurs'){qmode='e';location.hash='#quiz';renderQ(true);hautVue();return}
  if(g==='fiche'){location.hash='#fiche';const sb=document.querySelector(`[data-seg="fiche"] button[data-m="${m}"]`);if(sb)sb.click();if(o.h)setTimeout(()=>versEl(o.h),60);else hautVue();return}
  if(g==='flashcards'){$('#fm').value=m;fillCh();if(o.ch&&chs(m).includes(o.ch))$('#fch').value=o.ch;$('#fbx').value=o.b1?'1':'0';build();if(o.b1&&!deck.length){$('#fbx').value='0';build()}location.hash='#flashcards';hautVue();return}
  if(g==='quiz'){qmode='m';location.hash='#quiz';const sb=document.querySelector(`[data-seg="quiz"] button[data-m="${m}"]`);if(sb)sb.click();else renderQ();hautVue();return}
@@ -3613,7 +3729,7 @@ const t=TD.t.filter(x=>Array.isArray(x)&&SUB[x[1]]&&/^a-[0-9-]+-[A-Z]-[12]$/.tes
  ${any?'':'<div class="hdiag"><span>Fais le test diagnostic (5 min) pour que le programme s\'adapte à toi.</span><button class="pri" data-go="d">Lancer le test</button></div>'}
  <div class="hcard">${mine}${tasks}<div class="hfoot"><i class="pbar"><b style="width:${nb?ok/nb*100:0}%"></b></i><span>${ok} / ${nb}</span></div></div>
  ${nxt}
- <h3 class="ksub">Mes matières</h3><div class="hmat">${Object.keys(SUB).filter(m=>idsOf(m).length).map(m=>`<div class="hm" style="--c:var(--${m})"><b>${SUB[m]}</b>${nVid(m)?`<button type="button" class="hmv" data-mgo="videos" data-m="${m}">▶ ${nVid(m)} vidéo${nVid(m)>1?'s':''}</button>`:''}<div><button type="button" data-mgo="fiche" data-m="${m}">Fiche</button><button type="button" data-mgo="flashcards" data-m="${m}">Cartes</button><button type="button" data-mgo="quiz" data-m="${m}">Quiz</button></div></div>`).join('')}</div>
+ <h3 class="ksub">Mes matières</h3><div class="hmat">${(()=>{const n=nErr(),d=nErr(1);return n?`<button type="button" class="herr" data-mgo="erreurs" style="grid-column:1/-1">Carnet d'erreurs : ${d?`${d} question${d>1?'s':''} à revoir aujourd'hui`:`${n} question${n>1?'s':''} en attente`} →</button>`:''})()}${Object.keys(SUB).filter(m=>idsOf(m).length).map(m=>`<div class="hm" style="--c:var(--${m})"><b>${SUB[m]}</b>${nVid(m)?`<button type="button" class="hmv" data-mgo="videos" data-m="${m}">▶ ${nVid(m)} vidéo${nVid(m)>1?'s':''}</button>`:''}<div><button type="button" data-mgo="fiche" data-m="${m}">Fiche</button><button type="button" data-mgo="flashcards" data-m="${m}">Cartes</button><button type="button" data-mgo="quiz" data-m="${m}">Quiz</button></div></div>`).join('')}</div>
  <h3 class="ksub">À travailler en priorité</h3><div class="hcard hprio">${pr}</div></div>`;
  const t3=top.slice(0,3);document.querySelectorAll('#days label[data-m]').forEach(l=>l.classList.toggle('prio',t3.includes(l.dataset.m)))};
 $('#adapt').addEventListener('click',e=>{const tb=e.target.closest('[data-tgo],[data-mgo]');if(tb){e.preventDefault();if(tb.dataset.mgo)goM(tb.dataset.mgo,tb.dataset.m);else goT(tb.dataset.tgo,tb.dataset.tx);return}const b=e.target.closest('button[data-go]');if(!b)return;const g=b.dataset.go,m=b.dataset.m;
@@ -3672,6 +3788,67 @@ $('#bs-new').addEventListener('click',bsNew);
 $('#bs-ok').addEventListener('click',()=>{const a=parseFloat($('#bs-a').value),b=parseFloat($('#bs-b').value);const rach=bs.pos*(1+bs.v/100);
  res('#bs-res',`Rendement = dividende ÷ cours × 100 = ${fmtC(bs.div)} ÷ ${fmtC(bs.cours)} × 100 = <b>${bs.rd.toFixed(2).replace('.',',')} %</b> ${isNaN(a)?'':verdict(Math.abs(a-bs.rd)<=.05)}<br>Vente à découvert : il vend ${fmtE(bs.pos)} puis rachète ${fmtE(rach)} (${bs.v>0?'+':'−'}${Math.abs(bs.v)} %)<br>Résultat = ${fmtE(bs.pos)} − ${fmtE(rach)} = <b>${bs.gain>=0?'+':''}${fmtE(bs.gain)}</b> ${bs.gain>=0?'(plus-value : le cours a baissé)':'(perte : le cours a monté)'} ${isNaN(b)?'':verdict(Math.abs(b-bs.gain)<=1)}`)});
 bsNew();
+
+/* ---------- exercices à chiffres variables (fiscalité, patrimoine, banque) ---------- */
+{const pc=(x,d=1)=>x.toFixed(d).replace('.',',')+' %',nb=(x,d=2)=>x.toLocaleString('fr-FR',{maximumFractionDigits:d}),cl=p=>{p.forEach(x=>$(x).value='')};
+ const val=id=>parseFloat(String($(id).value).replace(',','.'));
+ const go=(p,nw,ok)=>{$('#'+p+'-new').addEventListener('click',()=>{nw();cl([`#${p}-a`,`#${p}-b`].filter(x=>$(x)));$('#'+p+'-res').classList.remove('on')});$('#'+p+'-ok').addEventListener('click',ok);nw()};
+ const V=(x,ref,tol)=>isNaN(x)?'':verdict(Math.abs(x-ref)<=tol);
+ /* barème de l'impôt sur le revenu, tel que donné dans le cours (tranche à 0 % jusqu'à 11 600 €) */
+ const TR=[[11600,0],[29579,.11],[84577,.30],[181917,.41],[Infinity,.45]];
+ const bar=q=>{let i=0,lo=0;for(const[h,t]of TR){if(q>lo)i+=(Math.min(q,h)-lo)*t;lo=h}return i};
+ const tmi=q=>{let lo=0;for(const[h,t]of TR){if(q<=h)return t;lo=h}return .45};
+ /* 1. impôt sur le revenu */
+ let ii;go('ii',()=>{const cp=Math.random()<.6,ne=cp?rnd(0,3,1):0,s1=rnd(16000,cp?62000:58000,500),s2=cp?rnd(12000,52000,500):0;
+  const N=(cp?2:1)+(ne>=1?.5:0)+(ne>=2?.5:0)+(ne>=3?1:0),R=Math.round((s1+s2)*.9),base=cp?2:1;
+  const brut=bar(R/N)*N,ref=bar(R/base)*base,dp=(N-base)*2,plaf=Math.max(0,ref-1807*dp),ap=dp?Math.max(brut,plaf):brut;
+  const sd=cp?3277:1982,dc=ap<sd?Math.max(0,(cp?1483:897)-.4525*ap):0,net=Math.max(0,ap-Math.min(dc,ap));
+  ii={cp,ne,s1,s2,N,R,brut,ref,dp,plaf,ap,dc,net,t:tmi(R/N)};
+  $('#ii-case').innerHTML=`${cp?'Couple marié':'Célibataire'}${ne?` avec <b>${ne} enfant${ne>1?'s':''}</b> à charge`:' sans enfant'}. Salaires nets imposables de l'année : <b>${fmtE(s1)}</b>${cp?` et <b>${fmtE(s2)}</b>`:''}. Aucune autre charge ni réduction. Calcule le revenu imposable (déduction forfaitaire de 10 %) puis l'impôt net.`},
+ ()=>{const a=val('#ii-a'),b=val('#ii-b'),x=ii;
+  res('#ii-res',`Revenu imposable = (${fmtE(x.s1)}${x.cp?' + '+fmtE(x.s2):''}) × 90 % = <b>${fmtE(x.R)}</b> ${V(a,x.R,2)}<br>Parts : ${x.cp?'2':'1'}${x.ne?` + ${x.ne>=3?'0,5 + 0,5 + 1':x.ne===2?'0,5 + 0,5':'0,5'} pour les enfants`:''} = <b>${nb(x.N,1)}</b> ; quotient familial = ${fmtE(x.R/x.N)} → TMI <b>${pc(x.t*100,0)}</b><br>Impôt par part sur le barème × ${nb(x.N,1)} = <b>${fmtE(x.brut)}</b>${x.dp?`<br>Plafonnement du quotient familial : impôt sans les enfants ${fmtE(x.ref)} − 1 807 € × ${x.dp} demi-part${x.dp>1?'s':''} = ${fmtE(x.plaf)} → on retient le plus élevé : <b>${fmtE(x.ap)}</b>`:''}${x.dc?`<br>Décote (${x.cp?'couple : 1 483 €':'seul : 897 €'} − 45,25 % × ${fmtE(x.ap)}) = ${fmtE(x.dc)}`:'<br>Pas de décote : impôt au-dessus du seuil'}<br>Impôt net = <b>${fmtE(x.net)}</b> ${V(b,x.net,5)}${x.net>0&&x.net<61?' (sous 61 €, il n\'est pas mis en recouvrement)':''}<br>Taux moyen = ${pc(x.R?x.net/x.R*100:0)} contre une TMI de ${pc(x.t*100,0)}`)});
+ /* 2. dividendes : PFU ou barème */
+ let dv;go('dv',()=>{const D=rnd(1000,20000,100),t=[.11,.30,.41][rnd(0,2,1)];dv={D,t,pfu:D*.128,bar:D*.6*t};
+  $('#dv-case').innerHTML=`Un client dont la tranche marginale est de <b>${pc(t*100,0)}</b> perçoit <b>${fmtE(D)}</b> de dividendes d'actions françaises. Il n'a pas d'autres revenus de capitaux. Calcule l'impôt sur le revenu (hors prélèvements sociaux) au PFU, puis sur option pour le barème.`},
+ ()=>{const a=val('#dv-a'),b=val('#dv-b'),x=dv,best=x.bar<x.pfu?'le barème':'le PFU';
+  res('#dv-res',`PFU : ${fmtE(x.D)} × 12,8 % = <b>${fmtE(x.pfu)}</b> ${V(a,x.pfu,2)}<br>Barème : abattement de 40 %, soit ${fmtE(x.D)} × 60 % = ${fmtE(x.D*.6)} imposés à ${pc(x.t*100,0)} = <b>${fmtE(x.bar)}</b> ${V(b,x.bar,2)}<br>Conseil : <b>${best}</b>, ${fmtE(Math.abs(x.pfu-x.bar))} d'écart. Repère du cours : le barème gagne à 11 %, le PFU à partir de 30 %. Attention, l'option pour le barème vaut pour tous les revenus mobiliers de l'année du foyer.`)});
+ /* 3. micro-foncier ou réel */
+ let mf;go('mf',()=>{const L=rnd(6000,15000,100),it=rnd(0,Math.round(L*.25),50),tf=rnd(500,1800,10),as=rnd(150,450,10),tw=Math.random()<.6?rnd(0,Math.round(L*.45),100):0,t=[.11,.30,.41][rnd(0,2,1)];
+  const ch=it+tf+as+tw+20,re=Math.max(0,L-ch),mi=L*.7;mf={L,it,tf,as,tw,ch,re,mi,t};
+  $('#mf-case').innerHTML=`Un client (TMI <b>${pc(t*100,0)}</b>) loue un appartement nu : <b>${fmtE(L)}</b> de loyers par an. Charges payées : intérêts d'emprunt <b>${fmtE(it)}</b>, taxe foncière <b>${fmtE(tf)}</b>, assurance PNO <b>${fmtE(as)}</b>${tw?`, travaux d'entretien <b>${fmtE(tw)}</b>`:''}. Compare le revenu imposable au micro-foncier et au réel.`},
+ ()=>{const a=val('#mf-a'),b=val('#mf-b'),x=mf,g=(x.mi-x.re)*(x.t+.172);
+  res('#mf-res',`Micro-foncier (loyers ≤ 15 000 €) : ${fmtE(x.L)} × 70 % = <b>${fmtE(x.mi)}</b> ${V(a,x.mi,2)}<br>Réel : ${fmtE(x.L)} − ${fmtE(x.it)} − ${fmtE(x.tf)} − ${fmtE(x.as)}${x.tw?' − '+fmtE(x.tw):''} − 20 € de frais de gestion = <b>${fmtE(x.re)}</b> ${V(b,x.re,2)}<br>Charges réelles = ${pc(x.ch/x.L*100)} des loyers : ${x.ch>x.L*.3?'au-dessus de 30 %, le <b>réel</b> l\'emporte':'sous 30 %, le <b>micro-foncier</b> l\'emporte'}.<br>Écart d'impôt et de prélèvements sociaux (TMI + 17,2 %, taux du cours) ≈ <b>${fmtE(Math.abs(g))}</b> par an. Le réel engage pour 3 ans.`)});
+ /* 4. plus-value immobilière */
+ let pv;go('pv',()=>{let A,n,P,f,ces,acq,PV,aIR,aPS;do{A=rnd(100000,400000,5000);n=rnd(6,24,1);P=Math.round(A*(1+rnd(15,70,1)/100)/1000)*1000;f=Math.round(P*rnd(3,6,1)/100/500)*500;ces=P-f;acq=A*1.075+A*.15;PV=ces-acq;
+   aIR=n<=21?(n-5)*6:100;aPS=n<=21?(n-5)*1.65:n===22?28:Math.min(100,28+(n-22)*9)}while(PV<5000||PV*(1-aIR/100)>50000);
+  pv={A,n,P,f,ces,acq,PV,aIR,aPS,ir:PV*(1-aIR/100)*.19,ps:PV*(1-aPS/100)*.172};
+  $('#pv-case').innerHTML=`Un client vend <b>${fmtE(P)}</b> une résidence secondaire achetée <b>${fmtE(A)}</b> il y a <b>${n} ans</b>. Frais d'agence à sa charge : <b>${fmtE(f)}</b>. Il n'a pas de factures de travaux. Calcule la plus-value brute puis l'impôt sur le revenu.`},
+ ()=>{const a=val('#pv-a'),b=val('#pv-b'),x=pv;
+  res('#pv-res',`Prix de cession = ${fmtE(x.P)} − ${fmtE(x.f)} = ${fmtE(x.ces)}<br>Prix d'acquisition = ${fmtE(x.A)} + 7,5 % de frais forfaitaires + 15 % de travaux forfaitaires (détention de plus de 5 ans) = ${fmtE(x.acq)}<br>Plus-value brute = <b>${fmtE(x.PV)}</b> ${V(a,x.PV,5)}<br>Abattement pour ${x.n} ans : ${x.n<=21?`(${x.n} − 5) × 6 %`:'exonération totale après 22 ans'} = <b>${nb(x.aIR)} %</b> pour l'impôt, ${nb(x.aPS)} % pour les prélèvements sociaux<br>Impôt = ${fmtE(x.PV)} × ${nb(100-x.aIR)} % × 19 % = <b>${fmtE(x.ir)}</b> ${V(b,x.ir,5)}<br>Prélèvements sociaux = ${fmtE(x.PV)} × ${nb(100-x.aPS)} % × 17,2 % (taux du cours) = ${fmtE(x.ps)} ; total ≈ ${fmtE(x.ir+x.ps)}${x.n<21?`<br>Une année de détention de plus ferait gagner 6 points d'abattement, soit ≈ ${fmtE(x.PV*.06*.19+x.PV*.0165*.172)}.`:''}`)});
+ /* 5. rachat assurance vie > 8 ans */
+ let av;go('av',()=>{const Vc=rnd(30000,160000,1000),Pr=Math.round(Vc*rnd(55,90,1)/100/500)*500,X=rnd(5000,Math.min(Vc*.5,60000),500),cp=Math.random()<.5,ab=cp?9200:4600,G=X*(Vc-Pr)/Vc,tx=Math.max(0,G-ab);
+  av={Vc,Pr,X,cp,ab,G,tx,ir:tx*.075,ps:G*.172};
+  $('#av-case').innerHTML=`${cp?'Un couple marié':'Une personne seule'} détient un contrat d'assurance vie ouvert il y a plus de 8 ans (primes versées après 2017, moins de 150 000 €). Valeur du contrat : <b>${fmtE(Vc)}</b> pour <b>${fmtE(Pr)}</b> de primes. Rachat partiel de <b>${fmtE(X)}</b>. Aucun autre rachat dans l'année.`},
+ ()=>{const a=val('#av-a'),b=val('#av-b'),x=av;
+  res('#av-res',`Part de gains = rachat × (valeur − primes) ÷ valeur = ${fmtE(x.X)} × ${fmtE(x.Vc-x.Pr)} ÷ ${fmtE(x.Vc)} = <b>${fmtE(x.G)}</b> ${V(a,x.G,2)}<br>Abattement annuel après 8 ans : ${fmtE(x.ab)} → gains imposables = <b>${fmtE(x.tx)}</b><br>Impôt à 7,5 % = <b>${fmtE(x.ir)}</b> ${V(b,x.ir,2)}<br>Prélèvements sociaux sur la totalité des gains, sans abattement : ${fmtE(x.G)} × 17,2 % (taux du cours) = ${fmtE(x.ps)}<br>Le client récupère ${fmtE(x.X)} pour ${fmtE(x.ir+x.ps)} de prélèvements.${x.tx===0&&x.G<x.ab?` Il pourrait racheter davantage sans impôt : jusqu'à ≈ ${fmtE(x.ab*x.Vc/(x.Vc-x.Pr))} cette année.`:''}`)});
+ /* 6. CAF et capacité de remboursement */
+ let cf;go('cf',()=>{const RN=rnd(8000,90000,1000),DA=rnd(10000,70000,1000),CAF=RN+DA,D=Math.round(CAF*rnd(15,55,1)/10/1000)*1000,A1=rnd(Math.round(CAF*.15),Math.round(CAF*.55),1000),A2=rnd(Math.round(CAF*.1),Math.round(CAF*.4),1000),Dv=Math.random()<.6?rnd(0,Math.round(RN*.5),1000):0;
+  cf={RN,DA,CAF,D,A1,A2,Dv,ans:D/CAF,mg:CAF-Dv-A1-A2};
+  $('#cf-case').innerHTML=`Une PME affiche un résultat net de <b>${fmtE(RN)}</b> et <b>${fmtE(DA)}</b> de dotations aux amortissements et provisions. Ses dettes financières s'élèvent à <b>${fmtE(D)}</b> et ses emprunts actuels coûtent <b>${fmtE(A1)}</b> d'annuités par an. Elle demande un prêt dont l'annuité serait de <b>${fmtE(A2)}</b>. ${Dv?`Les associés prévoient <b>${fmtE(Dv)}</b> de dividendes.`:'Aucun dividende prévu.'}`},
+ ()=>{const a=val('#cf-a'),b=val('#cf-b'),x=cf,ok=x.mg>=0&&x.ans<=4;
+  res('#cf-res',`CAF (méthode additive simplifiée du cours) = ${fmtE(x.RN)} + ${fmtE(x.DA)} = <b>${fmtE(x.CAF)}</b> ${V(a,x.CAF,2)}<br>Capacité de remboursement = dettes financières ÷ CAF = ${fmtE(x.D)} ÷ ${fmtE(x.CAF)} = <b>${nb(x.ans,1)} an${x.ans>=2?'s':''}</b> (repère : 3 à 4 ans au plus)<br>CAF nette = ${fmtE(x.CAF)}${x.Dv?' − '+fmtE(x.Dv):''} = ${fmtE(x.CAF-x.Dv)} ; annuités après projet = ${fmtE(x.A1)} + ${fmtE(x.A2)} = ${fmtE(x.A1+x.A2)}<br>Marge = <b>${x.mg>=0?'':'−'}${fmtE(Math.abs(x.mg))}</b> ${V(b,x.mg,2)}<br>Avis : <b>${ok?'favorable':x.mg>=0?'réservé (endettement lourd)':'défavorable en l\'état'}</b>${x.mg<0&&x.Dv>=-x.mg?` : sans dividende, la marge redeviendrait positive (${fmtE(x.mg+x.Dv)}).`:x.mg<0?' : la CAF nette ne couvre pas toutes les annuités ; allonger la durée ou réduire le montant.':''}`)});
+ /* 7. ratio de solvabilité */
+ let sv;go('sv',()=>{const R=rnd(60,400,5),FP=Math.round(R*rnd(50,140,1)/1000*10)/10;sv={R,FP,r:FP/R*100,mq:Math.max(0,R*.08-FP)};
+  $('#sv-case').innerHTML=`Une banque détient <b>${nb(FP,1)} M€</b> de fonds propres réglementaires pour <b>${nb(R,0)} M€</b> d'actifs pondérés par les risques (RWA). Calcule son ratio de solvabilité et les fonds propres qui manquent pour atteindre le minimum de 8 % du cours.`},
+ ()=>{const a=val('#sv-a'),b=val('#sv-b'),x=sv;
+  res('#sv-res',`Ratio = fonds propres ÷ RWA = ${nb(x.FP,1)} ÷ ${nb(x.R,0)} = <b>${pc(x.r,2)}</b> ${V(a,x.r,.1)}<br>${x.mq>0?`Sous les 8 % : il faut ${nb(x.R,0)} × 8 % = ${nb(x.R*.08,2)} M€ de fonds propres, soit <b>${nb(x.mq,2)} M€</b> de plus ${V(b,x.mq,.1)}<br>Autre solution : ramener les RWA à ${nb(x.FP,1)} ÷ 8 % = <b>${nb(x.FP/.08,1)} M€</b> (moins de crédits risqués, plus de garanties).`:`Au-dessus de 8 % : conforme, aucun fonds propre manquant <b>(0)</b> ${V(b,0,.05)}<br>Coussin disponible : ${nb(x.FP-x.R*.08,2)} M€. Avec les coussins de Bâle III, le niveau réellement exigé est plus élevé que 8 %.`}`)});
+ /* 8. PNB et coefficient d'exploitation */
+ let pn;go('pn',()=>{const E=rnd(50,400,5),t=rnd(250,500,5)/100,c=Math.round(E*rnd(100,240,5)/100/100*100)/100,co=Math.round(E*rnd(5,20,1)/1000*100)/100;
+  const mni=E*t/100-c,pnb=mni+co,fg=Math.round(pnb*rnd(50,80,1)/100*100)/100;pn={E,t,c,co,mni,pnb,fg,ce:fg/pnb*100};
+  $('#pn-case').innerHTML=`Une banque a <b>${nb(E,0)} M€</b> d'encours de crédits au taux moyen de <b>${nb(t)} %</b>. Ses ressources (dépôts, refinancement) lui coûtent <b>${nb(c)} M€</b> d'intérêts sur l'année. Elle encaisse <b>${nb(co)} M€</b> de commissions. Ses frais de fonctionnement atteignent <b>${nb(fg)} M€</b>.`},
+ ()=>{const a=val('#pn-a'),b=val('#pn-b'),x=pn;
+  res('#pn-res',`Intérêts reçus = ${nb(x.E,0)} × ${nb(x.t)} % = ${nb(x.E*x.t/100)} M€<br>Marge nette d'intérêt = ${nb(x.E*x.t/100)} − ${nb(x.c)} = ${nb(x.mni)} M€<br>PNB = MNI + commissions = ${nb(x.mni)} + ${nb(x.co)} = <b>${nb(x.pnb)} M€</b> ${V(a,x.pnb,.02)}<br>Coefficient d'exploitation = frais ÷ PNB = ${nb(x.fg)} ÷ ${nb(x.pnb)} = <b>${pc(x.ce)}</b> ${V(b,x.ce,.2)}<br>Plus le coefficient est bas, plus la banque est efficace : ici, ${nb(x.ce,0)} centimes de frais pour 1 € de PNB.`)});
+}
 $('#te-new').addEventListener('click',teNew);
 $('#te-ok').addEventListener('click',()=>{const a=parseFloat($('#te-a').value),b=parseFloat($('#te-b').value);
  res('#te-res',`Revenus retenus = ${te.r1}${te.r2?' + '+te.r2:''}${te.f?` + 70 % × ${te.f}`:''} = <b>${fmtE(te.rev)}</b><br>Charges = ${te.cr} + ${te.m} + ${te.ass} = <b>${fmtE(te.cr+te.m+te.ass)}</b><br>TE = ${fmtE(te.cr+te.m+te.ass)} ÷ ${fmtE(te.rev)} × 100 = <b>${te.te.toFixed(1).replace(".",",")} %</b> ${isNaN(a)?'':verdict(Math.abs(a-te.te)<=.3)} → ${te.te<=35?'conforme HCSF':'au-dessus de 35 % : hors norme, sauf dérogation'}<br>RAV = <b>${fmtE(te.rav)}</b> ${isNaN(b)?'':verdict(Math.abs(b-te.rav)<=5)} (attendu ≈ ${fmtE(te.need)} pour ${te.pers} pers. → ${te.rav>=te.need?'suffisant':'insuffisant'})<br>Saut de charge = ${te.m+te.ass} − ${te.loy} = <b>${fmtE(te.saut)}</b>`)});
@@ -4305,7 +4482,7 @@ const tous=(k,h)=>{try{const v=+localStorage.getItem(k)||0;if(Date.now()-v<h*36e
 async function majEtat(force){if(!PUSH_API||!pushOK)return;if(!force&&!tous('rv-t-etat',3))return;const sub=await abo();if(!sub)return;try{await poste('/etat',{endpoint:sub.endpoint,etat:etatRev(),uid:PROF?PROF.id:undefined})}catch(e){}}
 
 /* ---------- compte, synchronisation, temps passé ---------- */
-const CLES=['rv-box','rv-done','rv-st','rv-user','rv-set','rv-fav','rv-vu','rv-cc'];
+const CLES=['rv-box','rv-done','rv-st','rv-user','rv-set','rv-fav','rv-vu','rv-cc','rv-err','rv-exam'];
 const svCompte=()=>st('rv-prof',PROF);
 const postTxt=(chemin,txt)=>fetch(PUSH_API+chemin,{method:'POST',headers:{'Content-Type':'text/plain'},body:txt}).then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.erreur||r.status);return j}));
 let actif=Date.now();['pointerdown','keydown','scroll','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{actif=Date.now()},{passive:true,capture:true}));
