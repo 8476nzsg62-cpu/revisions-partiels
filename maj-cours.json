@@ -14,7 +14,8 @@
   },
   "Assurance auto MRH": {
     "matiere": "M",
-    "integre_jusqu_a": "2026-11-17T10:44:31Z"
+    "integre_jusqu_a": "2026-12-15T07:36:39Z",
+    "note": "Google Doc du 15/12 (cours du 15/12 : franchise, indice FFB, règle proportionnelle) + PDF Assurance Habitation et Auto (07:18)"
   },
   "Macro economie": {
     "matiere": "Y",
@@ -68,5 +69,20 @@
   "systeme financier (dossier, 3 PDF)": {
     "matiere": "F",
     "integre_jusqu_a": "2026-12-14T15:08:13Z"
+  },
+  "Systeme financier (PDF d'une camarade)": {
+    "matiere": "F",
+    "integre_jusqu_a": "2026-12-15T07:10:42Z",
+    "note": "SYSTEME FINANCIER.pdf du 15/12 : déjà couvert, ajouts Nasdaq et courtier"
+  },
+  "Analyse financière (PDF d'une camarade)": {
+    "matiere": "N",
+    "integre_jusqu_a": "2026-12-15T07:14:41Z",
+    "note": "Analyse financière.pdf du 15/12 : déjà couvert (cas Nord Emballages)"
+  },
+  "Crédit immobilier (PDF Lannoy)": {
+    "matiere": "C",
+    "integre_jusqu_a": "2026-12-15T07:18:22Z",
+    "note": "Cours Credit Immo M LANNOY.pdf du 15/12 : déjà couvert"
   }
 }
