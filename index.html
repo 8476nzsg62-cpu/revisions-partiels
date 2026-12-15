@@ -1511,8 +1511,9 @@ mkSeg('fiche',m=>{document.querySelectorAll('.fiche').forEach(f=>f.classList.tog
 {let pr=null;const slot=document.getElementById('fiches-slot');
  const pose=h=>{if(!slot||!slot.parentNode)return;const t=document.createElement('template');t.innerHTML=h;t.content.querySelectorAll('[data-key]').forEach(el=>{const k=KEY[el.dataset.key];if(k)el.innerHTML=k.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')});
   slot.replaceWith(t.content);if(!window.__fRe&&Object.keys(SUB).some(k=>!/^u/.test(k)&&!document.querySelector(`.fiche[data-m="${k}"]`))){window.__fRe=1;fetch(window.FICHES||'fiches.html',{cache:'reload'}).then(r=>r.ok?r.text():null).then(h=>{if(!h)return;const t2=document.createElement('template');t2.innerHTML=h;t2.content.querySelectorAll('[data-key]').forEach(el=>{const k=KEY[el.dataset.key];if(k)el.innerHTML=k.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')});const vieux=[...document.querySelectorAll('.fiche[data-m]')].filter(f=>!/^u/.test(f.dataset.m));if(!vieux.length)return;vieux[0].before(t2.content);vieux.forEach(f=>f.remove());const mm=segs.fiche;document.querySelectorAll('.fiche').forEach(f=>f.classList.toggle('on',f.dataset.m===mm))}).catch(()=>{})}const m=segs.fiche;document.querySelectorAll('.fiche').forEach(f=>f.classList.toggle('on',f.dataset.m===m));if(window.vidBtn)try{vidBtn(m)}catch(e){}document.dispatchEvent(new Event('fiches-ok'))};
- window.chargeFiches=()=>pr||(pr=fetch(window.FICHES||'fiches.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(pose).catch(e=>{pr=null;if(slot)slot.innerHTML='Les fiches n\'ont pas pu être chargées. <button type="button" onclick="chargeFiches()">Réessayer</button>';throw e}));
- if(location.hash==='#fiche')chargeFiches().catch(()=>{});else{const go=()=>chargeFiches().catch(()=>{});const idle=()=>window.requestIdleCallback?requestIdleCallback(go,{timeout:2500}):setTimeout(go,300);if(document.readyState==='complete')idle();else addEventListener('load',idle)}
+ let tx=null;const texte=()=>tx||(tx=fetch(window.FICHES||'fiches.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).catch(e=>{tx=null;throw e}));
+ window.chargeFiches=()=>pr||(pr=texte().then(pose).catch(e=>{pr=null;if(slot)slot.innerHTML='Les fiches n\'ont pas pu être chargées. <button type="button" onclick="chargeFiches()">Réessayer</button>';throw e}));
+ if(location.hash==='#fiche')chargeFiches().catch(()=>{});else{const go=()=>texte().catch(()=>{});const idle=()=>window.requestIdleCallback?requestIdleCallback(go,{timeout:2500}):setTimeout(go,300);if(document.readyState==='complete')idle();else addEventListener('load',idle)}
  addEventListener('hashchange',()=>{if(location.hash==='#fiche')chargeFiches().catch(()=>{})})}
 
 
@@ -2243,7 +2244,9 @@ const fillCh=()=>{const m=$('#fm').value;$('#fch').innerHTML='<option value="">T
 const box=st('rv-box')||{};
 let deck=[],pos=0;
 const bxOf=i=>box[kOf(i)]||1;
-const mast=()=>{$('#mast').innerHTML=Object.keys(SUB).map(m=>{const ids=C.map((c,i)=>i).filter(i=>C[i][0]===m);const k=ids.filter(i=>bxOf(i)===3).length;return `<div class="mrow"><span class="chip" style="--c:var(--${m})">${SUB[m]}</span><i><b style="width:${ids.length?k/ids.length*100:0}%;background:var(--${m})"></b></i><span>${k}/${ids.length}</span></div>`}).join('')};
+/* index des cartes par matière, recalculé seulement si le paquet ou les matières changent */
+let _idsK='',_ids={};const idsOf=m=>{const k=C.length+'|'+Object.keys(SUB).join();if(k!==_idsK){_idsK=k;_ids={}}return _ids[m||'']||(_ids[m||'']=C.map((c,i)=>i).filter(i=>m?C[i][0]===m:!!SUB[C[i][0]]))};
+const mast=()=>{$('#mast').innerHTML=Object.keys(SUB).map(m=>{const ids=idsOf(m);const k=ids.filter(i=>bxOf(i)===3).length;return `<div class="mrow"><span class="chip" style="--c:var(--${m})">${SUB[m]}</span><i><b style="width:${ids.length?k/ids.length*100:0}%;background:var(--${m})"></b></i><span>${k}/${ids.length}</span></div>`}).join('')};
 const fKey=()=>[$('#fm').value,$('#fch').value,$('#fbx').value].join('|');
 const build=()=>{const m=$('#fm').value,ch=$('#fch').value,b=+$('#fbx').value;deck=C.map((c,i)=>i).filter(i=>(m?C[i][0]===m:!!SUB[C[i][0]])&&(!ch||C[i][1]===ch)&&(!b||bxOf(i)===b));
  /* on garde l'ordre de la série en cours (cartes mélangées) et l'endroit où l'on s'est arrêté */
@@ -2585,7 +2588,7 @@ mkSeg('quiz',m=>{qm=m;qmode='m';renderQ()},'G');
 
 /* ---------- niveau, programme adapté et rang ---------- */
 const qStat=m=>{let ok=0,n=0;for(const k in ST.q)if(!m||k.startsWith(m+'|')){ok+=ST.q[k][0];n+=ST.q[k][1]}return[ok,n]};
-const idsOf=m=>C.map((c,i)=>i).filter(i=>m?C[i][0]===m:!!SUB[C[i][0]]);
+
 const cardM=m=>{const ids=idsOf(m);return ids.length?ids.reduce((a,i)=>a+(bxOf(i)-1)/2,0)/ids.length:0};
 const know=m=>{const[ok,n]=qStat(m),c=cardM(m);if(!n)return c*.8;const w=Math.min(.6,n/20);return c*(1-w)+(ok+1)/(n+2)*w};
 const dTo=m=>{const e=EXAMS.find(x=>x[2]===m);if(!e)return 30;const v=Math.round((new Date(e[0]+'T00:00')-today)/864e5);return v};
@@ -3392,7 +3395,7 @@ const VQ=[{"k": "assurance-02", "q": "Quel article du Code des assurances fixe l
  try{renderAdapt()}catch(e){}
  window.vidBtn=m=>{const b=$('#vid-open'),n=VID.filter(v=>v.m===m).length;b.hidden=!n;b.textContent=`Vidéos de ce cours (${n})`;b.dataset.m=m};
  $('#vid-open').addEventListener('click',e=>vidGo(e.currentTarget.dataset.m));
- draw();vidBtn(segs.fiche)}
+ if(/^#videos/.test(location.hash))draw();else if(window.requestIdleCallback)requestIdleCallback(draw,{timeout:4000});else setTimeout(draw,600);vidBtn(segs.fiche)}
 
 /* ---------- onglet Progression ---------- */
 {
@@ -3852,7 +3855,7 @@ function admAnn(){const a=(AD.stats||{}).annonce;admSt.textContent='';
  <div class="card"><h3>Notification push</h3><p class="mute" style="font-size:14px">Envoyée tout de suite aux appareils abonnés (${(AD.stats||{}).subs||0}). Le ciblage par parcours ne touche que les appareils liés à un compte (${(AD.stats||{}).lies||0}).</p>
  <div class="frm"><label>Titre <input id="adm-nt" maxlength="60" value="Révisions partiels"></label></div><textarea id="adm-nm" maxlength="180" placeholder="Message (180 caractères au plus)"></textarea><div class="adm-f" style="margin-top:8px">${cib('adm-nc')}<button type="button" class="pri" id="adm-ngo">${AD.arm==='push'?'Confirmer l\'envoi':'Envoyer'}</button><button type="button" id="adm-test">Tester sur cet appareil</button></div></div></div>`}
 
-async function admCont(){admSt.textContent='';let maj={};try{maj=await (await fetch('maj-cours.json',{cache:'no-store'})).json()}catch(e){}
+async function admCont(){admSt.textContent='';let maj={};try{if(window.chargeFiches)await chargeFiches()}catch(e){}try{maj=await (await fetch('maj-cours.json',{cache:'no-store'})).json()}catch(e){}
  const fiches=[...document.querySelectorAll('.fiche[data-m]')].map(f=>f.dataset.m).filter((m,i,a)=>a.indexOf(m)===i&&LAB[m]&&!/^u/.test(m));
  const nC=m=>{let n=0;for(let i=0;i<BASE;i++)if(C[i][0]===m)n++;return n};
  const ex=m=>{const e=EXALL.find(x=>x[2]===m);return e?e[0].split('-').reverse().join('/')+' '+e[1]:'—'};
