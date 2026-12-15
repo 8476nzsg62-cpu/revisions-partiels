@@ -5,7 +5,7 @@ Ils ouvrent l'app dans un Chromium sans écran, pour les deux parcours, et véri
 - les fiches se chargent et chaque matière du parcours a sa fiche ;
 - le quiz affiche une question avec ses choix ;
 - les flashcards affichent une carte ;
-- les jeux en solo (Chrono, Paires, Remets dans l'ordre, Vrai ou faux) vont jusqu'à l'écran de fin.
+- les jeux en solo (Chrono, Paires, Remets dans l'ordre, Vrai ou faux) et le défi du jour vont jusqu'à l'écran de fin.
 Le serveur de notifications n'est pas appelé : ses réponses sont simulées.
 """
 import asyncio, functools, http.server, os, sys, threading
@@ -90,6 +90,20 @@ async def parcours(b, parc):
                 await pg.wait_for_timeout(450)
         verifie(await pg.query_selector('.arres') is not None, f'[{parc}] jeu {jeu} jusqu\'à la fin')
         await pg.click('#arena [data-a="quitter"]'); await pg.wait_for_timeout(300)
+
+    # défi du jour (une seule tentative)
+    await pg.goto(base + '?d=1#jeux'); await pg.wait_for_timeout(1500)
+    await pg.click('#jx [data-a="defi"]'); await pg.wait_for_timeout(4200)
+    for k in range(80):
+        if await pg.query_selector('.arres'):
+            break
+        bt = await pg.query_selector('.aro button:not([disabled])')
+        if bt:
+            await bt.click()
+        await pg.wait_for_timeout(450)
+    verifie(await pg.query_selector('.arres') is not None, f'[{parc}] défi du jour jusqu\'à la fin')
+    await pg.click('#arena [data-a="quitter"]'); await pg.wait_for_timeout(500)
+    verifie(await pg.locator('#jx [data-a="defi"]').count() == 0, f'[{parc}] défi du jour non rejouable le même jour')
 
     verifie(not erreurs, f'[{parc}] aucune erreur JavaScript' + ('' if not erreurs else ' : ' + ' | '.join(erreurs[:5])))
     await ctx.close()
