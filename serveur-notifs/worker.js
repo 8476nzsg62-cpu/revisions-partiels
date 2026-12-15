@@ -372,12 +372,21 @@ const heureParis = () => new Date(Date.now() + 3600e3);
 const jourXp = () => heureParis().toISOString().slice(0, 10);
 const semaineXp = () => { const d = heureParis(); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
 const xpTotal = (xp) => Object.values(xp || {}).reduce((a, v) => a + v, 0);
-function majXp(u, recu) {
-  if (!recu || typeof recu !== 'object' || Array.isArray(recu)) return;
-  const propres = {};
+const xpPropre = (recu) => {
+  if (!recu || typeof recu !== 'object' || Array.isArray(recu)) return null;
+  const o = {};
   for (const [k, v] of Object.entries(recu).slice(0, 40)) {
-    if (/^(_|[A-Z][A-Z0-9]?)$/.test(k) && Number.isFinite(+v)) propres[k] = Math.max(0, Math.min(1e7, Math.round(+v)));
+    if (/^(_|[A-Z][A-Z0-9]?)$/.test(k) && Number.isFinite(+v)) o[k] = Math.max(0, Math.min(1e7, Math.round(+v)));
   }
+  return o;
+};
+// Plusieurs appareils : chacun envoie son total et la base (le total du compte qu'il a reçu à sa
+// dernière synchro). Seul l'écart total - base, gagné ou perdu sur cet appareil, change le compte.
+// Sans base (appareil pas encore aligné), on ne fait jamais baisser le compte.
+function majXp(u, recu, baseRecue) {
+  const propres = xpPropre(recu);
+  if (!propres) return;
+  const base = xpPropre(baseRecue);
   const jour = jourXp(), sem = semaineXp();
   if (!u.sem || u.sem.w !== sem) u.sem = { w: sem, v: 0 };
   if (!u.xp) {
@@ -390,7 +399,7 @@ function majXp(u, recu) {
   if (!u.xj || u.xj.j !== jour) u.xj = { j: jour, g: {} };
   for (const k in propres) {
     const avant = u.xp[k] || 0;
-    let delta = propres[k] - avant;
+    let delta = base ? propres[k] - (base[k] || 0) : Math.max(0, propres[k] - avant);
     if (delta > 0) {
       const reste = Math.max(0, (k === '_' ? XP_CAP_BONUS : XP_CAP_JOUR) - (u.xj.g[k] || 0));
       delta = Math.min(delta, reste);
@@ -570,7 +579,7 @@ export default {
         if (d.score != null) u.score = Math.max(0, Math.min(100, Math.round(+d.score || 0)));
         if (d.rang) u.rang = propre(d.rang, 1);
         if (d.serie != null) u.serie = Math.max(0, Math.min(99, Math.round(+d.serie || 0)));
-        majXp(u, d.xp);
+        majXp(u, d.xp, d.base);
         const impose = !!u.imp;
         if (impose) delete u.imp;
         else {
@@ -579,7 +588,7 @@ export default {
         }
         await env.RV.put('u:' + id, JSON.stringify(u));
         if (JSON.stringify([u.score, u.rang, u.serie, u.public, u.parcours, u.xp, u.sem]) !== avant) await majClassement(env, u);
-        return json({ ok: true, profil: profilPublic(u), impose }, 200, ok);
+        return json({ ok: true, profil: profilPublic(u), impose, xp: u.xp || null }, 200, ok);
       }
       if (chemin === '/acces/progression') {
         // Corps = la progression elle-même (texte JSON), rangée telle quelle.

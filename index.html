@@ -3783,9 +3783,14 @@ const xpInit=()=>{ST.x=ST.x||{};ST.xk=ST.xk||{};const dj=dk();for(const k in ST.
  if(!ST.x0){const o={};BASE_SUB.forEach(m=>{const[ok]=qStat(m);let v=ok*XPV.bonne;idsOf(m).forEach(i=>{v+=(bxOf(i)-1)*XPV.carte});if(v)o[m]=v});o._=Object.keys(ST.d).filter(k=>ST.d[k]).length*XPV.jour;ST.x0=o;st('rv-st',ST)}};
 xpInit();
 /* total par matière (« _ » = bonus de jour et de série, compté seulement dans le total) */
-const xpMat=()=>{const o={...ST.x0};for(const d in ST.x)for(const m in ST.x[d])o[m]=(o[m]||0)+ST.x[d][m];return o};
+const xpMat=()=>{const o={...ST.x0};for(const m in ST.xa||{})o[m]=(o[m]||0)+ST.xa[m];for(const d in ST.x)for(const m in ST.x[d])o[m]=(o[m]||0)+ST.x[d][m];return o};
 const xpTot=()=>Object.values(xpMat()).reduce((a,v)=>a+v,0);
 const xpSem=()=>{const l=lundi();let v=0;for(const d in ST.x){const[y,mo,j]=d.split('-').map(Number);if(new Date(y,mo-1,j)>=l)for(const m in ST.x[d])v+=ST.x[d][m]}return v};
+/* plusieurs appareils : le serveur garde le total du compte. Après chaque synchro, l'appareil
+   reprend ce total (xa = écart avec ce qu'il a calculé) et le note comme base (xb) : la synchro
+   suivante n'envoie au serveur que ce qui a été gagné ou perdu ici depuis. */
+const xpAligne=(env,srv)=>{ST.xa=ST.xa||{};const ks=new Set([...Object.keys(env),...Object.keys(srv)]);
+ ks.forEach(k=>{const e=Math.round(+srv[k]||0)-(env[k]||0);if(e)ST.xa[k]=(ST.xa[k]||0)+e});ST.xb={...srv};st('rv-st',ST);if(rankUpd)rankUpd()};
 let xpTo=null;
 const xpToast=(v,t)=>{let e=$('#xpt');if(!e){e=document.createElement('div');e.id='xpt';e.setAttribute('aria-hidden','true');document.body.appendChild(e)}
  e.className=v<0?'neg':'';e.textContent=(t?t+' · ':'')+(v>0?'+':'−')+Math.abs(v)+' XP';e.classList.add('on');clearTimeout(xpTo);xpTo=setTimeout(()=>e.classList.remove('on'),1400)};
@@ -4549,9 +4554,10 @@ setInterval(()=>{if(PROF&&document.visibilityState==='visible'&&Date.now()-actif
 async function synchro(force){
  if(!PROF||!PUSH_API)return false;if(!force&&!tous('rv-t-sync',0.25))return false;
  let tps=0;try{tps=+localStorage.getItem('rv-tps')||0}catch(e){}
- const r=rankCalc();
+ const r=rankCalc(),xpEnv=xpMat();
  try{
-  const j=await poste('/acces/sync',{id:PROF.id,temps:tps,score:r.tot,rang:RK[Math.min(19,Math.floor(r.tot/5))],serie:r.sr,xp:xpMat(),public:PROF.public!==false,parcours:PROF.parcours});
+  const j=await poste('/acces/sync',{id:PROF.id,temps:tps,score:r.tot,rang:RK[Math.min(19,Math.floor(r.tot/5))],serie:r.sr,xp:xpEnv,base:ST.xb||null,public:PROF.public!==false,parcours:PROF.parcours});
+  if(j&&j.xp)xpAligne(xpEnv,j.xp);
   try{localStorage.setItem('rv-tps',String(Math.max(0,(+localStorage.getItem('rv-tps')||0)-tps)))}catch(e){}
   if(j&&j.impose&&j.profil){const ch=j.profil.parcours!==PROF.parcours;Object.assign(PROF,{prenom:j.profil.prenom,nom:j.profil.nom,parcours:j.profil.parcours,public:j.profil.public});svCompte();if(ch){location.reload();return true}}
   const d={};CLES.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){}});
