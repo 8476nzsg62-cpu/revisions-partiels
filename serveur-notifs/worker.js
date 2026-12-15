@@ -187,7 +187,7 @@ async function analyser(env, titre, matiere, texte) {
 // ---------- Onglet « Actualités » : flux d'actualité résumés et reliés au cours ----------
 // Toutes les 15 minutes (cron), on lit 3 flux à tour de rôle et on résume au plus 1 article nouveau,
 // dans la limite de ACTUS_PAR_JOUR résumés par jour. On ne stocke que titre, lien, résumé et chiffres clés.
-const ACTUS_PAR_JOUR = 36;
+const ACTUS_PAR_JOUR = 30;
 const SOURCES = [
   { n: 'MoneyVox', u: 'https://www.moneyvox.fr/actu/rss.php', fin: 1 },
   { n: 'Les Echos', u: 'https://services.lesechos.fr/rss/les-echos-finance-marches.xml', fin: 1 },
