@@ -2,7 +2,7 @@
   "_info": "Date de dernière modification (UTC) de chaque cours Drive déjà intégré au site. Mis à jour à chaque intégration.",
   "Systeme financier": {
     "matiere": "F",
-    "integre_jusqu_a": "2026-12-14T10:02:30Z"
+    "integre_jusqu_a": "2026-12-14T11:04:31Z"
   },
   "Gestion des sinistres en assurances": {
     "matiere": "S",
@@ -18,11 +18,55 @@
   },
   "Macro economie": {
     "matiere": "Y",
-    "integre_jusqu_a": "2026-11-20T07:11:00Z",
-    "note": "presque vide, pas encore de fiche"
+    "integre_jusqu_a": "2026-11-20T08:54:04Z",
+    "note": "fiche créée depuis Macroéconomie.docx (dossier cours commun / macro économie)"
   },
   "prêt amortissable": {
     "matiere": "C",
     "integre_jusqu_a": "2026-10-14T12:20:05Z"
+  },
+  "fondamentaux bancaire et assurance": {
+    "matiere": "B1",
+    "integre_jusqu_a": "2026-12-14T12:30:00Z",
+    "parcours": "Bancassurance"
+  },
+  "relation client": {
+    "matiere": "R",
+    "integre_jusqu_a": "2026-12-14T12:30:00Z",
+    "parcours": "Bancassurance"
+  },
+  "approche patrimonial": {
+    "matiere": "P",
+    "integre_jusqu_a": "2026-12-14T12:30:00Z",
+    "parcours": "Bancassurance"
+  },
+  "fiscalité des revenus": {
+    "matiere": "V",
+    "integre_jusqu_a": "2026-12-14T12:30:00Z",
+    "parcours": "Bancassurance",
+    "note": "docx + Cours 1.pdf et Cours 2.pdf (supports officiels)"
+  },
+  "Risques Financiers.pdf": {
+    "matiere": "G",
+    "integre_jusqu_a": "2026-12-14T14:52:35Z"
+  },
+  "Entreprise d'assurance (dossier Banque +)": {
+    "matiere": "A",
+    "integre_jusqu_a": "2026-12-14T14:52:17Z",
+    "note": "cours 1 à 6, renouvellements_2026, examen final 2025-2026"
+  },
+  "Macro (PDF Introduction, Parties 1 à 4, eco_bancaire_cm)": {
+    "matiere": "Y",
+    "integre_jusqu_a": "2026-12-14T15:21:16Z",
+    "note": "PDF + 19 photos de diapos"
+  },
+  "Immobilier (dossier cours commun)": {
+    "matiere": "C",
+    "integre_jusqu_a": "2026-12-14T15:12:28Z",
+    "note": "Crédit IMMOBILIER.pptx, prêt in fine, PTZ, prêt employeur, PEL (déjà couverts)"
+  },
+  "systeme financier (dossier, 3 PDF)": {
+    "matiere": "F",
+    "integre_jusqu_a": "2026-12-14T15:08:13Z"
   }
 }

@@ -6,6 +6,8 @@
 
 const APP = 'https://8476nzsg62-cpu.github.io/revisions-partiels/';
 const ORIGINES = ['https://8476nzsg62-cpu.github.io'];
+// L'app hébergée sur Cloudflare Pages (revisions-….pages.dev) est aussi autorisée.
+const autorise = (o) => ORIGINES.includes(o) || /^https:\/\/([a-z0-9-]+\.)?revisions[a-z0-9-]*\.pages\.dev$/.test(o || '');
 const PREMIER_PARTIEL = '2027-01-11';
 const PUSH_HOTES = /(^|\.)(fcm\.googleapis\.com|push\.apple\.com|push\.services\.mozilla\.com|notify\.windows\.com)$/;
 
@@ -182,6 +184,42 @@ async function analyser(env, titre, matiere, texte) {
   return { ...nettoyerIA(extraireJSON(r && r.response)), par: 'Workers AI' };
 }
 
+
+// ---------- Comptes : codes d'accès, profils, progression, classement ----------
+const PARCOURS_OK = ['BP', 'BA'];
+const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ', CHIF = '23456789';
+const norm = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+// Code d'accès : 3 caractères, au moins une lettre, un chiffre en 1re ou 2e position
+// (jamais la forme « 2 lettres + chiffres » des codes personnels comme JD1).
+function nouveauxCodes(existants, n) {
+  const pris = new Set(existants);
+  const out = [];
+  const tire = (s) => s[crypto.getRandomValues(new Uint8Array(1))[0] % s.length];
+  while (out.length < n) {
+    const pos = crypto.getRandomValues(new Uint8Array(1))[0] % 2;
+    const c = [0, 1, 2].map((i) => (i === pos ? tire(CHIF) : tire(ALPHA + CHIF))).join('');
+    if (!/[A-Z]/.test(c) || pris.has(c)) continue;
+    pris.add(c); out.push(c);
+  }
+  return out;
+}
+async function codesAcces(env) {
+  let codes = await env.RV.get('cfg:codes', 'json');
+  if (!codes) {
+    codes = nouveauxCodes([], 100).map((c, i) => ({ c, ligne: i + 1, id: null, off: false }));
+    await env.RV.put('cfg:codes', JSON.stringify(codes));
+  }
+  return codes;
+}
+const initiale = (t) => (String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().match(/[A-Z]/) || ['X'])[0];
+const profilPublic = (u) => ({ id: u.id, prenom: u.prenom, nom: u.nom, parcours: u.parcours, public: u.public !== false });
+async function majClassement(env, u) {
+  const liste = ((await env.RV.get('cfg:cl2', 'json')) || []).filter((x) => x.id !== u.id);
+  if (!u.off) liste.push({ id: u.id, prenom: u.prenom, nom: u.nom, parcours: u.parcours, score: u.score || 0, rang: u.rang || 'G', serie: u.serie || 0, public: u.public !== false, maj: u.derniere });
+  liste.sort((a, b) => b.score - a.score || b.serie - a.serie);
+  await env.RV.put('cfg:cl2', JSON.stringify(liste));
+}
+
 const alea = (n) => {
   const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   return Array.from(crypto.getRandomValues(new Uint8Array(n)), (x) => A[x % A.length]).join('');
@@ -235,16 +273,16 @@ function valider(d) {
 export default {
   async fetch(req, env) {
     const origine = req.headers.get('Origin');
-    const ok = ORIGINES.includes(origine) ? origine : ORIGINES[0];
+    const ok = autorise(origine) ? origine : ORIGINES[0];
     if (req.method === 'OPTIONS') return json({}, 204, ok);
     const chemin = new URL(req.url).pathname;
     try {
       if (req.method === 'GET' && chemin === '/cle') return json({ cle: (await clesVapid(env)).publique }, 200, ok);
       if (req.method !== 'POST') return json({ erreur: 'introuvable' }, 404, ok);
-      if (origine && !ORIGINES.includes(origine)) return json({ erreur: 'origine refusée' }, 403, ok);
+      if (origine && !autorise(origine)) return json({ erreur: 'origine refusée' }, 403, ok);
       const texte = await req.text();
-      if (texte.length > (chemin === '/ia' ? 250000 : chemin === '/sauvegarde' ? 450000 : 4000)) return json({ erreur: 'trop long' }, 413, ok);
-      const d = JSON.parse(texte || '{}');
+      if (texte.length > (chemin === '/ia' ? 250000 : chemin === '/sauvegarde' || chemin === '/acces/progression' ? 450000 : 4000)) return json({ erreur: 'trop long' }, 413, ok);
+      const d = chemin === '/acces/progression' ? {} : JSON.parse(texte || '{}');
 
       if (chemin === '/abonnement') {
         const err = valider(d);
@@ -256,6 +294,8 @@ export default {
           keys: { p256dh: d.abonnement.keys.p256dh, auth: d.abonnement.keys.auth },
           tous: Math.round(+d.tous), heure: d.heure, tz: d.tz, debut: d.debut, fin: d.fin || null,
           dernier: avant ? avant.dernier : null,
+          uid: norm(d.uid) || (avant && avant.uid) || null,
+          etat: avant ? avant.etat : undefined,
         }));
         return json({ ok: true }, 200, ok);
       }
@@ -277,6 +317,7 @@ export default {
         const abo = await env.RV.get(cle, 'json');
         if (!abo) return json({ erreur: 'abonnement introuvable' }, 404, ok);
         abo.etat = { b1: Math.max(0, Math.min(9999, Math.round(+d.etat.b1 || 0))), top: propre(d.etat.top, 40) };
+        if (d.uid) abo.uid = norm(d.uid);
         await env.RV.put(cle, JSON.stringify(abo));
         return json({ ok: true }, 200, ok);
       }
@@ -297,6 +338,87 @@ export default {
         return json({ ...res, tronque: texte.length > max }, 200, ok);
       }
 
+
+      // ---------- comptes ----------
+      if (chemin === '/acces/entrer') {
+        const c = norm(d.code);
+        if (c.length < 3) return json({ erreur: 'code trop court' }, 400, ok);
+        const codes = await codesAcces(env);
+        const lc = codes.find((x) => x.c === c);
+        if (lc) {
+          if (lc.off) return json({ erreur: 'ce code a été désactivé' }, 403, ok);
+          if (lc.id) return json({ erreur: 'ce code a déjà servi : connecte-toi avec ton code personnel' }, 409, ok);
+          return json({ etat: 'nouveau' }, 200, ok);
+        }
+        const u = await env.RV.get('u:' + c, 'json');
+        if (!u) return json({ erreur: 'code inconnu' }, 404, ok);
+        if (u.off) return json({ erreur: 'ce compte a été désactivé' }, 403, ok);
+        return json({ etat: 'compte', profil: profilPublic(u), progression: !!(await env.RV.get('p:' + u.id)) }, 200, ok);
+      }
+      if (chemin === '/acces/inscription') {
+        const c = norm(d.code), prenom = propre(d.prenom, 40), nom = propre(d.nom, 40);
+        if (prenom.length < 1 || nom.length < 1) return json({ erreur: 'prénom et nom obligatoires' }, 400, ok);
+        if (!PARCOURS_OK.includes(d.parcours)) return json({ erreur: 'parcours invalide' }, 400, ok);
+        const codes = await codesAcces(env);
+        const lc = codes.find((x) => x.c === c);
+        if (!lc || lc.off) return json({ erreur: 'code inconnu' }, 404, ok);
+        if (lc.id) return json({ erreur: 'ce code a déjà servi' }, 409, ok);
+        const id = initiale(prenom) + initiale(nom) + lc.ligne;
+        const maint = new Date().toISOString();
+        const u = { id, code: c, ligne: lc.ligne, prenom, nom, parcours: d.parcours, cree: maint, derniere: maint, temps: 0, score: 0, rang: 'G', serie: 0, public: true, off: false };
+        lc.id = id;
+        await env.RV.put('cfg:codes', JSON.stringify(codes));
+        await env.RV.put('u:' + id, JSON.stringify(u));
+        await majClassement(env, u);
+        return json({ profil: profilPublic(u) }, 200, ok);
+      }
+      if (chemin === '/acces/sync') {
+        const id = norm(d.id);
+        const u = await env.RV.get('u:' + id, 'json');
+        if (!u || u.off) return json({ erreur: 'compte inconnu ou désactivé' }, 403, ok);
+        const avant = JSON.stringify([u.score, u.rang, u.serie, u.public, u.parcours]);
+        u.derniere = new Date().toISOString();
+        u.temps = (u.temps || 0) + Math.max(0, Math.min(3600, Math.round(+d.temps || 0)));
+        if (d.score != null) u.score = Math.max(0, Math.min(100, Math.round(+d.score || 0)));
+        if (d.rang) u.rang = propre(d.rang, 1);
+        if (d.serie != null) u.serie = Math.max(0, Math.min(99, Math.round(+d.serie || 0)));
+        const impose = !!u.imp;
+        if (impose) delete u.imp;
+        else {
+          if (typeof d.public === 'boolean') u.public = d.public;
+          if (PARCOURS_OK.includes(d.parcours)) u.parcours = d.parcours;
+        }
+        await env.RV.put('u:' + id, JSON.stringify(u));
+        if (JSON.stringify([u.score, u.rang, u.serie, u.public, u.parcours]) !== avant) await majClassement(env, u);
+        return json({ ok: true, profil: profilPublic(u), impose }, 200, ok);
+      }
+      if (chemin === '/acces/progression') {
+        // Corps = la progression elle-même (texte JSON), rangée telle quelle.
+        const id = norm(new URL(req.url).searchParams.get('id'));
+        const u = await env.RV.get('u:' + id, 'json');
+        if (!u || u.off) return json({ erreur: 'compte inconnu ou désactivé' }, 403, ok);
+        if (texte.charAt(0) !== '{') return json({ erreur: 'progression invalide' }, 400, ok);
+        await env.RV.put('p:' + id, texte);
+        return json({ ok: true }, 200, ok);
+      }
+      if (chemin === '/acces/recuperer') {
+        const id = norm(d.id);
+        const u = await env.RV.get('u:' + id, 'json');
+        if (!u || u.off) return json({ erreur: 'compte inconnu ou désactivé' }, 403, ok);
+        const p = await env.RV.get('p:' + id);
+        return new Response(p || '{}', { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': ok, Vary: 'Origin' } });
+      }
+      if (chemin === '/annonce') {
+        const a = await env.RV.get('cfg:annonce', 'json');
+        if (!a || (a.fin && Date.parse(a.fin) < Date.now()) || (a.cible !== 'tous' && a.cible !== d.parcours)) return json({ annonce: null }, 200, ok);
+        return json({ annonce: { id: a.id, texte: a.texte, date: a.date } }, 200, ok);
+      }
+      if (chemin === '/classement2') {
+        const id = norm(d.id);
+        const liste = ((await env.RV.get('cfg:cl2', 'json')) || []).filter((x) => x.public || x.id === id);
+        return json({ liste: liste.map((x) => ({ nom: x.prenom + ' ' + x.nom.charAt(0) + '.', parcours: x.parcours, score: x.score, rang: x.rang, serie: x.serie, moi: x.id === id, cache: !x.public })) }, 200, ok);
+      }
+
       // Sauvegarde de la progression : le code (12 caractères) est la seule clé d'accès.
       if (chemin === '/sauvegarde') {
         if (typeof d.code !== 'string' || !/^[A-Z0-9]{12}$/.test(d.code)) return json({ erreur: 'code invalide' }, 400, ok);
@@ -315,19 +437,51 @@ export default {
       // Signalement d'une erreur dans une fiche : rangé pour les admins et notifié à leurs téléphones.
       if (chemin === '/signalement') {
         const texte = propre(d.texte, 800), matiere = propre(d.matiere, 40), qui = propre(d.qui, 40);
+        const type = ['contenu', 'bug', 'idee'].includes(d.type) ? d.type : 'contenu', contexte = propre(d.contexte, 400), uid = propre(d.uid, 12);
         if (texte.length < 5) return json({ erreur: 'message trop court' }, 400, ok);
         const liste = (await env.RV.get('cfg:signalements', 'json')) || [];
-        liste.unshift({ id: alea(8), date: new Date().toISOString(), matiere, texte, qui });
+        liste.unshift({ id: alea(8), date: new Date().toISOString(), type, matiere, texte, qui, uid, contexte });
         await env.RV.put('cfg:signalements', JSON.stringify(liste.slice(0, 200)));
         const admins = (await env.RV.get('cfg:admins', 'json')) || [];
         for (const e of admins) {
           const abo = await env.RV.get(await cleAbo(e), 'json');
-          if (abo) { try { await envoyer(env, abo, { title: 'Erreur signalée' + (matiere ? ' : ' + matiere : ''), body: texte.slice(0, 140), url: APP + '#planning' }); } catch { /* sans gravité */ } }
+          if (abo) { try { await envoyer(env, abo, { title: { bug: 'Bug signalé', idee: 'Suggestion' }[type] || ('Erreur signalée' + (matiere ? ' : ' + matiere : '')), body: texte.slice(0, 140), url: APP + '#planning' }); } catch { /* sans gravité */ } }
         }
         return json({ ok: true }, 200, ok);
       }
       if (chemin.startsWith('/admin/')) {
         if (typeof d.code !== 'string' || d.code !== await codeAdmin(env)) return json({ erreur: 'code administrateur incorrect' }, 403, ok);
+        if (chemin === '/admin/acces') {
+          const codes = await codesAcces(env);
+          const users = [];
+          let curseur;
+          do {
+            const page = await env.RV.list({ prefix: 'u:', cursor: curseur });
+            for (const k of page.keys) { const u = await env.RV.get(k.name, 'json'); if (u) users.push(u); }
+            curseur = page.list_complete ? undefined : page.cursor;
+          } while (curseur);
+          return json({ codes, users }, 200, ok);
+        }
+        if (chemin === '/admin/codes-ajouter') {
+          const n = Math.max(1, Math.min(100, Math.round(+d.n || 10)));
+          const codes = await codesAcces(env);
+          const deja = codes.map((x) => x.c);
+          nouveauxCodes(deja, n).forEach((c) => codes.push({ c, ligne: codes.length + 1, id: null, off: false }));
+          await env.RV.put('cfg:codes', JSON.stringify(codes));
+          return json({ ok: true, total: codes.length }, 200, ok);
+        }
+        if (chemin === '/admin/code') {
+          const codes = await codesAcces(env);
+          const lc = codes.find((x) => x.c === norm(d.c));
+          if (!lc) return json({ erreur: 'code introuvable' }, 404, ok);
+          lc.off = !!d.off;
+          await env.RV.put('cfg:codes', JSON.stringify(codes));
+          if (lc.id) {
+            const u = await env.RV.get('u:' + lc.id, 'json');
+            if (u) { u.off = lc.off; await env.RV.put('u:' + u.id, JSON.stringify(u)); await majClassement(env, u); }
+          }
+          return json({ ok: true }, 200, ok);
+        }
         if (chemin === '/admin/signalements') return json({ liste: (await env.RV.get('cfg:signalements', 'json')) || [] }, 200, ok);
         if (chemin === '/admin/supprimer') {
           const liste = ((await env.RV.get('cfg:signalements', 'json')) || []).filter((x) => x.id !== d.id);
@@ -340,6 +494,110 @@ export default {
           if (d.retirer) admins.delete(d.endpoint); else admins.add(d.endpoint);
           await env.RV.put('cfg:admins', JSON.stringify([...admins].slice(0, 10)));
           return json({ ok: true }, 200, ok);
+        }
+        if (chemin === '/admin/stats') {
+          let subs = 0, lies = 0, curseur;
+          do {
+            const page = await env.RV.list({ prefix: 'sub:', cursor: curseur });
+            for (const k of page.keys) { subs++; const a = await env.RV.get(k.name, 'json'); if (a && a.uid) lies++; }
+            curseur = page.list_complete ? undefined : page.cursor;
+          } while (curseur);
+          const jour = new Date().toISOString().slice(0, 10);
+          return json({
+            subs, lies,
+            sig: ((await env.RV.get('cfg:signalements', 'json')) || []).length,
+            admins: ((await env.RV.get('cfg:admins', 'json')) || []).length,
+            ia: +(await env.RV.get('ia:' + jour)) || 0, iaMax: IA_PAR_JOUR,
+            annonce: await env.RV.get('cfg:annonce', 'json'),
+          }, 200, ok);
+        }
+        if (chemin === '/admin/progression') {
+          const id = norm(d.id);
+          return json({ p: (await env.RV.get('p:' + id)) || '{}' }, 200, ok);
+        }
+        if (chemin === '/admin/utilisateur') {
+          const id = norm(d.id);
+          const u = await env.RV.get('u:' + id, 'json');
+          if (!u) return json({ erreur: 'compte introuvable' }, 404, ok);
+          if (PARCOURS_OK.includes(d.parcours)) u.parcours = d.parcours;
+          if (typeof d.public === 'boolean') u.public = d.public;
+          if (d.prenom != null && propre(d.prenom, 40)) u.prenom = propre(d.prenom, 40);
+          if (d.nom != null && propre(d.nom, 40)) u.nom = propre(d.nom, 40);
+          u.imp = true;
+          await env.RV.put('u:' + id, JSON.stringify(u));
+          await majClassement(env, u);
+          return json({ ok: true, profil: profilPublic(u) }, 200, ok);
+        }
+        if (chemin === '/admin/supprimer-compte') {
+          const id = norm(d.id);
+          const u = await env.RV.get('u:' + id, 'json');
+          if (!u) return json({ erreur: 'compte introuvable' }, 404, ok);
+          await env.RV.delete('u:' + id);
+          await env.RV.delete('p:' + id);
+          const liste = ((await env.RV.get('cfg:cl2', 'json')) || []).filter((x) => x.id !== id);
+          await env.RV.put('cfg:cl2', JSON.stringify(liste));
+          const codes = await codesAcces(env);
+          const lc = codes.find((x) => x.id === id);
+          if (lc) { lc.id = null; lc.off = !d.liberer; await env.RV.put('cfg:codes', JSON.stringify(codes)); }
+          return json({ ok: true }, 200, ok);
+        }
+        if (chemin === '/admin/annonce') {
+          if (d.retirer) { await env.RV.delete('cfg:annonce'); return json({ ok: true }, 200, ok); }
+          const texte = propre(d.texte, 400);
+          if (texte.length < 3) return json({ erreur: 'message trop court' }, 400, ok);
+          const cible = ['tous', 'BP', 'BA'].includes(d.cible) ? d.cible : 'tous';
+          const jours = Math.max(1, Math.min(60, Math.round(+d.jours || 7)));
+          const a = { id: alea(8), texte, cible, date: new Date().toISOString(), fin: new Date(Date.now() + jours * 864e5).toISOString() };
+          await env.RV.put('cfg:annonce', JSON.stringify(a));
+          return json({ ok: true, annonce: a }, 200, ok);
+        }
+        if (chemin === '/admin/appareils') {
+          const liste = [], noms = {};
+          let curseur;
+          do {
+            const page = await env.RV.list({ prefix: 'sub:', cursor: curseur });
+            for (const k of page.keys) {
+              const a = await env.RV.get(k.name, 'json');
+              if (!a) continue;
+              let hote = '';
+              try { hote = new URL(a.endpoint).hostname; } catch { /* rien */ }
+              if (a.uid && !(a.uid in noms)) { const u = await env.RV.get('u:' + a.uid, 'json'); noms[a.uid] = u ? u.prenom + ' ' + u.nom : null; }
+              liste.push({ k: k.name, hote, uid: a.uid || null, nom: a.uid ? noms[a.uid] : null, heure: a.heure, tous: a.tous, debut: a.debut, fin: a.fin, dernier: a.dernier });
+            }
+            curseur = page.list_complete ? undefined : page.cursor;
+          } while (curseur);
+          return json({ liste }, 200, ok);
+        }
+        if (chemin === '/admin/diffuser') {
+          const titre = propre(d.titre, 60) || 'Révisions partiels', texte = propre(d.texte, 180);
+          if (texte.length < 3) return json({ erreur: 'message trop court' }, 400, ok);
+          const cible = d.cible, uid = norm(d.id);
+          const cles = Array.isArray(d.cles) ? new Set(d.cles.map(String).slice(0, 500)) : null;
+          const ids = Array.isArray(d.ids) ? new Set(d.ids.map(norm).slice(0, 500)) : null;
+          const parc = {}, details = [];
+          let envoyes = 0, echecs = 0, curseur;
+          do {
+            const page = await env.RV.list({ prefix: 'sub:', cursor: curseur });
+            for (const k of page.keys) {
+              const abo = await env.RV.get(k.name, 'json');
+              if (!abo) continue;
+              if (cles && !cles.has(k.name)) continue;
+              if (ids && !ids.has(abo.uid)) continue;
+              if (cible === 'id' && abo.uid !== uid) continue;
+              if (cible === 'BP' || cible === 'BA') {
+                if (!abo.uid) continue;
+                if (!(abo.uid in parc)) { const u = await env.RV.get('u:' + abo.uid, 'json'); parc[abo.uid] = u ? u.parcours : null; }
+                if (parc[abo.uid] !== cible) continue;
+              }
+              try {
+                const r = await envoyer(env, abo, { title: titre, body: texte, url: APP });
+                details.push({ k: k.name, statut: r.status });
+                if (r.ok) envoyes++; else { echecs++; if (r.status === 404 || r.status === 410) await env.RV.delete(k.name); }
+              } catch (e) { echecs++; details.push({ k: k.name, statut: 0, erreur: String(e.message || e).slice(0, 80) }); }
+            }
+            curseur = page.list_complete ? undefined : page.cursor;
+          } while (curseur);
+          return json({ ok: true, envoyes, echecs, details }, 200, ok);
         }
         return json({ erreur: 'introuvable' }, 404, ok);
       }
