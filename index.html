@@ -422,6 +422,8 @@ header .top>div:first-child>p.mute[style*="font-size:14px"]{display:none}
 .hrank i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--grad);font-weight:800;font-size:14px}
 .hrank span{color:var(--mute);font-weight:500}
 .hrank:hover{box-shadow:var(--sh2)}
+.hrow{grid-column:1;grid-row:3;justify-self:start;display:flex;align-items:center;gap:6px;margin-top:12px}.hrow .hrank{margin-top:0}.hrow .gear{background:var(--surface);border:1px solid var(--line2);box-shadow:var(--sh1);width:40px;min-height:40px}
+@media (max-width:480px){nav a{padding:8px 9px!important;font-size:13.5px!important}nav a .lg{display:none}nav .scroll{gap:0}}@media (max-width:370px){nav a{padding:8px 7px!important;font-size:13px!important}}
 /* menu */
 nav{margin:8px 0 2px}
 nav .scroll{padding:5px;gap:2px}
@@ -577,6 +579,7 @@ main{position:relative}
 nav .scroll{position:relative}nav a{position:relative;z-index:1}
 .nind{position:absolute;left:0;top:0;border-radius:999px;background:rgba(216,27,96,.09);pointer-events:none;display:none;z-index:0}
 html.dk .nind{background:rgba(255,107,157,.16)}
+.subnav{padding:4px max(5vw,16px) 0;display:flex;justify-content:center}.subnav[hidden]{display:none}.subnav .seg{margin:6px auto 0;max-width:100%;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}.subnav .seg a{flex:none;text-decoration:none;color:var(--ink);padding:7px 14px;border-radius:14px;font-size:14.5px;font-weight:500;white-space:nowrap}.subnav .seg a.on{background:#fff;color:var(--blue);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}html.dk .subnav .seg a.on{background:rgba(255,255,255,.14)}
 nav.navd .nind{display:block}nav.navd a.on{background:transparent!important}
 nav.navd a.offx{color:var(--mute)!important;font-weight:500}nav.navd a.onx{color:var(--blue)!important}
 .deep{margin-top:26px;padding-top:6px;border-top:2px solid var(--c)}
@@ -611,10 +614,11 @@ section[data-v].swv{display:block!important;position:absolute;left:0;right:0;poi
 </header>
 
 <nav><div class="scroll">
- <button class="gear" id="prm-open" type="button" aria-label="Paramètres" title="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><a href="#planning">Aujourd'hui</a><a href="#calendrier">Calendrier</a><a href="#progres">Progrès</a><a href="#fiche">Fiches</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#exos">Exercices</a><a href="#cas">Cas et sujets</a><a href="#annales">Annales</a><a href="#videos">Vidéos</a><a href="#actus">Actualités</a><a href="#methodes">Méthodes</a><a href="#ajout">Mes cours</a>
+ <button class="gear" id="prm-open" type="button" aria-label="Paramètres" title="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><a href="#planning" data-hub="acc">Accueil</a><a href="#fiche" data-hub="rev">Réviser</a><a href="#quiz" data-hub="ent">S'entraîner</a><a href="#actus" data-hub="act">Actu<span class="lg">alités</span></a><a href="#ajout" data-hub="mes">Mes cours</a>
 </div></nav>
 
 <main>
+<div class="subnav" id="subnav" hidden><div class="seg" role="tablist" aria-label="Rubriques"></div></div>
 <section data-v="planning" class="band"><div class="wrap">
  <div class="warn" id="an-ban" hidden></div>
  <div class="warn" id="n-ban" hidden></div>
@@ -4393,12 +4397,18 @@ $('#pg').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!
  scrollTo(0,0)});
 const maybe=()=>{if(location.hash==='#progres')render()};window.addEventListener('hashchange',maybe);maybe();
 }
-const views=['planning','calendrier','progres','fiche','flashcards','quiz','exos','cas','annales','videos','actus','methodes','ajout'];
-const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'planning';document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on&&matchMedia('(max-width:760px)').matches)try{a.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}})};
+const views=['planning','calendrier','progres','fiche','flashcards','videos','methodes','quiz','exos','cas','annales','actus','ajout'];
+/* navigation en 5 espaces ; chaque espace garde la dernière rubrique ouverte */
+const HUBS={acc:[['planning','Aujourd\'hui'],['calendrier','Calendrier'],['progres','Progrès']],rev:[['fiche','Fiches'],['flashcards','Flashcards'],['videos','Vidéos'],['methodes','Méthodes']],ent:[['quiz','Quiz'],['exos','Exercices'],['cas','Cas et sujets'],['annales','Annales']],act:[['actus','Actualités']],mes:[['ajout','Mes cours']]};
+const HUB={};Object.keys(HUBS).forEach(h=>HUBS[h].forEach(([v])=>HUB[v]=h));
+const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'planning',hb=HUB[v];document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
+ document.querySelectorAll('nav a[data-hub]').forEach(a=>{const on=a.dataset.hub===hb;if(on)a.setAttribute('href','#'+v);a.classList.toggle('on',on);if(on&&matchMedia('(max-width:760px)').matches)try{a.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}});
+ const sn=document.getElementById('subnav'),L=HUBS[hb]||[];sn.hidden=L.length<2;if(L.length>1){const sg=sn.firstElementChild;if(sg.dataset.hub!==hb){sg.dataset.hub=hb;sg.innerHTML=L.map(([w,t])=>`<a href="#${w}" role="tab">${t}</a>`).join('')}
+  sg.querySelectorAll('a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);a.setAttribute('aria-selected',on);if(on)try{const r=a.offsetLeft+a.offsetWidth/2-sg.clientWidth/2;sg.scrollLeft=Math.max(0,r)}catch(e){}})}};
 document.querySelector('nav').addEventListener('click',e=>{if(!e.target.closest('a'))return;const hh=document.querySelector('header').offsetHeight;setTimeout(()=>{if(scrollY>hh)scrollTo(0,hh)},0)});
 window.addEventListener('hashchange',route);route();
 /* ---------- gestes : glisser l'onglet sous le doigt (mobile) ---------- */
-{const ORD=[...document.querySelectorAll('nav a')].map(a=>a.getAttribute('href').slice(1)).filter(v=>views.includes(v));
+{const ORD=views.slice();
  const MN=document.querySelector('main');const sec=v=>document.querySelector(`section[data-v="${v}"]`);
  let sx=0,sy=0,t0=0,etat=0,dx=0,cur=null,vois=null,dir=0,T=0,vit=0,lx=0,lt=0;
  const ouvert=()=>[...document.querySelectorAll('dialog')].some(d=>d.open)||[...document.querySelectorAll('#login,#adm,#feed,#lect')].some(x=>!x.hidden);
@@ -4406,8 +4416,8 @@ window.addEventListener('hashchange',route);route();
  const navB=()=>{const n=document.querySelector('nav');return n?n.getBoundingClientRect().bottom+6:0};
  const idx=()=>{const c=location.hash.slice(1);return ORD.indexOf(views.includes(c)?c:'planning')};
  const NV=document.querySelector('nav'),SC=NV.querySelector('.scroll'),IND=document.createElement('i');IND.className='nind';IND.setAttribute('aria-hidden','true');SC.prepend(IND);
- let a0=null,a1=null,s0=0,s1=0,sDeb=0;const lien=v=>SC.querySelector(`a[href="#${v}"]`);
- const navPrep=()=>{if(a1)a1.classList.remove('onx');if(a0)a0.classList.remove('offx');a0=lien(ORD[idx()]);a1=vois?lien(vois.dataset.v):null;s0=sDeb;
+ let a0=null,a1=null,s0=0,s1=0,sDeb=0;const lien=v=>SC.querySelector(`a[data-hub="${HUB[v]}"]`);
+ const navPrep=()=>{if(a1)a1.classList.remove('onx');if(a0)a0.classList.remove('offx');a0=lien(ORD[idx()]);a1=vois?lien(vois.dataset.v):null;if(a1===a0)a1=null;s0=sDeb;
   s1=a1?Math.max(0,Math.min(SC.scrollWidth-SC.clientWidth,a1.offsetLeft+a1.offsetWidth/2-SC.clientWidth/2)):s0;NV.classList.add('navd')};
  const navPose=p=>{if(!a0)return;const b=a1||a0;IND.style.transform=`translateX(${a0.offsetLeft+(b.offsetLeft-a0.offsetLeft)*p}px)`;IND.style.width=a0.offsetWidth+(b.offsetWidth-a0.offsetWidth)*p+'px';
   IND.style.top=a0.offsetTop+'px';IND.style.height=a0.offsetHeight+'px';SC.scrollLeft=s0+(s1-s0)*p;if(a1){a1.classList.toggle('onx',p>.5);a0.classList.toggle('offx',p>.5)}};
@@ -4428,7 +4438,7 @@ window.addEventListener('hashchange',route);route();
  addEventListener('touchend',()=>{if(etat===2)lache(false);else if(etat!==3)etat=0},{passive:true});
  addEventListener('touchcancel',()=>{if(etat===2)lache(true)},{passive:true});}
 /* pastille de rang dans l'en-tête (le détail est dans l'onglet Progrès) */
-{const host=document.querySelector('header .top>div:first-child');if(host&&!document.querySelector('.hrank')){const a=document.createElement('a');a.className='hrank';a.href='#progres';a.setAttribute('aria-label','Voir ma progression');host.appendChild(a);
+{const host=document.querySelector('header .top>div:first-child');if(host&&!document.querySelector('.hrank')){const a=document.createElement('a');a.className='hrank';a.href='#progres';a.setAttribute('aria-label','Voir ma progression');const w=document.createElement('div');w.className='hrow';host.appendChild(w);w.appendChild(a);const g=document.getElementById('prm-open');if(g)w.appendChild(g);
  const upd=()=>{const L=document.querySelector('#rank .rl'),t=document.querySelector('#rank .rk span');if(!L)return;const sc=(t&&t.textContent.split('·')[0]||'').trim();a.innerHTML=`<i>${esc(L.textContent)}</i>Rang ${esc(L.textContent)} <span>${esc(sc)}</span>`};
  upd();new MutationObserver(upd).observe(document.querySelector('#rank'),{childList:true,subtree:true})}}
 
