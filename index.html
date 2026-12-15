@@ -827,6 +827,8 @@ html[data-skin="supreme"] h1,html[data-skin="supreme"] h2,html[data-skin="suprem
 .ftog2 input{width:20px;height:20px;accent-color:var(--accent,#ff2d55)}
 .vcur{grid-column:1/-1;display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:14px;align-items:center;padding:10px;border-radius:18px;background:var(--surface,#fff);box-shadow:0 4px 14px rgba(0,0,0,.06)}
 .vcur .vt{display:flex;flex-direction:column;gap:6px}.vcbar{display:block;height:5px;border-radius:5px;background:var(--soft,rgba(0,0,0,.08));overflow:hidden}.vcbar b{display:block;height:100%;background:var(--grad,#ff2d55)}.vcre{font-size:13px;font-weight:600;color:var(--accent,#ff2d55)}
+#betab{position:sticky;top:0;z-index:80;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top));background:#1d1d1f;color:#fff;font-size:13px}#betab span{opacity:.7}#betab a{color:#ffd60a;font-weight:600}
+a.btnlink{display:inline-flex;align-items:center;padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:600;background:var(--gradd);color:#fff}
 </style>
 </head>
 <body>
@@ -1186,7 +1188,7 @@ html[data-skin="supreme"] h1,html[data-skin="supreme"] h2,html[data-skin="suprem
  <div class="adm-top"><h2 id="adm-t">Administration</h2><div class="ctl" style="margin:0"><button type="button" id="adm-r" hidden>Actualiser</button><button type="button" id="adm-x">Fermer</button></div></div>
  <div class="adm-log card" id="adm-log"><p class="mute">Réservé aux gestionnaires de l'app.</p><div class="frm"><label>Code administrateur <input type="password" id="adm-code" autocomplete="off" spellcheck="false"></label></div><div class="ctl"><button class="pri" type="button" id="adm-go">Ouvrir la console</button></div><p class="kot" id="adm-lm" role="status"></p></div>
  <div id="adm-in" hidden>
-  <div class="adm-tabs" role="tablist"><button type="button" data-t="dash">Tableau de bord</button><button type="button" data-t="users">Inscrits</button><button type="button" data-t="codes">Codes d'accès</button><button type="button" data-t="sig">Signalements</button><button type="button" data-t="cl">Classement</button><button type="button" data-t="ann">Annonces et notifications</button><button type="button" data-t="test">Tests de notification</button><button type="button" data-t="cont">Contenu</button></div>
+  <div class="adm-tabs" role="tablist"><button type="button" data-t="dash">Tableau de bord</button><button type="button" data-t="users">Inscrits</button><button type="button" data-t="codes">Codes d'accès</button><button type="button" data-t="sig">Signalements</button><button type="button" data-t="cl">Classement</button><button type="button" data-t="ann">Annonces et notifications</button><button type="button" data-t="test">Tests de notification</button><button type="button" data-t="cont">Contenu</button><button type="button" data-t="beta">Version de test</button></div>
   <p class="mute" id="adm-st" role="status" style="font-size:14px"></p>
   <div id="adm-v"></div>
  </div>
@@ -1407,8 +1409,8 @@ mkSeg('fiche',m=>{document.querySelectorAll('.fiche').forEach(f=>f.classList.tog
 /* fiches de synthèse : fichier séparé (fiches.html), chargé juste après le démarrage */
 {let pr=null;const slot=document.getElementById('fiches-slot');
  const pose=h=>{if(!slot||!slot.parentNode)return;const t=document.createElement('template');t.innerHTML=h;t.content.querySelectorAll('[data-key]').forEach(el=>{const k=KEY[el.dataset.key];if(k)el.innerHTML=k.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')});
-  slot.replaceWith(t.content);if(!window.__fRe&&Object.keys(SUB).some(k=>!/^u/.test(k)&&!document.querySelector(`.fiche[data-m="${k}"]`))){window.__fRe=1;fetch('fiches.html',{cache:'reload'}).then(r=>r.ok?r.text():null).then(h=>{if(!h)return;const t2=document.createElement('template');t2.innerHTML=h;t2.content.querySelectorAll('[data-key]').forEach(el=>{const k=KEY[el.dataset.key];if(k)el.innerHTML=k.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')});const vieux=[...document.querySelectorAll('.fiche[data-m]')].filter(f=>!/^u/.test(f.dataset.m));if(!vieux.length)return;vieux[0].before(t2.content);vieux.forEach(f=>f.remove());const mm=segs.fiche;document.querySelectorAll('.fiche').forEach(f=>f.classList.toggle('on',f.dataset.m===mm))}).catch(()=>{})}const m=segs.fiche;document.querySelectorAll('.fiche').forEach(f=>f.classList.toggle('on',f.dataset.m===m));if(window.vidBtn)try{vidBtn(m)}catch(e){}document.dispatchEvent(new Event('fiches-ok'))};
- window.chargeFiches=()=>pr||(pr=fetch('fiches.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(pose).catch(e=>{pr=null;if(slot)slot.innerHTML='Les fiches n\'ont pas pu être chargées. <button type="button" onclick="chargeFiches()">Réessayer</button>';throw e}));
+  slot.replaceWith(t.content);if(!window.__fRe&&Object.keys(SUB).some(k=>!/^u/.test(k)&&!document.querySelector(`.fiche[data-m="${k}"]`))){window.__fRe=1;fetch(window.FICHES||'fiches.html',{cache:'reload'}).then(r=>r.ok?r.text():null).then(h=>{if(!h)return;const t2=document.createElement('template');t2.innerHTML=h;t2.content.querySelectorAll('[data-key]').forEach(el=>{const k=KEY[el.dataset.key];if(k)el.innerHTML=k.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')});const vieux=[...document.querySelectorAll('.fiche[data-m]')].filter(f=>!/^u/.test(f.dataset.m));if(!vieux.length)return;vieux[0].before(t2.content);vieux.forEach(f=>f.remove());const mm=segs.fiche;document.querySelectorAll('.fiche').forEach(f=>f.classList.toggle('on',f.dataset.m===mm))}).catch(()=>{})}const m=segs.fiche;document.querySelectorAll('.fiche').forEach(f=>f.classList.toggle('on',f.dataset.m===m));if(window.vidBtn)try{vidBtn(m)}catch(e){}document.dispatchEvent(new Event('fiches-ok'))};
+ window.chargeFiches=()=>pr||(pr=fetch(window.FICHES||'fiches.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(pose).catch(e=>{pr=null;if(slot)slot.innerHTML='Les fiches n\'ont pas pu être chargées. <button type="button" onclick="chargeFiches()">Réessayer</button>';throw e}));
  if(location.hash==='#fiche')chargeFiches().catch(()=>{});else{const go=()=>chargeFiches().catch(()=>{});if(document.readyState==='complete')setTimeout(go,50);else addEventListener('load',()=>setTimeout(go,50))}
  addEventListener('hashchange',()=>{if(location.hash==='#fiche')chargeFiches().catch(()=>{})})}
 
@@ -3648,7 +3650,12 @@ async function admRefresh(msg){admSt.textContent='Actualisation…';try{await ad
 const admUsers=()=>(AD.data.users||[]);
 const admU=id=>admUsers().find(u=>u.id===id);
 function admShow(t){AD.tab=t;document.querySelectorAll('.adm-tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t?'true':'false'));
- ({dash:admDash,users:admUsersV,codes:admCodes,sig:admSig,cl:admCl,ann:admAnn,cont:admCont,test:admTest})[t]()}
+ ({dash:admDash,users:admUsersV,codes:admCodes,sig:admSig,cl:admCl,ann:admAnn,cont:admCont,test:admTest,beta:admBeta})[t]()}
+async function admBeta(){admV.innerHTML='<div class="card"><p class="mute">Chargement…</p></div>';let N=null;try{N=await fetch('beta/notes.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null)}catch(e){}
+ const L=N&&Array.isArray(N.changements)?N.changements:[];
+ admV.innerHTML=`<div class="card"><h3>Version de test</h3><p class="mute" style="font-size:15px">Les nouveautés passent d'abord par cette copie de l'app, invisible pour la promo. Ouvre-la, essaie, puis dis à Claude « déploie la version de test » ou ce qu'il faut corriger. Elle utilise les mêmes données que ton app (progression, compte).</p>
+ ${N?`<p style="font-size:15px"><b>${esc(N.titre||'Nouveautés en test')}</b>${N.date?' · '+esc(N.date):''}</p><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="mute">Aucune version de test en attente : tout est déjà déployé.</p>'}
+ <div class="ctl"><a class="pri btnlink" href="beta/" target="_blank" rel="noopener">Ouvrir la version de test</a></div></div>`}
 
 function admDash(){const U=admUsers(),S=AD.stats||{},cs=AD.data.codes,now=Date.now();
  const act=h=>U.filter(u=>!u.off&&u.derniere&&now-Date.parse(u.derniere)<h*36e5).length;
@@ -3949,6 +3956,9 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    b.addEventListener('click',e=>{const id=e.target.id;if(id==='wdg-ok'){const v=lis();v.ok=1;ecr(v);ferme()}else if(id==='wdg-non')ferme();else if(id==='wdg-go')setTimeout(ferme,300)})}
  const pb=document.getElementById('wdg-param');if(pb)pb.addEventListener('click',()=>{const d=pb.closest('dialog');if(d&&d.open)d.close();setTimeout(montre,d?250:0)});
 }
+
+/* bandeau de la version de test (beta/) */
+if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='<b>Version de test</b><span>invisible pour la promo</span><a href="./">Version publique</a>';document.body.prepend(b);document.documentElement.classList.add('beta')}
 
 }
 }
