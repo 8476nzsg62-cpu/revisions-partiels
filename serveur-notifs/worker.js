@@ -469,6 +469,30 @@ function valider(d) {
   return null;
 }
 
+// ---------- mode classé : ligues et règlement des parties ----------
+const LIGUES = [[0, 'Fer'], [100, 'Bronze'], [250, 'Argent'], [450, 'Or'], [700, 'Platine'], [1000, 'Diamant']];
+const ligue = (pl) => { let i = 0; while (i + 1 < LIGUES.length && pl >= LIGUES[i + 1][0]) i++; return LIGUES[i][1]; };
+const TITRES_XP = [0, 200, 500, 1000, 2000, 3500, 5500, 8000, 11000, 15000];
+// plancher : on ne redescend jamais sous le rang de mage déjà atteint
+const plancherXp = (tot) => { if (tot >= 15000) return 15000 + Math.floor((tot - 15000) / 5000) * 5000; let b = 0; for (const t of TITRES_XP) if (tot >= t) b = t; return b; };
+const JEUX_CLASSES = ['royale', 'chrono', 'vraifaux'];
+// gain ou perte de chaque joueur : participation, mauvaises réponses, duels gagnés ou perdus (pondérés par l'écart de ligue), victoire
+function baremeClasse(J) {
+  const out = {}, n = J.length;
+  for (const a of J) {
+    let duel = 0;
+    for (const b of J) {
+      if (a === b || a.s === b.s) continue;
+      if (a.s > b.s) duel += Math.max(0.5, Math.min(2, 1 + (b.pl - a.pl) / 200));
+      else duel -= 0.75 * Math.max(0.5, Math.min(2, 1 + (a.pl - b.pl) / 200));
+    }
+    const faux = Math.max(0, (a.n || 0) - (a.ok || 0));
+    const premier = J.every((b) => b === a || a.s > b.s);
+    out[a.h] = Math.round(10 - Math.min(20, 2 * faux) + 40 * duel / (n - 1) + (premier ? 15 : 0));
+  }
+  return out;
+}
+
 export default {
   async fetch(req, env) {
     const origine = req.headers.get('Origin');
@@ -828,7 +852,8 @@ export default {
           const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', o = crypto.getRandomValues(new Uint8Array(5));
           let code = ''; for (let i = 0; i < 5; i++) code += A[o[i] % A.length];
           const jeu = ['royale', 'paires', 'chrono', 'ordre', 'vraifaux'].includes(d.jeu) ? d.jeu : 'royale';
-          const cfg = { jeu, m: propre(d.m, 4), mnom: propre(d.mnom, 40), items: Array.isArray(d.items) ? d.items.slice(0, 60) : [], hote: moi, hnom: propre(d.nom, 24), cree: Date.now() };
+          const cl = !!d.cl && JEUX_CLASSES.includes(jeu);
+          const cfg = { jeu, cl, m: propre(d.m, 4), mnom: propre(d.mnom, 40), items: Array.isArray(d.items) ? d.items.slice(0, 60) : [], hote: moi, hnom: propre(d.nom, 24), cree: Date.now() };
           const r = await env.SALON.get(env.SALON.idFromName(code)).fetch('https://salon/config', { method: 'POST', body: JSON.stringify(cfg) });
           if (!r.ok) return json({ erreur: 'salon non créé' }, 500, ok);
           // invitations : liste par joueur (2 h) + notification push
@@ -838,8 +863,8 @@ export default {
           const uids = [];
           for (const x of comptes) if (tous || cibles.has(await poignee(x.id))) uids.push(x.id);
           const NOMS = { royale: 'battle royale', paires: 'partie de Paires', chrono: 'Chrono 60 s', ordre: 'partie de Remets dans l\'ordre', vraifaux: 'partie de Vrai ou faux' };
-          const titre = cfg.hnom + ' t\'invite à ' + (jeu === 'chrono' ? 'un ' : 'une ') + NOMS[jeu] + (cfg.mnom ? ' en ' + cfg.mnom : '');
-          const inv = { code, jeu, de: cfg.hnom, m: cfg.mnom, t: Date.now(), titre };
+          const titre = cfg.hnom + ' t\'invite à ' + (jeu === 'chrono' ? 'un ' : 'une ') + NOMS[jeu] + (cl ? ' classé' + (jeu === 'chrono' ? '' : 'e') : '') + (cfg.mnom ? ' en ' + cfg.mnom : '');
+          const inv = { code, jeu, cl, de: cfg.hnom, m: cfg.mnom, t: Date.now(), titre };
           for (const u of uids) {
             const k = 'inv:' + u, l = ((await env.RV.get(k, 'json')) || []).filter((x) => Date.now() - x.t < 2 * 3600e3).slice(-9);
             l.push(inv); await env.RV.put(k, JSON.stringify(l), { expirationTtl: 2 * 3600 });
@@ -871,6 +896,12 @@ export default {
             await env.RV.put(k, JSON.stringify(l), { expirationTtl: 3 * 86400 });
           }
           return json({ jour, moi, liste: l.slice(0, 50), rang: l.findIndex((x) => x.h === moi) + 1, n: l.length }, 200, ok);
+        }
+        if (chemin === '/jeu/classe') {
+          const u = await env.RV.get('u:' + id, 'json');
+          const rk = (u && u.rk) || { pl: 0, n: 0, v: 0 };
+          const top = ((await env.RV.get('cfg:rk', 'json')) || []).slice(0, 20).map((x) => ({ h: x.h, nom: x.nom, pl: x.pl, l: ligue(x.pl) }));
+          return json({ moi, pl: rk.pl, n: rk.n, v: rk.v, l: ligue(rk.pl), ligues: LIGUES, top }, 200, ok);
         }
         if (chemin === '/jeu/invitations') {
           const k = 'inv:' + id, l = ((await env.RV.get(k, 'json')) || []).filter((x) => Date.now() - x.t < 2 * 3600e3);
@@ -996,7 +1027,39 @@ export class Salon {
   async garde(e) { await this.ctx.storage.put('e', e); await this.ctx.storage.setAlarm(Date.now() + 3 * 3600e3); }
   async alarm() { await this.ctx.storage.deleteAll(); for (const ws of this.ctx.getWebSockets()) try { ws.close(1000, 'fin'); } catch (e) {} }
   diffuse(msg, sauf) { const t = JSON.stringify(msg); for (const ws of this.ctx.getWebSockets()) if (ws !== sauf) try { ws.send(t); } catch (e) {} }
-  vue(e) { return { t: 'etat', cfg: e.cfg, lance: e.lance || null, joueurs: Object.values(e.j), now: Date.now() }; }
+  vue(e) { return { t: 'etat', cfg: e.cfg, lance: e.lance || null, joueurs: Object.values(e.j), res: e.res || null, now: Date.now() }; }
+  // partie classée : quand tous les joueurs ont fini (ou sont partis), on règle les XP et les points de ligue côté serveur
+  async regle(e) {
+    if (!e.cfg.cl || e.res || !e.lance) return;
+    const J = (e.part || []).map((h) => e.j[h]).filter((j) => j && e.ids && e.ids[j.h]);
+    if (J.length < 2 || !J.every((j) => j.fini || !j.en)) return;
+    if (this.enRegle || e.reg) return;
+    this.enRegle = true; e.reg = 1; await this.garde(e);
+    const U = {};
+    for (const j of J) { U[j.h] = await this.env.RV.get('u:' + e.ids[j.h], 'json'); j.pl = (U[j.h] && U[j.h].rk && U[j.h].rk.pl) || 0; }
+    const dx = baremeClasse(J), res = {}, meilleur = Math.max(...J.map((j) => j.s));
+    for (const j of J) {
+      const u = U[j.h]; if (!u || u.off) continue;
+      u.xp = u.xp || {};
+      const tot = xpTotal(u.xp);
+      let d = dx[j.h];
+      if (d < 0) d = Math.max(d, plancherXp(tot) - tot, -(u.xp._ || 0));
+      u.xp._ = Math.max(0, (u.xp._ || 0) + d);
+      if (u.sem) u.sem.v = Math.max(0, (u.sem.v || 0) + d);
+      const rk = u.rk || { pl: 0, n: 0, v: 0 }, pl0 = rk.pl;
+      rk.pl = Math.max(0, rk.pl + dx[j.h]); rk.n++; if (j.s === meilleur && J.filter((x) => x.s === meilleur).length === 1) rk.v++;
+      u.rk = rk;
+      await this.env.RV.put('u:' + u.id, JSON.stringify(u));
+      await majClassement(this.env, u);
+      res[j.h] = { dx: d, brut: dx[j.h], pl0, pl: rk.pl, l0: ligue(pl0), l: ligue(rk.pl) };
+      j.pl = rk.pl; j.l = ligue(rk.pl);
+    }
+    // top du classé (prénom + initiale, joueurs masqués exclus)
+    let top = (await this.env.RV.get('cfg:rk', 'json')) || [];
+    for (const j of J) { const u = U[j.h]; if (!u || !res[j.h]) continue; top = top.filter((x) => x.h !== j.h); if (u.public !== false) top.push({ h: j.h, nom: u.prenom + ' ' + String(u.nom || '').charAt(0) + '.', pl: u.rk.pl }); }
+    top.sort((a, b) => b.pl - a.pl); await this.env.RV.put('cfg:rk', JSON.stringify(top.slice(0, 100)));
+    e.res = res; await this.garde(e); this.enRegle = false; this.diffuse({ t: 'res', res });
+  }
   async fetch(req) {
     const url = new URL(req.url);
     if (url.pathname === '/config') {
@@ -1020,24 +1083,28 @@ export class Salon {
       const h = P(m.h, 16).replace(/[^A-Za-z0-9_-]/g, ''); if (!h) return;
       ws.serializeAttachment({ h });
       const ancien = e.j[h];
-      e.j[h] = { h, nom: P(m.nom, 24) || 'Joueur', av: P(m.av, 4), titre: P(m.titre, 24), xp: Math.max(0, +m.xp || 0), s: ancien ? ancien.s : 0, v: ancien ? ancien.v : 3, ok: ancien ? ancien.ok : 0, n: ancien ? ancien.n : 0, fini: ancien ? ancien.fini : false, en: true };
+      // compte relié (gardé côté serveur, jamais diffusé) : sert au règlement des parties classées
+      const uid = norm(m.id); let pl = ancien ? ancien.pl : 0;
+      if (uid && (await poignee(uid)) === h) { e.ids = e.ids || {}; e.ids[h] = uid; const u = await this.env.RV.get('u:' + uid, 'json'); pl = (u && u.rk && u.rk.pl) || 0; }
+      e.j[h] = { h, nom: P(m.nom, 24) || 'Joueur', av: P(m.av, 4), titre: P(m.titre, 24), xp: Math.max(0, +m.xp || 0), s: ancien ? ancien.s : 0, v: ancien ? ancien.v : 3, ok: ancien ? ancien.ok : 0, n: ancien ? ancien.n : 0, fini: ancien ? ancien.fini : false, en: true, pl, l: ligue(pl) };
       await this.garde(e); ws.send(JSON.stringify(this.vue(e))); this.diffuse({ t: 'p', j: e.j[h] }, ws); return;
     }
     const h = att.h; if (!h || !e.j[h]) return;
-    if (m.t === 'go' && h === e.cfg.hote && !e.lance) { e.lance = Date.now() + 3500; await this.garde(e); this.diffuse(this.vue(e)); return; }
+    if (m.t === 'go' && h === e.cfg.hote && !e.lance) {
+      if (e.cfg.cl && Object.values(e.j).filter((j) => j.en && e.ids && e.ids[j.h]).length < 2) { ws.send(JSON.stringify({ t: 'err', m: 'Une partie classée se joue à 2 joueurs connectés au minimum.' })); return; } e.lance = Date.now() + 3500; e.part = Object.values(e.j).filter((j) => j.en).map((j) => j.h); await this.garde(e); this.diffuse(this.vue(e)); return; }
     if (m.t === 'maj') {
       const j = e.j[h]; j.s = Math.max(0, Math.min(99999, Math.round(+m.s || 0))); j.v = Math.max(0, Math.min(9, Math.round(+m.v))); j.ok = Math.round(+m.ok || 0); j.n = Math.round(+m.n || 0); j.fini = !!m.fini;
-      await this.garde(e); this.diffuse({ t: 'p', j }); return;
+      await this.garde(e); this.diffuse({ t: 'p', j }); await this.regle(e); return;
     }
     if (m.t === 'emo') { const em = P(m.e, 8); if (em) this.diffuse({ t: 'emo', h, e: em }); return; }
     if (m.t === 'revanche' && h === e.cfg.hote) {
-      e.cfg = { ...e.cfg, items: Array.isArray(m.items) ? m.items.slice(0, 60) : e.cfg.items, cree: Date.now() }; e.lance = null;
+      e.cfg = { ...e.cfg, items: Array.isArray(m.items) ? m.items.slice(0, 60) : e.cfg.items, cree: Date.now() }; e.lance = null; e.res = null; e.reg = 0;
       for (const k in e.j) Object.assign(e.j[k], { s: 0, v: 3, ok: 0, n: 0, fini: false });
       await this.garde(e); this.diffuse(this.vue(e)); return;
     }
   }
   async webSocketClose(ws) {
     const att = ws.deserializeAttachment() || {}, e = await this.etat();
-    if (e && att.h && e.j[att.h]) { e.j[att.h].en = false; await this.garde(e); this.diffuse({ t: 'p', j: e.j[att.h] }); }
+    if (e && att.h && e.j[att.h]) { e.j[att.h].en = false; await this.garde(e); this.diffuse({ t: 'p', j: e.j[att.h] }); await this.regle(e); }
   }
 }

@@ -989,6 +989,13 @@ html.conc main{padding-top:84px}
 #cc-fin .cc-in{max-width:360px}#cc-fin .cc-big{font-size:56px;line-height:1}#cc-fin h3{margin:10px 0 6px;font-size:24px}#cc-fin p{color:var(--mute);margin:0 0 16px}
 #cc-fin .cc-pause{font:700 44px/1 ui-monospace,"IBM Plex Mono",monospace;margin:6px 0 16px}
 .cc-st{font-size:14px;color:var(--mute);margin:8px 0 0}
+.jxmode:has(>button:nth-child(3)){grid-template-columns:1fr 1fr 1fr}
+.jxlg{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;background:#8e8e93;color:#fff}
+.jxlg.l0{background:#6b6f76}.jxlg.l1{background:#b26b34}.jxlg.l2{background:#8f9aa6}.jxlg.l3{background:#d4a017}.jxlg.l4{background:#2fb3b3}.jxlg.l5{background:linear-gradient(90deg,#4fc3f7,#b388ff)}
+.jxdl li .jxlg{flex:none;margin-right:8px}.jxclx{font-size:13.5px;color:var(--mute);margin:8px 0 0;line-height:1.45}.jxcls .jxclm{display:flex;align-items:center;gap:10px;margin:10px 0 4px}.jxcls .jxclm b{font-size:18px}.jxcls .jxclm small{color:var(--mute);font-size:12.5px;margin-left:auto}
+.arcl{font-size:13px;opacity:.8;max-width:420px;margin:6px auto 10px;text-align:center;line-height:1.45}
+.arcr{text-align:center;margin:10px auto;padding:12px 16px;border-radius:16px;background:rgba(255,214,10,.12);max-width:340px}.arcr>b{display:block;font-size:30px;color:#ffd60a}.arcr.neg>b{color:#ff8a80}.arcr small{display:block;opacity:.75;font-size:12px;margin:2px 0 6px}.arcr div{display:flex;justify-content:center;align-items:center;gap:8px;font-size:13.5px;margin-top:4px}
+.arup{margin:8px 0 0;font-weight:800;font-size:18px;color:#ffd60a}
 </style>
 </head>
 <body>
@@ -4244,20 +4251,30 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
  const appel=(c,d)=>poste(c,{id:PROF&&PROF.id,...d}).then(r=>{if(r.moi&&r.moi!==moi){moi=r.moi;ecr('rv-moi',moi)}return r});
  const connecte=c=>new Promise((ok,ko)=>{let ws;try{ws=new WebSocket(API.replace(/^http/,'ws')+'/jeu/ws/'+c)}catch(e){return ko(e)}
   const t=setTimeout(()=>ko(new Error('délai')),8000);
-  ws.onopen=()=>{clearTimeout(t);ws.send(JSON.stringify({t:'hello',h:moi,nom:nomMoi(),av:'🧙',titre:(()=>{try{return titre(monXp()).t}catch(e){return''}})(),xp:monXp()}));ok(ws)};
+  ws.onopen=()=>{clearTimeout(t);ws.send(JSON.stringify({t:'hello',h:moi,id:PROF&&PROF.id,nom:nomMoi(),av:'🧙',titre:(()=>{try{return titre(monXp()).t}catch(e){return''}})(),xp:monXp()}));ok(ws)};
   ws.onerror=()=>{clearTimeout(t);ko(new Error('connexion impossible'))};
   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}recoit(m)};
   ws.onclose=()=>{if(WS===ws&&!quitte&&salon){WS=null;setTimeout(()=>{if(!quitte&&salon)connecte(code).then(w=>WS=w).catch(()=>{})},1500)}}});
  const envoie=m=>{if(WS&&WS.readyState===1)WS.send(JSON.stringify(m))};
- const recoit=m=>{if(m.t==='etat'){cfg=m.cfg;ecart=m.now-Date.now();joueurs={};m.joueurs.forEach(j=>joueurs[j.h]=j);hote=cfg.hote===moi;
+ const recoit=m=>{if(m.t==='etat'){cfg=m.cfg;if(m.res){cfg.res=m.res;if(partie&&!partie.reg&&m.res[moi])regleRecu(m.res)}ecart=m.now-Date.now();joueurs={};m.joueurs.forEach(j=>joueurs[j.h]=j);hote=cfg.hote===moi;
    if(m.lance&&!partie){compte(m.lance-(Date.now()+ecart))}else if(!m.lance&&partie&&partie.fini){partie=null;lobby()}else if(!m.lance&&!partie)lobby()}
   else if(m.t==='p'){const prev=joueurs[m.j.h];joueurs[m.j.h]=m.j;if(partie){barre();if(prev&&prev.v>0&&m.j.v===0&&m.j.h!==moi){boum(m.j.h);SFX.boom()}if(partie.fini)resultats()}else lobby()}
-  else if(m.t==='emo')bulle(m.h,m.e)};
+  else if(m.t==='emo')bulle(m.h,m.e)
+  else if(m.t==='res'){if(cfg)cfg.res=m.res;regleRecu(m.res)}
+  else if(m.t==='err'){const b=AR.querySelector('[data-a="lancer"]');if(b)b.disabled=false;const w=AR.querySelector('.arcp');if(w)w.textContent=m.m}};
+ /* ---------- mode classé : ligues ---------- */
+ const LIG=[[0,'Fer','🔩'],[100,'Bronze','🥉'],[250,'Argent','🥈'],[450,'Or','🥇'],[700,'Platine','💠'],[1000,'Diamant','💎']];
+ const ligO=pl=>{pl=pl|0;let i=0;while(i+1<LIG.length&&pl>=LIG[i+1][0])i++;return{i,n:LIG[i][1],ic:LIG[i][2],bas:LIG[i][0],haut:LIG[i+1]?LIG[i+1][0]:null,suiv:LIG[i+1]?LIG[i+1][1]:null}};
+ const ligB=pl=>{const L=ligO(pl);return `<span class="jxlg l${L.i}">${L.ic} ${L.n}</span>`};
+ const CLS=['royale','chrono','vraifaux'];
+ let classe=null;
+ const chargeClasse=()=>enLigneOK()?appel('/jeu/classe',{}).then(r=>{classe=r;if(location.hash==='#jeux'&&!choix&&AR.hidden)menu()}).catch(()=>{}):null;
+ const regleRecu=res=>{const r=res&&res[moi];if(r&&partie&&!partie.reg){partie.reg=r;if(r.l!==r.l0&&r.pl>r.pl0)SFX.win();try{synchro(true)}catch(e){}}if(classe&&r){classe.pl=r.pl;classe.l=r.l}if(partie&&partie.fini)resultats()};
  /* ---------- arène (écran de jeu) ---------- */
  const AR=document.createElement('div');AR.id='arena';AR.hidden=true;document.body.appendChild(AR);
  const ouvreArene=()=>{AR.hidden=false;document.documentElement.classList.add('arenaon')};
  const fermeArene=()=>{AR.hidden=true;document.documentElement.classList.remove('arenaon');musique(false);quitte=true;if(WS)try{WS.close()}catch(e){}WS=null;salon=null;partie=null;cfg=null;joueurs={};clearInterval(tmr);clearTimeout(tq)};
- const tete=()=>`<div class="arh"><button type="button" class="arq" data-a="quitter" aria-label="Quitter">✕</button><b>${esc(nomJ(cfg.jeu))}${cfg.mnom?' · '+esc(cfg.mnom):''}</b><button type="button" class="arq" data-a="son" aria-label="${son?'Couper le son':'Remettre le son'}">${son?'🔊':'🔇'}</button></div>`;
+ const tete=()=>`<div class="arh"><button type="button" class="arq" data-a="quitter" aria-label="Quitter">✕</button><b>${cfg.cl?'🏆 ':''}${esc(nomJ(cfg.jeu))}${cfg.cl?' classé'+(cfg.jeu==='chrono'?'':'e'):''}${cfg.mnom?' · '+esc(cfg.mnom):''}</b><button type="button" class="arq" data-a="son" aria-label="${son?'Couper le son':'Remettre le son'}">${son?'🔊':'🔇'}</button></div>`;
  const listeJ=()=>Object.values(joueurs).sort((a,b)=>(b.s||0)-(a.s||0));
  const vies=j=>cfg.jeu==='royale'?`<i class="jxv">${'❤️'.repeat(Math.max(0,j.v))}${'🖤'.repeat(Math.max(0,3-j.v))}</i>`:'';
  const barre=()=>{const el=AR.querySelector('.arj');if(!el)return;el.innerHTML=listeJ().map(j=>`<div class="arp${j.h===moi?' moi':''}${cfg.jeu==='royale'&&j.v===0?' mort':''}${j.en===false?' parti':''}" data-h="${esc(j.h)}">${av(j.xp)}<span class="arn">${esc(j.h===moi?'Toi':j.nom)}</span>${vies(j)}<b class="ars">${j.s||0}</b></div>`).join('')};
@@ -4267,8 +4284,8 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
  const lobby=()=>{if(!cfg)return;ouvreArene();const L=listeJ().filter(j=>j.en!==false);
   AR.innerHTML=`<div class="arw">${tete()}<div class="arl"><p class="mute">Code de la partie</p><button type="button" class="arcode" data-a="copier">${esc(code)}</button>
    <p class="mute arcp">Les invités ont reçu une notification. Les autres peuvent entrer ce code dans « Jouer ».</p>
-   <div class="arlj">${L.map(j=>`<div class="arlp">${av(j.xp,'big')}<b>${esc(j.h===moi?'Toi':j.nom)}</b><small>${esc(j.titre||'')}${j.h===cfg.hote?' · hôte':''}</small></div>`).join('')}</div>
-   ${hote?`<button type="button" class="pri arbig" data-a="lancer">Lancer${L.length<2?' (seul pour l\'instant)':''}</button>`:'<p class="arwait">En attente du lancement par '+esc(cfg.hnom||'l\'hôte')+'…</p>'}</div></div>`};
+   <div class="arlj">${L.map(j=>`<div class="arlp">${av(j.xp,'big')}<b>${esc(j.h===moi?'Toi':j.nom)}</b><small>${esc(j.titre||'')}${j.h===cfg.hote?' · hôte':''}</small>${cfg.cl?ligB(j.pl):''}</div>`).join('')}</div>${cfg.cl?'<p class="arcl">Partie classée : tu gagnes des XP en participant, plus en gagnant, encore plus contre mieux classé. Les mauvaises réponses et les défaites en font perdre, sans jamais te faire redescendre de rang de mage.</p>':''}
+   ${hote?`<button type="button" class="pri arbig" data-a="lancer"${cfg.cl&&L.length<2?' disabled':''}>${cfg.cl&&L.length<2?'En attente d\'un adversaire…':'Lancer'+(L.length<2?' (seul pour l\'instant)':'')}</button>`:'<p class="arwait">En attente du lancement par '+esc(cfg.hnom||'l\'hôte')+'…</p>'}</div></div>`};
  /* compte à rebours 3, 2, 1 */
  let tmr=null,tq=null;
  const compte=ms=>{ouvreArene();partie={fini:false,s:0,v:3,ok:0,n:0,rate:[],xp0:monXp()};let n=Math.max(1,Math.ceil(ms/1000));
@@ -4284,7 +4301,7 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
  /* --- QCM partagé par la battle royale et le chrono --- */
  const qcm=(item,dur,apres)=>{const r=resoudreQ(item);if(!r)return apres(null);const g=corps();
   g.innerHTML=`<div class="arqz"><p class="arm">${chip(r.m)}</p><h3>${r.q[0]}</h3>${dur?`<i class="art"><b style="animation-duration:${dur}s"></b></i>`:''}<div class="aro">${r.p.map((k,j)=>`<button type="button" data-j="${j}">${r.q[1][k]}</button>`).join('')}</div></div>`;
-  const t0=Date.now();let fait=false;const rep=j=>{if(fait)return;fait=true;clearTimeout(tq);const bon=r.p.indexOf(r.q[2]),ok=j===bon,_x=(()=>{try{xpGain(r.m,'q:'+QK(r.m,r.q),ok?XPV.bonne:-XPV.perte,true)}catch(e){}})(),bs=g.querySelectorAll('.aro button');bs.forEach(b=>b.disabled=true);if(bs[bon])bs[bon].classList.add('ok');if(j>=0&&!ok&&bs[j])bs[j].classList.add('ko');
+  const t0=Date.now();let fait=false;const rep=j=>{if(fait)return;fait=true;clearTimeout(tq);const bon=r.p.indexOf(r.q[2]),ok=j===bon,_x=(()=>{if(cfg&&cfg.cl)return;try{xpGain(r.m,'q:'+QK(r.m,r.q),ok?XPV.bonne:-XPV.perte,true)}catch(e){}})(),bs=g.querySelectorAll('.aro button');bs.forEach(b=>b.disabled=true);if(bs[bon])bs[bon].classList.add('ok');if(j>=0&&!ok&&bs[j])bs[j].classList.add('ko');
    if(ok){SFX.ok();etincelles(bs[bon])}else{SFX.ko();partie.rate.push([r.m,r.q[0],r.q[1][r.q[2]]])}apres(ok,(Date.now()-t0)/1000)};
   g.onclick=e=>{const b=e.target.closest('.aro button');if(b)rep(+b.dataset.j)};if(dur)tq=setTimeout(()=>rep(-1),dur*1000)};
  const jRoyale=()=>{const L=cfg.items;let i=0;const suite=()=>{if(partie.fini)return;if(i>=L.length||partie.v<=0)return fin();
@@ -4308,7 +4325,7 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
  const jVraiFaux=()=>{const L=cfg.items;let i=0;const suite=()=>{if(partie.fini)return;if(i>=L.length)return fin();const[m,k,jj]=L[i++];const j=(jj||[])[0],q=(Q[m]||[]).find(x=>QK(m,x)===k);if(!q||q[1][j]==null)return suite();
    const vrai=j===q[2],g=corps(),t0=Date.now();let fait=false;
    g.innerHTML=`<div class="arqz"><p class="arm">${chip(m)} · ${i} / ${L.length}</p><h3>${q[0]}</h3><p class="arvf">${q[1][j]}</p><i class="art"><b style="animation-duration:8s"></b></i><div class="aro arvfb"><button type="button" data-v="1">Vrai</button><button type="button" data-v="0">Faux</button></div></div>`;
-   const rep=v=>{if(fait)return;fait=true;clearTimeout(tq);const ok=v===(vrai?1:0);try{xpGain(m,'v:'+k,ok?XPV.bonne:-XPV.perte,true)}catch(e){}g.querySelectorAll('.aro button').forEach(b=>b.disabled=true);const bon=g.querySelector(`[data-v="${vrai?1:0}"]`);bon.classList.add('ok');if(v>=0&&!ok)g.querySelector(`[data-v="${v}"]`).classList.add('ko');
+   const rep=v=>{if(fait)return;fait=true;clearTimeout(tq);const ok=v===(vrai?1:0);if(!cfg.cl)try{xpGain(m,'v:'+k,ok?XPV.bonne:-XPV.perte,true)}catch(e){}g.querySelectorAll('.aro button').forEach(b=>b.disabled=true);const bon=g.querySelector(`[data-v="${vrai?1:0}"]`);bon.classList.add('ok');if(v>=0&&!ok)g.querySelector(`[data-v="${v}"]`).classList.add('ko');
     partie.n++;if(ok){partie.ok++;partie.s+=100+Math.round(50*Math.max(0,8-(Date.now()-t0)/1000)/8);SFX.ok();etincelles(bon)}else{SFX.ko();partie.rate.push([m,String(q[0]).replace(/<[^>]+>/g,'')+' → '+String(q[1][j]).replace(/<[^>]+>/g,''),vrai?'Vrai':'Faux : la bonne réponse est '+String(q[1][q[2]]).replace(/<[^>]+>/g,'')])}maj();setTimeout(suite,ok?600:1500)};
    g.onclick=e=>{const b=e.target.closest('.aro button');if(b)rep(+b.dataset.v)};tq=setTimeout(()=>rep(-1),8000)};suite()};
  const jDefi=()=>{const L=cfg.items;let i=0;const suite=()=>{if(partie.fini)return;if(i>=L.length)return fin();
@@ -4323,10 +4340,10 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
    :defi?`<div class="arsolo"><b>${p.s}</b><span>points${dcl&&dcl.rang?` · ${dcl.rang}<sup>e</sup> sur ${dcl.n} aujourd'hui`:enLigneOK()?' · classement en cours d\'envoi…':' · connecte-toi pour apparaître au classement'}</span></div>`
    :`<div class="arsolo"><b>${p.s}</b><span>points${record?' · nouveau record !':' · record : '+(rec[cle]||p.s)}</span></div>`;
   AR.innerHTML=`<div class="arw">${tete()}<div class="arres ${gagne||record?'win':''}">${gagne?'<h2>Victoire !</h2>':egal?'<h2>Égalité !</h2>':salon&&tous?`<h2>${rang}<sup>e</sup> place</h2>`:'<h2>Partie terminée</h2>'}${pod}
-   <p class="arxp">${p.ok} bonne${p.ok>1?'s':''} réponse${p.ok>1?'s':''}${p.xp?` · <b>+${p.xp} XP</b>`:''}</p>
+   <p class="arxp">${p.ok} bonne${p.ok>1?'s':''} réponse${p.ok>1?'s':''}${!cfg.cl&&p.xp?` · <b>+${p.xp} XP</b>`:''}</p>${cfg.cl?(p.reg?`<div class="arcr ${p.reg.dx<0?'neg':''}"><b>${p.reg.dx>=0?'+':'−'}${Math.abs(p.reg.dx)} XP</b>${p.reg.dx!==p.reg.brut&&p.reg.brut<0?'<small>Ton rang de mage est protégé : pas de descente en dessous.</small>':''}<div>${ligB(p.reg.pl)} <span>${p.reg.pl} pts de ligue (${p.reg.pl-p.reg.pl0>=0?'+':''}${p.reg.pl-p.reg.pl0})</span></div>${p.reg.l!==p.reg.l0?`<p class="arup">${p.reg.pl>p.reg.pl0?'Promotion en '+esc(p.reg.l)+' !':'Retour en '+esc(p.reg.l)}</p>`:''}</div>`:'<p class="mute" style="text-align:center">Calcul des XP classés quand tout le monde a fini…</p>'):''}
    <div class="ctl" style="justify-content:center">${defi?'':!salon||hote?'<button type="button" class="pri" data-a="revanche">Revanche</button>':'<span class="mute">L\'hôte peut lancer une revanche.</span>'}<button type="button" data-a="quitter">Quitter</button></div>
    ${p.rate.length?`<details class="arrate"><summary>À revoir (${p.rate.length})</summary><ul>${p.rate.map(r=>`<li>${chip(r[0])} ${esc(r[1])}<br><b>${esc(r[2])}</b></li>`).join('')}</ul></details>`:''}
-   ${gagne||record?'<div class="arconf">'+Array.from({length:40},(_,i)=>`<i style="--x:${Math.random()*100}%;--d:${(Math.random()*1.5).toFixed(2)}s;--c:${['#ffd60a','#ff375f','#30d158','#0a84ff','#bf5af2'][i%5]}"></i>`).join('')+'</div>':''}</div></div>`};
+   ${gagne||record||(p.reg&&p.reg.pl>p.reg.pl0&&p.reg.l!==p.reg.l0)?'<div class="arconf">'+Array.from({length:40},(_,i)=>`<i style="--x:${Math.random()*100}%;--d:${(Math.random()*1.5).toFixed(2)}s;--c:${['#ffd60a','#ff375f','#30d158','#0a84ff','#bf5af2'][i%5]}"></i>`).join('')+'</div>':''}</div></div>`};
  /* --- actions de l'arène --- */
  AR.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;ac();
   if(b.dataset.e){envoie({t:'emo',e:b.dataset.e});bulle(moi,b.dataset.e);return}
@@ -4349,34 +4366,39 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
    ${fait?`<p class="jxdr">Ton score : <b>${fait.s}</b> · ${fait.ok}/10${cl&&cl.rang?` · ${cl.rang}<sup>e</sup> sur ${cl.n}`:''}. Nouveau défi demain.</p>`:d?'<p class="mute jxdm">Défi commencé : la tentative du jour est utilisée. Nouveau défi demain.</p>':`<button type="button" class="pri arbig" data-a="defi">Relever le défi</button>${enLigneOK()?'':'<p class="mute jxdm">Connecte-toi à ton compte pour apparaître au classement.</p>'}`}${top}</div>`};
  const rejoindre=async c=>{c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<5)throw new Error('Le code fait 5 caractères.');if(!moi)await appel('/jeu/invitations',{});
   quitte=false;code=c;salon=c;partie=null;WS=await connecte(c);appel('/jeu/invitations',{vu:c}).catch(()=>{})};
- const creer=async(jeu,m,invites)=>{const items=await itemsPour(jeu,m);if(!items.length)throw new Error('Pas assez de contenu pour ce jeu dans cette matière.');
-  const r=await appel('/jeu/creer',{nom:nomMoi(),jeu,m,mnom:m==='*'?'':SUB[m],items,invites});quitte=false;code=r.code;salon=r.code;partie=null;WS=await connecte(r.code);return r};
+ const creer=async(jeu,m,invites,cl)=>{const items=await itemsPour(jeu,m);if(!items.length)throw new Error('Pas assez de contenu pour ce jeu dans cette matière.');
+  const r=await appel('/jeu/creer',{nom:nomMoi(),jeu,m,mnom:m==='*'?'':SUB[m],items,invites,cl:!!cl});quitte=false;code=r.code;salon=r.code;partie=null;WS=await connecte(r.code);return r};
  /* ---------- menu « Jouer » ---------- */
  let choix=null,err='',invs=[],joueursPromo=null;
  const menu=()=>{if(!JX)return;
   if(choix){const ms=matsDe(choix.jeu);const J=JEUX[choix.jeu];
    JX.innerHTML=`${err?`<p class="bterr">${esc(err)}</p>`:''}<div class="card jxcfg"><button type="button" class="jxback" data-a="retour">‹ Tous les jeux</button><h3>${J.i} ${esc(J.n)}</h3><p class="mute">${esc(J.d)}</p>
     <label class="btf">Matière<select id="jx-m"><option value="*">Toutes mes matières</option>${ms.map(m=>`<option value="${m}">${esc(SUB[m])}</option>`).join('')}</select></label>
-    <div class="jxmode"><button type="button" class="${choix.mode==='solo'?'on':''}" data-mode="solo">Seul</button><button type="button" class="${choix.mode==='ligne'?'on':''}" data-mode="ligne"${enLigneOK()?'':' disabled'}>En ligne</button></div>
-    ${choix.mode==='ligne'?`<div class="jxinv"><label class="chk"><input type="checkbox" id="jx-tous"${choix.tous?' checked':''}> <span>Ouvrir à toute la promo</span></label>
+    <div class="jxmode"><button type="button" class="${choix.mode==='solo'?'on':''}" data-mode="solo">Seul</button><button type="button" class="${choix.mode==='ligne'?'on':''}" data-mode="ligne"${enLigneOK()?'':' disabled'}>En ligne</button>${CLS.includes(choix.jeu)?`<button type="button" class="${choix.mode==='classe'?'on':''}" data-mode="classe"${enLigneOK()?'':' disabled'}>🏆 Classé</button>`:''}</div>${choix.mode==='classe'?`<p class="jxclx">Tu mises tes XP : +10 pour participer, plus si tu gagnes, encore plus contre mieux classé. Mauvaises réponses et défaites font perdre des XP, sans jamais te faire redescendre de rang de mage. ${classe?'Ta ligue : '+ligB(classe.pl):''}</p>`:''}
+    ${choix.mode!=='solo'?`<div class="jxinv"><label class="chk"><input type="checkbox" id="jx-tous"${choix.tous?' checked':''}> <span>Ouvrir à toute la promo</span></label>
      <div class="jxpl"${choix.tous?' hidden':''}>${joueursPromo==null?'<p class="mute">Chargement des joueurs…</p>':joueursPromo.length?joueursPromo.map(j=>`<label class="jxpj"><input type="checkbox" value="${esc(j.h)}"${choix.inv.has(j.h)?' checked':''}>${av(j.xp)}<span>${esc(j.nom)}</span><small>${j.xp} XP</small></label>`).join(''):'<p class="mute">Personne d\'autre pour l\'instant : partage le code de la partie.</p>'}</div></div>`:''}
-    <button type="button" class="pri arbig" data-a="go">${choix.mode==='ligne'?'Créer la partie':'Jouer'}</button></div>`;
+    <button type="button" class="pri arbig" data-a="go">${choix.mode!=='solo'?'Créer la partie':'Jouer'}</button></div>`;
    const sel=JX.querySelector('#jx-m');if(sel)sel.value=choix.m||'*';return}
   JX.innerHTML=`${err?`<p class="bterr">${esc(err)}</p>`:''}${invs.length?`<div class="jxinvs">${invs.map(v=>`<div class="card jxi"><span>🎮</span><div><b>${esc(v.titre)}</b><small>code ${esc(v.code)}</small></div><button type="button" class="pri" data-join="${esc(v.code)}">Rejoindre</button></div>`).join('')}</div>`:''}
-   ${defiCarte()}<div class="jxg">${Object.entries(JEUX).map(([k,J])=>`<button type="button" class="jxc" data-jeu="${k}"><span class="jxi2">${J.i}</span><b>${esc(J.n)}</b><small>${esc(J.d)}</small>${lis('rv-jrec',{})[k]?`<em>Record : ${lis('rv-jrec',{})[k]}</em>`:''}</button>`).join('')}</div>
+   ${defiCarte()}${classeCarte()}<div class="jxg">${Object.entries(JEUX).map(([k,J])=>`<button type="button" class="jxc" data-jeu="${k}"><span class="jxi2">${J.i}</span><b>${esc(J.n)}</b><small>${esc(J.d)}</small>${lis('rv-jrec',{})[k]?`<em>Record : ${lis('rv-jrec',{})[k]}</em>`:''}</button>`).join('')}</div>
    <div class="card jxcode"><h3>Rejoindre avec un code</h3><div class="jxcr"><input id="jx-code" class="btin" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE"${enLigneOK()?'':' disabled'}><button type="button" class="pri" data-a="code"${enLigneOK()?'':' disabled'}>Rejoindre</button></div>${enLigneOK()?'':'<p class="mute" style="font-size:13px">Connecte-toi à ton compte pour jouer en ligne.</p>'}</div>`};
- const chargeJoueurs=()=>{if(!enLigneOK())return;appel('/jeu/joueurs',{}).then(r=>{joueursPromo=r.liste||[];if(choix&&choix.mode==='ligne')menu()}).catch(()=>{joueursPromo=[];if(choix)menu()})};
+ const classeCarte=()=>{if(!enLigneOK())return'';if(!classe)return'';const L=ligO(classe.pl),pc=L.haut?Math.round((classe.pl-L.bas)/(L.haut-L.bas)*100):100;
+  return `<div class="card jxcls"><div class="jxdh"><span class="jxi2">🏆</span><div><b>Mode classé</b><small>Battle royale, Chrono 60 s ou Vrai ou faux contre la promo : tu mises tes XP.</small></div></div>
+   <div class="jxclm">${ligB(classe.pl)}<b>${classe.pl} pts</b><small>${classe.n||0} partie${(classe.n||0)>1?'s':''} · ${classe.v||0} victoire${(classe.v||0)>1?'s':''}</small></div>
+   <div class="mrow"><span class="mute">${L.suiv?esc(L.suiv):'Sommet'}</span><i><b style="width:${pc}%;background:linear-gradient(90deg,#ff9f0a,#ff375f,#bf5af2)"></b></i><span>${L.haut?L.haut-classe.pl:''}</span></div>
+   ${classe.top&&classe.top.length?`<ol class="jxdl">${classe.top.slice(0,5).map((x,i)=>`<li class="${x.h===moi?'moi':''}"><i>${i+1}</i><span>${esc(x.h===moi?'Toi':x.nom)}</span>${ligB(x.pl)}<b>${x.pl}</b></li>`).join('')}</ol>`:''}</div>`};
+ const chargeJoueurs=()=>{if(!enLigneOK())return;appel('/jeu/joueurs',{}).then(r=>{joueursPromo=r.liste||[];if(choix&&choix.mode!=='solo')menu()}).catch(()=>{joueursPromo=[];if(choix)menu()})};
  JX&&JX.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;ac();err='';
   try{
    if(b.dataset.jeu){choix={jeu:b.dataset.jeu,mode:'solo',m:'*',tous:false,inv:new Set()};menu();return}
    if(b.dataset.a==='retour'){choix=null;menu();return}
    if(b.dataset.a==='defi'){b.disabled=true;await lanceDefi();return}
-   if(b.dataset.mode){choix.m=JX.querySelector('#jx-m').value;choix.mode=b.dataset.mode;if(choix.mode==='ligne'&&joueursPromo==null)chargeJoueurs();menu();return}
+   if(b.dataset.mode){choix.m=JX.querySelector('#jx-m').value;choix.mode=b.dataset.mode;if(choix.mode!=='solo'&&joueursPromo==null)chargeJoueurs();if(choix.mode==='classe'&&!classe)chargeClasse();menu();return}
    if(b.dataset.join){b.disabled=true;await rejoindre(b.dataset.join);invs=invs.filter(v=>v.code!==b.dataset.join);menu();return}
    if(b.dataset.a==='code'){b.disabled=true;await rejoindre(JX.querySelector('#jx-code').value);return}
    if(b.dataset.a==='go'){b.disabled=true;const m=JX.querySelector('#jx-m').value;
     if(choix.mode==='solo')await solo(choix.jeu,m);
-    else{const inv=choix.tous?'tous':[...JX.querySelectorAll('.jxpl input:checked')].map(x=>x.value);await creer(choix.jeu,m,inv)}return}
+    else{const inv=choix.tous?'tous':[...JX.querySelectorAll('.jxpl input:checked')].map(x=>x.value);await creer(choix.jeu,m,inv,choix.mode==='classe')}return}
   }catch(x){err=/introuvable$|^404$|redéployer|indisponibles/.test(x.message)?'Les parties en ligne arrivent bientôt : le serveur doit encore être mis à jour. Le mode seul fonctionne déjà.':x.message||'Connexion impossible.';fermeArene();menu()}});
  JX&&JX.addEventListener('change',e=>{if(!choix)return;if(e.target.id==='jx-tous'){choix.tous=e.target.checked;menu()}else if(e.target.id==='jx-m')choix.m=e.target.value;else if(e.target.closest('.jxpl')){e.target.checked?choix.inv.add(e.target.value):choix.inv.delete(e.target.value)}});
  /* ---------- invitations : bandeau dans l'app, où que l'on soit ---------- */
@@ -4385,7 +4407,7 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
   t.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;vus.add(v.code);ecr('rv-invvus',[...vus].slice(-30));t.remove();if(b.dataset.c){location.hash='#jeux';try{await rejoindre(b.dataset.c)}catch(x){err=x.message;menu()}}})};
  const sonde=()=>{if(invOff||!enLigneOK()||document.hidden||!AR.hidden)return;appel('/jeu/invitations',{}).then(r=>{invs=(r.liste||[]).slice().reverse();if(location.hash==='#jeux'&&!choix)menu();const n=invs.find(v=>!vus.has(v.code));if(n&&location.hash!=='#jeux')toastInv(n)}).catch(x=>{if(/introuvable|404/.test(x.message))invOff=true})};
  setTimeout(sonde,4000);setInterval(sonde,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sonde()});
- window.addEventListener('hashchange',()=>{if(location.hash==='#jeux'){menu();sonde();chargeDefi()}});if(location.hash==='#jeux'){menu();chargeDefi()}
+ window.addEventListener('hashchange',()=>{if(location.hash==='#jeux'){menu();sonde();chargeDefi();chargeClasse()}});if(location.hash==='#jeux'){menu();chargeDefi();chargeClasse()}
 }
 
 
