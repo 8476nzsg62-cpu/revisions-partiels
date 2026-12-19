@@ -1,0 +1,12 @@
+{
+ "titre": "Alerte classement, fiches adaptatives, mode concentration",
+ "date": "19/12/2026",
+ "base": "176e72a4697449b352b06e7d44d46983ef05d461",
+ "changements": [
+  "Alerte classement : quelqu'un te rattrape / encore X XP pour passer devant (1 par jour)",
+  "Fiches adaptatives : 🟢 acquis, 🟠 à revoir, ⚪ pas vu, avancée dans le cours, « Mes points faibles »",
+  "Quiz : bulle 💡 à la 2e même erreur, bouton « Voir la fiche associée »",
+  "Mode concentration 15/25/45 min : le chrono vole en éclats si on quitte plus de 5 s, +20 XP et série 🔥",
+  "Plus aucune perte d'XP hors du mode classé"
+ ]
+}
