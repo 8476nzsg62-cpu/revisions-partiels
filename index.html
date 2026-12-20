@@ -2559,7 +2559,7 @@ Object.keys(QX).forEach(m=>{if(Q[m])Q[m]=Q[m].concat(QX[m])});window.__BT={Q,qk:
  const MC=new Map(),mc=x=>{let r=MC.get(x);if(!r){const w=mots(x);r={k:w.join(' '),s:new Set(w)};MC.set(x,r)}return r};
  const proche=(A,B)=>{let n=0;A.forEach(w=>{if(B.has(w))n++});return n/Math.max(1,Math.min(A.size,B.size))};
  Object.keys(Q).forEach(m=>{const g=[],vus=new Set(),parRep=new Map();Q[m].forEach(q=>{const rep=String(q[1][q[2]]),c=mc(q[0]);if(vus.has(c.k))return;const L=parRep.get(rep);if(L&&L.some(o=>proche(o.s,c.s)>=.5))return;vus.add(c.k);if(L)L.push(c);else parRep.set(rep,[c]);g.push(q)});Q[m]=g})}
-let score=0,ans=0,qm='G';
+let score=0,ans=0,qm='G',qPick=false /* vrai dès qu'une matière est choisie : quiz ciblé et carnet suivent alors cette matière */;
 let QL=[],qmode='m';
 const qk=(m,q)=>m+'|'+String(q[0]).slice(0,90);
 const QSERIE=10,QVK='rv-qvu';
@@ -2571,17 +2571,17 @@ const EK='rv-err',EJ=[1,3,7];
 const eLoad=()=>{const e=st(EK);return e&&typeof e==='object'?e:{}};
 const errMark=(m,q,ok)=>{const e=eLoad(),k=qk(m,q),x=e[k];if(!ok)e[k]={m,s:0,d:Date.now()+864e5};else if(x){x.s++;if(x.s>=EJ.length)delete e[k];else x.d=Date.now()+EJ[x.s]*864e5}else return;st(EK,e)};
 const eIdx=()=>{const e=eLoad(),o=[];Object.keys(e).forEach(k=>{const m=e[k].m,L=Q[m];if(!L)return;const i=L.findIndex(q=>qk(m,q)===k);if(i>=0)o.push([m,i,+e[k].d||0])});return o.sort((a,b)=>a[2]-b[2])};
-const nErr=due=>{try{return eIdx().filter(x=>!due||x[2]<=Date.now()).length}catch(e){return 0}};
+const nErr=due=>{try{return eIdx().filter(x=>(!qPick||x[0]===qm)&&(!due||x[2]<=Date.now())).length}catch(e){return 0}};
 const QGEN={
  m:()=>{const due=eIdx().filter(x=>x[0]===qm&&x[2]<=Date.now()).slice(0,3).map(x=>x[1]);return due.concat(frais(qm,(Q[qm]||[]).map((_,i)=>i).filter(i=>!due.includes(i)),QSERIE-due.length)).map(i=>[qm,i])},
- e:()=>eIdx().slice(0,20).map(([m,i])=>[m,i]),
+ e:()=>eIdx().filter(x=>!qPick||x[0]===qm).slice(0,20).map(([m,i])=>[m,i]),
  d:()=>{const o=[];Object.keys(SUB).forEach(m=>{const L=Q[m]||[];frais(m,L.map((_,i)=>i),2).forEach(i=>o.push([m,i]))});return o},
- w:()=>{const ms=Object.keys(SUB).filter(m=>(Q[m]||[]).length&&dTo(m)>=0).sort((a,b)=>prio(b)-prio(a)).slice(0,3);const o=[];
-  ms.forEach(m=>Q[m].map((q,i)=>{const r=ST.q[qk(m,q)];return[i,r?(r[0]+.5)/(r[1]+1):.45+Math.random()*.1]}).sort((a,b)=>a[1]-b[1]).slice(0,5).forEach(([i])=>o.push([m,i])));return o}
+ w:()=>{const ms=qPick?[qm]:Object.keys(SUB).filter(m=>(Q[m]||[]).length&&dTo(m)>=0).sort((a,b)=>prio(b)-prio(a)).slice(0,3);const o=[];
+  ms.forEach(m=>(Q[m]||[]).map((q,i)=>{const r=ST.q[qk(m,q)];return[i,r?(r[0]+.5)/(r[1]+1):.45+Math.random()*.1]}).sort((a,b)=>a[1]-b[1]).slice(0,qPick?10:5).forEach(([i])=>o.push([m,i])));return o}
 };
 const QT={e:'Carnet d\'erreurs : les questions que tu as ratées, les plus urgentes d\'abord. Réussie, une question revient dans 3 jours puis 7 jours avant de sortir du carnet ; ratée, elle revient demain.',m:'',d:'Test diagnostic : 2 questions par matière. À la fin, tu vois où tu en es et ton programme s\'adapte.',w:'Quiz ciblé : tes 3 matières prioritaires, en commençant par les questions ratées ou jamais vues.'};
 const QSK='rv-qz',QN={d:'le test diagnostic',w:'le quiz ciblé'};let qA={};
-const qCtx=()=>qmode==='m'?'m:'+qm:qmode;
+const qCtx=()=>qmode==='m'?'m:'+qm:qPick&&(qmode==='w'||qmode==='e')?qmode+':'+qm:qmode;
 const qLoad=()=>{try{return JSON.parse(localStorage.getItem(QSK))||{}}catch(e){return{}}};
 const qSave=()=>{const all=qLoad(),c=qCtx();if(!ans)delete all[c];else all[c]={QL,k:QL.map(([m,i])=>qk(m,Q[m][i])),a:qA,t:Date.now()};try{localStorage.setItem(QSK,JSON.stringify(all))}catch(e){}};
 const qGet=c=>{const x=qLoad()[c];if(!x||!Array.isArray(x.QL)||!x.QL.length||!Array.isArray(x.k)||Date.now()-x.t>30*864e5)return null;return x.QL.every(([m,i],n)=>Q[m]&&Q[m][i]&&qk(m,Q[m][i])===x.k[n])?x:null};
@@ -2592,11 +2592,11 @@ const qAnswer=(n,j,replay)=>{const d=$('#qz').querySelector(`[data-n="${n}"]`);i
  if(!replay){const k=qk(m,q),r=ST.q[k]||[0,0];r[1]++;if(ok)r[0]++;ST.q[k]=r;errMark(m,q,ok);if(!ok&&window.astuce)try{astuce(d,m,q,r)}catch(e){}if(window.boutonFiche)try{boutonFiche(d,m,q)}catch(e){}if(window.pourquoi)try{pourquoi(d,m,q)}catch(e){}xpGain(m,'q:'+k,ok?XPV.bonne:-XPV.perte);act();qSave();if(ans===QL.length)$('#qrep').hidden=true}
  qUpd();if(ans===QL.length&&!replay&&window.medEv)window.medEv('quiz',{s:score,n:QL.length});if(ans===QL.length){if(qmode==='e'){const n=nErr();$('#qres').innerHTML=`<div class="card" style="margin:18px 0"><h3>Carnet : ${score} / ${QL.length}</h3><p class="mute" style="font-size:14px">${n?`Il reste ${n} question${n>1?'s':''} dans ton carnet, dont ${nErr(1)} à revoir dès maintenant.`:'Ton carnet est vide : bravo.'}</p><div class="ctl">${nErr(1)?'<button class="pri" data-go="e">Continuer le carnet</button>':''}<button data-go="planning">Retour à l'accueil</button></div></div>`;qErrB()}else if(qmode!=='m')qBilan();else $('#qres').innerHTML=`<div class="card" style="margin:18px 0"><h3>Série terminée : ${score} / ${QL.length}</h3><p class="mute" style="font-size:14px">La série suivante reprend d'abord les questions que tu n'as pas encore vues.</p><div class="ctl"><button class="pri" data-go="m">Nouvelle série</button></div></div>`}};
 const perm=(m,i)=>shuf(Q[m][i][1].map((_,k)=>k));
-const renderQ=fresh=>{{const x=$('#exam');if(x&&!st('rv-exq')){x.hidden=true;x.innerHTML='';x.parentElement.classList.remove('xon')}}const sv=fresh===true?null:qGet(qCtx());QL=(sv?sv.QL:QGEN[qmode]()).map(([m,i,p])=>[m,i,Array.isArray(p)&&p.length===Q[m][i][1].length?p:perm(m,i)]);qA={};score=0;ans=0;$('#qt').textContent=QT[qmode];$('#qres').innerHTML='';
+const renderQ=fresh=>{{const x=$('#exam');if(x&&!st('rv-exq')){x.hidden=true;x.innerHTML='';x.parentElement.classList.remove('xon')}}const sv=fresh===true?null:qGet(qCtx());QL=(sv?sv.QL:QGEN[qmode]()).map(([m,i,p])=>[m,i,Array.isArray(p)&&p.length===Q[m][i][1].length?p:perm(m,i)]);qA={};score=0;ans=0;$('#qt').textContent=qPick&&qmode==='w'?'Quiz ciblé : les 10 questions de '+SUB[qm]+' que tu rates le plus ou que tu n\'as jamais vues.':qPick&&qmode==='e'?'Carnet d\'erreurs en '+SUB[qm]+' : les questions ratées, les plus urgentes d\'abord. Réussie, une question revient dans 3 jours puis 7 jours ; ratée, elle revient demain.':QT[qmode];$('#qres').innerHTML='';
  $('#qz').innerHTML=QL.map(([m,i],n)=>{const q=Q[m][i];return `<div class="qq" data-n="${n}"><p>${qmode!=='m'?chip(m)+'<br>':''}${n+1}. ${q[0]}</p><div class="opts">${QL[n][2].map((k,j)=>`<button data-j="${j}">${q[1][k]}</button>`).join('')}</div>${q[3]?`<div class="ex">${q[3]}</div>`:''}<button type="button" class="qsg" data-sg="1">Signaler cette question</button></div>`}).join('')||(qmode==='e'?'<p class="mute">Ton carnet d\'erreurs est vide. Chaque question ratée dans un quiz y entre automatiquement.</p>':'<p class="mute">Pas encore de quiz pour cette matière : il faut au moins 3 flashcards.</p>');
  if(sv)Object.keys(sv.a||{}).forEach(n=>qAnswer(+n,+sv.a[n],true));else qvMark(QL);if(qmode==='m'){const N=(Q[qm]||[]).length;$('#qt').textContent=N>QSERIE?`Série de ${QL.length} questions tirées parmi ${N}. « Recommencer » en tire d'autres, en commençant par celles que tu n'as pas encore vues.`:''}
  if(fresh===true)qSave();qUpd();qPend(!!sv&&ans>0);qErrB()};
-const qErrB=()=>{const b=$('#qerr');if(!b)return;const n=nErr(),d=nErr(1);b.textContent='Mon carnet d\'erreurs'+(n?` (${d?d+' à revoir / ':''}${n})`:'')};
+const qErrB=()=>{const b=$('#qerr');if(!b)return;const n=nErr(),d=nErr(1);b.textContent='Mon carnet d\'erreurs'+(qPick?' en '+SUB[qm]:'')+(n?` (${d?d+' à revoir / ':''}${n})`:'')};
 const qBilan=()=>{const t={};QL.forEach(([m],n)=>{const d=$('#qz').querySelector(`[data-n="${n}"]`);t[m]=t[m]||[0,0];t[m][1]++;if(!d.querySelector('.ko'))t[m][0]++});
  const rows=Object.keys(t).sort((a,b)=>t[a][0]/t[a][1]-t[b][0]/t[b][1]).map(m=>`<div class="mrow"><span>${chip(m)}</span><i><b style="width:${t[m][0]/t[m][1]*100}%;background:var(--${m})"></b></i><span>${t[m][0]}/${t[m][1]}</span></div>`).join('');
  $('#qres').innerHTML=`<div class="card" style="margin:18px 0"><h3>Ton bilan : ${score} / ${QL.length}</h3>${rows}<p class="mute" style="font-size:14px;margin-top:10px">De la matière la plus fragile à la plus solide. Ton programme adapté et ton rang sont à jour.</p><div class="ctl"><button class="pri" data-go="planning">Voir mon programme adapté</button><button data-go="w">Quiz ciblé maintenant</button></div></div>`};
@@ -2606,6 +2606,9 @@ $('#qrep').addEventListener('click',e=>{const b=e.target.closest('[data-qres]');
 $('#qr2').addEventListener('click',()=>renderQ(true));
 $('#qdiag').addEventListener('click',()=>{qmode='d';renderQ()});
 $('#qweak').addEventListener('click',()=>{qmode='w';renderQ()});
+/* une matière choisie dans le quiz : le quiz ciblé et le carnet d'erreurs portent sur elle */
+const qLab=()=>{const b=$('#qweak');if(b)b.textContent=qPick?'Quiz ciblé : mes points faibles en '+SUB[qm]:'Quiz ciblé sur mes points faibles';qErrB()};
+document.querySelector('[data-seg="quiz"]').addEventListener('click',e=>{if(!e.target.closest('button'))return;qPick=true;setTimeout(qLab,0)});
 $('#qerr').addEventListener('click',()=>{qmode='e';renderQ(true)});
 /* ---------- examen blanc chronométré ---------- */
 {const XK='rv-exq',XH='rv-exam',EX=$('#exam'),WR=EX.parentElement;let XS=null,xT=null;
