@@ -964,7 +964,8 @@ html.arenaon{overflow:hidden}
 #fa-side.on .fs-fond{opacity:1}#fa-side.on .fs-pan{transform:translateY(-50%);opacity:1}
 #fa-side .fs-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 6px}
 #fa-side .fs-x{min-width:44px;min-height:44px;border-radius:50%;font-size:24px;line-height:1;padding:0}
-#fa-side .fs-corps{overflow:auto;padding:0 16px 8px;-webkit-overflow-scrolling:touch}#fa-side .fs-corps .card{margin:0;box-shadow:none}
+#fa-side .fs-corps{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 16px 8px;-webkit-overflow-scrolling:touch}
+@media (max-width:899px){html.fs-on,html.fs-on body{overflow:hidden}}#fa-side .fs-corps .card{margin:0;box-shadow:none}
 #fa-side .fs-li{background:rgba(255,214,10,.28);border-radius:8px;box-shadow:0 0 0 4px rgba(255,214,10,.28)}
 #fa-side .fs-nav{display:flex;gap:8px;justify-content:space-between;padding:8px 16px 14px;border-top:1px solid var(--line)}#fa-side .fs-nav button{font-size:14px}
 @media (min-width:900px){#fa-side .fs-fond{display:none}#fa-side .fs-pan{left:auto;right:0;top:0;bottom:0;width:min(440px,38vw);max-height:none;border-radius:22px 0 0 22px;box-shadow:-10px 0 40px rgba(0,0,0,.18);transform:translateX(100%);opacity:1}#fa-side.on .fs-pan{transform:none}html.fs-on main{padding-right:min(460px,40vw)}}

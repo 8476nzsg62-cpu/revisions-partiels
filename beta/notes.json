@@ -8,6 +8,7 @@
   "Quiz : « Voir la fiche associée » ouvre la fiche dans un panneau (à droite sur ordinateur, en bas sur téléphone), la ligne utile surlignée",
   "Concentration : durées rapides 15 / 25 / 45 min en plus du choix dizaines + minutes",
   "Quiz : sur téléphone, la fiche s'ouvre au centre avec le quiz visible autour",
-  "Concentration : boutons 15 / 25 / 45 min qui lancent direct, et « Autre » pour choisir dizaines + minutes"
+  "Concentration : boutons 15 / 25 / 45 min qui lancent direct, et « Autre » pour choisir dizaines + minutes",
+  "Quiz : la fiche du panneau défile au doigt sans faire bouger le quiz derrière"
  ]
 }
