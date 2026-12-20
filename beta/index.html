@@ -945,7 +945,9 @@ html.arenaon{overflow:hidden}
 .fa-bar .g{background:#30d158}.fa-bar .o{background:#ff9f0a}
 .fa-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
 .fa-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fa-go button{font-size:14px}
-.fa-b{display:inline-block;margin-right:6px;font-size:.9em}
+.fa-b{display:inline-block;margin-right:8px;vertical-align:middle}
+.fa-d{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;flex:none}.fa-d.g{background:#30d158}.fa-d.o{background:#ff9f0a}.fa-d.w{background:#c7c7cc}.dk .fa-d.w{background:#636366}
+.fa-go button{display:inline-flex;align-items:center}
 .fiche .card.fa-pli>*:not(h3){display:none!important}
 .fiche .card.fa-pli{opacity:.75}
 .fiche .card.fa-tg>h3{cursor:pointer}.fiche .card.fa-tg>h3::after{content:' ▾';color:var(--mute);font-weight:400}.fiche .card.fa-pli>h3::after{content:' ▸'}
@@ -4464,14 +4466,14 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
  /* g = acquis, o = à revoir, w = pas encore vu, null = rien d'entraînable dans cette partie */
  const etatPart=(m,its)=>{if(!its.length)return{s:null};let n=0,v=0;its.forEach(it=>{const e=etatItem(m,it);if(e!=null){n++;v+=e}});
   if(!n)return{s:'w',a:0,c:0};const a=v/n,c=n/its.length;return{s:a>=.75&&c>=.5?'g':'o',a,c}};
- const LAB={g:['🟢','Acquis'],o:['🟠','À revoir'],w:['⚪','Pas encore vu']};
+ const LAB={g:['g','Acquis'],o:['o','À revoir'],w:['w','Pas encore vu']};const pt=k=>`<i class="fa-d ${k}" aria-hidden="true"></i>`;
  const ouverts=new Set();
  const titre=c=>c.querySelector(':scope > h3');
- const nomP=c=>titre(c).textContent.replace(/^[🟢🟠⚪]\s*/u,'').trim();
+ const nomP=c=>titre(c).textContent.trim();
  const adapte=m=>{if(!m||/^u/.test(m)||!BASE_SUB.includes(m))return;const f=document.querySelector(`.fiche[data-m="${m}"]`);if(!f)return;
   const I=indexe(m,f),E=I.P.map((c,i)=>etatPart(m,I.items[i]));
   I.P.forEach((c,i)=>{const h=titre(c),e=E[i];const ob=h.querySelector('.fa-b');if(ob)ob.remove();c.classList.remove('fa-pli','fa-tg');
-   if(!e.s)return;const b=document.createElement('span');b.className='fa-b';b.title=LAB[e.s][1];b.textContent=LAB[e.s][0];h.prepend(b);
+   if(!e.s)return;const b=document.createElement('span');b.className='fa-b';b.title=LAB[e.s][1];b.setAttribute('aria-label',LAB[e.s][1]);b.innerHTML=pt(e.s);h.prepend(b);
    if(e.s==='g'){c.classList.add('fa-tg');if(!ouverts.has(m+'|'+i))c.classList.add('fa-pli')}});
   const tot=E.filter(e=>e.s).length,g=E.filter(e=>e.s==='g').length,o=E.filter(e=>e.s==='o').length,w=tot-g-o;
   let pan=f.querySelector(':scope > .fa-pan');if(!pan){pan=document.createElement('div');pan.className='fa-pan';f.prepend(pan)}
@@ -4481,9 +4483,9 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
   pan.innerHTML=`<h3>Ton avancée dans ce cours</h3>`
    +`<div class="fa-bar" aria-hidden="true"><i class="g" style="width:${g/tot*100}%"></i><i class="o" style="width:${o/tot*100}%"></i></div>`
    +`<p><b>${g+o} partie${g+o>1?'s':''} sur ${tot}</b> déjà travaillée${g+o>1?'s':''}.</p>`
-   +`<div class="fa-leg"><span>🟢 ${g} acquise${g>1?'s':''} (repliée${g>1?'s':''})</span><span>🟠 ${o} à revoir</span><span>⚪ ${w} pas encore vue${w>1?'s':''}</span></div>`
-   +(faibles.length?`<p style="margin-top:12px"><b>À revoir en premier :</b></p><div class="fa-go">${faibles.slice(0,3).map(([i])=>`<button type="button" data-fa="${i}">🟠 ${esc(nomP(I.P[i]).slice(0,48))}</button>`).join('')}</div>`
-    :prochain>=0?`<p style="margin-top:12px"><b>La suite :</b></p><div class="fa-go"><button type="button" data-fa="${prochain}">⚪ ${esc(nomP(I.P[prochain]).slice(0,48))}</button></div>`:'')
+   +`<div class="fa-leg"><span>${pt('g')}${g} acquise${g>1?'s':''} (repliée${g>1?'s':''})</span><span>${pt('o')}${o} à revoir</span><span>${pt('w')}${w} pas encore vue${w>1?'s':''}</span></div>`
+   +(faibles.length?`<p style="margin-top:12px"><b>À revoir en premier :</b></p><div class="fa-go">${faibles.slice(0,3).map(([i])=>`<button type="button" data-fa="${i}">${pt('o')}${esc(nomP(I.P[i]).slice(0,48))}</button>`).join('')}</div>`
+    :prochain>=0?`<p style="margin-top:12px"><b>La suite :</b></p><div class="fa-go"><button type="button" data-fa="${prochain}">${pt('w')}${esc(nomP(I.P[prochain]).slice(0,48))}</button></div>`:'')
    +`<div class="fa-go"><button type="button" class="pri" data-fa-pf="1">Mes points faibles</button></div>`;
   return{I,E}};
  window.ficheAdapte=adapte;
@@ -4503,7 +4505,7 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
   const qs=[];fb.forEach(i=>I.items[i].filter(it=>it.t==='q').forEach(it=>{const q=Q[m][it.i],k=qk(m,q),rr=ST.q[k];qs.push({i:it.i,p:eLoad()[k]?0:rr&&rr[1]?rr[0]/rr[1]:.5,x:Math.random()})}));
   qs.sort((a,b)=>a.p-b.p||a.x-b.x);const Q3=qs.slice(0,3);
   ov.innerHTML=`<div class="fa-in"><div class="fa-top"><h2>Mes points faibles</h2><button type="button" data-x="1">Fermer</button></div><p class="mute" style="margin:0">${chip(m)} Ce qu'il te reste à revoir, avec les mots du cours.</p>`
-   +(fb.length?'':'<div class="card"><p style="margin:0">Aucune partie 🟠 pour l\'instant. Continue avec les parties ⚪ pas encore vues.</p></div>')
+   +(fb.length?'':'<div class="card"><p style="margin:0">Aucune partie à revoir pour l\'instant. Continue avec les parties pas encore vues.</p></div>')
    +`<div class="fa-cards"></div>`
    +(Q3.length?`<h2 style="margin-top:22px;font-size:19px">3 questions pour vérifier</h2>`+Q3.map(({i},n)=>{const q=Q[m][i],pm=shuf(q[1].map((_,k)=>k));return `<div class="fa-q" data-i="${i}" data-pm="${pm.join(',')}"><p>${n+1}. ${q[0]}</p><div class="opts">${pm.map(k=>`<button type="button" data-k="${k}">${q[1][k]}</button>`).join('')}</div></div>`}).join(''):'')
    +`</div>`;
@@ -4554,7 +4556,7 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
 /* ---------- mode concentration ----------
    15, 25 ou 45 min en plein écran, seulement la fiche, les cartes ou le quiz. Quitter la page plus de 5 s brise le chrono.
    Réussite : +20 XP et série 🔥. Stats (rv-conc) liées au compte ; la session en cours (rv-conc-run) reste sur l'appareil. */
-{const SK='rv-conc',RK='rv-conc-run',MARGE=5000,BONUS=20,VUES=['fiche','flashcards','quiz'];
+{const SK='rv-conc',RK='rv-conc-run',MARGE=3000,BONUS=20,VUES=['fiche','flashcards','quiz'];
  const S=()=>{const o=st(SK)||{};o.ok=o.ok|0;o.br=o.br|0;o.j=o.j||{};return o};
  const serie=o=>{const d=new Date();if(!o.j[dk(d)])d.setDate(d.getDate()-1);let n=0;while(o.j[dk(d)]){n++;d.setDate(d.getDate()-1)}return n};
  const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
@@ -4575,7 +4577,7 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
 
  const choix=v=>{let o=document.getElementById('cc-ch');if(o)o.remove();const s=S(),sr=serie(s);
   o=document.createElement('div');o.id='cc-ch';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Mode concentration');
-  o.innerHTML=`<div class="cc-box"><h3>🎯 Mode concentration</h3><p>Plein écran, sans menu ni jeux. Si tu quittes la page plus de 5 secondes, le chrono vole en éclats. Tiens jusqu'au bout : <b>+${BONUS} XP</b> et ta série 🔥.</p><div class="cc-d"><button type="button" data-min="15">15 min</button><button type="button" class="pri" data-min="25">25 min</button><button type="button" data-min="45">45 min</button></div><p class="cc-st">${s.ok} réussie${s.ok>1?'s':''} · 🔥 ${sr} jour${sr>1?'s':''} · 💥 ${s.br} chrono${s.br>1?'s':''} brisé${s.br>1?'s':''}</p><button type="button" class="cc-x">Annuler</button></div>`;
+  o.innerHTML=`<div class="cc-box"><h3>🎯 Mode concentration</h3><p>Plein écran, sans menu ni jeux. Si tu quittes la page plus de 3 secondes, le chrono vole en éclats. Tiens jusqu'au bout : <b>+${BONUS} XP</b> et ta série 🔥.</p><div class="cc-d"><button type="button" data-min="15">15 min</button><button type="button" class="pri" data-min="25">25 min</button><button type="button" data-min="45">45 min</button></div><p class="cc-st">${s.ok} réussie${s.ok>1?'s':''} · 🔥 ${sr} jour${sr>1?'s':''} · 💥 ${s.br} chrono${s.br>1?'s':''} brisé${s.br>1?'s':''}</p><button type="button" class="cc-x">Annuler</button></div>`;
   o.addEventListener('click',e=>{const b=e.target.closest('[data-min]');if(b){o.remove();demarre(v,+b.dataset.min);return}if(e.target.closest('.cc-x')||e.target===o)o.remove()});
   document.body.appendChild(o);const p=o.querySelector('.pri');if(p)p.focus()};
 
