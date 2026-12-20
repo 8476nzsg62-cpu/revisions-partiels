@@ -956,6 +956,7 @@ html.arenaon{overflow:hidden}
 .fa-q .opts{display:flex;flex-direction:column;gap:8px}.fa-q .opts button{text-align:left}
 .fa-q .opts button.ok{background:#30d158;color:#fff}.fa-q .opts button.ko{background:#ff453a;color:#fff}
 .fa-vf{margin:10px 8px 0 0;font-size:14px}
+.fa-why{margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--glass);border:1px solid var(--line);font-size:15px;line-height:1.45}
 /* bulle d'explication quand on refait la même faute */
 .fa-tip{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,214,10,.18);border:1px solid rgba(255,159,10,.45);font-size:15px;line-height:1.45}
 .fa-tip b{font-weight:700}
@@ -2587,7 +2588,7 @@ const qUpd=()=>{$('#qs').textContent=ans?`Score : ${score} / ${ans} répondues (
 const qPend=rep=>{const c=qCtx();const o=['d','w'].filter(k=>k!==c).map(k=>{const x=qGet(k);if(!x)return'';const n=Object.keys(x.a||{}).length;if(!n||n>=x.QL.length)return'';return `<button type="button" data-qres="${k}">Reprendre ${QN[k]} (${n} / ${x.QL.length})</button>`}).filter(Boolean);
  const el=$('#qrep');el.innerHTML=(rep&&ans<QL.length?`<p>Tu reprends là où tu t'étais arrêté : ${ans} / ${QL.length} réponses. « Recommencer » repart de zéro.</p>`:'')+(o.length?`<div class="ctl">${o.join('')}</div>`:'');el.hidden=!el.innerHTML};
 const qAnswer=(n,j,replay)=>{const d=$('#qz').querySelector(`[data-n="${n}"]`);if(!d||d.classList.contains('done'))return;const[m,i,pm]=QL[n];const q=Q[m][i],bs=d.querySelectorAll('.opts button');if(!bs[j])return;const bon=pm.indexOf(q[2]),ok=j===bon;d.classList.add('done');ans++;if(ok)score++;else bs[j].classList.add('ko');if(bs[bon])bs[bon].classList.add('ok');qA[n]=j;
- if(!replay){const k=qk(m,q),r=ST.q[k]||[0,0];r[1]++;if(ok)r[0]++;ST.q[k]=r;errMark(m,q,ok);if(!ok&&window.astuce)try{astuce(d,m,q,r)}catch(e){}if(window.boutonFiche)try{boutonFiche(d,m,q)}catch(e){}xpGain(m,'q:'+k,ok?XPV.bonne:-XPV.perte);act();qSave();if(ans===QL.length)$('#qrep').hidden=true}
+ if(!replay){const k=qk(m,q),r=ST.q[k]||[0,0];r[1]++;if(ok)r[0]++;ST.q[k]=r;errMark(m,q,ok);if(!ok&&window.astuce)try{astuce(d,m,q,r)}catch(e){}if(window.boutonFiche)try{boutonFiche(d,m,q)}catch(e){}if(window.pourquoi)try{pourquoi(d,m,q)}catch(e){}xpGain(m,'q:'+k,ok?XPV.bonne:-XPV.perte);act();qSave();if(ans===QL.length)$('#qrep').hidden=true}
  qUpd();if(ans===QL.length&&!replay&&window.medEv)window.medEv('quiz',{s:score,n:QL.length});if(ans===QL.length){if(qmode==='e'){const n=nErr();$('#qres').innerHTML=`<div class="card" style="margin:18px 0"><h3>Carnet : ${score} / ${QL.length}</h3><p class="mute" style="font-size:14px">${n?`Il reste ${n} question${n>1?'s':''} dans ton carnet, dont ${nErr(1)} à revoir dès maintenant.`:'Ton carnet est vide : bravo.'}</p><div class="ctl">${nErr(1)?'<button class="pri" data-go="e">Continuer le carnet</button>':''}<button data-go="planning">Retour à l'accueil</button></div></div>`;qErrB()}else if(qmode!=='m')qBilan();else $('#qres').innerHTML=`<div class="card" style="margin:18px 0"><h3>Série terminée : ${score} / ${QL.length}</h3><p class="mute" style="font-size:14px">La série suivante reprend d'abord les questions que tu n'as pas encore vues.</p><div class="ctl"><button class="pri" data-go="m">Nouvelle série</button></div></div>`}};
 const perm=(m,i)=>shuf(Q[m][i][1].map((_,k)=>k));
 const renderQ=fresh=>{{const x=$('#exam');if(x&&!st('rv-exq')){x.hidden=true;x.innerHTML='';x.parentElement.classList.remove('xon')}}const sv=fresh===true?null:qGet(qCtx());QL=(sv?sv.QL:QGEN[qmode]()).map(([m,i,p])=>[m,i,Array.isArray(p)&&p.length===Q[m][i][1].length?p:perm(m,i)]);qA={};score=0;ans=0;$('#qt').textContent=QT[qmode];$('#qres').innerHTML='';
@@ -4510,7 +4511,7 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
   ov.addEventListener('click',e=>{if(e.target.closest('[data-x]')){ov.remove();document.documentElement.style.overflow='';adapte(m);return}
    const b=e.target.closest('.fa-q .opts button');if(!b)return;const d=b.closest('.fa-q');if(d.classList.contains('done'))return;d.classList.add('done');
    const q=Q[m][+d.dataset.i],j=+b.dataset.k,ok=j===q[2];if(!ok)b.classList.add('ko');const bon=d.querySelector(`button[data-k="${q[2]}"]`);if(bon)bon.classList.add('ok');
-   const k=qk(m,q),r=ST.q[k]||[0,0];r[1]++;if(ok)r[0]++;ST.q[k]=r;errMark(m,q,ok);boutonFiche(d,m,q);if(!ok)astuce(d,m,q,r,true);else if(q[3]){const x=document.createElement('p');x.className='mute';x.style.cssText='margin:8px 0 0;font-weight:400;font-size:14px';x.innerHTML=q[3];d.appendChild(x)}
+   const k=qk(m,q),r=ST.q[k]||[0,0];r[1]++;if(ok)r[0]++;ST.q[k]=r;errMark(m,q,ok);boutonFiche(d,m,q);if(!ok)astuce(d,m,q,r,true);else pourquoi(d,m,q);if(ok&&q[3]){const x=document.createElement('p');x.className='mute';x.style.cssText='margin:8px 0 0;font-weight:400;font-size:14px';x.innerHTML=q[3];d.appendChild(x)}
    xpGain(m,'q:'+k,ok?XPV.bonne:-XPV.perte);act()});
   document.body.appendChild(ov);document.documentElement.style.overflow='hidden';ov.scrollTop=0;const bx=ov.querySelector('[data-x]');if(bx)bx.focus()};
  window.pointsFaibles=pointsFaibles;
@@ -4526,6 +4527,9 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
  /* bulle 💡 : dès la 2e erreur sur la même question. Deux lignes : la bonne réponse, puis la phrase de la fiche qui l'explique. */
  const phraseCours=(m,q)=>{const f=document.querySelector(`.fiche[data-m="${m}"]`);if(!f)return null;const I=indexe(m,f),txt=q[0]+' '+(q[1][q[2]]||'')+' '+(q[3]||'');const p=I.place(txt);if(p<0)return null;
   const ws=new Set(mots(txt));let best=null,bv=0;I.P[p].querySelectorAll('li,p').forEach(li=>{if(li.querySelector('li'))return;const v=mots(li.textContent).filter(w=>ws.has(w)).length;if(v>bv){bv=v;best=li}});
+  /* mieux : une ligne de la fiche qui contient la bonne réponse elle-même et des mots de la question */
+  {const rp=sansAcc(String(q[1][q[2]]||'').replace(/<[^>]+>/g,'')).replace(/\s+/g,' ').trim(),wq=new Set(mots(q[0]));
+   if(rp.length>=3&&!/^(oui|non|vrai|faux)$/.test(rp)){let b2=null,v2=0;f.querySelectorAll('li,p').forEach(li=>{if(li.querySelector('li')||li.closest('.fa-pan'))return;const u=sansAcc(li.textContent).replace(/\s+/g,' ');if(!u.includes(rp))return;const v=mots(li.textContent).filter(w=>wq.has(w)).length+(li.closest('.card')===I.P[p]?1:0);if(v>v2){v2=v;b2=li}});if(b2&&v2>=1){best=b2;bv=9}}}
   if(!best||bv<2)return null;let t=best.textContent.replace(/\s+/g,' ').trim();
   /* extrait centré sur la bonne réponse (ou le premier mot commun) */
   if(t.length>150){const u=sansAcc(t),rp=sansAcc(String(q[1][q[2]]||'').replace(/<[^>]+>/g,'')).trim();let pos=rp?u.indexOf(rp):-1;
@@ -4533,6 +4537,11 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
    let a=Math.max(0,pos-60);if(a>0){const sp=t.indexOf(' ',a);a=sp>0&&sp<pos?sp+1:a}let b=Math.min(t.length,a+150);if(b<t.length){const sp=t.lastIndexOf(' ',b);if(sp>pos)b=sp}
    t=(a>0?'…':'')+t.slice(a,b)+(b<t.length?'…':'')}
   return{t,part:nomP(I.P[p])}};
+ /* « Pourquoi ? » : quand l'explication du quiz est courte, on ajoute la phrase de la fiche qui justifie la bonne réponse */
+ window.pourquoi=(d,m,q)=>{if(!d||/^u/.test(m)||d.querySelector('.fa-tip,.fa-why'))return;const ex=String(q[3]||'').replace(/<[^>]+>/g,'').trim();if(ex.length>=90)return;
+  const pose=()=>{const pc=phraseCours(m,q);if(!pc||d.querySelector('.fa-tip,.fa-why'))return;if(ex&&sansAcc(pc.t).includes(sansAcc(ex).replace(/[.…]+$/,''))&&ex.length>40)return;
+   const w=document.createElement('div');w.className='fa-why';w.innerHTML=`<b>Pourquoi ?</b> ${esc(pc.t)}`;const av=d.querySelector('.fa-vf')||d.querySelector('.qsg');if(av)av.before(w);else d.appendChild(w)};
+  if(document.querySelector(`.fiche[data-m="${m}"]`))pose();else if(window.chargeFiches)chargeFiches().then(pose).catch(()=>{})};
  window.astuce=(d,m,q,r,force)=>{const err=r[1]-r[0];if(!force&&err<2)return;if(!d||d.querySelector('.fa-tip'))return;
   const tip=document.createElement('div');tip.className='fa-tip';tip.setAttribute('role','note');
   const rep=String(q[1][q[2]]||'').replace(/<[^>]+>/g,'');
