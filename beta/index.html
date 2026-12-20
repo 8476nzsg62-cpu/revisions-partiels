@@ -975,16 +975,16 @@ html.arenaon{overflow:hidden}
 /* ---- mode concentration ---- */
 .cc-btn{white-space:nowrap}
 #cc-ch{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);padding:20px}
-#cc-ch .cc-box{background:var(--bg);color:var(--ink);border-radius:24px;padding:22px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-#cc-ch h3{margin:0 0 6px}#cc-ch p{margin:0 0 14px;color:var(--mute);font-size:15px}
-#cc-ch .cc-d{display:grid;grid-template-columns:1fr 1fr;gap:10px}#cc-ch .cc-d button{min-height:64px;font-size:20px;font-weight:700}#cc-ch .cc-d [data-autre].on{outline:2px solid #ff375f}
+#cc-ch .cc-box{background:var(--bg);color:var(--ink);border-radius:22px;padding:18px;max-width:340px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#cc-ch h3{margin:0 0 4px;font-size:19px}#cc-ch p{margin:0 0 12px;color:var(--mute);font-size:14px}
+#cc-ch .cc-d{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}#cc-ch .cc-d button{min-height:56px;padding:0 6px;font-size:17px;font-weight:700}#cc-ch .cc-d [data-autre].on{outline:2px solid #ff375f}
 #cc-ch .cc-autre{margin-top:14px}
 #cc-ch .cc-pick{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 14px}
 #cc-ch .cc-col{display:flex;flex-direction:column;align-items:center;gap:4px}#cc-ch .cc-col button{min-width:64px;min-height:44px;font-size:18px}
-#cc-ch .cc-col b{font:800 48px/1 ui-monospace,"IBM Plex Mono",monospace;min-width:64px;text-align:center;padding:6px 0;border-radius:14px;background:var(--glass);border:1px solid var(--line)}
+#cc-ch .cc-col b{font:800 40px/1 ui-monospace,"IBM Plex Mono",monospace;min-width:64px;text-align:center;padding:6px 0;border-radius:14px;background:var(--glass);border:1px solid var(--line)}
 #cc-ch .cc-col small{color:var(--mute);font-size:12px}#cc-ch .cc-min{font-size:20px;font-weight:700;align-self:center;margin-top:-18px}
 #cc-ch .cc-go{width:100%;min-height:52px;font-size:18px}
-#cc-ch .cc-x{margin-top:12px;width:100%}
+#cc-ch .cc-x{margin-top:8px;width:100%;min-height:44px;background:none;border:0;box-shadow:none;color:var(--mute);font-weight:500}
 html.conc body>*:not(main):not(nav):not(#fa-side):not(#fa-pf):not(#cc-bar):not(#cc-fx):not(#cc-ch):not(#xpt):not(#cc-fin):not(dialog){display:none!important}
 html.conc #prm-open,html.conc nav a[data-hub="act"],html.conc nav a[data-hub="mes"],html.conc .subnav a[href="#jeux"],html.conc #cc-nav{display:none!important}
 html.conc .cc-btn,html.conc #ffi,html.conc #vid-open,html.conc #mm-open{display:none!important}
@@ -4609,7 +4609,7 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
 
  const choix=v=>{let o=document.getElementById('cc-ch');if(o)o.remove();const s=S(),sr=serie(s);let dur=Math.max(1,Math.min(99,s.der||20));
   o=document.createElement('div');o.id='cc-ch';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Mode concentration');
-  o.innerHTML=`<div class="cc-box"><h3>🎯 Mode concentration</h3><p>Révise ce que tu veux : fiches, cartes, quiz, exercices, vidéos. Les jeux et l'actualité sont cachés. Si tu quittes la page plus de 3 secondes, le chrono vole en éclats. Tiens jusqu'au bout : <b>+${BONUS} XP</b> et ta série 🔥.</p><div class="cc-d"><button type="button" data-min="15">15 min</button><button type="button" data-autre="1" aria-expanded="false">⏱ Autre</button><button type="button" class="pri" data-min="25">25 min</button><button type="button" data-min="45">45 min</button></div><div class="cc-autre" hidden><div class="cc-pick" role="group" aria-label="Durée en minutes"><div class="cc-col"><button type="button" data-dz="1" aria-label="Plus 10 minutes">▲</button><b id="cc-dz">${Math.floor(dur/10)}</b><button type="button" data-dz="-1" aria-label="Moins 10 minutes">▼</button><small>dizaines</small></div><div class="cc-col"><button type="button" data-un="1" aria-label="Plus 1 minute">▲</button><b id="cc-un">${dur%10}</b><button type="button" data-un="-1" aria-label="Moins 1 minute">▼</button><small>minutes</small></div><span class="cc-min">min</span></div><button type="button" class="pri cc-go">Démarrer <span id="cc-tot">${dur}</span> min</button></div><p class="cc-st">${s.ok} réussie${s.ok>1?'s':''} · 🔥 ${sr} jour${sr>1?'s':''} · 💥 ${s.br} chrono${s.br>1?'s':''} brisé${s.br>1?'s':''}</p><button type="button" class="cc-x">Annuler</button></div>`;
+  o.innerHTML=`<div class="cc-box"><h3>🎯 Concentration</h3><p>Quitte la page plus de 3 s et le chrono se brise. Réussi : <b>+${BONUS} XP</b> 🔥</p><div class="cc-d"><button type="button" data-min="15">15 min</button><button type="button" data-autre="1" aria-expanded="false">⏱ Autre</button><button type="button" class="pri" data-min="25">25 min</button></div><div class="cc-autre" hidden><div class="cc-pick" role="group" aria-label="Durée en minutes"><div class="cc-col"><button type="button" data-dz="1" aria-label="Plus 10 minutes">▲</button><b id="cc-dz">${Math.floor(dur/10)}</b><button type="button" data-dz="-1" aria-label="Moins 10 minutes">▼</button><small>dizaines</small></div><div class="cc-col"><button type="button" data-un="1" aria-label="Plus 1 minute">▲</button><b id="cc-un">${dur%10}</b><button type="button" data-un="-1" aria-label="Moins 1 minute">▼</button><small>minutes</small></div><span class="cc-min">min</span></div><button type="button" class="pri cc-go">Démarrer <span id="cc-tot">${dur}</span> min</button></div><p class="cc-st">${s.ok} réussie${s.ok>1?'s':''} · 🔥 ${sr} jour${sr>1?'s':''} · 💥 ${s.br} chrono${s.br>1?'s':''} brisé${s.br>1?'s':''}</p><button type="button" class="cc-x">Annuler</button></div>`;
   const maj=()=>{o.querySelector('#cc-dz').textContent=Math.floor(dur/10);o.querySelector('#cc-un').textContent=dur%10;o.querySelector('#cc-tot').textContent=dur;o.querySelector('.cc-go').disabled=dur<1};
   o.addEventListener('click',e=>{const z=e.target.closest('[data-dz]'),u=e.target.closest('[data-un]');
    const mn=e.target.closest('[data-min]');if(mn){const x=S();x.der=+mn.dataset.min;st(SK,x);o.remove();demarre(v,+mn.dataset.min);return}
