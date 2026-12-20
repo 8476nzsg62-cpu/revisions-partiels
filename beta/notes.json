@@ -6,6 +6,8 @@
   "Concentration : on révise partout (sauf jeux et actualité), durée au choix en dizaines + minutes, bouton 🎯 en haut",
   "Quiz : « Pourquoi ? » plus complet sous chaque réponse, d'après la fiche",
   "Quiz : « Voir la fiche associée » ouvre la fiche dans un panneau (à droite sur ordinateur, en bas sur téléphone), la ligne utile surlignée",
-  "Concentration : durées rapides 15 / 25 / 45 min en plus du choix dizaines + minutes"
+  "Concentration : durées rapides 15 / 25 / 45 min en plus du choix dizaines + minutes",
+  "Quiz : sur téléphone, la fiche s'ouvre au centre avec le quiz visible autour",
+  "Concentration : boutons 15 / 25 / 45 min qui lancent direct, et « Autre » pour choisir dizaines + minutes"
  ]
 }

@@ -960,14 +960,14 @@ html.arenaon{overflow:hidden}
 .fa-vf{margin:10px 8px 0 0;font-size:14px}
 .fa-why{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--line);font-size:15px;line-height:1.5}.fa-why .fw-c{display:block;margin-top:6px}
 #fa-side .fs-fond{position:fixed;inset:0;z-index:118;background:rgba(0,0,0,.35);opacity:0;transition:opacity .2s}
-#fa-side .fs-pan{position:fixed;z-index:119;left:0;right:0;bottom:0;max-height:72vh;display:flex;flex-direction:column;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(100%);transition:transform .25s ease;padding-bottom:env(safe-area-inset-bottom)}
-#fa-side.on .fs-fond{opacity:1}#fa-side.on .fs-pan{transform:none}
+#fa-side .fs-pan{position:fixed;z-index:119;left:14px;right:14px;top:50%;max-height:74vh;display:flex;flex-direction:column;background:var(--bg);border-radius:22px;box-shadow:0 14px 50px rgba(0,0,0,.3);transform:translateY(-50%) scale(.96);opacity:0;transition:transform .22s ease,opacity .22s ease}
+#fa-side.on .fs-fond{opacity:1}#fa-side.on .fs-pan{transform:translateY(-50%);opacity:1}
 #fa-side .fs-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 6px}
 #fa-side .fs-x{min-width:44px;min-height:44px;border-radius:50%;font-size:24px;line-height:1;padding:0}
 #fa-side .fs-corps{overflow:auto;padding:0 16px 8px;-webkit-overflow-scrolling:touch}#fa-side .fs-corps .card{margin:0;box-shadow:none}
 #fa-side .fs-li{background:rgba(255,214,10,.28);border-radius:8px;box-shadow:0 0 0 4px rgba(255,214,10,.28)}
 #fa-side .fs-nav{display:flex;gap:8px;justify-content:space-between;padding:8px 16px 14px;border-top:1px solid var(--line)}#fa-side .fs-nav button{font-size:14px}
-@media (min-width:900px){#fa-side .fs-fond{display:none}#fa-side .fs-pan{left:auto;top:0;bottom:0;width:min(440px,38vw);max-height:none;border-radius:22px 0 0 22px;box-shadow:-10px 0 40px rgba(0,0,0,.18);transform:translateX(100%)}#fa-side.on .fs-pan{transform:none}html.fs-on main{padding-right:min(460px,40vw)}}
+@media (min-width:900px){#fa-side .fs-fond{display:none}#fa-side .fs-pan{left:auto;right:0;top:0;bottom:0;width:min(440px,38vw);max-height:none;border-radius:22px 0 0 22px;box-shadow:-10px 0 40px rgba(0,0,0,.18);transform:translateX(100%);opacity:1}#fa-side.on .fs-pan{transform:none}html.fs-on main{padding-right:min(460px,40vw)}}
 /* bulle d'explication quand on refait la même faute */
 .fa-tip{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,214,10,.18);border:1px solid rgba(255,159,10,.45);font-size:15px;line-height:1.45}
 .fa-tip b{font-weight:700}
@@ -976,7 +976,8 @@ html.arenaon{overflow:hidden}
 #cc-ch{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);padding:20px}
 #cc-ch .cc-box{background:var(--bg);color:var(--ink);border-radius:24px;padding:22px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 #cc-ch h3{margin:0 0 6px}#cc-ch p{margin:0 0 14px;color:var(--mute);font-size:15px}
-#cc-ch .cc-pre{display:flex;gap:8px;margin:0 0 12px}#cc-ch .cc-pre button{flex:1;min-height:48px;font-size:17px;font-weight:700}#cc-ch .cc-pre button.on{background:var(--grad);color:#fff}
+#cc-ch .cc-d{display:grid;grid-template-columns:1fr 1fr;gap:10px}#cc-ch .cc-d button{min-height:64px;font-size:20px;font-weight:700}#cc-ch .cc-d [data-autre].on{outline:2px solid #ff375f}
+#cc-ch .cc-autre{margin-top:14px}
 #cc-ch .cc-pick{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 14px}
 #cc-ch .cc-col{display:flex;flex-direction:column;align-items:center;gap:4px}#cc-ch .cc-col button{min-width:64px;min-height:44px;font-size:18px}
 #cc-ch .cc-col b{font:800 48px/1 ui-monospace,"IBM Plex Mono",monospace;min-width:64px;text-align:center;padding:6px 0;border-radius:14px;background:var(--glass);border:1px solid var(--line)}
@@ -4605,17 +4606,18 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
  ajoute('section[data-v=fiche] .ftools','fiche');ajoute('section[data-v=flashcards] .ctl','flashcards');ajoute('section[data-v=quiz] .ctl','quiz');
  document.addEventListener('click',e=>{const b=e.target.closest('[data-cc]');if(b)choix(b.dataset.cc||location.hash.slice(1)||'planning')});
 
- const choix=v=>{let o=document.getElementById('cc-ch');if(o)o.remove();const s=S(),sr=serie(s);let dur=Math.max(1,Math.min(99,s.der||25));
+ const choix=v=>{let o=document.getElementById('cc-ch');if(o)o.remove();const s=S(),sr=serie(s);let dur=Math.max(1,Math.min(99,s.der||20));
   o=document.createElement('div');o.id='cc-ch';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Mode concentration');
-  o.innerHTML=`<div class="cc-box"><h3>🎯 Mode concentration</h3><p>Révise ce que tu veux : fiches, cartes, quiz, exercices, vidéos. Les jeux et l'actualité sont cachés. Si tu quittes la page plus de 3 secondes, le chrono vole en éclats. Tiens jusqu'au bout : <b>+${BONUS} XP</b> et ta série 🔥.</p><div class="cc-pre" role="group" aria-label="Durées rapides"><button type="button" data-pre="15">15 min</button><button type="button" data-pre="25">25 min</button><button type="button" data-pre="45">45 min</button></div><div class="cc-pick" role="group" aria-label="Durée en minutes"><div class="cc-col"><button type="button" data-dz="1" aria-label="Plus 10 minutes">▲</button><b id="cc-dz">${Math.floor(dur/10)}</b><button type="button" data-dz="-1" aria-label="Moins 10 minutes">▼</button><small>dizaines</small></div><div class="cc-col"><button type="button" data-un="1" aria-label="Plus 1 minute">▲</button><b id="cc-un">${dur%10}</b><button type="button" data-un="-1" aria-label="Moins 1 minute">▼</button><small>minutes</small></div><span class="cc-min">min</span></div><button type="button" class="pri cc-go">Démarrer <span id="cc-tot">${dur}</span> min</button><p class="cc-st">${s.ok} réussie${s.ok>1?'s':''} · 🔥 ${sr} jour${sr>1?'s':''} · 💥 ${s.br} chrono${s.br>1?'s':''} brisé${s.br>1?'s':''}</p><button type="button" class="cc-x">Annuler</button></div>`;
-  const maj=()=>{o.querySelectorAll('[data-pre]').forEach(b=>b.classList.toggle('on',+b.dataset.pre===dur));o.querySelector('#cc-dz').textContent=Math.floor(dur/10);o.querySelector('#cc-un').textContent=dur%10;o.querySelector('#cc-tot').textContent=dur;o.querySelector('.cc-go').disabled=dur<1};
-  o.addEventListener('click',e=>{const z=e.target.closest('[data-dz]'),u=e.target.closest('[data-un]'),pr=e.target.closest('[data-pre]');
-   if(pr){dur=+pr.dataset.pre;maj();return}
+  o.innerHTML=`<div class="cc-box"><h3>🎯 Mode concentration</h3><p>Révise ce que tu veux : fiches, cartes, quiz, exercices, vidéos. Les jeux et l'actualité sont cachés. Si tu quittes la page plus de 3 secondes, le chrono vole en éclats. Tiens jusqu'au bout : <b>+${BONUS} XP</b> et ta série 🔥.</p><div class="cc-d"><button type="button" data-min="15">15 min</button><button type="button" data-autre="1" aria-expanded="false">⏱ Autre</button><button type="button" class="pri" data-min="25">25 min</button><button type="button" data-min="45">45 min</button></div><div class="cc-autre" hidden><div class="cc-pick" role="group" aria-label="Durée en minutes"><div class="cc-col"><button type="button" data-dz="1" aria-label="Plus 10 minutes">▲</button><b id="cc-dz">${Math.floor(dur/10)}</b><button type="button" data-dz="-1" aria-label="Moins 10 minutes">▼</button><small>dizaines</small></div><div class="cc-col"><button type="button" data-un="1" aria-label="Plus 1 minute">▲</button><b id="cc-un">${dur%10}</b><button type="button" data-un="-1" aria-label="Moins 1 minute">▼</button><small>minutes</small></div><span class="cc-min">min</span></div><button type="button" class="pri cc-go">Démarrer <span id="cc-tot">${dur}</span> min</button></div><p class="cc-st">${s.ok} réussie${s.ok>1?'s':''} · 🔥 ${sr} jour${sr>1?'s':''} · 💥 ${s.br} chrono${s.br>1?'s':''} brisé${s.br>1?'s':''}</p><button type="button" class="cc-x">Annuler</button></div>`;
+  const maj=()=>{o.querySelector('#cc-dz').textContent=Math.floor(dur/10);o.querySelector('#cc-un').textContent=dur%10;o.querySelector('#cc-tot').textContent=dur;o.querySelector('.cc-go').disabled=dur<1};
+  o.addEventListener('click',e=>{const z=e.target.closest('[data-dz]'),u=e.target.closest('[data-un]');
+   const mn=e.target.closest('[data-min]');if(mn){const x=S();x.der=+mn.dataset.min;st(SK,x);o.remove();demarre(v,+mn.dataset.min);return}
+   if(e.target.closest('[data-autre]')){const a=o.querySelector('.cc-autre'),bt=e.target.closest('[data-autre]');a.hidden=!a.hidden;bt.setAttribute('aria-expanded',String(!a.hidden));bt.classList.toggle('on',!a.hidden);if(!a.hidden)o.querySelector('.cc-go').focus();return}
    if(z){let d=Math.floor(dur/10)+ +z.dataset.dz;d=(d+10)%10;dur=d*10+dur%10;maj();return}
    if(u){let d=dur%10+ +u.dataset.un;d=(d+10)%10;dur=Math.floor(dur/10)*10+d;maj();return}
    if(e.target.closest('.cc-go')){if(dur<1)return;const x=S();x.der=dur;st(SK,x);o.remove();demarre(v,dur);return}
    if(e.target.closest('.cc-x')||e.target===o)o.remove()});
-  document.body.appendChild(o);maj();const p=o.querySelector('.cc-go');if(p)p.focus()};
+  document.body.appendChild(o);maj();const p=o.querySelector('[data-min="25"]');if(p)p.focus()};
 
  const sauve=()=>{if(run){run.vu=Date.now();try{localStorage.setItem(RK,JSON.stringify(run))}catch(e){}}};
  const barre=()=>{let b=document.getElementById('cc-bar');if(b)return b;b=document.createElement('div');b.id='cc-bar';
