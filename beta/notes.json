@@ -1,0 +1,10 @@
+{
+ "titre": "Concentration libre et fiche à côté du quiz",
+ "date": "20/12/2026",
+ "base": "44b6bbc85c454799d821330c506e1fc21bebd551",
+ "changements": [
+  "Concentration : on révise partout (sauf jeux et actualité), durée au choix en dizaines + minutes, bouton 🎯 en haut",
+  "Quiz : « Pourquoi ? » plus complet sous chaque réponse, d'après la fiche",
+  "Quiz : « Voir la fiche associée » ouvre la fiche dans un panneau (à droite sur ordinateur, en bas sur téléphone), la ligne utile surlignée"
+ ]
+}
