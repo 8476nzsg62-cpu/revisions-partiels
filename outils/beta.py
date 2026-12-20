@@ -17,7 +17,8 @@ import json, os, subprocess, sys, tempfile, datetime
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BETA = os.path.join(RACINE, 'beta')
-ENTETE = '<base href="../"><script>window.BETA=1;window.FICHES="beta/fiches.html"</script><meta name="robots" content="noindex, nofollow">'
+# Avec <base href="../">, un lien « #fiche » mènerait à la version publique : en beta, on change seulement le # de la page.
+ENTETE = '<base href="../"><script>window.BETA=1;window.FICHES="beta/fiches.html";document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^=\'#\']");if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey)return;e.preventDefault();var h=a.getAttribute("href");if(location.hash!==h)location.hash=h;else window.dispatchEvent(new HashChangeEvent("hashchange"))})</script><meta name="robots" content="noindex, nofollow">'
 FICHIERS = ['index.html', 'fiches.html']
 
 def git(*a, texte=True):
