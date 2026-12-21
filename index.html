@@ -957,22 +957,38 @@ html.arenaon{overflow:hidden}
 .fa-q .opts{display:flex;flex-direction:column;gap:8px}.fa-q .opts button{text-align:left}
 .fa-q .opts button.ok{background:#30d158;color:#fff}.fa-q .opts button.ko{background:#ff453a;color:#fff}
 .fa-vf{margin:10px 8px 0 0;font-size:14px}
-.fa-why{margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--glass);border:1px solid var(--line);font-size:15px;line-height:1.45}
+.fa-why{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--line);font-size:15px;line-height:1.5}.fa-why .fw-c{display:block;margin-top:6px}
+#fa-side .fs-fond{position:fixed;inset:0;z-index:118;background:rgba(0,0,0,.35);opacity:0;transition:opacity .2s}
+#fa-side .fs-pan{position:fixed;z-index:119;left:14px;right:14px;top:50%;max-height:74vh;display:flex;flex-direction:column;background:var(--bg);border-radius:22px;box-shadow:0 14px 50px rgba(0,0,0,.3);transform:translateY(-50%) scale(.96);opacity:0;transition:transform .22s ease,opacity .22s ease}
+#fa-side.on .fs-fond{opacity:1}#fa-side.on .fs-pan{transform:translateY(-50%);opacity:1}
+#fa-side .fs-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 6px}
+#fa-side .fs-x{min-width:44px;min-height:44px;border-radius:50%;font-size:24px;line-height:1;padding:0}
+#fa-side .fs-corps{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 16px 8px;-webkit-overflow-scrolling:touch}
+@media (max-width:899px){html.fs-on,html.fs-on body{overflow:hidden}}#fa-side .fs-corps .card{margin:0;box-shadow:none}
+#fa-side .fs-li{background:rgba(255,214,10,.28);border-radius:8px;box-shadow:0 0 0 4px rgba(255,214,10,.28)}
+#fa-side .fs-nav{display:flex;gap:8px;justify-content:space-between;padding:8px 16px 14px;border-top:1px solid var(--line)}#fa-side .fs-nav button{font-size:14px}
+@media (min-width:900px){#fa-side .fs-fond{display:none}#fa-side .fs-pan{left:auto;right:0;top:0;bottom:0;width:min(440px,38vw);max-height:none;border-radius:22px 0 0 22px;box-shadow:-10px 0 40px rgba(0,0,0,.18);transform:translateX(100%);opacity:1}#fa-side.on .fs-pan{transform:none}html.fs-on main{padding-right:min(460px,40vw)}}
 /* bulle d'explication quand on refait la même faute */
 .fa-tip{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,214,10,.18);border:1px solid rgba(255,159,10,.45);font-size:15px;line-height:1.45}
 .fa-tip b{font-weight:700}
 /* ---- mode concentration ---- */
 .cc-btn{white-space:nowrap}
 #cc-ch{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);padding:20px}
-#cc-ch .cc-box{background:var(--bg);color:var(--ink);border-radius:24px;padding:22px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-#cc-ch h3{margin:0 0 6px}#cc-ch p{margin:0 0 14px;color:var(--mute);font-size:15px}
-#cc-ch .cc-d{display:flex;gap:10px}#cc-ch .cc-d button{flex:1;min-height:64px;font-size:20px;font-weight:700}
-#cc-ch .cc-x{margin-top:12px;width:100%}
-html.conc body>*:not(main):not(#cc-bar):not(#cc-fx):not(#cc-ch):not(#xpt):not(#cc-fin):not(dialog){display:none!important}
-html.conc main>.subnav{display:none!important}
+#cc-ch .cc-box{background:var(--bg);color:var(--ink);border-radius:22px;padding:18px;max-width:340px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#cc-ch h3{margin:0 0 4px;font-size:19px}#cc-ch p{margin:0 0 12px;color:var(--mute);font-size:14px}
+#cc-ch .cc-d{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}#cc-ch .cc-d button{min-height:56px;padding:0 6px;font-size:17px;font-weight:700}#cc-ch .cc-d [data-autre].on{outline:2px solid #ff375f}
+#cc-ch .cc-autre{margin-top:14px}
+#cc-ch .cc-pick{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 14px}
+#cc-ch .cc-col{display:flex;flex-direction:column;align-items:center;gap:4px}#cc-ch .cc-col button{min-width:64px;min-height:44px;font-size:18px}
+#cc-ch .cc-col b{font:800 40px/1 ui-monospace,"IBM Plex Mono",monospace;min-width:64px;text-align:center;padding:6px 0;border-radius:14px;background:var(--glass);border:1px solid var(--line)}
+#cc-ch .cc-col small{color:var(--mute);font-size:12px}#cc-ch .cc-min{font-size:20px;font-weight:700;align-self:center;margin-top:-18px}
+#cc-ch .cc-go{width:100%;min-height:52px;font-size:18px}
+#cc-ch .cc-x{margin-top:8px;width:100%;min-height:44px;background:none;border:0;box-shadow:none;color:var(--mute);font-weight:500}
+html.conc body>*:not(main):not(nav):not(#fa-side):not(#fa-pf):not(#cc-bar):not(#cc-fx):not(#cc-ch):not(#xpt):not(#cc-fin):not(dialog){display:none!important}
+html.conc #prm-open,html.conc nav a[data-hub="act"],html.conc nav a[data-hub="mes"],html.conc .subnav a[href="#jeux"],html.conc #cc-nav{display:none!important}
 html.conc .cc-btn,html.conc #ffi,html.conc #vid-open,html.conc #mm-open{display:none!important}
-html.conc main{padding-top:84px}
-#cc-bar{position:fixed;top:0;left:0;right:0;z-index:110;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 10px;background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+html.conc main{padding-bottom:96px}
+#cc-bar{position:fixed;bottom:0;left:0;right:0;z-index:110;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 #cc-bar .cc-ch{display:flex;align-items:center;gap:10px}
 .cc-face{position:relative;width:54px;height:54px;border-radius:50%;background:conic-gradient(#ff375f var(--p,0%),rgba(127,127,127,.18) 0);display:grid;place-items:center}
 .cc-face::before{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--bg)}
@@ -4525,8 +4541,20 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
    const ov=document.getElementById('fa-pf');if(ov){ov.remove();document.documentElement.style.overflow=''}
    goM('fiche',m);setTimeout(()=>{adapte(m);const c=p>=0?I.P[p]:null;if(c){c.classList.remove('fa-pli');ouverts.add(m+'|'+p);versEl(c)}},120)};
   if(document.querySelector(`.fiche[data-m="${m}"]`))go();else if(window.chargeFiches)chargeFiches().then(go).catch(()=>goM('fiche',m));else goM('fiche',m)};
+ /* panneau de fiche à côté du quiz : à droite sur ordinateur, en bas de l'écran sur téléphone */
+ const panneau=(m,q)=>{const go=()=>{const f=document.querySelector(`.fiche[data-m="${m}"]`);if(!f)return;const I=indexe(m,f),pc=phraseCours(m,q);let p=pc?pc.pi:I.place(q[0]+' '+(q[1][q[2]]||'')+' '+(q[3]||''));if(p<0)p=0;const p0=p,liIdx=pc?[...I.P[p].querySelectorAll('li,p')].indexOf(pc.li):-1;
+   let o=document.getElementById('fa-side');if(o)o.remove();o=document.createElement('div');o.id='fa-side';
+   o.innerHTML=`<div class="fs-fond" data-fs-x="1"></div><aside class="fs-pan" role="dialog" aria-label="Fiche associée"><div class="fs-top"><span>${chip(m)}</span><button type="button" class="fs-x" data-fs-x="1" aria-label="Fermer la fiche">×</button></div><div class="fs-corps"></div><div class="fs-nav"><button type="button" data-fs="-1">← Partie d'avant</button><button type="button" data-fs="1">Partie suivante →</button></div></aside>`;
+   const corps=o.querySelector('.fs-corps');
+   const montre=i=>{p=Math.max(0,Math.min(I.P.length-1,i));const c=I.P[p].cloneNode(true);c.classList.remove('fa-pli','fa-tg','fhl');c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));if(p===p0&&liIdx>=0){const l=c.querySelectorAll('li,p')[liIdx];if(l)l.classList.add('fs-li')}corps.innerHTML='';corps.appendChild(c);corps.scrollTop=0;{const l=c.querySelector('.fs-li');if(l)setTimeout(()=>{corps.scrollTop=Math.max(0,l.offsetTop-corps.offsetTop-60)},30)}
+    o.querySelector('[data-fs="-1"]').disabled=p===0;o.querySelector('[data-fs="1"]').disabled=p===I.P.length-1};
+   const ferme=()=>{o.remove();document.documentElement.classList.remove('fs-on');document.removeEventListener('keydown',esc_)};const esc_=e=>{if(e.key==='Escape')ferme()};
+   o.addEventListener('click',e=>{if(e.target.closest('[data-fs-x]')){ferme();return}const b=e.target.closest('[data-fs]');if(b)montre(p+ +b.dataset.fs)});
+   document.addEventListener('keydown',esc_);montre(p);document.body.appendChild(o);document.documentElement.classList.add('fs-on');requestAnimationFrame(()=>o.classList.add('on'));o.querySelector('.fs-x').focus({preventScroll:true})};
+  if(document.querySelector(`.fiche[data-m="${m}"]`))go();else if(window.chargeFiches)chargeFiches().then(go).catch(()=>{})};
+ window.ficheAside=panneau;
  window.boutonFiche=(d,m,q)=>{if(!d||d.querySelector('.fa-vf')||/^u/.test(m))return;const b=document.createElement('button');b.type='button';b.className='fa-vf';b.textContent='📖 Voir la fiche associée';
-  b.addEventListener('click',e=>{e.stopPropagation();ouvrePartie(m,q)});const sg=d.querySelector('.qsg');if(sg)sg.before(b);else d.appendChild(b)};
+  b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();panneau(m,q)});const sg=d.querySelector('.qsg');if(sg)sg.before(b);else d.appendChild(b)};
 
  /* bulle 💡 : dès la 2e erreur sur la même question. Deux lignes : la bonne réponse, puis la phrase de la fiche qui l'explique. */
  const phraseCours=(m,q)=>{const f=document.querySelector(`.fiche[data-m="${m}"]`);if(!f)return null;const I=indexe(m,f),txt=q[0]+' '+(q[1][q[2]]||'')+' '+(q[3]||'');const p=I.place(txt);if(p<0)return null;
@@ -4536,15 +4564,15 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
    if(rp.length>=3&&!/^(oui|non|vrai|faux)$/.test(rp)){let b2=null,v2=0;f.querySelectorAll('li,p').forEach(li=>{if(li.querySelector('li')||li.closest('.fa-pan'))return;const u=sansAcc(li.textContent).replace(/\s+/g,' ');if(!u.includes(rp))return;const v=mots(li.textContent).filter(w=>wq.has(w)).length+(li.closest('.card')===I.P[p]?1:0);if(v>v2){v2=v;b2=li}});if(b2&&v2>=1){best=b2;bv=9}}}
   if(!best||bv<2)return null;let t=best.textContent.replace(/\s+/g,' ').trim();
   /* extrait centré sur la bonne réponse (ou le premier mot commun) */
-  if(t.length>150){const u=sansAcc(t),rp=sansAcc(String(q[1][q[2]]||'').replace(/<[^>]+>/g,'')).trim();let pos=rp?u.indexOf(rp):-1;
+  if(t.length>260){const u=sansAcc(t),rp=sansAcc(String(q[1][q[2]]||'').replace(/<[^>]+>/g,'')).trim();let pos=rp?u.indexOf(rp):-1;
    if(pos<0){pos=u.length;ws.forEach(w=>{const k=u.indexOf(w);if(k>=0&&k<pos)pos=k});if(pos===u.length)pos=0}
-   let a=Math.max(0,pos-60);if(a>0){const sp=t.indexOf(' ',a);a=sp>0&&sp<pos?sp+1:a}let b=Math.min(t.length,a+150);if(b<t.length){const sp=t.lastIndexOf(' ',b);if(sp>pos)b=sp}
+   let a=Math.max(0,pos-60);if(a>0){const sp=t.indexOf(' ',a);a=sp>0&&sp<pos?sp+1:a}let b=Math.min(t.length,a+260);if(b<t.length){const sp=t.lastIndexOf(' ',b);if(sp>pos)b=sp}
    t=(a>0?'…':'')+t.slice(a,b)+(b<t.length?'…':'')}
-  return{t,part:nomP(I.P[p])}};
+  const cb=best.closest('.card');const pi=I.P.indexOf(cb);return{t,part:nomP(pi>=0?cb:I.P[p]),li:best,pi:pi>=0?pi:p}};
  /* « Pourquoi ? » : quand l'explication du quiz est courte, on ajoute la phrase de la fiche qui justifie la bonne réponse */
- window.pourquoi=(d,m,q)=>{if(!d||/^u/.test(m)||d.querySelector('.fa-tip,.fa-why'))return;const ex=String(q[3]||'').replace(/<[^>]+>/g,'').trim();if(ex.length>=90)return;
+ window.pourquoi=(d,m,q)=>{if(!d||/^u/.test(m)||d.querySelector('.fa-tip,.fa-why'))return;const ex=String(q[3]||'').replace(/<[^>]+>/g,'').trim();
   const pose=()=>{const pc=phraseCours(m,q);if(!pc||d.querySelector('.fa-tip,.fa-why'))return;if(ex&&sansAcc(pc.t).includes(sansAcc(ex).replace(/[.…]+$/,''))&&ex.length>40)return;
-   const w=document.createElement('div');w.className='fa-why';w.innerHTML=`<b>Pourquoi ?</b> ${esc(pc.t)}`;const av=d.querySelector('.fa-vf')||d.querySelector('.qsg');if(av)av.before(w);else d.appendChild(w)};
+   const w=document.createElement('div');w.className='fa-why';w.innerHTML=`<b>Pourquoi ?</b> La bonne réponse est <b>${esc(String(q[1][q[2]]||'').replace(/<[^>]+>/g,''))}</b>.<span class="fw-c">D'après la fiche « ${esc(pc.part.slice(0,60))} » : ${esc(pc.t)}</span>`;const av=d.querySelector('.fa-vf')||d.querySelector('.qsg');if(av)av.before(w);else d.appendChild(w)};
   if(document.querySelector(`.fiche[data-m="${m}"]`))pose();else if(window.chargeFiches)chargeFiches().then(pose).catch(()=>{})};
  window.astuce=(d,m,q,r,force)=>{const err=r[1]-r[0];if(!force&&err<2)return;if(!d||d.querySelector('.fa-tip'))return;
   const tip=document.createElement('div');tip.className='fa-tip';tip.setAttribute('role','note');
@@ -4558,7 +4586,7 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
 /* ---------- mode concentration ----------
    15, 25 ou 45 min en plein écran, seulement la fiche, les cartes ou le quiz. Quitter la page plus de 5 s brise le chrono.
    Réussite : +20 XP et série 🔥. Stats (rv-conc) liées au compte ; la session en cours (rv-conc-run) reste sur l'appareil. */
-{const SK='rv-conc',RK='rv-conc-run',MARGE=3000,BONUS=20,VUES=['fiche','flashcards','quiz'];
+{const SK='rv-conc',RK='rv-conc-run',MARGE=3000,BONUS=20,VUES=['planning','calendrier','progres','fiche','flashcards','videos','methodes','quiz','exos','cas','annales'] /* tout sauf les jeux, l'actualité et Mes cours */;
  const S=()=>{const o=st(SK)||{};o.ok=o.ok|0;o.br=o.br|0;o.j=o.j||{};return o};
  const serie=o=>{const d=new Date();if(!o.j[dk(d)])d.setDate(d.getDate()-1);let n=0;while(o.j[dk(d)]){n++;d.setDate(d.getDate()-1)}return n};
  const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
@@ -4574,14 +4602,22 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
 
  /* boutons « Concentration » dans les fiches, les flashcards et le quiz */
  const ajoute=(sel,v)=>{const z=document.querySelector(sel);if(!z)return;const b=document.createElement('button');b.type='button';b.className='cc-btn';b.dataset.cc=v;b.textContent='🎯 Concentration';z.appendChild(b)};
+ {const g=document.getElementById('prm-open');if(g){const b=document.createElement('button');b.type='button';b.className='gear';b.id='cc-nav';b.dataset.cc='';b.title='Mode concentration';b.setAttribute('aria-label','Mode concentration');b.textContent='🎯';g.after(b)}}
  ajoute('section[data-v=fiche] .ftools','fiche');ajoute('section[data-v=flashcards] .ctl','flashcards');ajoute('section[data-v=quiz] .ctl','quiz');
- document.addEventListener('click',e=>{const b=e.target.closest('[data-cc]');if(b)choix(b.dataset.cc)});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-cc]');if(b)choix(b.dataset.cc||location.hash.slice(1)||'planning')});
 
- const choix=v=>{let o=document.getElementById('cc-ch');if(o)o.remove();const s=S(),sr=serie(s);
+ const choix=v=>{let o=document.getElementById('cc-ch');if(o)o.remove();const s=S(),sr=serie(s);let dur=Math.max(1,Math.min(99,s.der||20));
   o=document.createElement('div');o.id='cc-ch';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Mode concentration');
-  o.innerHTML=`<div class="cc-box"><h3>🎯 Mode concentration</h3><p>Plein écran, sans menu ni jeux. Si tu quittes la page plus de 3 secondes, le chrono vole en éclats. Tiens jusqu'au bout : <b>+${BONUS} XP</b> et ta série 🔥.</p><div class="cc-d"><button type="button" data-min="15">15 min</button><button type="button" class="pri" data-min="25">25 min</button><button type="button" data-min="45">45 min</button></div><p class="cc-st">${s.ok} réussie${s.ok>1?'s':''} · 🔥 ${sr} jour${sr>1?'s':''} · 💥 ${s.br} chrono${s.br>1?'s':''} brisé${s.br>1?'s':''}</p><button type="button" class="cc-x">Annuler</button></div>`;
-  o.addEventListener('click',e=>{const b=e.target.closest('[data-min]');if(b){o.remove();demarre(v,+b.dataset.min);return}if(e.target.closest('.cc-x')||e.target===o)o.remove()});
-  document.body.appendChild(o);const p=o.querySelector('.pri');if(p)p.focus()};
+  o.innerHTML=`<div class="cc-box"><h3>🎯 Concentration</h3><p>Quitte la page plus de 3 s et le chrono se brise. Réussi : <b>+${BONUS} XP</b> 🔥</p><div class="cc-d"><button type="button" data-min="15">15 min</button><button type="button" data-autre="1" aria-expanded="false">⏱ Autre</button><button type="button" class="pri" data-min="25">25 min</button></div><div class="cc-autre" hidden><div class="cc-pick" role="group" aria-label="Durée en minutes"><div class="cc-col"><button type="button" data-dz="1" aria-label="Plus 10 minutes">▲</button><b id="cc-dz">${Math.floor(dur/10)}</b><button type="button" data-dz="-1" aria-label="Moins 10 minutes">▼</button><small>dizaines</small></div><div class="cc-col"><button type="button" data-un="1" aria-label="Plus 1 minute">▲</button><b id="cc-un">${dur%10}</b><button type="button" data-un="-1" aria-label="Moins 1 minute">▼</button><small>minutes</small></div><span class="cc-min">min</span></div><button type="button" class="pri cc-go">Démarrer <span id="cc-tot">${dur}</span> min</button></div><button type="button" class="cc-x">Annuler</button></div>`;
+  const maj=()=>{o.querySelector('#cc-dz').textContent=Math.floor(dur/10);o.querySelector('#cc-un').textContent=dur%10;o.querySelector('#cc-tot').textContent=dur;o.querySelector('.cc-go').disabled=dur<1};
+  o.addEventListener('click',e=>{const z=e.target.closest('[data-dz]'),u=e.target.closest('[data-un]');
+   const mn=e.target.closest('[data-min]');if(mn){const x=S();x.der=+mn.dataset.min;st(SK,x);o.remove();demarre(v,+mn.dataset.min);return}
+   if(e.target.closest('[data-autre]')){const a=o.querySelector('.cc-autre'),bt=e.target.closest('[data-autre]');a.hidden=!a.hidden;bt.setAttribute('aria-expanded',String(!a.hidden));bt.classList.toggle('on',!a.hidden);if(!a.hidden)o.querySelector('.cc-go').focus();return}
+   if(z){let d=Math.floor(dur/10)+ +z.dataset.dz;d=(d+10)%10;dur=d*10+dur%10;maj();return}
+   if(u){let d=dur%10+ +u.dataset.un;d=(d+10)%10;dur=Math.floor(dur/10)*10+d;maj();return}
+   if(e.target.closest('.cc-go')){if(dur<1)return;const x=S();x.der=dur;st(SK,x);o.remove();demarre(v,dur);return}
+   if(e.target.closest('.cc-x')||e.target===o)o.remove()});
+  document.body.appendChild(o);maj();const p=o.querySelector('[data-min="25"]');if(p)p.focus()};
 
  const sauve=()=>{if(run){run.vu=Date.now();try{localStorage.setItem(RK,JSON.stringify(run))}catch(e){}}};
  const barre=()=>{let b=document.getElementById('cc-bar');if(b)return b;b=document.createElement('div');b.id='cc-bar';
@@ -4597,13 +4633,13 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
   bt.addEventListener('keyup',fin);bt.addEventListener('click',e=>e.preventDefault());
   return b};
  const affiche=()=>{if(!run)return;const rest=run.fin-Date.now(),tot=run.min*60000;const t=document.getElementById('cc-t'),f=document.getElementById('cc-face'),l=document.getElementById('cc-l2');
-  if(t)t.textContent=mmss(rest);if(f)f.style.setProperty('--p',(100-Math.max(0,rest)/tot*100)+'%');if(l)l.textContent=run.min+' min · ne quitte pas la page';
+  if(t)t.textContent=mmss(rest);if(f)f.style.setProperty('--p',(100-Math.max(0,rest)/tot*100)+'%');if(l)l.textContent=run.min+' min · révise ce que tu veux, ne quitte pas la page';
   if(rest<=0)reussi()};
- const entre=()=>{const h=document.documentElement;h.classList.add('conc');barre();if(location.hash!=='#'+run.v)location.hash='#'+run.v;scrollTo(0,0);
+ const entre=()=>{const h=document.documentElement;h.classList.add('conc');barre();if(!VUES.includes(location.hash.slice(1)||'planning'))location.hash='#'+run.v;
   clearInterval(tick);tick=setInterval(()=>{if(document.visibilityState==='visible'){sauve();affiche()}},500);affiche()};
  const sort=()=>{clearInterval(tick);tick=null;document.documentElement.classList.remove('conc');const b=document.getElementById('cc-bar');if(b)b.remove();
   try{localStorage.removeItem(RK)}catch(e){}run=null;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}};
- const demarre=(v,min)=>{if(!VUES.includes(v))v='fiche';audio();run={v,min,deb:Date.now(),fin:Date.now()+min*60000};sauve();
+ const demarre=(v,min)=>{if(!VUES.includes(v))v='fiche';min=Math.max(1,Math.min(99,Math.round(min)||25));audio();run={v,min,deb:Date.now(),fin:Date.now()+min*60000};sauve();
   try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}
   entre();vibre(20)};
  const arrete=()=>{sort()};
@@ -4658,7 +4694,7 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
   else{const loin=cache?Date.now()-cache:0;cache=0;if(loin>MARGE){brise(Math.max(0,run.fin-(Date.now()-loin)),loin)}else{sauve();affiche()}}});
  addEventListener('pagehide',sauve);
  /* pendant la session, on reste sur la rubrique choisie */
- addEventListener('hashchange',()=>{if(run&&location.hash!=='#'+run.v)location.hash='#'+run.v});
+ addEventListener('hashchange',()=>{if(!run)return;const v=location.hash.slice(1)||'planning';if(VUES.includes(v)){run.v=v;sauve()}else location.hash='#'+run.v});
  /* page fermée ou rechargée pendant une session */
  {let r=null;try{r=JSON.parse(localStorage.getItem(RK)||'null')}catch(e){}
   if(r&&r.fin&&r.vu){const loin=Date.now()-r.vu;if(loin>MARGE){run=r;setTimeout(()=>brise(Math.max(0,r.fin-r.vu),loin),600)}else{run=r;entre()}}}
