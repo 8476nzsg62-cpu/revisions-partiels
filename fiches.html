@@ -88,6 +88,116 @@
    <p><b>1. Virement sur le mauvais IBAN.</b> Un client a viré 2 000 € en saisissant lui-même un IBAN erroné. La banque a exécuté l'ordre sur l'identifiant fourni : elle n'est pas responsable. Elle doit tout de même tenter de récupérer les fonds (recall) ; la banque du bénéficiaire demande l'accord de celui-ci, sans garantie de résultat.</p>
    <p><b>2. Ratio de solvabilité.</b> Fonds propres 10 M€, RWA 150 M€ : 10 ÷ 150 = 6,7 %, sous les 8 %. Pour revenir à 8 %, il faut 12 M€ de fonds propres (+2 M€) ou ramener les RWA à 125 M€.</p>
    <p><b>3. Rupture d'un découvert.</b> La banque veut supprimer le découvert autorisé d'une PME : notification écrite et préavis de 60 jours (L313-12 COMOFI), sauf comportement gravement répréhensible du client ou situation irrémédiablement compromise. Sans préavis, elle risque d'être condamnée pour rupture abusive.</p></div>
+  <div class="card"><h3>Quel risque ? Cherche d'où vient le problème</h3>
+   <div class="tw"><table><thead><tr><th>Situation</th><th>Risque</th><th>L'indice</th></tr></thead><tbody>
+    <tr><td><b>Tout le monde retire ses dépôts</b></td><td>Transformation, liquidité</td><td>Ressources courtes, emplois longs</td></tr>
+    <tr><td><b>Un client ne rembourse plus</b></td><td>Contrepartie</td><td>L'autre partie ne tient pas son engagement</td></tr>
+    <tr><td><b>Un achat de devises à terme n'est pas honoré</b></td><td>Contrepartie</td><td>Même logique, même avec des devises</td></tr>
+    <tr><td><b>Les obligations d'un État perdent de la valeur</b></td><td>Marché</td><td>Le placement de la banque baisse</td></tr>
+    <tr><td><b>Le cours du dollar bouge</b></td><td>Change</td><td>Opération en devises</td></tr>
+    <tr><td><b>Erreur, fraude, panne, défaut de conseil</b></td><td>Opérationnel</td><td>Un problème interne</td></tr>
+    <tr><td><b>La chute d'une banque menace les autres</b></td><td>Systémique</td><td>Il se propage</td></tr></tbody></table></div></div>
+  <div class="card"><h3>Calculer un ratio de fonds propres, étape par étape</h3>
+   <ul><li><b>1. Pondérer</b> : RWA = exposition × pondération, pour chaque crédit</li>
+   <li><b>2. Additionner</b> les RWA</li>
+   <li><b>3. Diviser</b> : fonds propres ÷ RWA</li>
+   <li><b>4. Comparer</b> au bon seuil</li></ul>
+   <p><b>Exemple</b> : 100 M€ pondérés à 20 %, 80 M€ pondérés à 100 %, fonds propres 9 M€.</p>
+   <div class="flow"><span>20 + 80 = 100 M€ de RWA</span><em>→</em><span>9 ÷ 100 = 9 %</span><em>→</em><span>9 % ≥ 8 % : conforme</span></div>
+   <p><b>Le piège</b> : diviser par 180 (le total des crédits). On divise toujours par les actifs <b>pondérés</b>.</p></div>
+  <div class="card"><h3>Bâle III : trois seuils à vérifier, pas un seul</h3>
+   <div class="tw"><table><thead><tr><th>Fonds propres</th><th>Seuil</th><th>Pour 100 M€ de RWA</th></tr></thead><tbody>
+    <tr><td><b>CET1 (« durs »)</b></td><td>4,5 %</td><td>4,5 M€</td></tr>
+    <tr><td><b>CET1 + coussin de conservation</b></td><td>7 %</td><td>7 M€</td></tr>
+    <tr><td><b>Tier 1</b></td><td>6 %</td><td>6 M€</td></tr>
+    <tr><td><b>Tier 1 + Tier 2 (« élargis »)</b></td><td>8 %</td><td>8 M€</td></tr></tbody></table></div>
+   <p><b>Exemple</b> : CET1 5 %, Tier 1 7 %, total 9 %. Le Tier 1 et le total passent, mais le CET1 est sous les 7 % avec coussin.</p>
+   <p><b>Pour remonter un ratio</b> : augmenter les fonds propres, ou baisser les RWA.</p></div>
+  <div class="card"><h3>La formule IRB, lettre par lettre</h3>
+   <div class="tw"><table><thead><tr><th>Lettre</th><th>La question</th><th>Exemple</th></tr></thead><tbody>
+    <tr><td><b>EAD</b></td><td>Combien est exposé ?</td><td>1 000 000 €</td></tr>
+    <tr><td><b>LGD</b></td><td>Quelle part est perdue en cas de défaut ?</td><td>40 %</td></tr>
+    <tr><td><b>PD</b></td><td>Quelle probabilité de défaut ?</td><td>5 %</td></tr>
+    <tr><td><b>M</b></td><td>Quel indice de maturité ?</td><td>2</td></tr></tbody></table></div>
+   <div class="flow"><span>1 000 000 × 0,40 = 400 000</span><em>→</em><span>× 0,05 = 20 000</span><em>→</em><span>× 2 = 40 000 €</span></div>
+   <p><b>PD ou LGD ?</b> Une note qui se dégrade fait monter la PD. Une bonne garantie fait baisser la LGD.</p></div>
+  <div class="card"><h3>Fonds propres, LCR, NSFR : trois protections différentes</h3>
+   <div class="tw"><table><thead><tr><th>Ratio</th><th>Il protège contre</th><th>Exemple</th></tr></thead><tbody>
+    <tr><td><b>Fonds propres</b></td><td>Les pertes</td><td>24 ÷ 200 = 12 %, minimum 8 %</td></tr>
+    <tr><td><b>LCR</b></td><td>Le manque de liquidités à court terme</td><td>90 ÷ 120 = 75 %, sous les 100 %</td></tr>
+    <tr><td><b>NSFR</b></td><td>Des actifs stables sans ressources stables</td><td>Crédits de 20 ans financés par des ressources instables</td></tr></tbody></table></div>
+   <p>Une banque peut être bonne sur l'un et mauvaise sur l'autre : 14 % de fonds propres n'aident pas si le LCR est à 70 %.</p></div>
+  <div class="card"><h3>Taux d'endettement et reste à vivre</h3>
+   <div class="flow"><span>4 000 × 35 % = 1 400 €</span><em>→</em><span>− 300 € déjà en cours</span><em>→</em><span>1 100 € possibles</span></div>
+   <div class="tw"><table><thead><tr><th>Foyer à 38 %</th><th>Mensualités</th><th>Reste à vivre</th></tr></thead><tbody>
+    <tr><td><b>Revenus 2 000 €</b></td><td>760 €</td><td>1 240 €</td></tr>
+    <tr><td><b>Revenus 10 000 €</b></td><td>3 800 €</td><td>6 200 €</td></tr></tbody></table></div>
+   <p>Même taux, mais le dépassement des 35 % se justifie bien mieux pour le second foyer.</p></div>
+  <div class="card"><h3>Les lois du crédit : laquelle citer ?</h3>
+   <div class="tw"><table><thead><tr><th>La question parle de…</th><th>Loi</th></tr></thead><tbody>
+    <tr><td><b>Délais, offre préalable, informations minimales</b></td><td>Scrivener I, 1978</td></tr>
+    <tr><td><b>Prêt immobilier, offre acceptable après 10 jours</b></td><td>Scrivener II, 1979</td></tr>
+    <tr><td><b>Commission de surendettement</b></td><td>Neiertz, 1989 (abrogée en 2000, la commission reste)</td></tr>
+    <tr><td><b>TAEG, choix de l'assureur décès-PTIA</b></td><td>Lagarde, 2010</td></tr>
+    <tr><td><b>Mise à jour du surendettement</b></td><td>Lagarde, 2010 et Hamon, 2014</td></tr></tbody></table></div></div>
+  <div class="card"><h3>Les délais et durées à ne pas mélanger</h3>
+   <div class="tw"><table><thead><tr><th>Durée</th><th>Pour quoi</th></tr></thead><tbody>
+    <tr><td><b>10 jours</b></td><td>Attendre avant d'accepter une offre de prêt immobilier</td></tr>
+    <tr><td><b>45 jours</b></td><td>Après la cessation des paiements : limite de la conciliation</td></tr>
+    <tr><td><b>60 jours</b></td><td>Préavis <b>écrit</b> pour rompre un découvert</td></tr>
+    <tr><td><b>90 jours</b></td><td>Au-delà, le découvert doit être formalisé</td></tr>
+    <tr><td><b>5 ans</b></td><td>FICP après effacement des dettes</td></tr>
+    <tr><td><b>7 ans</b></td><td>FICP : <b>maximum</b> pendant un plan ou des mesures imposées</td></tr></tbody></table></div>
+   <p><b>Exemple</b> : plan de 4 ans → FICP 4 ans, pas 7.</p></div>
+  <div class="card"><h3>Surendettement : le chemin selon la situation</h3>
+   <div class="tw"><table><thead><tr><th>Peut rembourser ?</th><th>Situation</th><th>Issue</th></tr></thead><tbody>
+    <tr><td><b>Oui</b></td><td>Avec bien immobilier, accord trouvé</td><td>Plan conventionnel signé avec les créanciers</td></tr>
+    <tr><td><b>Oui</b></td><td>Avec bien immobilier, pas d'accord</td><td>Le débiteur demande des mesures imposées</td></tr>
+    <tr><td><b>Oui</b></td><td>Sans bien immobilier</td><td>Mesures imposées par la commission</td></tr>
+    <tr><td><b>Non</b></td><td>Sans patrimoine</td><td>Mesures imposées, dettes effacées</td></tr>
+    <tr><td><b>Non</b></td><td>Avec patrimoine</td><td>Le juge peut effacer après la vente</td></tr></tbody></table></div>
+   <p>Créanciers et débiteur peuvent contester la décision de la commission devant le juge.</p></div>
+  <div class="card"><h3>Entreprise en difficulté : deux questions suffisent</h3>
+   <ul><li><b>1.</b> Est-elle en cessation des paiements, et depuis combien de jours ?</li>
+   <li><b>2.</b> La procédure est-elle confidentielle ou publique ?</li></ul>
+   <div class="tw"><table><thead><tr><th>Situation</th><th>Confidentiel</th><th>Public</th></tr></thead><tbody>
+    <tr><td><b>Pas de cessation des paiements</b></td><td>Mandat ad hoc, conciliation</td><td>Sauvegarde</td></tr>
+    <tr><td><b>Moins de 45 jours</b></td><td>Conciliation</td><td>Sauvegarde accélérée</td></tr>
+    <tr><td><b>Plus de 45 jours</b></td><td>Aucune</td><td>Redressement ou liquidation judiciaire</td></tr></tbody></table></div>
+   <p>Côté banque : <b>affaires spéciales</b> pour l'amiable, <b>contentieux</b> pour le redressement ou la liquidation.</p></div>
+  <div class="card"><h3>Volatilité et sensibilité : la différence</h3>
+   <div class="tw"><table><thead><tr><th></th><th>Volatilité</th><th>Sensibilité</th></tr></thead><tbody>
+    <tr><td><b>Question</b></td><td>Le cours bouge-t-il beaucoup ?</td><td>Réagit-il à un indice de marché ?</td></tr>
+    <tr><td><b>Exemple</b></td><td>A entre 98 et 102 €, B entre 80 et 120 € : B est plus volatil</td><td>Une obligation à taux fixe quand les taux changent</td></tr></tbody></table></div>
+   <div class="flow"><span>Volatilité + sensibilité</span><em>→</em><span>Risque de marché</span><em>→</em><span>+ risque de crédit</span><em>→</em><span>Échelle 1 à 7</span></div>
+   <p><b>Piège de calcul</b> : 10 000 € − 20 % = 8 000 €, puis + 20 % = 9 600 €. La hausse n'annule pas la baisse.</p></div>
+  <div class="card"><h3>Risque de change : la couverture à terme</h3>
+   <p>Une entreprise doit payer 100 000 $ dans 3 mois et fixe 1 $ = 0,90 €.</p>
+   <div class="tw"><table><thead><tr><th>Cours à l'échéance</th><th>Avec couverture</th><th>Sans couverture</th></tr></thead><tbody>
+    <tr><td><b>0,95 €</b></td><td>90 000 €</td><td>95 000 €</td></tr>
+    <tr><td><b>0,85 €</b></td><td>90 000 €</td><td>85 000 €</td></tr></tbody></table></div>
+   <p>Le montant est connu d'avance dans les deux cas : on supprime l'incertitude, y compris la bonne surprise.</p></div>
+  <div class="card"><h3>Conseiller un placement : quel mot pour quelle action ?</h3>
+   <div class="tw"><table><thead><tr><th>Action</th><th>Principe</th></tr></thead><tbody>
+    <tr><td><b>Demander quelle perte le client accepte</b></td><td>Questionnaire de risque</td></tr>
+    <tr><td><b>Vérifier qu'il comprend le produit</b></td><td>Questionnaire de connaissance financière</td></tr>
+    <tr><td><b>Garder un fonds d'urgence, diversifier</b></td><td>Marges de sécurité</td></tr>
+    <tr><td><b>Éviter délits d'initiés et conflits d'intérêts</b></td><td>Transparence</td></tr>
+    <tr><td><b>Remettre le DIC et la notice</b></td><td>Conformité</td></tr>
+    <tr><td><b>Expliquer avantages et inconvénients</b></td><td>Pédagogie</td></tr></tbody></table></div>
+   <p>Un client expert qui refuse toute perte reçoit un placement sûr : comprendre un risque n'est pas l'accepter.</p></div>
+  <div class="card"><h3>Quel organisme ? Repère le mot-clé</h3>
+   <div class="tw"><table><thead><tr><th>Mot-clé</th><th>Organisme</th></tr></thead><tbody>
+    <tr><td><b>Agrément, banques <b>et</b> assurances</b></td><td>ACPR</td></tr>
+    <tr><td><b>Marchés, investisseurs, offre au public</b></td><td>AMF</td></tr>
+    <tr><td><b>Déclaration de soupçon</b></td><td>TRACFIN</td></tr>
+    <tr><td><b>Immatriculer un intermédiaire</b></td><td>ORIAS</td></tr>
+    <tr><td><b>Avis sur les relations avec les clients</b></td><td>CCSF</td></tr>
+    <tr><td><b>Voix des banques</b></td><td>FBF</td></tr>
+    <tr><td><b>Taux d'endettement de 35 %</b></td><td>HCSF</td></tr>
+    <tr><td><b>Standards internationaux</b></td><td>Comité de Bâle</td></tr>
+    <tr><td><b>Stress tests, refinancement</b></td><td>BCE</td></tr></tbody></table></div>
+   <p><b>Contrôler ou représenter ?</b> L'ACPR et l'AMF contrôlent. La FBF et l'AFECEI représentent. Le CCSF donne des avis.</p></div>
   <div class="card"><h3>Au partiel</h3>
    <p><b>Sujet type</b> : « Comment une banque maîtrise-t-elle son risque de crédit ? »</p>
    <ul><li><b>I. Avant le crédit</b> : politique d'engagement, étude de solvabilité, scoring ou dossier, délégations, garanties, cadre légal (Scrivener, Lagarde, HCSF 35 %)</li>
