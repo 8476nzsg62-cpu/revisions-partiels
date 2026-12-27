@@ -1,0 +1,232 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.050
+Un client place 10 000 euros.
+
+00:00:02.060 --> 00:00:03.180
+La première année,
+
+00:00:03.190 --> 00:00:04.890
+son placement perd 20 %.
+
+00:00:04.900 --> 00:00:05.980
+L'année suivante,
+
+00:00:05.990 --> 00:00:07.240
+il gagne 20 %.
+
+00:00:07.250 --> 00:00:09.000
+A-t-il récupéré son argent ?
+
+00:00:09.010 --> 00:00:11.150
+Non : il lui manque 400 euros.
+
+00:00:11.650 --> 00:00:13.560
+On calcule une année après l'autre.
+
+00:00:13.570 --> 00:00:14.240
+Année 1 :
+
+00:00:14.250 --> 00:00:15.440
+perdre 20 %,
+
+00:00:15.450 --> 00:00:17.070
+c'est garder 80 %.
+
+00:00:17.080 --> 00:00:19.240
+On fait 10 000 fois 0,80 :
+
+00:00:19.250 --> 00:00:20.110
+8 000 euros.
+
+00:00:20.360 --> 00:00:21.140
+Année 2 :
+
+00:00:21.150 --> 00:00:22.340
+gagner 20 %,
+
+00:00:22.350 --> 00:00:24.280
+c'est multiplier par 1,20.
+
+00:00:24.290 --> 00:00:25.760
+Mais on part de 8 000.
+
+00:00:25.770 --> 00:00:27.900
+On arrive donc à 9 600 euros.
+
+00:00:28.150 --> 00:00:29.630
+Les 20 % de perte étaient pris
+
+00:00:29.640 --> 00:00:30.510
+sur 10 000,
+
+00:00:30.520 --> 00:00:31.670
+donc 2 000 euros.
+
+00:00:31.680 --> 00:00:33.110
+Les 20 % de gain sont pris
+
+00:00:33.120 --> 00:00:34.020
+sur 8 000,
+
+00:00:34.030 --> 00:00:35.670
+donc seulement 1 600.
+
+00:00:36.170 --> 00:00:37.320
+Combien faut-il gagner pour
+
+00:00:37.330 --> 00:00:38.560
+revenir à 10 000 ?
+
+00:00:38.570 --> 00:00:39.850
+Il manque 2 000 euros,
+
+00:00:39.860 --> 00:00:41.140
+et on part de 8 000.
+
+00:00:41.150 --> 00:00:43.760
+2 000 divisé par 8 000 : 25 %.
+
+00:00:44.010 --> 00:00:45.390
+Plus la perte est grande,
+
+00:00:45.400 --> 00:00:46.890
+plus c'est dur de remonter.
+
+00:00:46.900 --> 00:00:48.810
+Après une perte de 50 %,
+
+00:00:48.820 --> 00:00:50.270
+il faut gagner 100 %.
+
+00:00:50.770 --> 00:00:52.710
+C'est là que la volatilité compte.
+
+00:00:52.720 --> 00:00:53.830
+Elle mesure l'importance et
+
+00:00:53.840 --> 00:00:54.810
+la fréquence des changements
+
+00:00:54.820 --> 00:00:55.550
+de cours,
+
+00:00:55.560 --> 00:00:57.060
+par rapport à une moyenne.
+
+00:00:57.070 --> 00:00:58.190
+Voici 2 titres,
+
+00:00:58.200 --> 00:00:59.320
+avec la même moyenne :
+
+00:00:59.330 --> 00:01:00.160
+100 euros.
+
+00:01:00.170 --> 00:01:01.790
+Le titre A reste entre 98
+
+00:01:01.800 --> 00:01:03.190
+et 102 euros.
+
+00:01:03.200 --> 00:01:04.480
+Le titre B va de 80
+
+00:01:04.490 --> 00:01:05.320
+à 120.
+
+00:01:05.570 --> 00:01:06.800
+B est plus volatil :
+
+00:01:06.810 --> 00:01:08.150
+plus de risque de perte,
+
+00:01:08.160 --> 00:01:09.850
+mais aussi plus de chance de gain.
+
+00:01:10.350 --> 00:01:11.520
+La sensibilité,
+
+00:01:11.530 --> 00:01:12.760
+c'est autre chose.
+
+00:01:12.770 --> 00:01:13.910
+Elle mesure la réaction d'un
+
+00:01:13.920 --> 00:01:15.650
+titre à un indice du marché.
+
+00:01:15.660 --> 00:01:16.870
+L'exemple du cours :
+
+00:01:16.880 --> 00:01:18.530
+une obligation à taux fixe.
+
+00:01:18.540 --> 00:01:19.870
+Quand les taux d'intérêt montent,
+
+00:01:19.880 --> 00:01:20.890
+son cours baisse,
+
+00:01:20.900 --> 00:01:22.180
+parce que les nouvelles obligations
+
+00:01:22.190 --> 00:01:23.330
+rapportent plus.
+
+00:01:23.580 --> 00:01:25.350
+Volatilité et sensibilité mesurent
+
+00:01:25.360 --> 00:01:26.630
+le risque de marché.
+
+00:01:26.640 --> 00:01:28.370
+En ajoutant le risque de crédit,
+
+00:01:28.380 --> 00:01:29.460
+on obtient l'échelle de 1 à
+
+00:01:29.470 --> 00:01:31.380
+7 du document d'informations clés.
+
+00:01:31.880 --> 00:01:32.720
+À toi.
+
+00:01:32.730 --> 00:01:33.990
+Un placement de 1 000 euros perd
+
+00:01:34.000 --> 00:01:36.450
+50 %, puis gagne 50 %.
+
+00:01:36.460 --> 00:01:37.540
+Combien reste-t-il ?
+
+00:01:42.890 --> 00:01:44.330
+750 euros.
+
+00:01:44.340 --> 00:01:46.140
+1 000 fois 0,50 :
+
+00:01:46.150 --> 00:01:50.330
+500. Puis 500 fois 1,50 : 750.
+
+00:01:50.830 --> 00:01:51.920
+À retenir.
+
+00:01:51.930 --> 00:01:53.210
+Une hausse n'annule pas une baisse
+
+00:01:53.220 --> 00:01:54.620
+du même pourcentage.
+
+00:01:54.630 --> 00:01:56.190
+Volatilité : importance et
+
+00:01:56.200 --> 00:01:57.200
+fréquence des changements de
+
+00:01:57.210 --> 00:01:59.110
+cours. Sensibilité :
+
+00:01:59.120 --> 00:02:01.000
+réaction à un indice du marché.

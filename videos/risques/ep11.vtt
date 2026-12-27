@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.050
+Une banque a prêté 180 millions
+
+00:00:02.060 --> 00:00:03.380
+d'euros. Pourtant,
+
+00:00:03.390 --> 00:00:04.630
+dans le calcul de Bâle,
+
+00:00:04.640 --> 00:00:06.070
+on n'en compte que 100 millions.
+
+00:00:06.080 --> 00:00:08.060
+La différence vient de la pondération :
+
+00:00:08.070 --> 00:00:08.920
+tous les prêts ne sont pas
+
+00:00:08.930 --> 00:00:09.940
+aussi risqués.
+
+00:00:10.440 --> 00:00:11.770
+Les actifs pondérés s'appellent
+
+00:00:11.780 --> 00:00:13.440
+en anglais Risk Weighted Assets,
+
+00:00:13.450 --> 00:00:14.650
+les RWA.
+
+00:00:14.660 --> 00:00:16.190
+L'exposition, c'est le montant
+
+00:00:16.200 --> 00:00:17.760
+prêté, donc ce que la banque
+
+00:00:17.770 --> 00:00:18.700
+peut perdre.
+
+00:00:18.710 --> 00:00:19.840
+La pondération,
+
+00:00:19.850 --> 00:00:21.070
+c'est un pourcentage qui dépend
+
+00:00:21.080 --> 00:00:21.980
+du risque.
+
+00:00:21.990 --> 00:00:23.240
+On multiplie les 2,
+
+00:00:23.250 --> 00:00:24.190
+prêt par prêt.
+
+00:00:24.690 --> 00:00:26.120
+Une banque garde des fonds propres
+
+00:00:26.130 --> 00:00:27.580
+pour encaisser les pertes.
+
+00:00:27.590 --> 00:00:28.690
+Un prêt peu risqué a peu
+
+00:00:28.700 --> 00:00:30.170
+de chances de créer une perte :
+
+00:00:30.180 --> 00:00:31.530
+une petite pondération,
+
+00:00:31.540 --> 00:00:33.050
+donc peu de fonds propres.
+
+00:00:33.060 --> 00:00:34.720
+Un prêt risqué demande une pondération
+
+00:00:34.730 --> 00:00:36.610
+forte, et beaucoup de fonds propres.
+
+00:00:36.860 --> 00:00:38.070
+Sans pondération,
+
+00:00:38.080 --> 00:00:39.340
+2 banques avec le même total
+
+00:00:39.350 --> 00:00:40.320
+de prêts sembleraient aussi
+
+00:00:40.330 --> 00:00:41.740
+solides, même si l'une prend
+
+00:00:41.750 --> 00:00:43.070
+beaucoup plus de risques.
+
+00:00:43.570 --> 00:00:44.790
+Le cours donne la formule sans
+
+00:00:44.800 --> 00:00:46.800
+exemple, donc en voici un.
+
+00:00:46.810 --> 00:00:48.020
+Premier groupe de prêts :
+
+00:00:48.030 --> 00:00:48.780
+100 millions,
+
+00:00:48.790 --> 00:00:50.230
+pondérés à 20 %.
+
+00:00:50.240 --> 00:00:52.020
+On fait 100 fois 0,20 :
+
+00:00:52.030 --> 00:00:52.830
+20 millions.
+
+00:00:53.080 --> 00:00:54.090
+Deuxième groupe :
+
+00:00:54.100 --> 00:00:55.080
+80 millions,
+
+00:00:55.090 --> 00:00:56.540
+pondérés à 100 %.
+
+00:00:56.550 --> 00:00:58.130
+Ça reste 80 millions.
+
+00:00:58.380 --> 00:00:59.990
+On additionne les RWA :
+
+00:01:00.000 --> 00:01:01.150
+20 plus 80,
+
+00:01:01.160 --> 00:01:01.920
+100 millions.
+
+00:01:02.420 --> 00:01:03.280
+Le piège,
+
+00:01:03.290 --> 00:01:04.740
+c'est d'additionner les prêts.
+
+00:01:04.750 --> 00:01:05.860
+100 plus 80,
+
+00:01:05.870 --> 00:01:07.960
+180 : c'est le total prêté,
+
+00:01:07.970 --> 00:01:09.160
+pas les RWA.
+
+00:01:09.410 --> 00:01:11.040
+On pondère d'abord chaque prêt,
+
+00:01:11.050 --> 00:01:12.410
+et on additionne ensuite.
+
+00:01:12.910 --> 00:01:13.740
+À toi.
+
+00:01:13.750 --> 00:01:15.970
+200 millions pondérés à 50 %,
+
+00:01:15.980 --> 00:01:18.160
+et 40 millions pondérés à 100 %.
+
+00:01:18.170 --> 00:01:19.590
+Combien de RWA ?
+
+00:01:25.940 --> 00:01:27.260
+140 millions.
+
+00:01:27.270 --> 00:01:29.240
+200 fois 0,50 :
+
+00:01:29.250 --> 00:01:31.010
+100. 40 fois 1 :
+
+00:01:31.020 --> 00:01:33.560
+40. Total : 140.
+
+00:01:34.060 --> 00:01:35.510
+À savoir par cœur.
+
+00:01:35.520 --> 00:01:37.900
+RWA égale montant de l'exposition,
+
+00:01:37.910 --> 00:01:39.490
+fois pondération de risque.
+
+00:01:39.500 --> 00:01:41.000
+On calcule prêt par prêt,
+
+00:01:41.010 --> 00:01:42.260
+puis on additionne.
+
+00:01:42.270 --> 00:01:43.710
+La vidéo suivante utilise ce
+
+00:01:43.720 --> 00:01:45.300
+résultat pour savoir si la banque
+
+00:01:45.310 --> 00:01:46.140
+est solide.
