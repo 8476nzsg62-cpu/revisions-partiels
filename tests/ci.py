@@ -39,9 +39,10 @@ async def parcours(b, parc):
     await ctx.route('**/*workers.dev/**', lambda r: r.fulfill(status=200, content_type='application/json', body='{"ok":true,"liste":[]}'))
     await ctx.route('**/fonts.googleapis.com/**', lambda r: r.abort())
     await ctx.route('**/fonts.gstatic.com/**', lambda r: r.abort())
+    # lv:99 : un nouveau titre gagné pendant les tests n'ouvre pas la fenêtre de tirage de thème, qui bloquerait les clics
     await pg.add_init_script("localStorage.setItem('rv-prof',JSON.stringify({id:'CI1',prenom:'Test',nom:'Auto',parcours:'%s',public:false}));"
                              "localStorage.setItem('rv-pp','9999999999999');"
-                             "localStorage.setItem('rv-skin',JSON.stringify({own:['classique'],cur:'classique',lv:1,pend:0,auto:0}))" % parc)
+                             "localStorage.setItem('rv-skin',JSON.stringify({own:['classique'],cur:'classique',lv:99,pend:0,auto:0}))" % parc)
     base = f'http://127.0.0.1:{PORT}/'
 
     await pg.goto(base + '#planning'); await pg.wait_for_timeout(2500)
