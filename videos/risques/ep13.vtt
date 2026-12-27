@@ -1,0 +1,241 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:01.830
+Une banque prête 1 million d'euros
+
+00:00:01.840 --> 00:00:03.010
+à une entreprise.
+
+00:00:03.020 --> 00:00:04.380
+Le cours donne cette formule :
+
+00:00:04.390 --> 00:00:05.920
+RWA égale EAD,
+
+00:00:05.930 --> 00:00:06.950
+fois LGD,
+
+00:00:06.960 --> 00:00:07.840
+fois PD,
+
+00:00:07.850 --> 00:00:08.300
+fois M.
+
+00:00:08.310 --> 00:00:09.390
+Derrière chaque lettre,
+
+00:00:09.400 --> 00:00:10.860
+il y a une question simple.
+
+00:00:11.360 --> 00:00:13.880
+EAD, l'exposition en cas de défaut :
+
+00:00:13.890 --> 00:00:14.940
+combien le client me doit au
+
+00:00:14.950 --> 00:00:16.160
+moment où il ne paie plus ?
+
+00:00:16.410 --> 00:00:18.050
+LGD, la perte en cas de
+
+00:00:18.060 --> 00:00:19.410
+défaut : quelle part je perds
+
+00:00:19.420 --> 00:00:20.900
+vraiment, une fois les garanties
+
+00:00:20.910 --> 00:00:21.730
+utilisées ?
+
+00:00:21.980 --> 00:00:24.160
+PD, la probabilité de défaut :
+
+00:00:24.170 --> 00:00:25.670
+quelle chance que ça arrive ?
+
+00:00:25.680 --> 00:00:27.250
+Elle vient de la note du client.
+
+00:00:27.500 --> 00:00:29.430
+M, l'indice de maturité :
+
+00:00:29.440 --> 00:00:30.420
+il tient compte de la durée
+
+00:00:30.430 --> 00:00:31.120
+du prêt.
+
+00:00:31.620 --> 00:00:32.830
+Exemple chiffré,
+
+00:00:32.840 --> 00:00:33.970
+pour comprendre.
+
+00:00:33.980 --> 00:00:35.830
+EAD : 1 million d'euros.
+
+00:00:35.840 --> 00:00:37.410
+LGD de 40 % :
+
+00:00:37.420 --> 00:00:38.760
+si le client ne paie plus,
+
+00:00:38.770 --> 00:00:40.730
+la garantie rembourse 60 %,
+
+00:00:40.740 --> 00:00:42.240
+et on perd 400 000 euros.
+
+00:00:42.490 --> 00:00:43.800
+PD de 5 % :
+
+00:00:43.810 --> 00:00:45.020
+ça arrive à 5 clients sur
+
+00:00:45.030 --> 00:00:46.530
+100. En moyenne,
+
+00:00:46.540 --> 00:00:48.750
+400 000 fois 0,05 :
+
+00:00:48.760 --> 00:00:50.080
+20 000 euros par client.
+
+00:00:50.330 --> 00:00:51.180
+M vaut 2 :
+
+00:00:51.190 --> 00:00:52.530
+on multiplie par 2,
+
+00:00:52.540 --> 00:00:53.590
+40 000 euros.
+
+00:00:54.090 --> 00:00:55.430
+Si le client apporte une meilleure
+
+00:00:55.440 --> 00:00:57.010
+garantie, on perd moins en cas
+
+00:00:57.020 --> 00:00:57.770
+de défaut :
+
+00:00:57.780 --> 00:00:59.390
+c'est la LGD qui baisse.
+
+00:00:59.400 --> 00:01:00.900
+De 40 à 20 %,
+
+00:01:00.910 --> 00:01:02.640
+le résultat est divisé par 2.
+
+00:01:02.890 --> 00:01:03.940
+Si la note du client se
+
+00:01:03.950 --> 00:01:05.500
+dégrade, le défaut devient plus
+
+00:01:05.510 --> 00:01:07.750
+probable : c'est la PD qui monte.
+
+00:01:07.760 --> 00:01:09.140
+De 5 à 10 %,
+
+00:01:09.150 --> 00:01:10.330
+le résultat double.
+
+00:01:10.830 --> 00:01:11.960
+Une précision.
+
+00:01:11.970 --> 00:01:13.150
+La formule du cours est une
+
+00:01:13.160 --> 00:01:14.390
+version simplifiée :
+
+00:01:14.400 --> 00:01:15.520
+la vraie formule de Bâle est
+
+00:01:15.530 --> 00:01:16.400
+plus longue.
+
+00:01:16.410 --> 00:01:17.320
+Pour l'examen,
+
+00:01:17.330 --> 00:01:18.680
+utilise celle du cours,
+
+00:01:18.690 --> 00:01:20.340
+et sache expliquer chaque lettre.
+
+00:01:20.590 --> 00:01:21.690
+Et ne confonds pas :
+
+00:01:21.700 --> 00:01:23.190
+la pondération standard utilise
+
+00:01:23.200 --> 00:01:25.110
+un pourcentage fixé par la règle.
+
+00:01:25.120 --> 00:01:27.810
+La méthode IRB utilise les notes
+
+00:01:27.820 --> 00:01:28.710
+de la banque.
+
+00:01:29.210 --> 00:01:30.040
+À toi.
+
+00:01:30.050 --> 00:01:31.930
+EAD : 500 000 euros.
+
+00:01:31.940 --> 00:01:33.900
+LGD : 50 %.
+
+00:01:33.910 --> 00:01:35.370
+PD : 2 %.
+
+00:01:35.380 --> 00:01:36.100
+M : 1.
+
+00:01:36.110 --> 00:01:37.280
+Quel est le résultat ?
+
+00:01:44.630 --> 00:01:45.660
+5 000 euros.
+
+00:01:45.670 --> 00:01:47.780
+500 000 fois 0,50 :
+
+00:01:47.790 --> 00:01:50.760
+250 000. Fois 0,02 :
+
+00:01:50.770 --> 00:01:53.120
+5 000. Fois 1 : 5 000.
+
+00:01:53.620 --> 00:01:55.070
+À savoir par cœur.
+
+00:01:55.080 --> 00:01:56.720
+RWA égale EAD,
+
+00:01:56.730 --> 00:01:58.490
+montant exposé en cas de défaut,
+
+00:01:58.500 --> 00:01:59.420
+fois LGD,
+
+00:01:59.430 --> 00:02:00.700
+perte en cas de défaut,
+
+00:02:00.710 --> 00:02:01.510
+fois PD,
+
+00:02:01.520 --> 00:02:02.920
+probabilité de défaut,
+
+00:02:02.930 --> 00:02:03.620
+fois M,
+
+00:02:03.630 --> 00:02:04.900
+indice de maturité.
