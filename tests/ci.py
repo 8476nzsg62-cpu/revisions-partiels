@@ -64,6 +64,20 @@ async def parcours(b, parc):
     q = await pg.evaluate("(document.querySelector('#fq')||{}).textContent||''")
     verifie(len(q.strip()) > 3, f'[{parc}] flashcard affichée')
 
+    # exercices : tri par matière, niveaux d'aide, exemple corrigé
+    await pg.goto(base + '#exos'); await pg.wait_for_timeout(1200)
+    await pg.click('#exm [data-m="C"]')
+    vis = await pg.evaluate("[...document.querySelectorAll('.exo')].filter(c=>c.offsetParent).map(c=>c.getAttribute('style'))")
+    verifie(len(vis) == 4 and all('--C)' in v for v in vis), f'[{parc}] exercices triés par matière')
+    ir = pg.locator('.exo:has(#ir-ok)')
+    aide = []
+    for n in '123':
+        await ir.locator(f'[data-n="{n}"]').click()
+        aide.append([await ir.locator('.exf p').count(), await ir.locator('.trou').count()])
+    verifie(aide == [[3, 0], [3, 3], [0, 0]], f'[{parc}] exercices : formule, formule à trous, sans aide {aide}')
+    await ir.locator('[data-n="1"]').click(); await ir.locator('.exb').click()
+    verifie(len(await ir.locator('.exx').inner_text()) > 80, f'[{parc}] exercices : exemple corrigé affiché')
+
     # jeux en solo
     for jeu in ['chrono', 'paires', 'ordre', 'vraifaux']:
         await pg.goto(base + '?j=' + jeu + '#jeux'); await pg.wait_for_timeout(1200)
