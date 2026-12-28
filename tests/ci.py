@@ -59,6 +59,19 @@ async def parcours(b, parc):
     txt = await pg.evaluate("(document.querySelector('section[data-v=quiz]')||{}).innerText||''")
     verifie(len(txt) > 100, f'[{parc}] quiz affiché')
 
+    # révision par jour de partiel : matières dans l'ordre des épreuves, étapes enchaînées
+    await pg.goto(base + '#jours'); await pg.wait_for_timeout(800)
+    h = await pg.evaluate("[...document.querySelectorAll('#jp .jpt span')].map(x=>{const m=x.textContent.match(/(\\d+) h ?(\\d*)/);return m?+m[1]*60+(+m[2]||0):-1})")
+    verifie(len(h) >= 2 and h == sorted(h) and h[0] > 0, f'[{parc}] par jour : matières dans l\'ordre des épreuves {h}')
+    await pg.click('#jp [data-a="go"]'); await pg.wait_for_timeout(600)
+    vues = [await pg.evaluate('location.hash')]
+    for _ in range(3):
+        await pg.click('#jpb [data-a="suiv"]'); await pg.wait_for_timeout(500)
+        vues.append(await pg.evaluate('location.hash'))
+    verifie(vues[:3] == ['#fiche', '#flashcards', '#quiz'], f'[{parc}] par jour : étapes enchaînées {vues}')
+    await pg.click('#jpb [data-a="stop"]'); await pg.wait_for_timeout(300)
+    verifie(await pg.locator('#jp input:checked').count() == 3, f'[{parc}] par jour : étapes faites gardées')
+
     # flashcards
     await pg.goto(base + '#flashcards'); await pg.wait_for_timeout(1200)
     q = await pg.evaluate("(document.querySelector('#fq')||{}).textContent||''")

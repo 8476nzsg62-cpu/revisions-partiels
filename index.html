@@ -549,6 +549,24 @@ details summary{font-weight:600}
 .hnext .chip{font-size:14.5px;color:var(--ink);white-space:normal}
 .hnext b{margin-left:auto;font-weight:600;color:var(--blue);white-space:nowrap}
 .hnext:hover{box-shadow:var(--sh2)}
+/* révision par jour de partiel */
+#jp-j button::before{display:none}
+.jpc{margin-top:12px}
+.jph{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 14px}.jph>div{flex:1 1 220px}.jph h3{margin:0}.jph p{margin:2px 0 0;font-size:14px}
+.jpl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.jpm{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);box-shadow:var(--sh1);padding:14px 18px}
+.jpm header{all:unset;display:flex;align-items:center;gap:12px}
+.jpn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14.5px;border:2px solid var(--c);color:var(--ink)}
+.jpm.fini .jpn{background:#1e7b34;border-color:#1e7b34;color:#fff}
+.jpt{flex:1;min-width:0}.jpt b{display:block;font-size:16.5px;line-height:1.3}.jpt span{font-size:13.5px;color:var(--mute)}
+.jps{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line2)}.jpm header+.jps{margin-top:12px}
+.jps label{flex:1;display:flex;align-items:center;gap:12px;min-height:40px;cursor:pointer;font-size:15px}.jps small{display:block;color:var(--mute);font-size:13px}
+.jps input{width:20px;height:20px;flex:none;accent-color:#e5245b}.jps.ok label>span{color:var(--mute)}
+.jps button{flex:none;min-height:36px;padding:4px 14px;font-size:13.5px}.jps.la{background:linear-gradient(90deg,var(--soft),var(--soft)) no-repeat;box-shadow:-18px 0 0 var(--soft),18px 0 0 var(--soft)}
+#jpb{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:64;max-width:620px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:20px;background:var(--surface);color:var(--ink);border:1px solid var(--line2);box-shadow:0 12px 36px rgba(0,0,0,.22)}
+#jpb[hidden]{display:none}#jpb div{flex:1;min-width:0}#jpb b,#jpb small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#jpb b{font-size:14.5px}#jpb small{font-size:12.5px;color:var(--mute)}
+#jpb button{flex:none;min-height:40px;padding:4px 14px;font-size:14px}#jpb .x{padding:4px 12px}
+body.jpon main{padding-bottom:110px}body:has(#cc-bar:not([hidden])) #jpb{bottom:calc(76px + env(safe-area-inset-bottom))}
 .hp{display:grid;grid-template-columns:minmax(0,1fr) 70px 3.2em auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line2)}
 .hp:last-child{border-bottom:0}
 .hp .chip{font-size:14.5px;color:var(--ink);font-weight:500;white-space:normal}
@@ -1095,6 +1113,13 @@ html.conc main{padding-bottom:96px}
  <div id="fiches-slot" class="fload mute">Chargement des fiches…</div>
 </div></section>
 
+<section data-v="jours" class="band"><div class="wrap">
+ <h2>Réviser par jour de partiel</h2>
+ <p class="mute">Choisis un jour : tu révises ses matières dans l'ordre des épreuves, étape par étape.</p>
+ <div class="seg" id="jp-j" role="group" aria-label="Jour de partiel"></div>
+ <div id="jp"></div>
+</div></section>
+
 <section data-v="flashcards" class="band"><div class="wrap fc">
  <h2>Flashcards</h2>
  <p class="mute">Réponds à voix haute ou sur papier, puis retourne la carte. Une carte sue monte d'une boîte, une carte ratée retourne en boîte 1. Révise d'abord la boîte 1.</p>
@@ -1606,7 +1631,7 @@ const left=Math.round((exam-today)/864e5);
 $('#cd').textContent=left>0?'J-'+left:left>=-4?'Partiels':'Fini';
 $('#cdt').textContent=left>0?'avant le 1er partiel, lundi 11 janvier à 8 h 30':left>=-4?'bon courage !':'partiels terminés';
 {const fd=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'});const days=[...new Set(EXAMS.map(e=>e[0]))];
- $('#cal').innerHTML=days.map(d=>{const [y,mo,da]=d.split('-').map(Number);const n=fd.format(new Date(y,mo-1,da));return `<div class="ph"><b>${n.charAt(0).toUpperCase()+n.slice(1)}</b>${EXAMS.filter(e=>e[0]===d).map(e=>`<div class="ex-r"><span>${e[1]}</span>${chip(e[2]).replace(LAB[e[2]],e[3])}</div>`).join('')}</div>`}).join('')}
+ $('#cal').innerHTML=days.map(d=>{const [y,mo,da]=d.split('-').map(Number);const n=fd.format(new Date(y,mo-1,da));return `<div class="ph"><b>${n.charAt(0).toUpperCase()+n.slice(1)}</b>${EXAMS.filter(e=>e[0]===d).map(e=>`<div class="ex-r"><span>${e[1]}</span>${chip(e[2]).replace(LAB[e[2]],e[3])}</div>`).join('')}<button type="button" class="jpc" data-jpj="${d}">Réviser ce jour</button></div>`}).join('')}
 
 /* ---------- chiffres clés ---------- */
 const KEY={
@@ -3265,7 +3290,7 @@ const t=TD.t.filter(x=>Array.isArray(x)&&SUB[x[1]]&&/^a-[0-9-]+-[A-Z]-[12]$/.tes
  const nb=(mine.match(/<label/g)||[]).length+t.length,ok=(mine.match(/ checked>/g)||[]).length+t.filter(([id])=>done[id]).length;
  const nx=EXAMS.find(e=>new Date(e[0]+'T00:00')>=today);
  const fdl=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(today);
- const nxt=nx?(()=>{const[y,mo,da]=nx[0].split('-').map(Number);return `<a class="hnext" href="#calendrier"><span>Prochain partiel</span>${chip(nx[2]).replace(LAB[nx[2]],nx[3])}<b>${new Intl.DateTimeFormat('fr-FR',{weekday:'short',day:'numeric',month:'short'}).format(new Date(y,mo-1,da))} · ${nx[1]}</b></a>`})():'';
+ const nxt=nx?(()=>{const[y,mo,da]=nx[0].split('-').map(Number);return `<a class="hnext" href="#jours" data-jpj="${nx[0]}"><span>Prochain partiel · réviser les matières de ce jour</span>${chip(nx[2]).replace(LAB[nx[2]],nx[3])}<b>${new Intl.DateTimeFormat('fr-FR',{weekday:'short',day:'numeric',month:'short'}).format(new Date(y,mo-1,da))} · ${nx[1]}</b></a>`})():'';
  const pr=top.slice(0,3).map(m=>{const k=Math.round(know(m)*100);const ch=weakCh(m);return `<div class="hp">${chip(m)}<i class="pbar"><b style="width:${Math.max(k,2)}%;background:var(--${m})"></b></i><span>${k} %</span><button data-go="f" data-m="${m}" data-ch="${ch?esc(ch):''}">Réviser</button></div>`}).join('');
  $('#adapt').innerHTML=`<div class="home"><p class="hdate">${fdl.charAt(0).toUpperCase()+fdl.slice(1)}</p><h2>Aujourd'hui</h2>
  ${any?'':'<div class="hdiag"><span>Fais le test diagnostic (5 min) pour que le programme s\'adapte à toi.</span><button class="pri" data-go="d">Lancer le test</button></div>'}
@@ -4240,9 +4265,9 @@ $('#pg').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!
  scrollTo(0,0)});
 const maybe=()=>{if(location.hash==='#progres')render()};window.addEventListener('hashchange',maybe);maybe();
 }
-const views=['planning','calendrier','progres','fiche','flashcards','videos','methodes','quiz','exos','cas','annales','jeux','actus','ajout'];
+const views=['planning','calendrier','progres','fiche','jours','flashcards','videos','methodes','quiz','exos','cas','annales','jeux','actus','ajout'];
 /* navigation en 5 espaces ; chaque espace garde la dernière rubrique ouverte */
-const HUBS={acc:[['planning','Aujourd\'hui'],['calendrier','Calendrier'],['progres','Progrès']],rev:[['fiche','Fiches'],['flashcards','Flashcards'],['videos','Vidéos'],['methodes','Méthodes']],ent:[['quiz','Quiz'],['exos','Exercices'],['cas','Cas et sujets'],['annales','Annales'],['jeux','Jouer']],act:[['actus','Actualités']],mes:[['ajout','Mes cours']]};
+const HUBS={acc:[['planning','Aujourd\'hui'],['calendrier','Calendrier'],['progres','Progrès']],rev:[['fiche','Fiches'],['jours','Par jour'],['flashcards','Flashcards'],['videos','Vidéos'],['methodes','Méthodes']],ent:[['quiz','Quiz'],['exos','Exercices'],['cas','Cas et sujets'],['annales','Annales'],['jeux','Jouer']],act:[['actus','Actualités']],mes:[['ajout','Mes cours']]};
 const HUB={};Object.keys(HUBS).forEach(h=>HUBS[h].forEach(([v])=>HUB[v]=h));
 const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'planning',hb=HUB[v];document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
  document.querySelectorAll('nav a[data-hub]').forEach(a=>{const on=a.dataset.hub===hb;if(on)a.setAttribute('href','#'+v);a.classList.toggle('on',on);if(on&&matchMedia('(max-width:760px)').matches)try{requestAnimationFrame(()=>{const sc=a.parentElement;if(sc&&sc.scrollWidth>sc.clientWidth+1)sc.scrollLeft=Math.max(0,a.offsetLeft+a.offsetWidth/2-sc.clientWidth/2)})}catch(e){}});
@@ -4427,7 +4452,7 @@ const tous=(k,h)=>{try{const v=+localStorage.getItem(k)||0;if(Date.now()-v<h*36e
 async function majEtat(force){if(!PUSH_API||!pushOK)return;if(!force&&!tous('rv-t-etat',3))return;const sub=await abo();if(!sub)return;try{await poste('/etat',{endpoint:sub.endpoint,etat:etatRev(),uid:PROF?PROF.id:undefined})}catch(e){}}
 
 /* ---------- compte, synchronisation, temps passé ---------- */
-const CLES=['rv-box','rv-done','rv-st','rv-user','rv-set','rv-fav','rv-vu','rv-cc','rv-err','rv-exam','rv-skin','rv-med','rv-qz','rv-fpos','rv-vcur','rv-conc','rv-clh','rv-cla','rv-exn'];
+const CLES=['rv-box','rv-done','rv-st','rv-user','rv-set','rv-fav','rv-vu','rv-cc','rv-err','rv-exam','rv-skin','rv-med','rv-qz','rv-fpos','rv-vcur','rv-conc','rv-clh','rv-cla','rv-exn','rv-jp'];
 const svCompte=()=>st('rv-prof',PROF);
 const postTxt=(chemin,txt)=>fetch(PUSH_API+chemin,{method:'POST',headers:{'Content-Type':'text/plain'},body:txt}).then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.erreur||r.status);return j}));
 let actif=Date.now();['pointerdown','keydown','scroll','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{actif=Date.now()},{passive:true,capture:true}));
@@ -5283,10 +5308,52 @@ if(window.BETA){const b=document.createElement('div');b.id='betab';b.innerHTML='
   else if(window.chargeFiches)chargeFiches().then(()=>pose(phraseCours(m,q))).catch(()=>{})};
 }
 
+/* ---------- révision par jour de partiel ----------
+   Un jour = ses matières dans l'ordre des épreuves ; une matière = fiche, flashcards, quiz, puis exercices s'il y en a.
+   rv-jp : étapes faites (« jour|matière|étape »), liées au compte. rv-jpr : étape en cours, sur l'appareil. */
+{const K='rv-jp',KR='rv-jpr',AUTRES='autres',EXN={fiche:'Lire la fiche',flashcards:'Flashcards',quiz:'Quiz',exos:'Exercices'};
+ const fait=()=>{const o=st(K);return o&&typeof o==='object'?o:{}};
+ const jd=d=>{const[y,m,j]=d.split('-').map(Number);return new Date(y,m-1,j)};
+ const nomJ=(d,c)=>{if(d===AUTRES)return c?'Autres':'Matières sans date de partiel';const t=new Intl.DateTimeFormat('fr-FR',c?{weekday:'short',day:'numeric',month:'short'}:{weekday:'long',day:'numeric',month:'long'}).format(jd(d));return t.charAt(0).toUpperCase()+t.slice(1)};
+ const aCours=m=>!!SUB[m]&&!/^u/.test(m)&&idsOf(m).length>0;
+ const sansDate=Object.keys(SUB).filter(m=>aCours(m)&&!EXAMS.some(e=>e[2]===m));
+ const jours=[...new Set(EXAMS.map(e=>e[0]))].concat(sansDate.length?[AUTRES]:[]);
+ const mats=d=>d===AUTRES?sansDate.map(m=>['','',m,LAB[m]]):EXAMS.filter(e=>e[0]===d);
+ const etapes=m=>aCours(m)?['fiche','flashcards','quiz'].concat(document.querySelector(`.exo[style*="--${m})"]`)?['exos']:[]).filter(e=>e!=='quiz'||(window.__BT.Q[m]||[]).length):[];
+ const cle=(d,m,e)=>d+'|'+m+'|'+e;
+ const suite=d=>mats(d).flatMap(x=>etapes(x[2]).map(e=>[x[2],e]));
+ const reste=d=>{const f=fait();return suite(d).find(([m,e])=>!f[cle(d,m,e)])};
+ let j=jours.find(d=>d!==AUTRES&&jd(d)>=today)||jours[0],run=st(KR);
+ if(!run||!jours.includes(run.d)||!etapes(run.m).includes(run.e))run=null;if(run)j=run.d;
+ const info=(m,e)=>{if(e==='flashcards'){const ids=idsOf(m);return ids.filter(i=>bxOf(i)>1).length+' sues sur '+ids.length}if(e==='quiz'){const[ok,n]=qStat(m);return n?ok+' bonnes réponses sur '+n:'pas encore fait'}return''};
+ const rend=()=>{const f=fait(),L=mats(j),S=suite(j),n=S.filter(([m,e])=>f[cle(j,m,e)]).length,nx=reste(j);
+  document.getElementById('jp-j').innerHTML=jours.map(d=>`<button type="button" data-j="${d}" class="${d===j?'on':''}" aria-pressed="${d===j}">${nomJ(d,1)}</button>`).join('');
+  const dj=j===AUTRES?0:Math.round((jd(j)-today)/864e5);
+  document.getElementById('jp').innerHTML=`<div class="jph"><div><h3>${nomJ(j)}</h3><p class="mute">${j===AUTRES?'':(dj>1?'Dans '+dj+' jours · ':dj===1?'Demain · ':dj===0?'Aujourd\'hui · ':'Passé · ')}${n} étape${n>1?'s':''} sur ${S.length}</p><i class="pbar"><b style="width:${S.length?n/S.length*100:0}%;background:var(--grad)"></b></i></div>${!S.length?'':nx?`<button type="button" class="pri" data-a="go">${n?'Continuer':'Commencer'}</button>`:'<button type="button" data-a="zero">Refaire ce jour</button>'}</div>
+  <ol class="jpl">${L.map((x,i)=>{const m=x[2],E=etapes(m),fini=E.length&&E.every(e=>f[cle(j,m,e)]);return `<li class="jpm${fini?' fini':''}" style="--c:var(--${m})"><header><span class="jpn">${fini?'✓':i+1}</span><div class="jpt"><b>${esc(x[3])}</b><span>${x[1]?'Épreuve à '+x[1]:''}${E.length?'':(x[1]?' · ':'')+'pas encore de cours dans l\'app'}</span></div></header>${E.map(e=>{const ok=!!f[cle(j,m,e)],t=info(m,e);return `<div class="jps${ok?' ok':''}${nx&&nx[0]===m&&nx[1]===e?' la':''}"><label><input type="checkbox" data-m="${m}" data-e="${e}" ${ok?'checked':''}><span>${EXN[e]}${t?`<small>${t}</small>`:''}</span></label><button type="button" data-a="ouvre" data-m="${m}" data-e="${e}">Ouvrir</button></div>`}).join('')}</li>`}).join('')}</ol>`};
+ /* barre « étape suivante », visible pendant la révision */
+ const B=document.createElement('div');B.id='jpb';B.hidden=true;B.setAttribute('role','region');B.setAttribute('aria-label','Révision du jour de partiel');document.body.appendChild(B);
+ const barre=()=>{const v=location.hash.slice(1),on=!!run&&etapes(run.m).includes(v);B.hidden=!on;document.body.classList.toggle('jpon',on);if(!on)return;
+  const S=suite(run.d),i=S.findIndex(([m,e])=>m===run.m&&e===run.e),x=mats(run.d).find(y=>y[2]===run.m);
+  B.innerHTML=`<div><b>${esc(x[3])}</b><small>${EXN[run.e]} · ${i+1} / ${S.length}</small></div><button type="button" class="pri" data-a="suiv">${i+1<S.length?'Fait, suivant':'Terminer'}</button><button type="button" class="x" data-a="stop" aria-label="Quitter la révision du jour">✕</button>`};
+ const ouvre=(d,m,e)=>{run={d,m,e};st(KR,run);goM(e,m);barre()};
+ const coche=(d,m,e,v)=>{const f=fait();if(v)f[cle(d,m,e)]=1;else delete f[cle(d,m,e)];st(K,f)};
+ const fin=()=>{run=null;st(KR,null);location.hash='#jours';barre();rend();hautVue()};
+ B.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!run)return;if(b.dataset.a==='stop'){fin();return}
+  const{d,m,e:et}=run,S=suite(d),i=S.findIndex(x=>x[0]===m&&x[1]===et);coche(d,m,et,1);act();const f=fait(),n=S.slice(i+1).find(x=>!f[cle(d,x[0],x[1])])||reste(d);j=d;if(n)ouvre(d,n[0],n[1]);else fin()});
+ const V=document.querySelector('section[data-v="jours"]');
+ V.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.j){j=b.dataset.j;rend();return}const a=b.dataset.a;
+  if(a==='ouvre')ouvre(j,b.dataset.m,b.dataset.e);
+  else if(a==='go'){const n=reste(j);if(n)ouvre(j,n[0],n[1])}
+  else if(a==='zero'){suite(j).forEach(([m,x])=>coche(j,m,x,0));rend()}});
+ V.addEventListener('change',e=>{const x=e.target;if(x.type!=='checkbox')return;coche(j,x.dataset.m,x.dataset.e,x.checked);if(x.checked)act();rend()});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-jpj]');if(!b)return;j=b.dataset.jpj;rend();if(b.tagName==='BUTTON'){location.hash='#jours';hautVue()}});
+ addEventListener('hashchange',()=>{if(location.hash==='#jours')rend();barre()});rend();barre()}
+
 /* ---------- mode concentration ----------
    15, 25 ou 45 min en plein écran, seulement la fiche, les cartes ou le quiz. Quitter la page plus de 5 s brise le chrono.
    Réussite : +20 XP et série 🔥. Stats (rv-conc) liées au compte ; la session en cours (rv-conc-run) reste sur l'appareil. */
-{const SK='rv-conc',RK='rv-conc-run',MARGE=3000,BONUS=20,VUES=['planning','calendrier','progres','fiche','flashcards','videos','methodes','quiz','exos','cas','annales'] /* tout sauf les jeux, l'actualité et Mes cours */;
+{const SK='rv-conc',RK='rv-conc-run',MARGE=3000,BONUS=20,VUES=['planning','calendrier','progres','fiche','jours','flashcards','videos','methodes','quiz','exos','cas','annales'] /* tout sauf les jeux, l'actualité et Mes cours */;
  const S=()=>{const o=st(SK)||{};o.ok=o.ok|0;o.br=o.br|0;o.j=o.j||{};return o};
  const serie=o=>{const d=new Date();if(!o.j[dk(d)])d.setDate(d.getDate()-1);let n=0;while(o.j[dk(d)]){n++;d.setDate(d.getDate()-1)}return n};
  const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
