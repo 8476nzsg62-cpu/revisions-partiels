@@ -91,6 +91,19 @@ async def parcours(b, parc):
     await ir.locator('[data-n="1"]').click(); await ir.locator('.exb').click()
     verifie(len(await ir.locator('.exx').inner_text()) > 80, f'[{parc}] exercices : exemple corrigé affiché')
 
+    # annales : un sujet par matière du parcours, badge, points, aucun lien vide
+    await pg.goto(base + '#annales'); await pg.wait_for_timeout(600)
+    am = [m for m in await pg.evaluate("[...document.querySelectorAll('#annf button')].map(b=>b.dataset.m)") if m]
+    voulu = {'BP': 'GCEALFMSKY', 'BA': 'GCLFMSY'}[parc]
+    vides = []
+    for m in am:
+        await pg.click(f'#annf [data-m="{m}"]')
+        if not await pg.locator('#ann .sbg').count() or not await pg.locator('#ann .suj[open] .cor').count():
+            vides.append(m)
+        if 'undefined' in await pg.evaluate("document.querySelector('#ann').innerHTML"):
+            vides.append(m)
+    verifie(set(voulu) <= set(am) and not vides, f'[{parc}] annales : {"".join(am)}, problèmes : {vides or "aucun"}')
+
     # jeux en solo
     for jeu in ['chrono', 'paires', 'ordre', 'vraifaux']:
         await pg.goto(base + '?j=' + jeu + '#jeux'); await pg.wait_for_timeout(1200)
