@@ -91,6 +91,14 @@ async def parcours(b, parc):
     await ir.locator('[data-n="1"]').click(); await ir.locator('.exb').click()
     verifie(len(await ir.locator('.exx').inner_text()) > 80, f'[{parc}] exercices : exemple corrigé affiché')
 
+    # matières de l'autre parcours : aucune trace dans les vidéos, les annales, l'XP ni le classement
+    hors = {'BP': ['B1', 'B2', 'B3', 'B4', 'R', 'P', 'V', 'I'], 'BA': ['E', 'A', 'N', 'K']}[parc]
+    for v in ['videos', 'annales', 'progres']:
+        await pg.goto(base + '#' + v); await pg.wait_for_timeout(600)
+    vus = await pg.evaluate("""h=>[...document.querySelectorAll('#vidf button,#annf button,#cl-vue option,#vid .chip,#ann .chip,#rank .chip')].map(e=>e.dataset.m||e.value||((e.getAttribute('style')||'').match(/--(\\w+)\\)/)||[])[1]).filter(m=>h.includes(m))""", hors)
+    nv = await pg.locator('#vid .vc').count()
+    verifie(nv > 50 and not vus, f'[{parc}] matières hors parcours masquées ({nv} vidéos), visibles : {sorted(set(vus)) or "aucune"}')
+
     # annales : un sujet par matière du parcours, badge, points, aucun lien vide
     await pg.goto(base + '#annales'); await pg.wait_for_timeout(600)
     am = [m for m in await pg.evaluate("[...document.querySelectorAll('#annf button')].map(b=>b.dataset.m)") if m]
